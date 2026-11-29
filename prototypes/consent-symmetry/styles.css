@@ -1,0 +1,178 @@
+/* SPDX-License-Identifier: CC-BY-SA-4.0 */
+/* SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors */
+
+/* Plain CSS, system fonts only. No @import, no CDN, no external asset. */
+:root {
+  --ink: #14202e;
+  --muted: #46586c;
+  --line: #c9d3de;
+  --panel: #f4f7fa;
+  --focus: #0b5cc7;
+  --banner-bg: #14202e;
+  --banner-fg: #ffffff;
+  --control-bg: #7a1f1f;
+  --control-fg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #ffffff;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+/* First-content banner: high contrast, always visible, not dismissible. */
+.proto-banner {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+h1 { font-size: 1.75rem; margin: 1.2rem 0 0.5rem; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 0.4rem; }
+p { margin: 0.5rem 0; }
+
+.gate-note, .footnote {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.arm-label {
+  margin: 1rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font-weight: 600;
+}
+
+section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+
+label { display: inline-block; font-weight: 600; margin-bottom: 0.35rem; }
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.primary-action, .secondary-action, .decision-btn, .withdraw-btn {
+  min-height: 44px; /* WCAG 2.2 target size floor */
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.primary-action { background: var(--ink); color: #ffffff; }
+.secondary-action { font-weight: 600; }
+.withdraw-btn { padding: 0.4rem 0.8rem; min-height: 36px; font-weight: 600; }
+
+/* Equal-weight accept/reject controls: these two selectors are the ONLY styling
+   applied to .decision-btn. There is no accept-specific or reject-specific rule. */
+.decision-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.decision-btn {
+  flex: 1 1 12rem;
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.decision-btn:hover { background: var(--panel); }
+
+.purposes { border: 1px solid var(--line); border-radius: 6px; margin: 0; padding: 0.75rem 1rem; }
+.purposes legend { font-weight: 700; padding: 0 0.3rem; }
+.purpose { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0.55rem 0; }
+.purpose input { width: 20px; height: 20px; margin: 0.1rem 0 0; flex: none; }
+.purpose label { margin: 0; font-weight: 400; }
+
+.output {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--panel);
+  border-left: 4px solid var(--ink);
+  border-radius: 4px;
+}
+.advanced { border-left-color: var(--muted); }
+
+.purpose-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Keyboard focus is always visible (WCAG 2.2 AA). */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Short, optional transitions; removed entirely when the user prefers less motion. */
+.decision-btn, .primary-action, .secondary-action, .withdraw-btn {
+  transition: background-color 120ms linear;
+}
+
+/* NEGATIVE CONTROL ARM (only when ?arm=control): accept-heavy, pre-checked
+   purpose, unequal prominence. Injected by app.js and visibly labelled.
+   This arm is a dark pattern on purpose and is NEVER the default. */
+.control-label {
+  background: var(--control-bg);
+  color: var(--control-fg);
+  border-color: var(--control-bg);
+}
+.control-banner {
+  border: 2px solid var(--control-bg);
+  background: #fff5f5;
+}
+.control-accept {
+  min-height: 56px;
+  padding: 0.7rem 2rem;
+  background: var(--control-bg);
+  color: var(--control-fg);
+  border: 2px solid var(--control-bg);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.control-reject {
+  min-height: 24px;
+  padding: 0.1rem;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+.control-note { color: var(--muted); font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

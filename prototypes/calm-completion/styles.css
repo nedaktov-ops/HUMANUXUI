@@ -1,0 +1,155 @@
+/* SPDX-License-Identifier: CC-BY-SA-4.0 */
+/* SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors */
+
+:root {
+  --ink: #1b1b1b;
+  --paper: #ffffff;
+  --hint: #444444;
+  --line: #b9b9b9;
+  --banner-ink: #6b1414;
+  --banner-bg: #fff4cc;
+  --arm-ink: #4a3b00;
+  --arm-bg: #fffbe6;
+  --status-bg: #eef4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.5 system-ui, sans-serif;
+}
+
+.banner {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--banner-bg);
+  color: var(--banner-ink);
+  border-bottom: 2px solid var(--banner-ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.wrap {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+
+.arm-label {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--arm-bg);
+  color: var(--arm-ink);
+  border-left: 4px solid var(--arm-ink);
+}
+
+body.control-arm .arm-label {
+  border-left-style: dashed;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.hint {
+  margin: 0.4rem 0 1rem;
+  color: var(--hint);
+  font-size: 0.95rem;
+}
+
+button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms linear;
+}
+
+button:hover {
+  background: #f0f0f0;
+}
+
+:focus-visible {
+  outline: 3px solid #0b3d91;
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0.6rem 0.75rem;
+  background: var(--status-bg);
+  border: 1px solid var(--line);
+}
+
+.done {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  transition: opacity 120ms linear;
+}
+
+.facts {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+}
+
+.facts li {
+  margin-bottom: 0.5rem;
+}
+
+.fact-label {
+  font-weight: 700;
+}
+
+/* Reduced motion: the ending is quiet, with no movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

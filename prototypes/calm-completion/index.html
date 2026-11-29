@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calm completion — unvalidated prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- First content in the document: the required literal banner. -->
+  <p class="banner" role="note">UNVALIDATED PROTOTYPE — NOT A CLAIM</p>
+
+  <main class="wrap">
+    <h1 id="page-title">Save a note</h1>
+
+    <p id="arm-label" class="arm-label" hidden></p>
+
+    <section id="form-view" aria-labelledby="form-heading">
+      <h2 id="form-heading">Write a short note</h2>
+      <form id="save-form">
+        <label for="note">Note</label>
+        <textarea id="note" name="note" rows="4" required
+                  autocomplete="off" aria-describedby="note-hint"></textarea>
+        <p id="note-hint" class="hint">Stored only in this browser. Nothing is sent anywhere.</p>
+        <button type="submit" id="save-button">Save note</button>
+      </form>
+    </section>
+
+    <!-- Single polite live region: every state change is announced here. -->
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <!-- Completion view. Kept hidden until a verified read-back matches. -->
+    <section id="done-view" class="done" aria-labelledby="done-heading" hidden>
+      <h2 id="done-heading" tabindex="-1">Note saved</h2>
+      <ul class="facts">
+        <li><span class="fact-label">What changed</span> <span id="fact-changed"></span></li>
+        <li><span class="fact-label">What is saved</span> <span id="fact-saved"></span></li>
+        <li><span class="fact-label">What you may do next</span> <span>Nothing is required. You may close this page.</span></li>
+      </ul>
+      <button type="button" id="stop-button">Stop here</button>
+    </section>
+  </main>
+</body>
+</html>

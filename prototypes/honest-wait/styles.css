@@ -1,0 +1,136 @@
+/* SPDX-License-Identifier: CC-BY-SA-4.0 */
+/* SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors */
+
+/* Honest wait — unvalidated prototype. Plain CSS, no external assets. */
+
+:root {
+  color-scheme: light;
+  --ink: #16191d;
+  --muted: #454b52;
+  --line: #c4cad1;
+  --accent: #1b4f8a;
+  --warn-bg: #fff4e5;
+  --warn-ink: #5a3200;
+  --ok: #1b5e20;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #ffffff; }
+
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1rem 1.25rem 3rem;
+  color: var(--ink);
+  background: #ffffff;
+  font: 100% / 1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+.banner {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #8a1c1c;
+  border-radius: 4px;
+  background: #fff1f1;
+  color: #5a0f0f;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.page-head h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+.page-head p { margin: 0 0 0.75rem; color: var(--muted); }
+
+.arm-label {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--accent);
+  background: #f3f7fb;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+main section { margin-top: 2rem; }
+h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+
+.status {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fafbfc;
+}
+
+.queue { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step[aria-current="step"] { border-left: 4px solid var(--accent); background: #f3f7fb; }
+
+.step-label { font-weight: 600; }
+.step-status { color: var(--muted); text-align: right; }
+.step-units {
+  grid-column: 1 / -1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.progress-block { margin-bottom: 1.5rem; }
+.progress-block label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+progress { width: 100%; height: 1rem; accent-color: var(--accent); }
+.reading { margin: 0.5rem 0 0; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+button:hover { background: #123a68; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+:focus-visible { outline: 3px solid #b35900; outline-offset: 2px; }
+
+.note { color: var(--muted); font-size: 0.92rem; }
+
+.control-warning {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #a15c00;
+  border-radius: 4px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+.fake-bar-track {
+  width: 100%;
+  height: 1rem;
+  border: 1px solid var(--line);
+  background: #eeeeee;
+}
+.fake-bar-fill { width: 0%; height: 100%; background: #a15c00; }
+
+/* Reduced motion: no transition or animation is required to understand state. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
