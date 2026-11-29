@@ -350,3 +350,27 @@
 ---
 
 **End of append.** D-029 is a scoped evidence/recording decision only; it advances no gate. The 40/40 re-audit is **PROVEN** for what it measures and **NOT a certification gate**. Gate status: GATE-1 **NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`), GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 13. Durable auto-mirror decision — D-030 (dated 2026-11-29)
+
+> **Recorder:** RECORD AGENT R-4 (*gate bookkeeper* — a gate that regressed must be explicitly restored with raw evidence, never silently assumed; no GATE-0/1/2 gate was run by this recorder, no git write, no credential, no corpus edit, no invented person, no green claim beyond GATE-0). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-029 above are not altered by this append.
+> **Rule:** the Result below is **PROVEN only for the mirror run**. It is **NOT a certification gate** and advances no gate.
+
+### D-030 — Durable auto-mirror to Codeberg via GitHub repository secret (replaces repeated manual pushes)
+
+- **Date / actor:** 2026-11-29 / owner decision (added GitHub repository secret `CODEBERG_TOKEN`, chose durable auto-mirror), recorded by RECORD AGENT R-4 (gate bookkeeper — no gate run, no git write, no credential, no corpus edit). Cost: 0.
+- **Context (file-backed):** `OWNER-DECISIONS.md` §4; `GATE-STATUS.md` §9 (freshness regression: GitHub main `99c4cd2`, Codeberg main `79a5f96`, push failing `could not read Username for 'https://codeberg.org'`) and §10 (restoration). Earlier manual-handoff state at `OWNER-DECISIONS.md` §1 row 3 / §2 and PACE D-023; earlier verified manual mirror at PACE D-026. The workflow `.github/workflows/mirror-codeberg.yml` was pushed at commit `02e1bf2`, HEAD `02e1bf21f01725c96c181c42d554b5db53666c34`.
+- **Primary (P):** ADR-governed, evidence-first path — keep the mirror credential solely in the GitHub repository secret `CODEBERG_TOKEN`, reference it only as `${{ secrets.CODEBERG_TOKEN }}` in a trigger-gated workflow, paste the raw run log and both `git ls-remote` hashes into the record, restore the regressed GATE-0 #4 on that evidence, label the result scoped PROVEN, and advance no gate.
+- **Alternate (A):** Same outcome, different mechanism, no integrity trade-off — the owner's one-off manual `git push --mirror https://codeberg.org/NedAktov/HUMANUXUI.git` from an authenticated session; reversible and logged, but it must be repeated after every push and cannot restore freshness durably. Not chosen.
+- **Contingency (C):** Degraded but safe — keep §9's honest regression record intact, leave GATE-0 #4 marked NOT PROVEN until raw mirrored hashes land, and defer the outcome; never assume a push succeeded, never advance a gate on an unproven mirror.
+- **Emergency (E):** Freeze all writes and pushes, quarantine the workflow, open a dated incident note in `40-OPERATIONS/`, and notify the human owner; never self-resolve. Triggers: a credential committed or echoed in the workflow/log, an unmasked token in pasted output, or a "green" claim built on an unproven mirror.
+- **Chosen lane + rationale:** **PRIMARY** — the owner added the repository secret and chose the durable auto-mirror; run `46222059923` completed `success` with `mirror_push=ok attempt=1` and equal GitHub/Codeberg main hashes, and the token was masked in the log. Alternate/Contingency/Emergency are defined above; no lane change recorded.
+- **Evidence required to close:** persisted workflow at commit `02e1bf2` referencing the secret only; the completed successful run ID with raw `mirror_push` / `github_main` / `codeberg_main` lines; equal read-only `git ls-remote` hashes on both forges; run log showing the token masked.
+- **Result:** **PROVEN — scoped to the mirror run only.** Run `46222059923` → `status completed`, `conclusion success`, `headSha 02e1bf21f01725c96c181c42d554b5db53666c34`, 8s; log `mirror_push=ok attempt=1`, `github_main=02e1bf21f01725c96c181c42d554b5db53666c34`, `codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34`, token masked (`MIRROR_URL: ***codeberg.org/NedAktov/HUMANUXUI.git`); read-only `git ls-remote origin` and `git ls-remote codeberg` both `02e1bf21f01725c96c181c42d554b5db53666c34	refs/heads/main`; `reuse lint` exit 0, 204/204. **This PROVEN result is NOT a certification gate**: it restores GATE-0 item #4 only, is trigger-gated CI wiring sanctioned as Stage 1 after GATE-0, and certifies no corpus, no GATE-1 check, and no Wave 2 pass.
+- **Follow-up / unblock condition:** GATE-0 is **GREEN (caveated)** per §7 with #4 restored; item #1 stays **PARTIAL** and #7 **PASS WITH CAVEAT**. GATE-1 remains **NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`); GATE-2 **blocked (0/6)**; Wave 2 stays closed until GATE-1 is green with pasted raw output and a named, non-author human sign-off.
+
+---
+
+**End of append.** D-030 is a scoped evidence/recording decision only; it advances no gate. The mirror run is **PROVEN** for what it measures and **NOT a certification gate**. No gate was run or claimed green beyond GATE-0 by this recorder.

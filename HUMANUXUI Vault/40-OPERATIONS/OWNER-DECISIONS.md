@@ -77,3 +77,17 @@ $ git ls-remote codeberg main
 
 - **Reading of the raw output:** local `main`, GitHub `origin/main` and Codeberg `main` all resolve to the identical commit `79a5f96c811c5ce853578cd440f4c8dc87079679`. This replaces the earlier §1 row 3 / §2 failed-push state with a verified mirror state; it is recorded in `GATE-STATUS.md` §6 as **GATE-0 #4 PASS** and in `GATE-0-SIGNOFF.md`. No credential was read, used or printed by this recorder, and no push was performed by this recorder.
 - **Gate truth from this section:** GATE-0 #4 = PASS (three hashes above); IA acceptance = PASS WITH CAVEAT (quote above). **GATE-0 overall remains NOT GREEN** — item #8 is open pending a reviewer ruling (see `GATE-STATUS.md` §6). GATE-1 and GATE-2 are unchanged: **NOT GREEN**. No gate was run or claimed green by this recorder.
+
+---
+
+## 4. Durable auto-mirror decision — dated 2026-11-29 (RECORD AGENT R-4)
+
+> **Recorder:** RECORD AGENT R-4 (*gate bookkeeper* — a gate that regressed must be explicitly restored with raw evidence, never silently assumed; ran only the read-only checks pasted below, performed no git write, read/handled no credential, edited no corpus/bible/charter/role-card/PM-board/supervisor/reviewer file, invented no person, and claimed no green beyond GATE-0). This section is **appended**; §1, §2 and both earlier §3 sections are left intact and unrenumbered.
+
+- **Owner decision (2026-11-29):** The owner added a GitHub repository secret named `CODEBERG_TOKEN` and chose a **durable automatic mirror** — a GitHub Actions workflow that re-pushes the mirror on every `push` to `main`/`gh-pages` (and on `workflow_dispatch`) — **over repeating the manual `git push --mirror codeberg` each time**. This supersedes the manual-handoff state recorded in §1 row 3 / §2 and the freshness regression recorded in `GATE-STATUS.md` §9. **Cost: 0** (GitHub-hosted runner; no paid service).
+- **Credential handling:** the token lives only in the GitHub repository secret `CODEBERG_TOKEN`; the workflow contains no literal credential, only the `${{ secrets.CODEBERG_TOKEN }}` reference. The recorder read/handled no credential. GitHub Actions masked the token in the run log (`MIRROR_URL: ***codeberg.org/NedAktov/HUMANUXUI.git`).
+- **Workflow provenance:** `.github/workflows/mirror-codeberg.yml`, pushed at commit `02e1bf2` ("ci(mirror): durable GitHub Actions mirror to Codeberg via repository secret"), HEAD `02e1bf21f01725c96c181c42d554b5db53666c34`. It is trigger-gated CI wiring added **after** GATE-0 was set GREEN (caveated) in `GATE-STATUS.md` §7 — i.e. sanctioned Stage 1 CI wiring, not a Stage 0 bootstrap artifact.
+- **Run / hash record (raw, read-only):**
+  - Run ID: `46222059923` — status `completed`, conclusion `success`, `headSha 02e1bf21f01725c96c181c42d554b5db53666c34`, started `2026-11-29T03:49:12Z`, updated `2026-11-29T03:49:20Z` (8s), url `https://github.com/nedaktov-ops/HUMANUXUI/actions/runs/46222059923`.
+  - Log lines: `mirror_push=ok attempt=1`; `github_main=02e1bf21f01725c96c181c42d554b5db53666c34`; `codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34`.
+- **Gate reading:** this decision and its raw output restore GATE-0 item #4 to **PASS** and are recorded in `GATE-STATUS.md` §10. **No gate beyond GATE-0 is claimed green:** GATE-1 **NOT GREEN**, GATE-2 **blocked**. This section records a decision and its evidence; it is not a certification gate.

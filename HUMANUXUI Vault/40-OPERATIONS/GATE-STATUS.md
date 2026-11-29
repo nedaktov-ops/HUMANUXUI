@@ -7,6 +7,7 @@
 > **Authority:** `HUMANUXUI Vault/10-BIBLE/HUMANUXUI-STRATEGY-BIBLE.md` §8; `40-OPERATIONS/PM-EXECUTION-BOARD.md` §1/§4.5; primary check rows from `40-OPERATIONS/SUPERVISOR-FINAL-BUILD.md` §3, independently cross-checked against `40-OPERATIONS/REVIEWER-FINAL-BUILD.md` §4.
 > **Rule:** a check that cannot run is **NOT PROVEN**, never PASS; a PASS needs pasted raw output; AI review is advisory only and is never an approval. Status vocabulary is exactly **PASS / PARTIAL / NOT PROVEN**.
 > **Owners:** role codes only. Every unfilled human owner is the literal placeholder `[NAMED HUMAN — to be confirmed]` — no person is invented.
+> **CURRENT (read §10 before §2):** GATE-0 is **GREEN (caveated)**; GATE-1 is **NOT GREEN**; GATE-2 is **blocked (0/6)**. Earlier §2–§6 rows are historical snapshots; later appendices supersede them where they disagree.
 
 ---
 
@@ -255,3 +256,41 @@ After commit 99c4cd2, `git push --mirror codeberg` still fails with
 Codeberg main remains 79a5f96 (one commit behind). GATE-0 item #4 is
 therefore REGRESSED to NOT PROVEN until the owner re-runs the mirror push in
 an authenticated local session. No credential was requested or stored here.
+
+---
+
+## 10. MIRROR FRESHNESS RESTORED — 2026-11-29 (RECORD AGENT R-4)
+
+> **Recorder:** RECORD AGENT R-4 (*gate bookkeeper* — a gate that regressed must be explicitly restored with raw evidence, never silently assumed; ran only the read-only checks pasted below, performed no git write, read/handled no credential, edited no corpus/bible/charter/role-card/PM-board/supervisor/reviewer file, invented no person, and claimed no green beyond GATE-0). This is an **appended, dated update**; §0–§9 are left intact. **§9 is now CLOSED** by the raw evidence below.
+
+**§9 regression closed.** The regression in §9 (GitHub main `99c4cd2`, Codeberg main `79a5f96` one commit behind, push failing with `could not read Username for 'https://codeberg.org'`) is **resolved, not silently overwritten**. The owner added the GitHub repository secret `CODEBERG_TOKEN` and a trigger-gated GitHub Actions workflow (`.github/workflows/mirror-codeberg.yml`, commit `02e1bf2`, HEAD `02e1bf21f01725c96c181c42d554b5db53666c34`) performed the durable mirror. Run `46222059923` (`completed` / `success`, `headSha 02e1bf21f01725c96c181c42d554b5db53666c34`, 8s) logged `mirror_push=ok attempt=1`, `github_main=02e1bf21f01725c96c181c42d554b5db53666c34`, `codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34`. Read-only `git ls-remote` now shows both forges at the same hash. The §6.2 verification still stands as the historical `79a5f96` record; this §10 is the current raw evidence for GATE-0 #4.
+
+**GATE-0 item #4 = PASS** (restored from the §9 NOT PROVEN regression) — raw evidence:
+
+```text
+$ git rev-parse HEAD
+02e1bf21f01725c96c181c42d554b5db53666c34
+
+$ git ls-remote origin refs/heads/main
+02e1bf21f01725c96c181c42d554b5db53666c34	refs/heads/main
+
+$ git ls-remote codeberg refs/heads/main
+02e1bf21f01725c96c181c42d554b5db53666c34	refs/heads/main
+```
+
+```text
+$ gh run view 46222059923 --json status,conclusion,startedAt,updatedAt,headSha,url
+{"conclusion":"success","headSha":"02e1bf21f01725c96c181c42d554b5db53666c34","startedAt":"2026-11-29T03:49:12Z","status":"completed","updatedAt":"2026-11-29T03:49:20Z","url":"https://github.com/nedaktov-ops/HUMANUXUI/actions/runs/46222059923"}
+
+$ gh run view 46222059923 --log | grep -E 'mirror_push=|github_main=|codeberg_main=|MIRROR_URL:'
+mirror_push=ok attempt=1
+  MIRROR_URL: ***codeberg.org/NedAktov/HUMANUXUI.git
+github_main=02e1bf21f01725c96c181c42d554b5db53666c34
+codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34
+```
+
+**Credential / trigger scope (explicit):** the workflow contains **no credential** — only the secret reference `${{ secrets.CODEBERG_TOKEN }}`; the token is masked in the log above. It is **trigger-gated CI wiring**, added at commit `02e1bf2`, i.e. sanctioned Stage 1 CI wiring **after** GATE-0 was set GREEN (caveated) in §7; it does not retroactively violate the Stage 0 bootstrap proof. `reuse lint` re-run read-only this session exits **0** with **204/204** files carrying copyright and license information (`Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)`), unchanged by the workflow addition.
+
+**Gate truth restated (unchanged beyond #4):** **GATE-0 — GREEN (caveated)** — restored per §7's ruling with item #4 back to PASS; item #1 remains **PARTIAL** (three untracked files, disposition by `nedaktov-ops`/PM) and item #7 **PASS WITH CAVEAT** (IA independence caveat accepted, not waived), exactly as §7 records. **GATE-1 — NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`). **GATE-2 — blocked (0/6)**. Wave 2 stays closed. This update advances no gate beyond restoring #4 and makes no accessibility/validation/certification claim. No gate was run or claimed green by this recorder.
+
+**End of append.**
