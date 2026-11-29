@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC0-1.0
+# Minimal and non-destructive: keep accidental junk out of the first commit,
+# hide nothing that belongs to the project.
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+# Runtime/build artefacts (not created at Stage 0, harmless to declare)
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+site/
+dist/
+build/
+*.log
