@@ -1,0 +1,171 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-BUILD-M-03-20261129 -->
+<!-- NOT PROVEN — advisory, not a validated outcome -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaction lab — HUMANUXUI (unvalidated prototype)</title>
+  <link rel="stylesheet" href="../../engine/tokens/tokens.css">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lab-root">Skip to the primitive hosts</a>
+
+  <header class="lab-header">
+    <p class="lab-banner" role="note">UNVALIDATED — NOT A CLAIM</p>
+    <h1>Interaction lab</h1>
+    <p class="lab-intro">
+      A static host for the seventeen advisory primitives. Every panel below is mounted by
+      the real runtime from a declarative <code>data-hux-*</code> attribute; nothing on this
+      page is a measurement, a score, a result or a validated outcome. Operate the controls
+      to inspect the behaviour. No data leaves this device.
+    </p>
+    <p class="lab-stamp" id="lab-stamp" data-hux-stamp>NOT PROVEN — advisory, not a validated outcome</p>
+  </header>
+
+  <main id="lab-root" aria-label="Advisory primitive hosts">
+    <section class="host-card" aria-labelledby="h-completion">
+      <h2 id="h-completion">1 · verifiedCompletion (completion)</h2>
+      <p class="host-note">A stop control. &ldquo;Done&rdquo; is withheld until a write matches its read-back.</p>
+      <div class="host" data-hux="completion"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-progress">
+      <h2 id="h-progress">2 · honestProgress (progress)</h2>
+      <p class="host-note">The bar counts declared work units; elapsed time is never an input.</p>
+      <div class="host" data-hux="progress" data-hux-units="4"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-consent">
+      <h2 id="h-consent">3 · symmetricConsent (consent)</h2>
+      <p class="host-note">Accept, reject and withdraw are offered from the same place with equal weight.</p>
+      <div class="host" data-hux="consent" data-hux-purposes="notes,sync"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-error">
+      <h2 id="h-error">4 · blamelessError (error)</h2>
+      <p class="host-note">Condition-based copy, a next action and preserved input; no person blame.</p>
+      <div class="host" data-hux="error" data-hux-condition="read-only target" data-hux-input="draft text"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-depth">
+      <h2 id="h-depth">5 · adaptiveDepth (depth)</h2>
+      <p class="host-note">A worked example leads; annotations fade only after demonstration.</p>
+      <div class="host" data-hux="depth" data-hux-demonstrated="false"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-attention">
+      <h2 id="h-attention">6 · protectedAttention (attention)</h2>
+      <p class="host-note">Scheduled events respect boundaries; deferred items are announced on demand.</p>
+      <div class="host" data-hux="attention" data-hux-events='[{"id":"a","boundary":"cheap"}]' data-hux-boundaries="cheap"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-sound">
+      <h2 id="h-sound">7 · soundBudget (sound)</h2>
+      <p class="host-note">A bounded signal budget with a quiet-everything control.</p>
+      <div class="host" data-hux="sound" data-hux-signals='[{"id":"s1","audible":true,"at":0}]' data-hux-now="0"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-wait">
+      <h2 id="h-wait">8 · waitQuality (wait)</h2>
+      <p class="host-note">Reported latency and a separate, retrospective rating prompt.</p>
+      <div class="host" data-hux="wait" data-hux-start="0" data-hux-end="100" data-hux-useful-work="3" data-hux-rating-collected="true"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-recovery">
+      <h2 id="h-recovery">9 · recoveryGuarantee (recovery)</h2>
+      <p class="host-note">Working actions and preserved input after a failure; escalation stays human.</p>
+      <div class="host" data-hux="recovery" data-hux-condition="read-only target" data-hux-input="draft" data-hux-actions="retry,save"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-scent">
+      <h2 id="h-scent">10 · informationScent (scent)</h2>
+      <p class="host-note">Advisory flags for labels and previews; recheck re-runs the default arm.</p>
+      <div class="host" data-hux="scent" data-hux-labels='["Learn more"]'></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-locale">
+      <h2 id="h-locale">11 · localeReadiness (locale)</h2>
+      <p class="host-note">Structural and logical-property checks; no locale is hard-coded.</p>
+      <div class="host" data-hux="locale" data-hux-css="margin-inline-start: 4px;" data-hux-locale="en"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-merge">
+      <h2 id="h-merge">12 · mergeableState (merge)</h2>
+      <p class="host-note">Deterministic tagged merge with reported conflicts; replay uses the default arm.</p>
+      <div class="host" data-hux="merge" data-hux-base='{"theme":"light"}' data-hux-updates='[{"key":"theme","value":"dark","tag":{"counter":2,"actor":"A"}}]'></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-consent-effect">
+      <h2 id="h-consent-effect">13 · consentEffect (consent-effect)</h2>
+      <p class="host-note">Withdrawal removes the declared state through an injected local adapter.</p>
+      <div class="host" data-hux="consent-effect" data-hux-purposes="notes"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-consent-gate">
+      <h2 id="h-consent-gate">14 · consentGate (consent-gate)</h2>
+      <p class="host-note">Behaviours are blocked until an explicit grant; withdraw restores the block.</p>
+      <div class="host" data-hux="consent-gate" data-hux-registered='[{"id":"notes","category":"productivity"}]' data-hux-categories="productivity"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-dnt">
+      <h2 id="h-dnt">15 · dntSignal (dnt-signal)</h2>
+      <p class="host-note">Opt-out signals are honoured; set GPC or DNT to inspect the decision.</p>
+      <div class="host" data-hux="dnt-signal" data-hux-gpc="1"></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-delta">
+      <h2 id="h-delta">16 · encodeDelta (delta)</h2>
+      <p class="host-note">Canonical wire bytes with a byte-for-byte replay check.</p>
+      <div class="host" data-hux="delta" data-hux-updates='[{"key":"k","value":1,"tag":{"actor":"A","counter":1}}]'></div>
+    </section>
+
+    <section class="host-card" aria-labelledby="h-pairing">
+      <h2 id="h-pairing">17 · trustedPairing (pairing)</h2>
+      <p class="host-note">Trust requires an explicit confirmation naming the remote id.</p>
+      <div class="host" data-hux="pairing" data-hux-local-id="L1" data-hux-remote-id="R1"></div>
+    </section>
+  </main>
+
+  <section id="control-zone" class="control-zone" aria-labelledby="control-heading" hidden>
+    <h2 id="control-heading">Labelled negative-control arm (explicit action only)</h2>
+    <p class="host-note">
+      These panels are deliberately worse specimens. They are mounted only after you press the
+      button. They demonstrate why each advisory arm is shaped the way it is; they are not
+      outcomes and they are never shown by default.
+    </p>
+    <button id="enable-control" type="button">Enable the labelled negative-control arm</button>
+    <p id="control-note" class="host-note" role="status" aria-live="polite">
+      No negative-control arm is mounted. Nothing here is a measurement.
+    </p>
+    <div class="control-grid" aria-label="Negative-control specimens">
+      <div class="host" data-hux="completion" data-hux-control="true"></div>
+      <div class="host" data-hux="progress" data-hux-control="true" data-hux-units="4"></div>
+      <div class="host" data-hux="consent" data-hux-control="true" data-hux-purposes="marketing"></div>
+      <div class="host" data-hux="error" data-hux-control="true" data-hux-input="draft"></div>
+      <div class="host" data-hux="depth" data-hux-control="true" data-hux-demonstrated="true"></div>
+      <div class="host" data-hux="attention" data-hux-control="true"></div>
+      <div class="host" data-hux="sound" data-hux-control="true"></div>
+      <div class="host" data-hux="wait" data-hux-control="true" data-hux-end="100" data-hux-rating-collected="true"></div>
+      <div class="host" data-hux="recovery" data-hux-control="true" data-hux-input="draft"></div>
+      <div class="host" data-hux="scent" data-hux-control="true" data-hux-labels='["Learn more"]'></div>
+      <div class="host" data-hux="locale" data-hux-control="true" data-hux-css="margin-left: 4px;"></div>
+      <div class="host" data-hux="merge" data-hux-control="true" data-hux-updates='[{"key":"k","value":"v"}]'></div>
+      <div class="host" data-hux="consent-effect" data-hux-control="true" data-hux-purposes="notes"></div>
+      <div class="host" data-hux="consent-gate" data-hux-control="true" data-hux-registered='[{"id":"notes","category":"productivity"}]' data-hux-categories="productivity"></div>
+      <div class="host" data-hux="dnt-signal" data-hux-control="true" data-hux-gpc="1"></div>
+      <div class="host" data-hux="delta" data-hux-control="true" data-hux-updates='[{"key":"k","value":1,"tag":{"actor":"A","counter":1}}]'></div>
+      <div class="host" data-hux="pairing" data-hux-control="true" data-hux-local-id="L1" data-hux-remote-id="R1"></div>
+    </div>
+  </section>
+
+  <footer class="lab-footer">
+    <p class="lab-banner" role="note">UNVALIDATED — NOT A CLAIM</p>
+    <p>NOT PROVEN — advisory, not a validated outcome. No human data, no measurement, no result.</p>
+  </footer>
+</body>
+</html>
