@@ -216,3 +216,5 @@ claim whole-tree REUSE compliance.
 - **Gates unchanged, quoted:** GATE-0 GREEN (caveated), GATE-1 NOT GREEN
   (0/5 sessions, axe smoke only), GATE-2 blocked (0/6). Human-only blockers
   O-01…O-06 stay human-only.
+
+**Dated correction (2026-11-29):** whole-project `reuse lint` now exits 0 (603/603). The earlier exit-1 observation (7 invalid expressions, 10 missing-info files) was a historical snapshot, corrected by sidecars and literal-tag neutralisation. No gate changed.
