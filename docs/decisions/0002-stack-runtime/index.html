@@ -1038,18 +1038,19 @@
 
 <h1 id="adr-0002-as-built-stack-and-runtime-python-3-standard-library-zero-dependency-vanilla-javascript-esm">ADR-0002: As-built stack and runtime — Python 3 standard library + zero-dependency vanilla JavaScript ESM<a class="headerlink" href="#adr-0002-as-built-stack-and-runtime-python-3-standard-library-zero-dependency-vanilla-javascript-esm" title="Permanent link">&para;</a></h1>
 <ul>
-<li><strong>Status:</strong> Proposed — descriptive record of the tree as built; UNRATIFIED.</li>
+<li><strong>Status:</strong> ACCEPTED — owner ratification recorded 2026-11-29 (signed slot below).</li>
 <li><strong>Template:</strong> MADR 4.0.0</li>
 <li><strong>Scope:</strong> records what is on disk on 2026-11-29. It makes <strong>no new choice</strong>, permits no dependency, and advances no gate.</li>
-<li><strong>Owner:</strong> slot below is empty. Agent observation is advisory and is <strong>never</strong> an approval.</li>
+<li><strong>Owner:</strong> Ned Aktov — signed slot below. Agent observation is advisory and is <strong>never</strong> an approval.</li>
 <li><strong>Authority:</strong> subordinate to <code>future-stack/reviews/RECONCILIATION-ADR.md</code> v1.0, <code>ADR-0000.md</code> and <code>0001-licensing.md</code>. The <code>fs-*.md</code> files are evidence, not instructions.</li>
 </ul>
-<p><strong>Owner ratification (signed slot):</strong> EMPTY — no owner decision is on file for this record. No signature, no date, no name.</p>
+<p><strong>Owner ratification (signed slot):</strong> Ned Aktov — 2026-11-29. Recorded as supplied by the owner ("Ratify everything", <code>40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md</code> §1 row 6). Documentary ratification only: it is not human evidence, not legal advice, and it advances no gate.</p>
+<p><strong>Ratification addendum (2026-11-29):</strong> the reasoning body below is preserved verbatim as the advisory record as written. Sentences that describe the slot as empty or the status as UNRATIFIED describe that original record; the signed slot and status above are the owner's dated ratification. The confirmation commands remain documented checks, <strong>not</strong> executed acceptance evidence, and a passing automated check is <strong>not</strong> human validation.</p>
 <blockquote>
 <p><strong>Report label:</strong> NOT PROVEN — advisory description, not a gate. This ADR does not certify, validate or approve the stack; it only makes the as-built state auditable so the owner can decide later.</p>
 </blockquote>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
-<p><strong>Proposed — as-built record; UNRATIFIED.</strong> Version 1.0 · 2026-11-29.</p>
+<p><strong>ACCEPTED — owner ratification recorded.</strong> Version 1.0 · 2026-11-29.</p>
 <p>The owner has not made a stack decision on record. This file describes the runtime shape already present in the repository, preserves the alternatives that research proposed but the tree did not adopt, and leaves the owner slot empty. A later owner decision must be written into a <strong>new</strong> ADR with <code>supersedes: ADR-0002</code>; this record's reasoning body is not rewritten (fs-22 §Do not use: "Deleting or rewriting rejected/superseded ADRs").</p>
 <h2 id="context-and-problem-statement">Context and Problem Statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
 <p><code>future-stack/research/fs-02.md</code> §1.1 recommended <strong>TypeScript 7.0.2 on Node.js 26 LTS</strong> as the foundation, with Python only as a "supporting language for research-data tooling" (r14) and WASM/WASI as a portability target. The C-1 completeness audit (row fs-02, <code>evidence/future-stack-analysis/C-1-sections.md:27</code>) recorded the decisive mismatch: the actual tree is <strong>Python + JS, not TypeScript</strong> — "no <code>.nvmrc</code>, no <code>package.json</code>, no lockfile at root". Neglected item N-02 asks for an ADR reconciling that recommendation with the as-built engine.</p>

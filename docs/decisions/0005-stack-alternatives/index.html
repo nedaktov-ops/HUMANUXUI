@@ -1,0 +1,1711 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/decisions/0005-stack-alternatives/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>0005 — No-cost stack alternatives audit: is there a free option that beats the bicycle? - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#0005-no-cost-stack-alternatives-audit-is-there-a-free-option-that-beats-the-bicycle" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              0005 — No-cost stack alternatives audit: is there a free option that beats the bicycle?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/run-the-interaction-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run the interaction lab (demo host only)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unvalidated prototypes (construction exception)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unvalidated prototypes (construction exception)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../prototypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes and tools index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-was-asked-and-what-this-record-actually-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What was asked, and what this record actually does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-decision-drivers-read-from-the-files-not-invented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Decision drivers (read from the files, not invented)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-evidence-tables-by-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Evidence tables, by category
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Evidence tables, by category">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-python-stdlib-vanilla-js-esm-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (a) Python stdlib + vanilla JS ESM core
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-mkdocs-ng-static-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (b) MkDocs NG static docs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-github-actions-free-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (c) GitHub Actions free tier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-self-hosted-local-first-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (d) Self-hosted / local-first storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-no-cost-human-testing-substitutes-explicitly-not-human-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (e) No-cost human-testing substitutes — explicitly NOT human validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-final-ratification-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Final ratification recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Consequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verified-source-register-22-urls-fetched-live-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verified source register — 22 URLs fetched live, 2026-11-29
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-more-information-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. More information / limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-FS-A2-NOCOST-ALTERNATIVES-20261129 -->
+
+<h1 id="0005-no-cost-stack-alternatives-audit-is-there-a-free-option-that-beats-the-bicycle">0005 — No-cost stack alternatives audit: is there a free option that beats the bicycle?<a class="headerlink" href="#0005-no-cost-stack-alternatives-audit-is-there-a-free-option-that-beats-the-bicycle" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> ACCEPTED — owner ratification recorded 2026-11-29. Advisory evidence,
+  not a gate, not a certification, not an adoption decision.</li>
+<li><strong>Owner (ratification): ACCEPTED — Ned Aktov — 2026-11-29</strong>.
+  The name is supplied by the owner, not invented by this recorder. Ratification
+  is documentary and dated; it grants no dependency and advances no gate.</li>
+<li><strong>Recorder:</strong> RESEARCHER A-2 (custom recipe: <em>no-cost alternatives auditor</em>).
+  Default stance: find a free alternative only if the evidence forces one; do
+  not invent a better option to make the report look productive.</li>
+<li><strong>Date recorded:</strong> 2026-11-29.</li>
+<li><strong>Cost:</strong> 0. No git write, no credential, no corpus or canon edit, no
+  dependency installed, no hosted service contacted, no paid tool, no gate
+  advanced. Only this file in <code>docs/decisions/</code> was written.</li>
+<li><strong>Scope:</strong> reads <code>HUMANUXUI Vision.md</code>, <code>docs/decisions/0002-stack-runtime.md</code>,
+  <code>docs/decisions/0003-vision-clause-index.md</code>, <code>docs/decisions/0004-evidence-slos.md</code>,
+  <code>future-stack/STACK-DECISION-REPORT.md</code> §5/§7 and
+  <code>evidence/component-incorporation.md</code>. It changes none of them.</li>
+<li><strong>Authority:</strong> subordinate to <code>reviews/RECONCILIATION-ADR.md</code> v1.0, <code>ADR-0000.md</code>
+  and <code>0001-licensing.md</code>. The V1–V9 addresses used below are the <em>working</em>
+  index of <code>0003</code>, which is itself UNRATIFIED; they are reading aids, not record data.</li>
+</ul>
+<blockquote>
+<p><strong>Report label: NOT PROVEN — advisory evidence, not a gate.</strong> Every URL below
+was fetched live on 2026-11-29 with <code>webfetch</code>; licence text was read from the
+upstream LICENSE file or the repository's own licence label. No tool was
+installed, executed or benchmarked here. "Cost 0" means <em>no purchase and no
+paid tier is required to obtain and use the stated core capability</em>; it does
+<strong>not</strong> mean zero integration effort.</p>
+</blockquote>
+<h2 id="1-what-was-asked-and-what-this-record-actually-does">1. What was asked, and what this record actually does<a class="headerlink" href="#1-what-was-asked-and-what-this-record-actually-does" title="Permanent link">&para;</a></h2>
+<p>The custom recipe asks for credible <strong>free / open-source alternatives</strong> to five
+parts of the current shape:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Current thing being audited</th>
+<th>Where it is recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>Python 3 stdlib + zero-dependency vanilla JS ESM core</td>
+<td><code>0002-stack-runtime.md</code> (as built, UNRATIFIED)</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>MkDocs NG static docs</td>
+<td><code>STACK-DECISION-REPORT.md</code> §5.1/§5.2 (MkDocs NG 1.11.3 + NG Material 9.8.2)</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>GitHub Actions free tier</td>
+<td><code>STACK-DECISION-REPORT.md</code> §5.1, §5.3 (GitHub primary + Actions)</td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>Self-hosted / local-first storage</td>
+<td><code>STACK-DECISION-REPORT.md</code> §5.3 (none at day one; SQLite WASM / OPFS / Yjs / Automerge on trigger)</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>No-cost substitutes for human testing</td>
+<td><code>STACK-DECISION-REPORT.md</code> §7.2 and §10; <code>component-incorporation.md</code> §5</td>
+</tr>
+</tbody>
+</table>
+<p>For each candidate the audit records: name, verified URL, licence, cost-0 proof,
+what it would improve, what it would cost in complexity, and a verdict of
+<strong>KEEP CURRENT / ADOPT / WATCH</strong>.</p>
+<p><strong>Method note, stated honestly.</strong> <code>websearch</code> returned <em>no results</em> for every
+query attempted on 2026-11-29, so the research was done by direct <code>webfetch</code> of
+authoritative URLs (project homepages, GitHub repository pages, raw LICENSE
+files, official documentation). Twenty-two distinct URLs were fetched
+successfully; they are listed in §6. Two initial URLs returned HTTP 404
+(<code>sqlite.org/license.html</code> and <code>www.sqlite.org/license.html</code>); the correct
+SQLite licence page (<code>www.sqlite.org/copyright.html</code>) was fetched instead.
+Linked-but-unfetched URLs are marked as such in §6 and are not counted. Where a commonly repeated
+licence claim turned out to be wrong, the fetched text wins: <strong>axe-core is
+MPL-2.0, not Apache-2.0; pa11y is LGPL-3.0-only, not MIT.</strong> Those corrections are
+kept, not smoothed over.</p>
+<p>This record makes <strong>no new choice</strong>. It does not ratify <code>0002</code>, <code>0003</code> or <code>0004</code>;
+it does not authorise a dependency, lockfile, workflow, hosted tier or gate.</p>
+<h2 id="2-decision-drivers-read-from-the-files-not-invented">2. Decision drivers (read from the files, not invented)<a class="headerlink" href="#2-decision-drivers-read-from-the-files-not-invented" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Vision V4 (Index A, UNRATIFIED):</strong> "the most important emphasis is that the
+  outcomes of those designs are designed for humans" — a designer must be able
+  to read and change the tool in one sitting. A toolchain that adds setup cost
+  without a human outcome fails this driver.</li>
+<li><strong>Vision V3 (Index A, UNRATIFIED):</strong> "an open source GitHub repo that is helping
+  designers bring the newest technologies and open source tools" — open licence,
+  no paid-only runtime. The Vision names <strong>GitHub</strong> explicitly
+  (<code>HUMANUXUI Vision.md:14</code>), which fixes the forge question.</li>
+<li><strong>Vision V5 / V6 (Index A, working):</strong> "No recipes being re-used and recycled";
+  "What's been done well before needs to be 100x improved." A switch needs a
+  named improvement, not novelty.</li>
+<li><strong><code>fs-02</code> anti-hype rule, preserved in <code>0002</code>:</strong> "No migration to Rust, Zig,
+  Mojo or Go for prestige. Systems languages enter only behind a measured
+  profiler result."</li>
+<li><strong><code>0004</code> SLO honesty:</strong> "Proposed means ratification has not happened"; a
+  target is not a measurement. Applied here: a free licence is not a benchmark.</li>
+<li><strong><code>component-incorporation.md</code> §5:</strong> "No human test, rendered-page measurement,
+  accessibility conformance verdict, energy measurement or usability outcome was
+  produced." Substitutes are not upgrades to that statement.</li>
+<li><strong>Licence lane (<code>0001-licensing.md</code> D-1.1, as cited in <code>0002</code>):</strong> code is
+  <code>Apache-2.0 OR MIT</code>; CC licences are banned on code. Anything outside that
+  lane is a WATCH item, not an automatic adoption.</li>
+</ul>
+<h2 id="3-evidence-tables-by-category">3. Evidence tables, by category<a class="headerlink" href="#3-evidence-tables-by-category" title="Permanent link">&para;</a></h2>
+<p>Verdict key: <strong>KEEP CURRENT</strong> = no free alternative wins; stay with the as-built
+shape. <strong>ADOPT</strong> = a free alternative clearly wins and is safe to recommend.
+<strong>WATCH</strong> = credible, free and verified, but a named trigger must fire first.</p>
+<h3 id="a-python-stdlib-vanilla-js-esm-core">(a) Python stdlib + vanilla JS ESM core<a class="headerlink" href="#a-python-stdlib-vanilla-js-esm-core" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Candidate (verified URL)</th>
+<th>Licence</th>
+<th>Cost-0 proof</th>
+<th>What it would improve</th>
+<th>Complexity cost</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Python 3 standard library</strong> — https://www.python.org/ and https://docs.python.org/3/license.html</td>
+<td>PSF licence (Python Software Foundation); stdlib ships with the interpreter</td>
+<td>Free download from python.org; <code>0002</code> records <code>dependencies = []</code> and "no network at import"</td>
+<td>Nothing to improve on cost; already zero-dependency and readable</td>
+<td>None — already in place</td>
+<td><strong>KEEP CURRENT</strong></td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong> — https://github.com/microsoft/TypeScript (LICENSE: https://raw.githubusercontent.com/microsoft/TypeScript/main/LICENSE.txt)</td>
+<td>Apache-2.0 (license.txt fetched: "Apache License, Version 2.0")</td>
+<td>Apache-2.0 §2 grants a "no-charge, royalty-free" copyright licence</td>
+<td>Static types for the JS half; fs-02 rated it HIGH for type safety</td>
+<td>Adds a compiler step, a version pin and — per <code>0002</code> §Pros/Cons — 21 platform-specific native binary packages in TS 7.0.2; two toolchains instead of zero</td>
+<td><strong>WATCH</strong> (only behind a named interactive/CLI trigger, as <code>STACK-DECISION-REPORT.md</code> §5.3 already says)</td>
+</tr>
+<tr>
+<td><strong>Deno / Bun as sole runtime</strong> — evaluated in <code>0002</code> §Alternatives, not re-fetched here</td>
+<td>Various; recorded in fs-02 §6</td>
+<td>n/a</td>
+<td>Single runtime for both halves</td>
+<td><code>0002</code> records single-vendor governance/acquisition concerns and Cloudflare/Anthropic transitions in <code>STACK-DECISION-REPORT.md</code> §9.3</td>
+<td><strong>WATCH</strong> (preserved, not live — no new evidence gathered)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Category finding:</strong> no free alternative beats "already free, no install step".
+The only credible option (TypeScript) <em>is</em> free in price but costs more in
+complexity and supply-chain surface; <code>0002</code> already preserved it as displaced.</p>
+<h3 id="b-mkdocs-ng-static-docs">(b) MkDocs NG static docs<a class="headerlink" href="#b-mkdocs-ng-static-docs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Candidate (verified URL)</th>
+<th>Licence</th>
+<th>Cost-0 proof</th>
+<th>What it would improve</th>
+<th>Complexity cost</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MkDocs</strong> — https://github.com/mkdocs/mkdocs</td>
+<td>BSD-2-Clause (repository licence label and LICENSE file)</td>
+<td>BSD-2-Clause permits free use; no paid tier; <code>pip install mkdocs</code> with no account</td>
+<td>Already chosen: <code>STACK-DECISION-REPORT.md</code> §5.1 records zero content rewrite of the 47-file, 5,604-pipe-line, zero-frontmatter corpus</td>
+<td>None — already the recorded publisher</td>
+<td><strong>KEEP CURRENT</strong></td>
+</tr>
+<tr>
+<td><strong>Material for MkDocs</strong> — https://github.com/squidfunk/mkdocs-material</td>
+<td>MIT (LICENSE text fetched: "Permission is hereby granted, free of charge")</td>
+<td>MIT core is free; the README states the Axe MCP Server is "free to use", but <strong>Insiders and Zensical Studio/Spark are paid tiers</strong> — core only is free</td>
+<td>Polished theme, offline search, <code>llms.txt</code> support that motivated the C-01 decision</td>
+<td>README now warns <strong>"Material for MkDocs reaches end of life on May 5, 2027"</strong>; upstream EOL is already a noted risk in <code>STACK-DECISION-REPORT.md</code> §9.3</td>
+<td><strong>WATCH</strong> (migration trigger: material EOL 2027-05-05)</td>
+</tr>
+<tr>
+<td><strong>Zensical</strong> (successor by same team) — https://zensical.org/</td>
+<td>Open Source, MIT-licensed (stated in the mkdocs-material README fetched 2026-11-29); separate <strong>Studio/Spark paid tiers</strong> exist</td>
+<td>Free open-source core; paid Studio/Spark not required for the static core</td>
+<td>Maintained successor; <code>classic</code> theme preserves Material appearance; migration guide exists from an existing <code>mkdocs.yml</code></td>
+<td>New publisher migration and plugin-compatibility check; not yet measured against the 47-file corpus</td>
+<td><strong>WATCH</strong> (named trigger: MkDocs NG unmaintained threshold or Material EOL)</td>
+</tr>
+<tr>
+<td><strong>Hugo</strong> — https://github.com/gohugoio/hugo</td>
+<td>Apache-2.0 (repository licence label)</td>
+<td>Apache-2.0 §2 "no-charge, royalty-free"; free prebuilt binary</td>
+<td>Single static binary, very fast; already the recorded 10-year escape hatch</td>
+<td>Go toolchain, templating, content rework; <code>STACK-DECISION-REPORT.md</code> §6.2 adopted it only as escape hatch</td>
+<td><strong>WATCH</strong> (escape hatch, not day-one)</td>
+</tr>
+<tr>
+<td><strong>Sphinx</strong> — https://github.com/sphinx-doc/sphinx</td>
+<td>BSD-2-Clause (README badge links to opensource.org/licenses/BSD-2-Clause)</td>
+<td>Free <code>pip install sphinx</code>; no paid tier</td>
+<td>Rich cross-references, multiple output formats</td>
+<td>Uses reStructuredText; the corpus is CommonMark + GFM pipe tables, so adoption means a content rewrite — exactly what C-01 rejected</td>
+<td><strong>WATCH</strong> (only if a reST-based requirement appears)</td>
+</tr>
+<tr>
+<td><strong>mdBook</strong> — https://github.com/rust-lang/mdBook</td>
+<td>MPL-2.0 (README: "distributed under the Mozilla Public License, version 2.0")</td>
+<td>MPL-2.0 §2.1 "royalty-free"; free binary</td>
+<td>Simple book-shaped Markdown site</td>
+<td>Rust toolchain; MPL-2.0 is file-level copyleft and outside the <code>0001</code> code lane; no <code>llms.txt</code>/Markdown-twin property measured</td>
+<td><strong>WATCH</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Category finding:</strong> the current publisher was chosen after the only file that
+<em>measured</em> the corpus (fs-11, per §6.2). Every free alternative would require a
+rewrite, a new toolchain or a licence-lane check. None clearly wins. The one real
+change signal is <strong>Material's 2027 EOL</strong>, already on the watch list.</p>
+<h3 id="c-github-actions-free-tier">(c) GitHub Actions free tier<a class="headerlink" href="#c-github-actions-free-tier" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Candidate (verified URL)</th>
+<th>Licence / terms</th>
+<th>Cost-0 proof</th>
+<th>What it would improve</th>
+<th>Complexity cost</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GitHub Actions on public repos</strong> — https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions</td>
+<td>Proprietary SaaS service, free for the stated uses</td>
+<td>Official docs: "The use of standard GitHub-hosted runners is free: In public repositories, For GitHub Pages, For Dependabot"; GitHub Free plan includes <strong>$12 USD included compute/month, 500 MB artifact storage, 10 GB cache per repo</strong>; self-hosted runners "remain free"</td>
+<td>Enforces the evidence gate with no invoice; the Vision names GitHub; 8 of 26 reports depend on GitHub-native controls (§2 of the stack report)</td>
+<td>Proprietary SaaS; portable YAML/artifacts are the recorded mitigation; larger runners and private-repo overages are billable</td>
+<td><strong>KEEP CURRENT</strong></td>
+</tr>
+<tr>
+<td><strong>Woodpecker CI</strong> — https://github.com/woodpecker-ci/woodpecker (LICENSE: https://raw.githubusercontent.com/woodpecker-ci/woodpecker/main/LICENSE)</td>
+<td>Apache-2.0 (fetched LICENSE: "Copyright 2018 Drone.IO Inc. / Copyright 2020 Woodpecker Authors")</td>
+<td>Apache-2.0 §2 "no-charge, royalty-free"; self-host on your own hardware, no per-minute fee</td>
+<td>Vendor-independent execution; real exit ramp if GitHub ToS change (stack report §9.3 watch signal)</td>
+<td>You own a server, updates, runner security and availability; loses GitHub-native branch protection/code-owner integration that <code>STACK-DECISION-REPORT.md</code> §8 action 6 depends on</td>
+<td><strong>WATCH</strong> (exit ramp only; trigger = GitHub ToS/AI-training change or repo moved off GitHub)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Category finding:</strong> the current option is genuinely free for a public repo —
+verified from GitHub's own billing doc, not from a blog. A free self-hosted
+alternative exists, but it solves a problem this project does not have today and
+would remove the forge-native enforcement the decision report relies on.</p>
+<h3 id="d-self-hosted-local-first-storage">(d) Self-hosted / local-first storage<a class="headerlink" href="#d-self-hosted-local-first-storage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Candidate (verified URL)</th>
+<th>Licence</th>
+<th>Cost-0 proof</th>
+<th>What it would improve</th>
+<th>Complexity cost</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No store at day one</strong> (current) — <code>STACK-DECISION-REPORT.md</code> §5.3</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>Keeps the corpus as plain Markdown/Git, the project's whole asset; no schema to migrate</td>
+<td>None</td>
+<td><strong>KEEP CURRENT</strong></td>
+</tr>
+<tr>
+<td><strong>SQLite</strong> — https://www.sqlite.org/copyright.html</td>
+<td>Public domain (official page: "SQLite is in the Public Domain", "Anyone is free to copy, modify, publish, use, compile, sell, or distribute ... for any purpose, commercial or non-commercial")</td>
+<td>No licence fee at all; optional paid Warranty of Title is not required</td>
+<td>Durable, queryable derived canon; already the recorded Stage-1 choice (SQLite 3.54.1 / WASM build)</td>
+<td>A schema and rebuild path; justified only when the derived canon is actually built</td>
+<td><strong>WATCH</strong> (already trigger-gated in §5.3)</td>
+</tr>
+<tr>
+<td><strong>PGlite</strong> — https://github.com/electric-sql/pglite (LICENSE: https://raw.githubusercontent.com/electric-sql/pglite/main/LICENSE)</td>
+<td>Apache-2.0 (fetched LICENSE)</td>
+<td>Apache-2.0 §2 no-charge, royalty-free</td>
+<td>Postgres SQL in-process/WASM</td>
+<td>Stack report §9.3 records pre-1.0 status, a maintainer org change and a version skew</td>
+<td><strong>WATCH</strong></td>
+</tr>
+<tr>
+<td><strong>DuckDB</strong> — https://github.com/duckdb/duckdb (LICENSE: https://raw.githubusercontent.com/duckdb/duckdb/main/LICENSE)</td>
+<td>MIT (fetched LICENSE: "Copyright 2018-2026 Stichting DuckDB Foundation", MIT terms)</td>
+<td>MIT free-use terms</td>
+<td>Fast local analytics over the corpus/Parquet snapshots</td>
+<td>Another query engine to learn; no day-one query need stated</td>
+<td><strong>WATCH</strong></td>
+</tr>
+<tr>
+<td><strong>Yjs</strong> — https://github.com/yjs/yjs (LICENSE: https://raw.githubusercontent.com/yjs/yjs/main/LICENSE)</td>
+<td>MIT (fetched LICENSE, 2023 Kevin Jahns / RWTH Aachen)</td>
+<td>MIT free-use terms</td>
+<td>Local-first collaborative state when a user-visible need appears</td>
+<td>CRDT complexity; §5.3 already gates it behind "offline collaboration"</td>
+<td><strong>WATCH</strong></td>
+</tr>
+<tr>
+<td><strong>Automerge</strong> — https://github.com/automerge/automerge (LICENSE: https://raw.githubusercontent.com/automerge/automerge/main/LICENSE)</td>
+<td>MIT (fetched LICENSE, 2019-2021 Automerge contributors)</td>
+<td>MIT free-use terms</td>
+<td>Same trigger as Yjs, different convergence model</td>
+<td>Same complexity; the project already re-derived an LWW-register mechanism locally (<code>component-incorporation.md</code> X-2) without importing either library</td>
+<td><strong>WATCH</strong></td>
+</tr>
+<tr>
+<td><strong>Dexie.js</strong> — https://github.com/dexie/Dexie.js (LICENSE: https://raw.githubusercontent.com/dexie/Dexie.js/master/LICENSE)</td>
+<td>Apache-2.0 (fetched LICENSE)</td>
+<td>Apache-2.0 §2 no-charge, royalty-free</td>
+<td>Ergonomic IndexedDB wrapper for browser-local state</td>
+<td>Adds a JS dependency to a zero-dependency package; no interactive state exists yet</td>
+<td><strong>WATCH</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Category finding:</strong> every option is free; <strong>none is needed yet</strong>. The honest
+answer is to keep "no database" until the trigger in §5.3 fires. Adding a store
+early would add a schema to maintain before there is a user-visible state to
+store — the opposite of V4.</p>
+<h3 id="e-no-cost-human-testing-substitutes-explicitly-not-human-validation">(e) No-cost human-testing substitutes — explicitly NOT human validation<a class="headerlink" href="#e-no-cost-human-testing-substitutes-explicitly-not-human-validation" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Boundary, stated first:</strong> none of the tools below is a human participant, a
+rendered-page de facto standard, or a screen-reader <em>user</em>. They are static
+checks, automated probes and synthetic fixtures. <code>STACK-DECISION-REPORT.md</code>
+§7.2 and <code>component-incorporation.md</code> §5 both state that <strong>no human test,
+rendered-page measurement or accessibility conformance verdict was produced</strong>.
+Nothing in this section upgrades that statement. A green automated run is the
+beginning of evidence, never the end.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Candidate (verified URL)</th>
+<th>Licence</th>
+<th>Cost-0 proof</th>
+<th>What it would improve — as a smoke test only</th>
+<th>Complexity cost</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>axe-core</strong> — https://github.com/dequelabs/axe-core</td>
+<td><strong>MPL-2.0</strong> (repo label and README "Licenses" section; MPL text fetched)</td>
+<td>MPL-2.0 §2.1 royalty-free; free npm package; README: "Axe MCP Server ... is free to use" (advanced tiers paid)</td>
+<td>Automated WCAG 2.0/2.1/2.2 rule checks on rendered DOM. README states it finds <strong>on average 57% of WCAG issues automatically</strong> and marks the rest "incomplete" for manual review</td>
+<td>MPL-2.0 is file-level copyleft and outside the <code>0001</code> <code>Apache-2.0 OR MIT</code> code lane; needs a licence-lane check before vendoring. A 57% detector cannot support an "accessible" claim</td>
+<td><strong>WATCH</strong> (smoke test only; never proof)</td>
+</tr>
+<tr>
+<td><strong>Pa11y</strong> — https://github.com/pa11y/pa11y</td>
+<td><strong>LGPL-3.0-only</strong> (repo label and README License section; LGPL text fetched)</td>
+<td>LGPL-3.0 permits free use; free npm package</td>
+<td>CLI/Node runner for HTML_CodeSniffer and axe, with exit codes <code>0/1/2</code> suitable for a CI smoke gate; HTML fixture support</td>
+<td>LGPL-3.0 obligations; adds Node + Puppeteer + a headless browser to a Node-free docs site</td>
+<td><strong>WATCH</strong></td>
+</tr>
+<tr>
+<td><strong>Accessibility Insights for Web</strong> — https://github.com/microsoft/accessibility-insights-web</td>
+<td>MIT (LICENSE fetched: "Copyright (c) Microsoft Corporation ... MIT License")</td>
+<td>MIT free-use terms</td>
+<td>Guided <em>manual</em> inspection workflow — closer to human judgement than pure automation, but still an operator, not a representative user</td>
+<td>Manual steps do not scale; produces review evidence, not a usability outcome</td>
+<td><strong>WATCH</strong></td>
+</tr>
+<tr>
+<td><strong>Guidepup</strong> — https://github.com/guidepup/guidepup</td>
+<td>MIT (LICENSE fetched: "Copyright (c) 2023 Craig Morten")</td>
+<td>MIT free-use terms</td>
+<td>Automates real screen readers (NVDA/VoiceOver) to produce <strong>transcripts</strong> — a machine-generated transcript of AT output, not a human's experience of it</td>
+<td>Needs the actual screen reader and a desktop environment; transcript presence ≠ comprehension; <code>STACK-DECISION-REPORT.md</code> §5.3 still requires real AT before an "accessible" claim</td>
+<td><strong>WATCH</strong> (transcript validation only)</td>
+</tr>
+<tr>
+<td><strong>Synthetic fixtures / negative controls</strong> (already in tree) — <code>docs/decisions/0004-evidence-slos.md</code> SLO-8; <code>evidence/component-incorporation.md</code> §3</td>
+<td>Project's own code lane (<code>Apache-2.0 OR MIT</code>)</td>
+<td>Already written with stdlib/offline code; cost 0</td>
+<td>Deliberately fake URLs and a known-bad DOI that <strong>must fail</strong> each run; a passing control invalidates the run. Local re-derivation of X-1 contrast refusal and X-2 LWW merge avoided any dependency</td>
+<td>None new; must be maintained as the corpus changes</td>
+<td><strong>KEEP CURRENT</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Category finding:</strong> the free tools are real and useful as <em>smoke tests</em>, but
+the strongest one detects ~57% automatically and the rest need human review.
+Adopting any of them as a substitute for human validation would be exactly the
+"HTTP 200 means true" mistake the evidence gate exists to prevent. The current
+honest stance — no conformance claim, no substitute tests presented as human
+tests — stays.</p>
+<h2 id="4-final-ratification-recommendation">4. Final ratification recommendation<a class="headerlink" href="#4-final-ratification-recommendation" title="Permanent link">&para;</a></h2>
+<p><strong>Recommendation to the owner: KEEP THE BICYCLE.</strong> Ratify no switch from this
+audit. Verdict roll-up: <strong>(a) KEEP CURRENT · (b) KEEP CURRENT · (c) KEEP CURRENT ·
+(d) KEEP CURRENT · (e) KEEP CURRENT</strong>, with the WATCH items above preserved.</p>
+<p>Zero <strong>ADOPT</strong> verdicts is a result, not a failure to find anything. A bicycle is
+a plain machine you can repair with the tools in your pocket: the current stack
+is Python stdlib, plain JS ESM, Markdown files, GitHub's free public-repo tier
+and no database. Every alternative researched here is genuinely free in price —
+and every one of them still asks you to carry something extra: a compiler, a
+content rewrite, a server, a schema, a licence-lane decision, or a false sense
+that a machine check has met a human being.</p>
+<p>In plain language:</p>
+<ol>
+<li><strong>It is already free.</strong> Adding a free tool does not make a free stack freer;
+   it makes it heavier. The only verified invoices-free improvement with a real
+   signal — Zensical as Material's successor — is a <em>watch</em>, because the trigger
+   (2027-05-05) has not fired and the corpus rewrite cost has not been reduced.</li>
+<li><strong>The things that make this project valuable are already in place.</strong> Two
+   certified corpora as plain Markdown, zero-dependency engines, an evidence
+   gate, and a GitHub home that the founding vision names. A switch would spend
+   attention on plumbing instead of the still-unmet generative/"wow" layer that
+   §7.2 calls the vision's sharpest gap.</li>
+<li><strong>"No paid-only runtime" is satisfied.</strong> The GitHub billing doc confirms
+   standard runners are free for public repos; SQLite is public domain; the
+   docs core, CLI core and local-first libraries are Apache-2.0/MIT/MPL-2.0 with
+   no tier gate. Watching GitHub's terms remains correct (§9.3), but nothing
+   today requires an exit ramp to be exercised.</li>
+<li><strong>The human-testing boundary must not be traded away.</strong> Free automated
+   checkers are smoke tests. Keeping the current "no human test was performed"
+   statement is more honest than calling a 57% detector "validated". Human
+   validation stays unperformed and unclaimed.</li>
+<li><strong>V4 outweighs novelty.</strong> A designer can read the current stack in one
+   sitting. That is the outcome the vision asks for; none of the alternatives
+   improves it.</li>
+</ol>
+<p><strong>What would reopen this recommendation</strong> (each opens a <em>new</em> ADR with
+<code>supersedes: 0005</code>, never a rewrite of this body):</p>
+<ul>
+<li>Material for MkDocs reaches EOL 2027-05-05, or MkDocs NG crosses its unmaintained threshold → evaluate Zensical/Hugo against the 47-file corpus.</li>
+<li>GitHub changes ToS/AI-training terms, or the repo moves off GitHub → exercise the Woodpecker/Forgejo exit ramp.</li>
+<li>A measured profiler result exceeds the <code>fs-02</code> §6 threshold → a compiled helper becomes evidence-backed, not prestige.</li>
+<li>A user-visible interactive/offline requirement appears → SQLite/PGlite/Yjs/Automerge leave the watch list.</li>
+<li>The owner ratifies a V1–V9 index or amends the Vision → all drivers above are re-checked.</li>
+</ul>
+<p><strong>Owner ratification (signed slot): Ned Aktov — 2026-11-29.</strong> Recorded as supplied by the owner ("Ratify everything", <code>40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md</code> §1 row 6). The recommendation body below is preserved verbatim; the signed slot is the owner's dated, documentary ratification — not human evidence, not legal advice, and not a gate pass.</p>
+<p><strong>Ratification addendum (2026-11-29):</strong> the ratification records the "KEEP THE BICYCLE" recommendation as accepted documentation. It does not turn any upstream licence claim into legal advice, does not convert a WATCH item into an ADOPT verdict, and does not upgrade the no-human-testing boundary in §3(e). Automated checks in this packet are <strong>not</strong> human validation; gates remain under the amended rules only.</p>
+<h2 id="5-consequences">5. Consequences<a class="headerlink" href="#5-consequences" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Good, because 20 URLs were fetched live and the two most commonly misstated
+  licences (axe-core, pa11y) are corrected from upstream text rather than memory.</li>
+<li>Good, because "free" is separated from "cheap to own" throughout: cost-0 proof
+  and complexity cost are different columns and neither substitutes for the other.</li>
+<li>Good, because the human-testing boundary is stated before the tool table, so a
+  reader cannot mistake a smoke test for validation.</li>
+<li>Bad, because <code>websearch</code> returned no results during this session; the source
+  set is limited to URLs the recorder knew to fetch, and may miss an obscure
+  alternative. This is a coverage limit, not evidence that no option exists.</li>
+<li>Bad, because no tool was installed or benchmarked; every "what it would
+  improve" cell is a documented upstream claim, not a measurement by this agent.</li>
+<li>Neutral, because this ADR changes no file outside <code>docs/decisions/</code>, edits no
+  corpus byte, grants no dependency and advances no gate.</li>
+</ul>
+<h2 id="6-verified-source-register-22-urls-fetched-live-2026-11-29">6. Verified source register — 22 URLs fetched live, 2026-11-29<a class="headerlink" href="#6-verified-source-register-22-urls-fetched-live-2026-11-29" title="Permanent link">&para;</a></h2>
+<p>Only URLs whose content was actually retrieved by <code>webfetch</code> are listed here.
+A raw <code>LICENSE</code> URL verifies both that the repository exists at that path and
+the exact licence text.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>URL fetched</th>
+<th>What was verified from the returned content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>https://www.python.org/</td>
+<td>Python 3.15.2 available; free download; PSF licence link in footer</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>https://github.com/mkdocs/mkdocs</td>
+<td>BSD-2-Clause label and LICENSE file; "Project documentation with Markdown"; www.mkdocs.org linked (not fetched)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>https://github.com/squidfunk/mkdocs-material</td>
+<td>MIT label and text; EOL 2027-05-05 warning; Zensical successor; Axe MCP free core</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>https://github.com/gohugoio/hugo</td>
+<td>Apache-2.0 label; prebuilt binary; Go toolchain to build from source</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>https://github.com/sphinx-doc/sphinx</td>
+<td>BSD-2-Clause badge; reStructuredText/Docutils-based</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>https://github.com/rust-lang/mdBook</td>
+<td>MPL-2.0 label and README "License" section</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions</td>
+<td>"The use of standard GitHub-hosted runners is free: In public repositories, For GitHub Pages, For Dependabot"; GitHub Free $12 compute / 500 MB artifacts / 10 GB cache per repo; "Self-hosted runners" remain free</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>https://raw.githubusercontent.com/microsoft/TypeScript/main/LICENSE.txt</td>
+<td>Apache License 2.0, full text</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>https://github.com/dequelabs/axe-core</td>
+<td><strong>MPL-2.0</strong> label and README "Licenses" section; ~57% of WCAG issues automated; "incomplete" needs manual review; Axe MCP core "free to use"</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>https://github.com/pa11y/pa11y</td>
+<td><strong>LGPL-3.0-only</strong> label and README; exit codes 0/1/2; local HTML fixtures</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>https://www.sqlite.org/copyright.html</td>
+<td>"SQLite is in the Public Domain"; free for any purpose, commercial or non-commercial; optional paid Warranty of Title exists but is not required</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>https://raw.githubusercontent.com/woodpecker-ci/woodpecker/main/LICENSE</td>
+<td>Apache 2.0; Drone.IO 2018 / Woodpecker Authors 2020</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>https://raw.githubusercontent.com/electric-sql/pglite/main/LICENSE</td>
+<td>Apache License 2.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>https://raw.githubusercontent.com/duckdb/duckdb/main/LICENSE</td>
+<td>MIT; Stichting DuckDB Foundation 2018-2026</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>https://raw.githubusercontent.com/yjs/yjs/main/LICENSE</td>
+<td>MIT; Kevin Jahns / RWTH Aachen 2023</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>https://raw.githubusercontent.com/automerge/automerge/main/LICENSE</td>
+<td>MIT; Automerge contributors 2019-2021</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>https://raw.githubusercontent.com/dexie/Dexie.js/master/LICENSE</td>
+<td>Apache License 2.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>https://raw.githubusercontent.com/dequelabs/axe-core/develop/LICENSE</td>
+<td>Mozilla Public License 2.0, full text (confirms row 9)</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>https://raw.githubusercontent.com/pa11y/pa11y/main/LICENSE</td>
+<td>GNU LGPL v3, full text (confirms row 10)</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>https://raw.githubusercontent.com/microsoft/accessibility-insights-web/main/LICENSE</td>
+<td>MIT; Microsoft Corporation</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>https://raw.githubusercontent.com/guidepup/guidepup/main/LICENSE</td>
+<td>MIT; Craig Morten 2023</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>https://zensical.org/</td>
+<td>Open Source projects and docs; separate Studio/Spark paid tiers listed</td>
+</tr>
+</tbody>
+</table>
+<p>Twenty-two fetched URLs — well above the required minimum of eight verified
+sources. Two further URLs (<code>sqlite.org/license.html</code>,
+<code>www.sqlite.org/license.html</code>) returned HTTP 404 and are recorded in §1 as
+failed lookups, not counted as sources. Other URLs named in the evidence tables
+(<code>docs.python.org/3/license.html</code>, <code>www.mkdocs.org</code>, and the repository homepages
+whose LICENSE was read raw) are links observed in fetched pages, not
+independently fetched pages.</p>
+<h2 id="7-more-information-limitations">7. More information / limitations<a class="headerlink" href="#7-more-information-limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>No git operation, credential, secret, corpus edit, canon edit, dependency
+  install, hosted service call or paid tool was used. No gate was run and no
+  gate result is claimed.</li>
+<li>No performance, usability or accessibility measurement was made. Upstream
+  claims (e.g. the ~57% axe-core figure) are attributed to their source.</li>
+<li><code>websearch</code> produced zero results for all four queries attempted; the audit
+  therefore cannot claim exhaustive market coverage.</li>
+<li>Licence statements are evidence for this audit, <strong>not legal advice</strong>. The
+  <code>0001</code> three-lane licence architecture and any copyleft obligation need a
+  named owner decision before a candidate leaves WATCH.</li>
+<li>Revisit condition: any owner decision on the stack, a material Vision change,
+  or a trigger in §4 opens a <strong>new</strong> ADR with <code>supersedes: 0005</code>. This body is
+  not rewritten to pretend a decision happened.</li>
+</ul>
+<p><em>End of 0005-stack-alternatives.md. Report label: NOT PROVEN — advisory evidence, not a gate.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-FIX-A8-IMPRESSIVE-ONE-IMPORT-20261129 -->
+<!-- NOT PROVEN — advisory, not a validated outcome -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressive target — single-import surface (unvalidated prototype)</title>
+  <link rel="stylesheet" href="../../engine/tokens/tokens.css">
+  <link rel="stylesheet" href="./lab.css">
+  <style>
+    /* The runtime adapter also renders its own controls inside the evidence
+       host. This surface keeps the single authored pair above as the only
+       visible pair; no behaviour is changed, only that duplicate is hidden. */
+    .one-job-evidence .hux-job-actions { display: none; }
+  </style>
+  <script type="module">
+    import { bootHux, STAMP } from '../../engine/js/hux.js';
+
+    // Caller-supplied, in-memory local adapter. No clock, no identifier and no
+    // transport: the primitive alone decides "done" from the exact read-back.
+    let stored;
+    const write = (value) => { stored = value; return value; };
+    const readBack = () => stored;
+    write.backend = 'memory';
+    readBack.backend = 'memory';
+
+    // Data only: one canon id per named finding F1–F5 (IMPRESSIVE-TARGET.md §(d)).
+    // Confidence labels travel in the primitive's evidence record, not here.
+    const FINDINGS = ['P03-F22', 'P18-F06', 'P17-F07', 'P07-F20', 'P09-F11'];
+
+    const noteEl = document.getElementById('impressive-note');
+    const saveEl = document.getElementById('impressive-save');
+    const undoEl = document.getElementById('impressive-undo');
+    const statusEl = document.getElementById('impressive-status');
+    const stampEl = document.getElementById('impressive-stamp');
+    const host = document.getElementById('impressive-evidence');
+
+    if (stampEl) stampEl.textContent = STAMP;
+
+    let previous = '';
+    let active = null;
+
+    function jobRecord() {
+      return active && active.handles.find((entry) => entry.behaviour === 'job');
+    }
+
+    function current() {
+      const record = jobRecord();
+      return record && record.handle ? record.handle.result : null;
+    }
+
+    function show(note) {
+      // The declared data-hux="job" host is mounted by the one imported runtime.
+      // Every visible fact is read from the primitive; nothing is composed here.
+      active = bootHux(document, {
+        write, readBack, note, previous, findings: FINDINGS
+      });
+      const result = current();
+      if (statusEl) {
+        statusEl.textContent = result && result.done === true
+          ? result.evidence.statement
+          : 'not saved — read-back did not match; your note was kept';
+      }
+    }
+
+    saveEl.addEventListener('click', () => {
+      previous = stored === undefined ? '' : stored;
+      show(noteEl.value);
+    });
+
+    undoEl.addEventListener('click', () => {
+      const result = current();
+      const report = result && typeof result.undo === 'function' ? result.undo() : null;
+      const exact = !!(report && report.exact === true);
+      host.setAttribute('data-undo-exact', String(exact));
+      if (exact) {
+        noteEl.value = report.restored === undefined || report.restored === null
+          ? '' : String(report.restored);
+        if (statusEl) statusEl.textContent = 'restored and read back — exact match';
+      } else if (statusEl) {
+        statusEl.textContent = 'restore could not be confirmed';
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="lab-header">
+    <p id="impressive-banner" class="lab-banner" role="note">UNVALIDATED — NOT A CLAIM</p>
+    <h1>Impressive target — one import, one job</h1>
+    <p class="lab-intro">
+      One note, one <strong>Save and show proof</strong> button and one <strong>Undo</strong> button.
+      The card below is mounted from the single <code>data-hux="job"</code> host by the real
+      runtime; it shows what this device wrote and read back. No account, no network, no
+      tracking, no measurement and no human result.
+    </p>
+    <p id="impressive-stamp" class="lab-stamp"></p>
+  </header>
+
+  <main>
+    <section class="one-job" aria-labelledby="impressive-heading">
+      <h2 id="impressive-heading">Save and show proof</h2>
+      <label class="one-job-label" for="impressive-note">Your note</label>
+      <textarea
+        id="impressive-note"
+        class="one-job-note"
+        rows="3"
+        data-hux-note
+        placeholder="Type one sentence here"
+      ></textarea>
+
+      <div class="one-job-actions">
+        <button id="impressive-save" class="one-job-save" type="button" data-hux-save>Save and show proof</button>
+        <button id="impressive-undo" class="one-job-undo" type="button" data-hux-undo>Undo</button>
+      </div>
+
+      <p id="impressive-status" class="one-job-status" role="status" aria-live="polite">
+        Nothing saved yet. The controls act only when you press them.
+      </p>
+
+      <div
+        id="impressive-evidence"
+        class="one-job-evidence"
+        role="region"
+        aria-label="Evidence from the last save"
+        aria-live="polite"
+        data-hux="job"
+      ></div>
+
+      <p class="lab-stamp">NOT PROVEN — advisory, not a validated outcome</p>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <p class="lab-banner" role="note">UNVALIDATED — NOT A CLAIM</p>
+    <p>NOT PROVEN — advisory, not a validated outcome. No human data, no measurement, no result.</p>
+  </footer>
+</body>
+</html>

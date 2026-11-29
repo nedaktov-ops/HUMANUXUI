@@ -27,6 +27,47 @@
     <p class="lab-stamp" id="lab-stamp" data-hux-stamp>NOT PROVEN — advisory, not a validated outcome</p>
   </header>
 
+  <!-- One job — Save and show proof. The whole target surface: one text box,
+       one primary button, one Undo button and a dedicated evidence region.
+       This is NOT a measurement and NOT a validated outcome. -->
+  <section id="one-job" class="one-job" aria-labelledby="one-job-heading">
+    <h2 id="one-job-heading">One job — Save and show proof</h2>
+    <p class="host-note">
+      Type one note, press <strong>Save and show proof</strong>, then press <strong>Undo</strong>
+      to put it back. The proof below is what this device actually wrote and read back —
+      no account, no network, no tracking. Nothing here is a human result.
+    </p>
+
+    <label class="one-job-label" for="one-job-note">Your note</label>
+    <textarea
+      id="one-job-note"
+      class="one-job-note"
+      rows="3"
+      data-hux-note
+      placeholder="Type one sentence here"
+    ></textarea>
+
+    <div class="one-job-actions">
+      <button id="one-job-save" class="one-job-save" type="button" data-hux-save>Save and show proof</button>
+      <button id="one-job-undo" class="one-job-undo" type="button" data-hux-undo>Undo</button>
+    </div>
+
+    <p id="one-job-status" class="one-job-status" role="status" aria-live="polite" data-hux-status>
+      Nothing saved yet. The controls act only when you press them.
+    </p>
+
+    <div
+      id="one-job-evidence"
+      class="one-job-evidence"
+      role="region"
+      aria-label="Evidence from the last save"
+      aria-live="polite"
+      data-hux-evidence
+    ></div>
+
+    <p class="lab-stamp">NOT PROVEN — advisory, not a validated outcome</p>
+  </section>
+
   <main id="lab-root" aria-label="Advisory primitive hosts">
     <section class="host-card" aria-labelledby="h-completion">
       <h2 id="h-completion">1 · verifiedCompletion (completion)</h2>
