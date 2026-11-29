@@ -1,0 +1,1218 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/threat-models/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Threat models — STRIDE + LINDDUN (non-goals and stop conditions) - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#threat-models-stride-linddun-non-goals-and-stop-conditions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Threat models — STRIDE + LINDDUN (non-goals and stop conditions)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/run-the-interaction-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run the interaction lab (demo host only)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unvalidated prototypes (construction exception)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unvalidated prototypes (construction exception)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes and tools index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tool-status-explicit-not-an-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool status (explicit, not an observation)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#system-model-what-actually-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System model (what actually exists)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stride-security-threats-with-mitigations-that-exist-or-are-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        STRIDE — security threats (with mitigations that exist or are proposed)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linddun-privacy-threats-all-treated-as-non-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LINDDUN — privacy threats, all treated as non-goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-make-this-a-data-collector-stop-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "What would make this a data collector?" — stop conditions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-checklist-not-created-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related checklist (not created here)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-FS-C1-N10-20261129 -->
+
+<h1 id="threat-models-stride-linddun-non-goals-and-stop-conditions">Threat models — STRIDE + LINDDUN (non-goals and stop conditions)<a class="headerlink" href="#threat-models-stride-linddun-non-goals-and-stop-conditions" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> PROPOSED system model and <strong>UNRATIFIED</strong> non-goals. Advisory;
+  not a gate, not an audit, not a security or privacy certification.</li>
+<li><strong>Owner slot:</strong> <code>[NAMED HUMAN — to be confirmed]</code> for ratification. No person
+  is invented by this recorder.</li>
+<li><strong>Recorder:</strong> CODE AGENT FS-I5 (neglected item N-10). Custom recipe
+  <em>honest-operations recorder</em>: publish real output or an explicit
+  <code>UNAVAILABLE</code>, never a fabricated model or tool result.</li>
+<li><strong>Date recorded:</strong> 2026-11-29.</li>
+<li><strong>Sources:</strong> <code>future-stack/research/fs-10.md</code> §2 rows 1–3, §5 stages 0–1, §7;
+  <code>future-stack/research/fs-24.md</code> §7; <code>SECURITY.md</code>, <code>PRIVACY.md</code>,
+  <code>docs/user-test/</code>.</li>
+</ul>
+<h2 id="tool-status-explicit-not-an-observation">Tool status (explicit, not an observation)<a class="headerlink" href="#tool-status-explicit-not-an-observation" title="Permanent link">&para;</a></h2>
+<p><code>UNAVAILABLE</code> — no OWASP Threat Dragon JSON model and no LINDDUN GO workshop
+record were produced by this recorder. Threat Dragon v2.6.2 is the <em>recommended</em>
+tool in fs-10, but recommending is not running: no desktop app, no cloud sync,
+no account and no model file were created here. This document is the plain
+Markdown system model and narrative that such a tool would later import; it is
+not a claim that a workshop happened. AI review is advisory only and is never
+an approval.</p>
+<h2 id="system-model-what-actually-exists">System model (what actually exists)<a class="headerlink" href="#system-model-what-actually-exists" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">  [public corpora: research/, psychology-research/]
+                 |  (sampled, dated 2026-11-28; no user data)
+                 v
+  [canon/ derived JSONL + SQLite]  &lt;-- scripts/canon_etl.py, manifest.py
+                 |
+                 v
+  [static site: mkdocs.yml, docs/, evidence/]   [advisory demos: labs/,
+                 |                               prototypes/, examples/]
+                 v                                    v
+           static HTTP serve                  local-only DOM adapters
+           (no server-side processing)         (no fetch, no storage, no clock)
+</code></pre>
+<p>Trust boundaries: the public forge (source of truth for contributions), the
+static host (serves bytes only), the reader's browser (runs only the shipped
+zero-dependency JS), and the local maintainer machine (runs stdlib checks).
+There is <strong>no account, no API, no database write path at runtime, no analytics
+endpoint and no user-data store</strong>. Threat models cover the project's own code
+and demo apps only — never an end user's browsing or design data.</p>
+<h2 id="stride-security-threats-with-mitigations-that-exist-or-are-proposed">STRIDE — security threats (with mitigations that exist or are proposed)<a class="headerlink" href="#stride-security-threats-with-mitigations-that-exist-or-are-proposed" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Threat to this system</th>
+<th>Mitigation</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong>poofing</td>
+<td>Impersonated commit author or a fake "certified" badge</td>
+<td>Forge identity + DCO; signed tags proposed (fs-25 rec. 14); badge must state date and sample size</td>
+<td>PARTIAL — signing proposed, not proven here</td>
+</tr>
+<tr>
+<td><strong>T</strong>ampering</td>
+<td>Corpus row or manifest silently edited</td>
+<td><code>scripts/manifest.py</code> byte anchor, <code>evidence/baseline-current.sha256</code>, negative controls E1/E2/E3, independent re-auditor rule</td>
+<td>PARTIAL — controls exist; re-auditor sign-off outstanding</td>
+</tr>
+<tr>
+<td><strong>R</strong>epudiation</td>
+<td>"Correction applied" used as proof of truth</td>
+<td>Fail-closed four-verdict comparator; no self-certification; re-audit by a different agent</td>
+<td>PARTIAL — policy recorded, named sign-off open</td>
+</tr>
+<tr>
+<td><strong>I</strong>nformation disclosure</td>
+<td>Leaked credential, or contributor data exposed publicly</td>
+<td>No secrets in-repo; private vulnerability reporting; no user data held</td>
+<td>PARTIAL — <code>SECURITY.md</code> exists; PVR not verified here</td>
+</tr>
+<tr>
+<td><strong>D</strong>enial of service</td>
+<td>Rate limits / throttling read as link rot; CI job flooded</td>
+<td>Offline fixtures, caches and backoff proposed; no live sweep by this recorder</td>
+<td>PROPOSED</td>
+</tr>
+<tr>
+<td><strong>E</strong>levation of privilege</td>
+<td>Unpinned action or excessive workflow permission</td>
+<td>SHA-pinned actions and <code>permissions: {}</code> proposed (advisory security workflow, fs-09 N-09)</td>
+<td>NOT PRESENT — no such workflow created here</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linddun-privacy-threats-all-treated-as-non-goals">LINDDUN — privacy threats, all treated as <strong>non-goals</strong><a class="headerlink" href="#linddun-privacy-threats-all-treated-as-non-goals" title="Permanent link">&para;</a></h2>
+<p>LINDDUN = Linking, Identifying, Non-repudiation, Detecting, Data disclosure,
+Unawareness, Non-compliance. It is a free, unversioned method (confidence LOW in
+fs-10); no version to pin, no workshop run here. Applied to a system that holds
+no user data, each category is closed by design, not by a control:</p>
+<table>
+<thead>
+<tr>
+<th>LINDDUN category</th>
+<th>Why it is a non-goal here</th>
+<th>What would reopen it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L</strong>inking</td>
+<td>No session, cookie, cross-site ID or per-user event exists to link</td>
+<td>Adding an identifier or joining survey answers to visits</td>
+</tr>
+<tr>
+<td><strong>I</strong>dentifying</td>
+<td>No account, profile, email list or visitor record is held</td>
+<td>Accounts, forms collecting emails, <code>CONTRIBUTORS</code> with private addresses</td>
+</tr>
+<tr>
+<td><strong>N</strong>on-repudiation (privacy sense)</td>
+<td>No log of individual visitor actions is kept</td>
+<td>Per-user audit trails of behaviour</td>
+</tr>
+<tr>
+<td><strong>D</strong>etecting</td>
+<td>No observation of a person's activity — pages are counted in aggregate at most, and today not at all</td>
+<td>Session replay, heatmaps, keypress/scroll capture</td>
+</tr>
+<tr>
+<td><strong>D</strong>ata disclosure</td>
+<td>No user data is transferred to any recipient or processor</td>
+<td>A CDN/SaaS/API receiving visitor or contributor data</td>
+</tr>
+<tr>
+<td><strong>U</strong>nawareness</td>
+<td>No hidden processing to be unaware of; the register and PRIVACY.md state the floor</td>
+<td>A script added without a register entry or notice</td>
+</tr>
+<tr>
+<td><strong>N</strong>on-compliance</td>
+<td>No user-data purpose, so no lawful basis, retention or DPIA is triggered by the current system</td>
+<td>Any new purpose — DPIA, lawful basis, retention and notice required before launch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-would-make-this-a-data-collector-stop-conditions">"What would make this a data collector?" — stop conditions<a class="headerlink" href="#what-would-make-this-a-data-collector-stop-conditions" title="Permanent link">&para;</a></h2>
+<p>These are the explicit non-goals from fs-10 Stage 1 and fs-24 §7. <strong>Any one of
+them is a hard stop</strong>: freeze the change, write an incident/stop note, run a
+LINDDUN review, open an ADR, update <code>PRIVACY.md</code> and
+<code>privacy/processing-register.md</code> before launch, and obtain named human
+ratification. No agent may decide these alone.</p>
+<ol>
+<li>Any third-party script, analytics SDK, tracker domain, font CDN, video embed
+   or support widget in shipped HTML/JS (<code>scripts/fixtures/tracker_scan.py</code>
+   would exit 1).</li>
+<li>Any cookie, <code>localStorage</code>/<code>indexedDB</code> identifier, daily salt, cross-day or
+   cross-site ID, or device fingerprint.</li>
+<li>Session replay, heatmaps, scroll/keypress recording, or per-user funnels.</li>
+<li>Free text, emails, names or user IDs in analytics properties or event data.</li>
+<li>User accounts, public user-generated content, moderation, ranking or a
+   mailing list (also triggers a DSA reassessment).</li>
+<li>A backend, API or server that receives visitor data (fs-04 Stage 0 "no
+   backend" is <strong>not</strong> overridden here).</li>
+<li>A processor or non-adequate-jurisdiction transfer (Art. 28 DPA, SCCs and a
+   transfer impact assessment required).</li>
+<li>A "security" or "measurement" justification that quietly auto-corrects a
+   corpus row or changes a contribution claim without an independent
+   re-auditor's sign-off.</li>
+</ol>
+<h2 id="related-checklist-not-created-here">Related checklist (not created here)<a class="headerlink" href="#related-checklist-not-created-here" title="Permanent link">&para;</a></h2>
+<p>fs-10 N-10 also calls for a one-page <strong>OWASP ASVS 5.0 Level 1</strong> checklist in the
+PR template, paired with the contribution-gate item N-07. That file belongs to
+another work item and was <strong>not</strong> written by this recorder; no claim is made
+that it exists. ASVS L1 is recorded here as a proposed input only.</p>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>No STRIDE or LINDDUN workshop was run; this is a documentary model, and the
+  Threat Dragon artifact is <code>UNAVAILABLE</code>, not silently substituted.</li>
+<li>The presence of a scanner or a policy statement is <strong>not</strong> evidence that a
+  control is enforced; the tracker scan and register check are local tools, not
+  a CI gate.</li>
+<li>Anti-surveillance claims are design commitments, not audited facts. They hold
+  only while the stop conditions above remain untriggered.</li>
+<li>No gate is advanced by this document: GATE-1 remains NOT GREEN and GATE-2
+  blocked (0/6). No "validated", "accessible" or green claim is made.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

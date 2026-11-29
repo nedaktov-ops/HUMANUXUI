@@ -1,0 +1,1339 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/decisions/0003-vision-clause-index/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ADR-0003: Vision clause index V1–V9 — working index, not a decision - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0003-vision-clause-index-v1v9-working-index-not-a-decision" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0003: Vision clause index V1–V9 — working index, not a decision
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/run-the-interaction-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run the interaction lab (demo host only)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unvalidated prototypes (construction exception)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unvalidated prototypes (construction exception)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../prototypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes and tools index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#considered-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Considered Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-a-fs-22md-working-mapping-researchers-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index A — fs-22.md working mapping (researcher's reading)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#index-b-canonvocabularymd-1-working-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index B — canon/VOCABULARY.md §1 working mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Outcome
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision Outcome">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirmation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pros-and-cons-of-the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pros and Cons of the Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pros and Cons of the Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#index-a-fs-22-verbatim-anchor-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index A — fs-22 verbatim-anchor mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#index-b-canonvocabularymd-1-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index B — canon/VOCABULARY.md §1 mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-displaced-preserved-not-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives (displaced — preserved, not live)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More Information
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-GOV-FS-I4-ADR-0003-20261129 -->
+
+<h1 id="adr-0003-vision-clause-index-v1v9-working-index-not-a-decision">ADR-0003: Vision clause index V1–V9 — working index, not a decision<a class="headerlink" href="#adr-0003-vision-clause-index-v1v9-working-index-not-a-decision" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Proposed — working index only; UNRATIFIED.</li>
+<li><strong>Template:</strong> MADR 4.0.0</li>
+<li><strong>Scope:</strong> collects the two V1–V9 mappings already present in the tree so an owner can choose. It resolves neither conflict and approves nothing.</li>
+<li><strong>Owner:</strong> slot below is empty. An agent's reading of the vision is evidence, not an owner decision.</li>
+<li><strong>Authority:</strong> the founding text is <code>HUMANUXUI Vision.md</code> (verbatim). Every <code>Vn</code> mapping below is a <strong>working address</strong>, not founder wording.</li>
+</ul>
+<p><strong>Owner ratification (signed slot):</strong> EMPTY — no owner decision is on file. No signature, no date, no name. The owner has not selected between Index A and Index B.</p>
+<blockquote>
+<p><strong>Report label:</strong> NOT PROVEN — advisory index, not a gate. V1–V9 and the canon vocabulary remain <strong>UNRATIFIED</strong> for the purposes of this record.</p>
+</blockquote>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p><strong>Proposed — working index; UNRATIFIED.</strong> Version 1.0 · 2026-11-29.</p>
+<p><code>future-stack/research/fs-22.md:30</code> calls its V1–V9 table "a close reading of <code>HUMANUXUI Vision.md</code> by this researcher, not an initiator-authored numbering" and says a ratifying ADR is required. <code>canon/VOCABULARY.md</code> §1 carries a <strong>different</strong> V1–V9 mapping and labels it "(ratified)" while citing <code>RECONCILIATION-ADR.md</code> §3A. No signed owner decision resolving the two is present in <code>docs/decisions/</code> — the two existing records are <code>ADR-0000.md</code> (Stage-0 bootstrap) and <code>0001-licensing.md</code> (licensing architecture), neither of which addresses the clause index.</p>
+<p>This ADR therefore records both mappings side by side and leaves the decision open. It does <strong>not</strong> edit <code>canon/VOCABULARY.md</code> and does <strong>not</strong> treat that file's self-label as an owner decision.</p>
+<h2 id="context-and-problem-statement">Context and Problem Statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
+<p>ADR governance needs stable addresses for the founding clauses so a decision driver can cite one verbatim (fs-22 §"The exact ADR template": <code>vision-clauses: [V4, V6, V9]</code>). Two incompatible addresses already exist in the repository:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it is</th>
+<th>Owner decision on file?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>future-stack/research/fs-22.md</code> §"Vision clause index (HUMANUXUI-local, proposed V1–V9)"</td>
+<td>Researcher's close reading with verbatim anchors</td>
+<td>No — the report itself asks for a ratifying ADR</td>
+</tr>
+<tr>
+<td><code>canon/VOCABULARY.md</code> §1 "Vision-clause index V1–V9"</td>
+<td>Working mapping keyed to strategy-bible section numbers; self-labelled "(ratified)"</td>
+<td>No signed slot in <code>docs/decisions/</code>; the label is a file claim, not a recorded owner act</td>
+</tr>
+</tbody>
+</table>
+<p>A third fact matters: <code>canon/VOCABULARY.md</code> §1.1 warns that schema <code>vision_clauses</code> values are a <strong>closed seven-token enum</strong> and that "Nothing in a record may use a <code>Vn</code> string as a <code>vision_clauses</code> value." The two <code>Vn</code> tables are therefore an index for humans, not record data.</p>
+<h2 id="decision-drivers">Decision Drivers<a class="headerlink" href="#decision-drivers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Vision V4 (Index A, UNRATIFIED):</strong> "the most important emphasis is that the outcomes of those designs are designed for humans" — the index must serve that reading, not replace it.</li>
+<li><strong>fs-22 §Do not use:</strong> "Deleting rejected ADRs" and "recycled stacks" — both candidate indexes are preserved rather than one being silently erased.</li>
+<li><strong>fs-22 §Honesty notes:</strong> "V1–V9 clause IDs are my numbering of the founder's prose, not the founder's. They must be ratified in ADR-0001; an unratified index is a governance liability, not an asset."</li>
+<li><strong>Custom recipe for this packet:</strong> open owner slots stay open; never record a decision the owner has not made.</li>
+</ul>
+<h2 id="considered-options">Considered Options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Index A</strong> — fs-22 verbatim-anchor mapping (below)</li>
+<li><strong>Index B</strong> — <code>canon/VOCABULARY.md</code> §1 strategy-bible mapping (below)</li>
+<li><strong>Single merged index</strong> — one table reconciled by an agent (not available; no owner choice)</li>
+</ul>
+<h2 id="index-a-fs-22md-working-mapping-researchers-reading">Index A — <code>fs-22.md</code> working mapping (researcher's reading)<a class="headerlink" href="#index-a-fs-22md-working-mapping-researchers-reading" title="Permanent link">&para;</a></h2>
+<p>Quotes are verbatim substrings of <code>HUMANUXUI Vision.md</code>; governance meanings are the researcher's, not the owner's.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Founding clause (verbatim anchor)</th>
+<th>Governance meaning (researcher's)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V1</strong></td>
+<td>"bring together best case practices in the industry regarding UX and UI"</td>
+<td>Evidence required: cite the practice and why it is best.</td>
+</tr>
+<tr>
+<td><strong>V2</strong></td>
+<td>"most of the internet is switching towards making websites, social media platforms, apps, and everything in between optimised for AI to collect and use data"</td>
+<td>Anti-surveillance test: does the choice add to the data-collection machinery?</td>
+</tr>
+<tr>
+<td><strong>V3</strong></td>
+<td>"an open source GitHub repo that is helping designers bring the newest technologies and open source tools"</td>
+<td>Open licence, foundation/multi-party governance, no paid-only runtime.</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td>"the most important emphasis is that the outcomes of those designs are designed for humans"</td>
+<td>Primary acceptance criterion; outweighs novelty.</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td>"No recipes being re-used and recycled"</td>
+<td>Must name what is <em>new</em> here, not just which stack was copied.</td>
+</tr>
+<tr>
+<td><strong>V6</strong></td>
+<td>"What's been done well before needs to be 100x improved. What's been done badly before has to be a lesson that we have learned from and we don't make the same mistakes again"</td>
+<td>Every ADR must name the prior mistake being avoided.</td>
+</tr>
+<tr>
+<td><strong>V7</strong></td>
+<td>"elegant, intelligent, creative, unseen-before solutions"</td>
+<td>Craft/dignity criterion; complexity must be justified.</td>
+</tr>
+<tr>
+<td><strong>V8</strong></td>
+<td>"challenge dogma and standards by switching things to a new dimension"</td>
+<td>Deviation is allowed if argued; conformity is never the rationale by itself.</td>
+</tr>
+<tr>
+<td><strong>V9</strong></td>
+<td>"design for humans first, with modern open-source technology serving that goal — never the reverse"</td>
+<td>Tie-breaker for conflicts between V3/V8 and V4.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="index-b-canonvocabularymd-1-working-mapping">Index B — <code>canon/VOCABULARY.md</code> §1 working mapping<a class="headerlink" href="#index-b-canonvocabularymd-1-working-mapping" title="Permanent link">&para;</a></h2>
+<p>Recorded verbatim as a candidate; the source line column refers to <code>HUMANUXUI-STRATEGY-BIBLE.md</code> as cited by that file.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Clause (as recorded)</th>
+<th>Source line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Humans first; technology is the servant</td>
+<td>Vision 14, 26</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Open-source GitHub repo for designers</td>
+<td>Vision 14</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Newest technology and tools, genuinely open</td>
+<td>Vision 14, stack spec</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Out-of-the-box; no recycled recipes</td>
+<td>Vision 16</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>"Holy shit this is impressive"</td>
+<td>Vision 16</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Re-imagine interaction; make the impossible magical</td>
+<td>Vision 16–18</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>100x improve what was good</td>
+<td>Vision 16</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Never repeat what was bad; learn from it</td>
+<td>Vision 16</td>
+</tr>
+<tr>
+<td>V9</td>
+<td>Understand disliked experience; challenge dogma</td>
+<td>Vision 18, 20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conflict, stated plainly:</strong> V4 means "outcomes designed for humans" in Index A and "no recycled recipes" in Index B; V5 means "no recycled recipes" in A and "holy shit this is impressive" in B; V9 means "humans first tie-breaker" in A and "understand disliked experience / challenge dogma" in B. A driver citing "V4" is therefore ambiguous until the owner chooses. This ADR does not choose.</p>
+<h2 id="decision-outcome">Decision Outcome<a class="headerlink" href="#decision-outcome" title="Permanent link">&para;</a></h2>
+<p><strong>No decision recorded.</strong> The as-is working state is: both indexes are available for reading, neither is approved, and the signed slot in this record is empty. A future owner decision must appear as a signed entry in a <strong>new</strong> ADR that names the chosen index (or a new one) and states which existing ADRs must be re-checked. This record is not rewritten to pretend that happened.</p>
+<h3 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Good, because an agent can no longer cite "V4" as if it had one stable meaning; the ambiguity is visible where governance is read.</li>
+<li>Good, because both mappings are preserved, so no researcher's or file's wording is deleted by this cleanup.</li>
+<li>Bad, because vision traceability in ADRs is weaker than fs-22 recommended until the owner decides: a <code>vision-clauses</code> front-matter key cannot yet be validated against one authoritative index.</li>
+<li>Bad, because <code>canon/VOCABULARY.md</code> §1 currently calls its mapping "(ratified)" while this record calls the same area UNRATIFIED. That contradiction is recorded in <code>evidence/governance-status.md</code>; it is <strong>not</strong> resolved here and <code>canon/VOCABULARY.md</code> is not edited.</li>
+<li>Neutral, because the closed seven-token <code>vision_clauses</code> enum in the finding schema is untouched by either index; no <code>Vn</code> string enters record data.</li>
+</ul>
+<h3 id="confirmation">Confirmation<a class="headerlink" href="#confirmation" title="Permanent link">&para;</a></h3>
+<p>Read-only checks a future gate may run (none executed by this recorder):</p>
+<pre><code>grep -nF 'ratification (signed slot):** EMPTY' docs/decisions/0002-stack-runtime.md docs/decisions/0003-vision-clause-index.md
+python3 tools/fixtures/governance/vision_clause_lint.py --root /home/nedaktov/Desktop/HUMANUXUI --format text
+</code></pre>
+<p>The second command passes only in the sense defined by the checker: no ADR in <code>docs/decisions/</code> claims an owner ratification without a signed slot. A passing lint is <strong>not</strong> ratification of V1–V9.</p>
+<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options<a class="headerlink" href="#pros-and-cons-of-the-options" title="Permanent link">&para;</a></h2>
+<h3 id="index-a-fs-22-verbatim-anchor-mapping">Index A — fs-22 verbatim-anchor mapping<a class="headerlink" href="#index-a-fs-22-verbatim-anchor-mapping" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Good, because every anchor is a verbatim substring of the founding document, so a reviewer can check it without an intermediate file.</li>
+<li>Good, because the governance meanings were written for ADR decision drivers.</li>
+<li>Bad, because the numbering is explicitly the researcher's, not the initiator's.</li>
+<li>Neutral, because it is already the mapping quoted by fs-22 and by this ADR's drivers.</li>
+</ul>
+<h3 id="index-b-canonvocabularymd-1-mapping">Index B — <code>canon/VOCABULARY.md</code> §1 mapping<a class="headerlink" href="#index-b-canonvocabularymd-1-mapping" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Good, because it is keyed to the strategy bible's section numbers and already paired with a schema crosswalk (§1.1).</li>
+<li>Bad, because it conflicts with Index A on V4/V5/V9 and its "(ratified)" label has no signed owner slot in <code>docs/decisions/</code>.</li>
+<li>Neutral, because it is a working index in a file this packet is forbidden to edit.</li>
+</ul>
+<h2 id="alternatives-displaced-preserved-not-live">Alternatives (displaced — preserved, not live)<a class="headerlink" href="#alternatives-displaced-preserved-not-live" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Displaced — treat Index A as adopted because fs-22 proposed it first.</strong> Preserved as a candidate; not live, because the researcher explicitly said the numbering is not the founder's.</li>
+<li><strong>Displaced — treat Index B as adopted because <code>canon/VOCABULARY.md</code> labels it "(ratified)".</strong> Preserved as a candidate; not live, because no signed owner act is on file in <code>docs/decisions/</code>.</li>
+<li><strong>Displaced — agent-merged single index.</strong> Would silently resolve V4/V5/V9 by invention; rejected by the custom recipe for this packet.</li>
+<li><strong>Displaced — no index at all.</strong> Would leave ADR vision traceability unaddressable; rejected as worse than an explicitly unratified working index.</li>
+</ol>
+<h2 id="more-information">More Information<a class="headerlink" href="#more-information" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Founder text: <code>HUMANUXUI Vision.md</code> (canonical, human-readable; "when in doubt, return to this document").</li>
+<li>Research basis: <code>future-stack/research/fs-22.md</code> §"Vision clause index", §"The exact ADR template", §"Do not use", §"Honesty notes".</li>
+<li>Vocabulary conflict record: <code>evidence/governance-status.md</code> (this packet).</li>
+<li>Recheck trigger: any owner decision on the clause index, or any amendment to <code>HUMANUXUI Vision.md</code>, opens a new ADR with <code>supersedes: ADR-0003</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

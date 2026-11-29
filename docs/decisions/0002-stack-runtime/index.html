@@ -1,0 +1,1240 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/decisions/0002-stack-runtime/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ADR-0002: As-built stack and runtime — Python 3 standard library + zero-dependency vanilla JavaScript ESM - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0002-as-built-stack-and-runtime-python-3-standard-library-zero-dependency-vanilla-javascript-esm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0002: As-built stack and runtime — Python 3 standard library + zero-dependency vanilla JavaScript ESM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/run-the-interaction-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run the interaction lab (demo host only)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unvalidated prototypes (construction exception)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unvalidated prototypes (construction exception)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../prototypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes and tools index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-and-problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context and Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Drivers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#considered-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Considered Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Outcome
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision Outcome">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirmation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pros-and-cons-of-the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pros and Cons of the Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pros and Cons of the Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-python-3-stdlib-zero-dependency-vanilla-js-esm-as-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A — Python 3 stdlib + zero-dependency vanilla JS ESM (as built)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-typescript-70x-on-node-26131-lts-displaced-in-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B — TypeScript 7.0.x on Node 26.13.1 LTS (displaced in research)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-displaced-preserved-not-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives (displaced — preserved, not live)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More Information
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-GOV-FS-I4-ADR-0002-20261129 -->
+
+<h1 id="adr-0002-as-built-stack-and-runtime-python-3-standard-library-zero-dependency-vanilla-javascript-esm">ADR-0002: As-built stack and runtime — Python 3 standard library + zero-dependency vanilla JavaScript ESM<a class="headerlink" href="#adr-0002-as-built-stack-and-runtime-python-3-standard-library-zero-dependency-vanilla-javascript-esm" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Proposed — descriptive record of the tree as built; UNRATIFIED.</li>
+<li><strong>Template:</strong> MADR 4.0.0</li>
+<li><strong>Scope:</strong> records what is on disk on 2026-11-29. It makes <strong>no new choice</strong>, permits no dependency, and advances no gate.</li>
+<li><strong>Owner:</strong> slot below is empty. Agent observation is advisory and is <strong>never</strong> an approval.</li>
+<li><strong>Authority:</strong> subordinate to <code>future-stack/reviews/RECONCILIATION-ADR.md</code> v1.0, <code>ADR-0000.md</code> and <code>0001-licensing.md</code>. The <code>fs-*.md</code> files are evidence, not instructions.</li>
+</ul>
+<p><strong>Owner ratification (signed slot):</strong> EMPTY — no owner decision is on file for this record. No signature, no date, no name.</p>
+<blockquote>
+<p><strong>Report label:</strong> NOT PROVEN — advisory description, not a gate. This ADR does not certify, validate or approve the stack; it only makes the as-built state auditable so the owner can decide later.</p>
+</blockquote>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p><strong>Proposed — as-built record; UNRATIFIED.</strong> Version 1.0 · 2026-11-29.</p>
+<p>The owner has not made a stack decision on record. This file describes the runtime shape already present in the repository, preserves the alternatives that research proposed but the tree did not adopt, and leaves the owner slot empty. A later owner decision must be written into a <strong>new</strong> ADR with <code>supersedes: ADR-0002</code>; this record's reasoning body is not rewritten (fs-22 §Do not use: "Deleting or rewriting rejected/superseded ADRs").</p>
+<h2 id="context-and-problem-statement">Context and Problem Statement<a class="headerlink" href="#context-and-problem-statement" title="Permanent link">&para;</a></h2>
+<p><code>future-stack/research/fs-02.md</code> §1.1 recommended <strong>TypeScript 7.0.2 on Node.js 26 LTS</strong> as the foundation, with Python only as a "supporting language for research-data tooling" (r14) and WASM/WASI as a portability target. The C-1 completeness audit (row fs-02, <code>evidence/future-stack-analysis/C-1-sections.md:27</code>) recorded the decisive mismatch: the actual tree is <strong>Python + JS, not TypeScript</strong> — "no <code>.nvmrc</code>, no <code>package.json</code>, no lockfile at root". Neglected item N-02 asks for an ADR reconciling that recommendation with the as-built engine.</p>
+<p>This ADR performs that reconciliation <strong>descriptively</strong>. It does not ratify the research recommendation, and it does not invent an owner approval for the as-built state. The founding prose ("design for humans first, with modern open-source technology serving that goal — never the reverse", <code>HUMANUXUI Vision.md:26</code>) is quoted as context only; the V1–V9 numbering that indexes it is itself an <strong>unratified working index</strong> (see <code>0003-vision-clause-index.md</code>).</p>
+<p>Concrete as-built facts, each with a file pointer:</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>As built</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python dependency surface</td>
+<td><code>dependencies = []</code>, <code>dynamic = []</code>, <code>requires-python = "&gt;=3.11"</code>; canon ETL and CLI are stdlib-only</td>
+<td><code>engine/python/pyproject.toml:12,22,26</code>; <code>engine/README.md:29</code></td>
+</tr>
+<tr>
+<td>Python interpreter observed</td>
+<td><code>Python 3.12.15</code> (reported, <strong>not</strong> asserted as a pin)</td>
+<td><code>ENGINE-DECISIONS.md:26</code></td>
+</tr>
+<tr>
+<td>Python version in research</td>
+<td><code>3.15.2</code> target (bugfix line); never adopted as a pin in this tree</td>
+<td><code>fs-02.md:44</code>; <code>fs-12.md:34</code>; C-1 N-02 acceptance string</td>
+</tr>
+<tr>
+<td>JS module system</td>
+<td><code>"type": "module"</code>, plain ESM barrel and primitives; <code>"dependencies": {}</code>, <code>"devDependencies": {}</code></td>
+<td><code>engine/js/package.json:5,26,27</code></td>
+</tr>
+<tr>
+<td>JS runtime observed</td>
+<td><code>node --version</code> → <code>v24.22.3</code> (reported, not asserted as a pin)</td>
+<td><code>ENGINE-DECISIONS.md:25</code>; <code>engine/README.md:92-95</code></td>
+</tr>
+<tr>
+<td>Node version declaration</td>
+<td>floor <code>engines.node: "&gt;=20"</code>; plan target <code>26.13.1 LTS</code> recorded, not verified</td>
+<td><code>engine/js/package.json:28-30</code>; <code>ENGINE-DECISIONS.md</code> ED-04</td>
+</tr>
+<tr>
+<td>Lockfile / build tool / published package</td>
+<td>none</td>
+<td><code>engine/README.md:36-39</code>; <code>fs-02.md</code> C-1 row</td>
+</tr>
+<tr>
+<td>Licence lane for code</td>
+<td><code>Apache-2.0 OR MIT</code> (code lane of <code>0001-licensing.md</code> D-1.1)</td>
+<td><code>engine/python/pyproject.toml:13</code>; <code>engine/js/package.json:7</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="decision-drivers">Decision Drivers<a class="headerlink" href="#decision-drivers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Vision V4 (working index, UNRATIFIED):</strong> "the most important emphasis is that the outcomes of those designs are designed for humans" — a designer must be able to read and change the tools in one sitting; a compiler/toolchain that adds setup cost fails this driver.</li>
+<li><strong>Vision V3 (working index, UNRATIFIED):</strong> "an open source GitHub repo that is helping designers bring the newest technologies and open source tools" — zero runtime dependencies and no paid-only runtime keep every layer open.</li>
+<li><strong>fs-02 §1.1 anti-hype rule:</strong> "No migration to Rust, Zig, Mojo or Go for prestige. Systems languages enter only behind a measured profiler result."</li>
+<li><strong>C-1 N-02:</strong> the reconciliation must name the 3.12/3.15/Node/stdlib reality rather than repeat the stale "TypeScript day one" text.</li>
+<li><strong>N-01 staleness finding:</strong> 22 of 26 <code>fs-*.md</code> files still open with "no code exists today"; this record must not repeat that premise.</li>
+</ul>
+<h2 id="considered-options">Considered Options<a class="headerlink" href="#considered-options" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A — Python 3 stdlib + zero-dependency vanilla JS ESM</strong> (the state on disk)</li>
+<li><strong>B — TypeScript 7.0.x on Node 26.13.1 LTS</strong> (fs-02 r1/r3 recommendation)</li>
+<li><strong>C — Python stdlib only, no JS layer</strong> (single-language reduction)</li>
+<li><strong>D — Rust/Go compiled helper behind a measured interface</strong> (fs-02 §6 escape hatch)</li>
+</ul>
+<h2 id="decision-outcome">Decision Outcome<a class="headerlink" href="#decision-outcome" title="Permanent link">&para;</a></h2>
+<p><strong>Observed option: A — Python 3 stdlib + zero-dependency vanilla JS ESM.</strong> This is a statement of fact about the tree, not an owner choice. The Python half is a read-only canon query library and offline audit CLI with no third-party runtime dependency; the JS half is an importable ESM package of interaction primitives with no install step, no lockfile and no build tool (<code>engine/README.md:27-39</code>). No source file, dependency, version pin or package manifest is changed by this ADR.</p>
+<p>Because no owner decision is on file, the status remains <strong>Proposed / UNRATIFIED</strong> and the signed slot stays empty.</p>
+<h3 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Good, because the as-built stack is readable end-to-end by a designer-contributor: two small language surfaces, no install step for JS, no network at import (<code>engine/README.md:60</code>).</li>
+<li>Good, because "zero runtime dependency" is a checkable property (<code>dependencies = []</code>, <code>"dependencies": {}</code>) rather than a claim.</li>
+<li>Bad, because the research recommendation (B) remains unreconciled at the decision level: a reader of <code>fs-02.md</code> still sees "TypeScript 7 day one" and must read this record to learn the tree did not follow it.</li>
+<li>Bad, because no runtime is actually pinned: the observed <code>3.12.15</code> / <code>v24.22.3</code> are reported values, while <code>3.15.2</code> / <code>26.13.1</code> are research targets. A fresh-clone reproducibility recipe is still open (C-1 N-21).</li>
+<li>Neutral, because this ADR changes no file outside <code>docs/decisions/</code> and grants no permission to add a dependency, lockfile, CI workflow or analytics.</li>
+</ul>
+<h3 id="confirmation">Confirmation<a class="headerlink" href="#confirmation" title="Permanent link">&para;</a></h3>
+<p>A future owner or gate run may confirm the descriptive claims with read-only commands; none has been run by this recorder:</p>
+<pre><code>grep -nF 'ratification (signed slot):** EMPTY' docs/decisions/0002-stack-runtime.md docs/decisions/0003-vision-clause-index.md
+grep -nE '3\.12|3\.15|Node|stdlib' docs/decisions/0002-stack-runtime.md
+grep -F '&quot;dependencies&quot;: {}' engine/js/package.json
+grep -F 'dependencies = []' engine/python/pyproject.toml
+</code></pre>
+<p>These are documented checks, <strong>not</strong> executed acceptance evidence from this agent. Each stays <code>NOT PROVEN</code> until raw output is pasted by the responsible operator.</p>
+<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options<a class="headerlink" href="#pros-and-cons-of-the-options" title="Permanent link">&para;</a></h2>
+<h3 id="a-python-3-stdlib-zero-dependency-vanilla-js-esm-as-built">A — Python 3 stdlib + zero-dependency vanilla JS ESM (as built)<a class="headerlink" href="#a-python-3-stdlib-zero-dependency-vanilla-js-esm-as-built" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Good, because both halves declare zero dependencies and version <code>0.1.0</code>; the Python half needs no network at runtime (<code>engine/README.md:29-39</code>).</li>
+<li>Good, because the exit-code contract is explicit (<code>0</code> no findings, <code>1</code> findings, <code>2</code> input/usage error) and reused by the governance checker in this packet.</li>
+<li>Neutral, because the split follows the work shape (text/I/O canon tooling in Python, browser-facing primitives in JS) — a descriptive fit, not a new principle.</li>
+<li>Bad, because two languages mean two test runners (<code>unittest</code> and <code>node --test</code>) and two version-reporting paths.</li>
+</ul>
+<h3 id="b-typescript-70x-on-node-26131-lts-displaced-in-research">B — TypeScript 7.0.x on Node 26.13.1 LTS (displaced in research)<a class="headerlink" href="#b-typescript-70x-on-node-26131-lts-displaced-in-research" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Good, because fs-02 rates it HIGH for type safety and a mature toolchain; type annotations are erasable to plain JS.</li>
+<li>Bad, because the tree never adopted it: no root <code>package.json</code>, no <code>.nvmrc</code>, no lockfile, no <code>tsc</code> step (C-1 N-02); adopting it now would be a new decision, not a description.</li>
+<li>Bad, because TS 7.0.2 pulls 21 platform-specific native binary packages as optional dependencies (<code>fs-02.md:31</code>) — a supply-chain surface the as-built stack does not have.</li>
+<li>Neutral, because "JS as durable substrate" survives either choice; the disagreement is about the type layer, not the language substrate.</li>
+</ul>
+<h2 id="alternatives-displaced-preserved-not-live">Alternatives (displaced — preserved, not live)<a class="headerlink" href="#alternatives-displaced-preserved-not-live" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Displaced — TypeScript 7.0.x + Node 26.13.1 LTS</strong> (fs-02 r1/r3). Kept for traceability; requires a new owner decision and a lockfile before it becomes live. Not adopted here.</li>
+<li><strong>Displaced — Python 3.15.2 pin</strong> (fs-12 r16 / research target). The tree reports 3.12.15; 3.15.2 was never pinned. Preserved as a watch item, not a claim.</li>
+<li><strong>Displaced — Python stdlib only, no JS layer.</strong> Would remove the ESM primitives and the declarative runtime; not chosen and not evaluated here.</li>
+<li><strong>Displaced — Rust 1.100 / Go 1.27 compiled helper</strong> (fs-02 §6). Explicitly evidence-gated: "Do not adopt without profiler evidence." No benchmark exists.</li>
+<li><strong>Displaced — WASM 3.0 / WASI 0.3 as a foundation</strong> (fs-02 r10/r11). Rejected as a foundation; a portability target only.</li>
+<li><strong>Displaced — Deno 2.9.x / Bun 1.4.x as sole runtime</strong> (fs-02 r4/r15). Watch only; single-vendor governance and acquisition concerns recorded in fs-02 §6.</li>
+<li><strong>Displaced — Mojo / Zig as project language</strong> (fs-02 r9/r7). Explicitly declined; novelty is not a selection criterion.</li>
+</ol>
+<h2 id="more-information">More Information<a class="headerlink" href="#more-information" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Reconciliation of the TypeScript recommendation: <code>evidence/future-stack-analysis/C-1-sections.md</code> row fs-02, item <strong>N-02</strong>.</li>
+<li>Research basis: <code>future-stack/research/fs-02.md</code> §1.1/§2/§6; <code>fs-12.md</code> §2 r16.</li>
+<li>Runtime observations and the five-step amendment record: <code>HUMANUXUI Vault/40-OPERATIONS/ENGINE-DECISIONS.md</code> ED-01/ED-04.</li>
+<li>Licence lane: <code>0001-licensing.md</code> D-1.1 (<code>Apache-2.0 OR MIT</code> for code; CC licences banned on code).</li>
+<li>Revisit condition: any owner decision on the stack, or a measured profiler result exceeding the fs-02 §6 threshold, opens a <strong>new</strong> ADR with <code>supersedes: ADR-0002</code>. No owner decision is invented by this record.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

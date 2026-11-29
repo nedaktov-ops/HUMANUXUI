@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+#
+# HUMANUXUI code ownership — ROLE CODES ONLY. No human name is invented here.
+# The tokens below are role/team codes, not people; the owner binds each code
+# to a real forge team in their own authenticated session. An AI agent must
+# never bind a code, sign off, or approve on behalf of a role.
+#
+# Honesty note (fs-26 recommendation 2): GitHub grants review to any ONE
+# matching code owner. This file therefore routes review; it does NOT by
+# itself guarantee a second, distinct approver. The binding requirements live
+# in docs/reviews/independence-policy.md: two human approvals, author never
+# approves, approver of the most recent push differs from the pusher, stale
+# approvals dismissed, no admin bypass. An unbound role code requests no
+# review on a forge - until binding is proven, treat this file as a documented
+# contract, NOT as an active, enforced gate.
+#
+# Syntax: one pattern per line; later matching patterns win. Keep this file
+# and .github/CODEOWNERS identical (GitHub reads .github/ first).
+
+# Default: change control of the whole tree is a maintainer/owner concern.
+*                          @HUMANUXUI/maintainers
+
+# Certified research corpora and derived canon -> independent re-auditors.
+/research/                 @HUMANUXUI/re-auditors
+/psychology-research/      @HUMANUXUI/re-auditors
+/future-stack/             @HUMANUXUI/re-auditors
+/canon/                    @HUMANUXUI/re-auditors
+
+# Legal/licensing, citation and independent-audit policy -> owner + maintainers.
+/LICENSE*                  @HUMANUXUI/maintainers
+/LICENSES/                 @HUMANUXUI/maintainers
+/CITATION.cff              @HUMANUXUI/maintainers
+/CODE_OF_CONDUCT.md        @HUMANUXUI/maintainers
+/GOVERNANCE.md             @HUMANUXUI/maintainers
+/CONTRIBUTING.md           @HUMANUXUI/maintainers
+/docs/reviews/             @HUMANUXUI/maintainers
+
+# The gate config itself must not be editable by an author alone.
+/.github/CODEOWNERS        @HUMANUXUI/maintainers
+/.github/PULL_REQUEST_TEMPLATE.md @HUMANUXUI/maintainers
+/.github/workflows/        @HUMANUXUI/maintainers
+
+# Reviewer-role placeholders (never a person, never a signature):
+# Independent Auditor (IA) = [NAMED HUMAN - to be confirmed]
+# Re-auditor roster         = [NAMED HUMAN - to be confirmed]

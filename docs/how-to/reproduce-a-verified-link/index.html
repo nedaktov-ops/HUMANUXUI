@@ -1,0 +1,1155 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/how-to/reproduce-a-verified-link/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Reproduce a verified link (DOI check, negative controls, sampled caveat) - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#reproduce-a-verified-link-doi-check-negative-controls-sampled-caveat" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Reproduce a verified link (DOI check, negative controls, sampled caveat)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-the-interaction-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run the interaction lab (demo host only)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unvalidated prototypes (construction exception)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unvalidated prototypes (construction exception)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../prototypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes and tools index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-verified-link-means-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What "verified link" means here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-pin-the-exact-audit-bytes-you-are-reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Pin the exact audit bytes you are reproducing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-run-the-offline-comparator-over-the-corrected-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Run the offline comparator over the corrected rows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-run-the-negative-controls-the-reason-the-comparator-is-trusted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Run the negative controls (the reason the comparator is trusted)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-confirm-the-sample-is-drawn-not-exhaustive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Confirm the sample is drawn, not exhaustive
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-optional-re-resolve-the-four-corrected-dois-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Optional: re-resolve the four corrected DOIs live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-result-honestly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the result honestly
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- Trace: HUX-FS-I7-VERIFIED-LINK-20261129 -->
+
+<h1 id="reproduce-a-verified-link-doi-check-negative-controls-sampled-caveat">Reproduce a verified link (DOI check, negative controls, sampled caveat)<a class="headerlink" href="#reproduce-a-verified-link-doi-check-negative-controls-sampled-caveat" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>NOT PROVEN — reproduction recipe, not a gate claim.</strong> These commands replay
+checks that already exist in this tree. They do not certify a citation, advance a
+gate, sign anything or edit the corpus. Only public identifiers (DOIs) may leave
+the machine in step 5; no credential and no git operation is used.</p>
+</blockquote>
+<h2 id="what-verified-link-means-here">What "verified link" means here<a class="headerlink" href="#what-verified-link-means-here" title="Permanent link">&para;</a></h2>
+<p>A citation is <em>machine-comparable</em> when it carries a public DOI/PMID and its
+title, author surnames and year agree with a registry record under the ratified
+rule in <code>evidence/config.json</code>: <strong>title Jaccard floor 0.80, year ±1, HTTP 200 is
+not truth, 429 is never cached as success, no skip flag</strong>. Four fail-closed verdicts
+exist: <code>MATCH</code>, <code>MISMATCH</code>, <code>NOT_FOUND</code>, <code>NO_MACHINE_ID</code>; a resolver failure is
+<code>RESOLVER_ERROR</code>. A match is a comparison, <strong>not</strong> proof that the cited claim is
+true, authentic, permanent or human-reviewed.</p>
+<p>The current live audit is <code>evidence/live-audit-36.md</code>. Its own first line is the
+caveat that governs every number below:</p>
+<blockquote>
+<p><strong>CAVEAT: sampled re-audit; unsampled rows not verified; not a certification gate</strong></p>
+</blockquote>
+<p>It sampled 40 findings (the file header says <code>sample_size: 40</code>, <code>MATCH 40</code>, <code>TOTAL 40</code>)
+out of 627 findings in <code>canon/data/findings.jsonl</code>. The 587 unsampled rows are
+<strong>not verified by that audit</strong>. Do not read a 40/40 result as a 627/627 result.</p>
+<h2 id="1-pin-the-exact-audit-bytes-you-are-reproducing">1. Pin the exact audit bytes you are reproducing<a class="headerlink" href="#1-pin-the-exact-audit-bytes-you-are-reproducing" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">cd /home/nedaktov/Desktop/HUMANUXUI
+python3 scripts/hux_content_id.py content-id evidence/live-audit-36.md --root .
+grep -nE 'CAVEAT|sample_size|TOTAL' evidence/live-audit-36.md
+</code></pre>
+<p><code>hux_content_id.py</code> emits a <code>hux-sha256-v1</code> envelope (bytes, SHA-256, stamp) and
+writes nothing unless <code>--report</code> is given — it is omitted here. Byte identity is
+not authenticity, availability or a human check (its stamp says so). The <code>grep</code>
+reads the caveat and sample size straight from the committed evidence file.</p>
+<h2 id="2-run-the-offline-comparator-over-the-corrected-rows">2. Run the offline comparator over the corrected rows<a class="headerlink" href="#2-run-the-offline-comparator-over-the-corrected-rows" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">cd /home/nedaktov/Desktop/HUMANUXUI
+python3 scripts/compare_metadata.py
+</code></pre>
+<p>This uses <code>OfflineFixtureResolver</code> over <code>fixtures/registry-snapshots/</code> and the
+four rows in <code>evidence/corrected-rows.json</code> (the rows that were once historic
+errors). It prints <code>network=none verification_bypass=none</code> and the per-row verdicts.
+Its <code>GATE: PASS (NOT PROVEN (offline fixtures))</code> line is the comparator's own result
+on four fixtures — <strong>not</strong> GATE-0/1/2 and not a project gate.</p>
+<h2 id="3-run-the-negative-controls-the-reason-the-comparator-is-trusted">3. Run the negative controls (the reason the comparator is trusted)<a class="headerlink" href="#3-run-the-negative-controls-the-reason-the-comparator-is-trusted" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">cd /home/nedaktov/Desktop/HUMANUXUI
+python3 scripts/controls.py
+</code></pre>
+<p>Expected, from <code>evidence/negative-controls.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Historic fault</th>
+<th>Required verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>false DOI <code>10.1037/0022-3514.79.1.146</code> (volume 79)</td>
+<td><code>NOT_FOUND</code></td>
+</tr>
+<tr>
+<td>E2</td>
+<td>sepsis DOI resolves under HTTP 200 to the wrong paper</td>
+<td><code>MISMATCH</code></td>
+</tr>
+<tr>
+<td>E3</td>
+<td>"Fan &amp; Chen" wrong author string</td>
+<td><code>MISMATCH</code> (displayed <code>CAUGHT</code>)</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>claim with no DOI</td>
+<td><code>NO_MACHINE_ID</code></td>
+</tr>
+</tbody>
+</table>
+<p>The script fails non-zero on any deviation or tampered snapshot, and also requires
+all four corrected rows to come back <code>MATCH</code>. These are offline fixtures; a pass
+here means the checker detects the three errors that actually occurred, nothing more.</p>
+<h2 id="4-confirm-the-sample-is-drawn-not-exhaustive">4. Confirm the sample is drawn, not exhaustive<a class="headerlink" href="#4-confirm-the-sample-is-drawn-not-exhaustive" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">cd /home/nedaktov/Desktop/HUMANUXUI
+python3 scripts/spotcheck.py --mode pr
+</code></pre>
+<p><code>spotcheck.py</code> deterministically draws at least 3 findings per domain file with a
+fixed PR seed (<code>HUX-PR-FIXED-2026-11-28</code>), prints <code>cycle_findings=75</code> for the 25
+psychology files and <code>replay=identical</code>. It calls no resolver and no network. The
+fixed seed makes a cycle reproducible; it does not make the sample complete.</p>
+<h2 id="5-optional-re-resolve-the-four-corrected-dois-live">5. Optional: re-resolve the four corrected DOIs live<a class="headerlink" href="#5-optional-re-resolve-the-four-corrected-dois-live" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh"># Live network step: only public DOIs are egressed; reports are written under /tmp.
+cd /home/nedaktov/Desktop/HUMANUXUI
+mkdir -p /tmp/opencode/hux-live-evidence
+cp evidence/config.json /tmp/opencode/hux-live-evidence/config.json
+python3 scripts/resolve_live.py --claims evidence/corrected-rows.json --evidence /tmp/opencode/hux-live-evidence --limit 12
+</code></pre>
+<p><code>resolve_live.py</code> uses the chain Crossref → OpenAlex (corroboration) → Europe PMC
+(fallback), polls politely (≤4 requests/s, ≤3 retries), and writes
+<code>live-report.json</code> / <code>live-report.md</code> into the <code>--evidence</code> directory — here <code>/tmp</code>,
+so the repo's <code>evidence/</code> is untouched. <code>--limit 12</code> is a request budget; exhausting
+it is a failure, never a pass. There is no <code>--skip</code> or fail-open switch. The contact
+in the User-Agent falls back to the script's declared default; no credential is
+read or printed. <code>GATE: PASS (LIVE REGISTRY COMPARISON ...)</code> is that resolver's own
+four-row verdict, <strong>not</strong> a project gate.</p>
+<p>For the wider 40-row live audit use <code>scripts/live_audit_36.py</code>; it refuses to start
+with an empty <code>HUX_CONTACT</code>, and its output carries the same sampled caveat. It is
+not run here because it rewrites evidence reports and this recipe is non-destructive
+to the tree.</p>
+<h2 id="how-to-read-the-result-honestly">How to read the result honestly<a class="headerlink" href="#how-to-read-the-result-honestly" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A <code>MATCH</code> means title/author/year agreement at the ratified threshold. It does
+  <strong>not</strong> mean the finding's claim is correct; <code>canon/data/findings.jsonl</code> still
+  carries <code>audit_verdict: PARTIAL</code> on most rows and <code>resolves: true</code> only records
+  the archive's own stated citation check (<code>scripts/canon_etl.py</code> §honesty note 4).</li>
+<li>The 40/40 audit is a <em>sample</em>. Unsampled findings, repo links (<code>link_status:
+  UNVERIFIED</code>) and repository licences (<code>licence: null</code>) are not validated by it.</li>
+<li>No result here changes GATE-0/1/2. <code>GATE-0 GREEN (caveated)</code>, <code>GATE-1 NOT GREEN</code>,
+  <code>GATE-2 blocked (0/6)</code> are quoted from the vault, not re-certified by this guide.</li>
+</ul>
+<p><em>End of recipe — <code>NOT PROVEN — advisory, not a certification gate</code>.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

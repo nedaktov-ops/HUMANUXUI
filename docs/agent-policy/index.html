@@ -1,0 +1,1179 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/agent-policy/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Agent policy - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#agent-discovery-and-crawler-access-policy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Agent policy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/run-the-interaction-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run the interaction lab (demo host only)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unvalidated prototypes (construction exception)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unvalidated prototypes (construction exception)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes and tools index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-is-recorded-here-and-what-is-only-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What is recorded here, and what is only proposed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-standards-vs-proposals-ledger-do-not-promote-a-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Standards vs proposals ledger (do not promote a proposal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-robotstxt-posture-rfc-9309-request-not-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. robots.txt posture — RFC 9309, request not enforcement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-llmstxt-posture-v21-informal-proposal-not-a-standard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. llms.txt posture — v2.1 informal proposal, not a standard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-no-data-harvesting-standing-non-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. No data harvesting — standing non-goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-owner-decision-ai-training-verbatim-empty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Owner decision — AI training — VERBATIM — EMPTY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-local-verification-and-its-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Local verification and its limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+
+<blockquote>
+<p><strong>SCAFFOLD — OWNER DECISION EMPTY — NOT A CLAIM</strong></p>
+<p>This file records the standards/proposals ledger and a <strong>proposed</strong> posture derived from the founding vision. It does <strong>not</strong> record the initiator's AI-training decision. That decision slot is empty and may only be filled verbatim by the owner.</p>
+</blockquote>
+<p><strong>Status:</strong> policy scaffold; no site deployed, no host claimed, no crawl log, no measurement, no conformance or ethics certification. No gate was run or greened by this document.</p>
+<h1 id="agent-discovery-and-crawler-access-policy">Agent discovery and crawler-access policy<a class="headerlink" href="#agent-discovery-and-crawler-access-policy" title="Permanent link">&para;</a></h1>
+<h2 id="1-what-is-recorded-here-and-what-is-only-proposed">1. What is recorded here, and what is only proposed<a class="headerlink" href="#1-what-is-recorded-here-and-what-is-only-proposed" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Recorded (in the tree):</strong> <code>robots.txt</code>, <code>llms.txt</code>, <code>sitemap.xml</code>, <code>atom.xml</code>, <code>docs/llms.md</code>, <code>AGENTS.md</code>, and a local structural checker <code>tools/fixtures/discovery/check_discovery.py</code>.</li>
+<li><strong>Proposed (in §3–§5):</strong> the default posture "allow search/citation retrieval; treat training as a separate, owner-owned decision." This is a proposal derived from the founding vision, <strong>not</strong> a human decision and <strong>not</strong> published as an enforced policy.</li>
+<li><strong>Not claimed:</strong> that any crawler has visited, that robots.txt is enforced, that llms.txt changes citation, that a training preference has been chosen, or that the site is deployed.</li>
+</ul>
+<h2 id="2-standards-vs-proposals-ledger-do-not-promote-a-proposal">2. Standards vs proposals ledger (do not promote a proposal)<a class="headerlink" href="#2-standards-vs-proposals-ledger-do-not-promote-a-proposal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Status on 29 Nov 2026</th>
+<th>Treatment here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>robots.txt / Robots Exclusion Protocol</td>
+<td>IETF <strong>RFC 9309</strong>, Proposed Standard (Sept 2022)</td>
+<td>Real standard; grammar basis for <code>robots.txt</code></td>
+</tr>
+<tr>
+<td>HTTP <code>Link:</code> header / link relations</td>
+<td>IETF <strong>RFC 8288</strong>, Proposed Standard (Oct 2017)</td>
+<td>Real mechanism; <code>.md</code> alternates only if actually declared</td>
+</tr>
+<tr>
+<td>Atom 1.0</td>
+<td>IETF <strong>RFC 4287</strong>, Proposed Standard (Dec 2005)</td>
+<td>Real standard; <code>atom.xml</code> uses its namespace</td>
+</tr>
+<tr>
+<td>Well-known URI prefix</td>
+<td>IETF <strong>RFC 8615</strong>, Proposed Standard (May 2019)</td>
+<td>Standard, not deployed here</td>
+</tr>
+<tr>
+<td>Sitemap protocol 0.9</td>
+<td>De-facto sitemaps.org convention; <strong>not</strong> IETF/W3C</td>
+<td>Used for human discovery, not a standards claim</td>
+</tr>
+<tr>
+<td><strong>llms.txt v2.1</strong></td>
+<td><strong>Informal proposal, modified 28 Nov 2026 — NOT a standard</strong></td>
+<td>Hand-written index only; no ranking factor claimed</td>
+</tr>
+<tr>
+<td>llms-full.txt</td>
+<td>Unofficial companion, undefined in v2.1</td>
+<td>Not published; do not invent a format</td>
+</tr>
+<tr>
+<td>IETF AI Preferences (<code>aipref</code>)</td>
+<td>Internet-Drafts only; <strong>not RFCs</strong>; individual training-signal draft has "no formal standing in the IETF"</td>
+<td>Watch only, never cited as an RFC</td>
+</tr>
+<tr>
+<td>WebMCP</td>
+<td>Proposed web standard, explicitly <strong>not</strong> on the W3C Standards Track</td>
+<td>Watch only, no production dependency</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Open protocol / de-facto industry standard under AAIF; <strong>not</strong> IETF/W3C</td>
+<td>Watch only; <code>AGENTS.md</code> is for coding agents, not public discovery</td>
+</tr>
+<tr>
+<td>AGENTS.md</td>
+<td>Open community format for coding agents; no required fields</td>
+<td>Repository contributor instructions; <strong>not</strong> a crawler-discovery file</td>
+</tr>
+</tbody>
+</table>
+<p>Google Search Central states that no new machine-readable files, AI text files or special schema are needed for AI Overviews/AI Mode. Publishing <code>llms.txt</code> is <strong>not</strong> asserted to cause citation.</p>
+<h2 id="3-robotstxt-posture-rfc-9309-request-not-enforcement">3. robots.txt posture — RFC 9309, request not enforcement<a class="headerlink" href="#3-robotstxt-posture-rfc-9309-request-not-enforcement" title="Permanent link">&para;</a></h2>
+<p>The repository <code>robots.txt</code> uses RFC 9309 grammar with a <code>User-agent: *</code> group, <code>Allow: /</code>, three <code>Disallow:</code> lines (<code>/HUMANUXUI%20Vault/</code>, <code>/scripts/</code>, <code>/mkdocs.yml</code>) and a <code>Sitemap:</code> line. The host in that line is the explicit placeholder <code>example.invalid</code>; no host has been claimed and no site is deployed. <strong>No named AI crawler groups are published today</strong> — the corpus is open to every crawler. robots.txt is a <em>request</em>: crawlers may ignore it, user-triggered fetchers generally do not honour it, and a claimed User-Agent string is not identity. Any named training opt-out group requires the owner decision in §6 first; an agent must not add one by default.</p>
+<h2 id="4-llmstxt-posture-v21-informal-proposal-not-a-standard">4. llms.txt posture — v2.1 informal proposal, not a standard<a class="headerlink" href="#4-llmstxt-posture-v21-informal-proposal-not-a-standard" title="Permanent link">&para;</a></h2>
+<p><code>llms.txt</code> is a curated, hand-written map: H1 title, blockquote summary, <code>##</code> sections of one-line Markdown links. It labels itself an <strong>informal proposal v2.1, not a standard</strong>, and its targets are project-relative paths, not published URLs. Every link resolves to a human-readable document in the tree. <code>.md</code> alternates, if present, are alternate representations of human-visible content and must carry the same author/date/licence information — never a hidden "agent summary" that rewrites the human position. <code>Link: rel="alternate"; type="text/markdown"</code> and <code>rel="describedby"</code> use RFC 8288 as the discovery mechanism, but those relation names are part of the llms.txt proposal convention, not an RFC-defined meaning. No <code>llms-full.txt</code> is published; token budgets are not measured here; no claim is made about any model ingesting this content.</p>
+<h2 id="5-no-data-harvesting-standing-non-goals">5. No data harvesting — standing non-goals<a class="headerlink" href="#5-no-data-harvesting-standing-non-goals" title="Permanent link">&para;</a></h2>
+<p>These are design constraints, not optional polish. They hold regardless of the §6 decision:</p>
+<ol>
+<li><strong>Discoverable ≠ harvestable.</strong> Markdown is an alternate representation of human-visible content, never a machine-only payload.</li>
+<li><strong>No extraction UX.</strong> No agent-only pagination, agent-only search API, structured "buy/booking" flow whose primary beneficiary is a machine, or rate-limit tier that favours bots over people.</li>
+<li><strong>No bulk corpus endpoint.</strong> No concatenated <code>llms-full.txt</code>, no whole-corpus dump in <code>sitemap.xml</code>, no route whose purpose is machine extraction.</li>
+<li><strong>No dossiers.</strong> Prefer aggregate crawl statistics over per-agent behavioural tracking. No recording of reader or agent activity, no analytics, no cookies, no session replay, no third-party transfer of corpus text.</li>
+<li><strong>No adversarial traps.</strong> No honeypots or "AI Labyrinth" resource-wasting schemes — transparent policy and reversible config lines instead.</li>
+<li><strong>Attribution survives.</strong> Author, date and licence travel with any reproduction; structured data, if added, must mirror visible text.</li>
+<li><strong>Reversibility.</strong> Every access decision is a config line revertible in one commit; no CDN-only, unexportable policy as the single source of truth.</li>
+<li><strong>Citation is separate from training.</strong> Search/retrieval visibility may be allowed while training remains undecided; blanket-blocking every AI crawler conflates the two and is not done here.</li>
+</ol>
+<h2 id="6-owner-decision-ai-training-verbatim-empty">6. Owner decision — AI training — VERBATIM — EMPTY<a class="headerlink" href="#6-owner-decision-ai-training-verbatim-empty" title="Permanent link">&para;</a></h2>
+<p><strong>The slot below is intentionally EMPTY.</strong> No verbatim decision has been supplied by the initiator. No agent may fill it, paraphrase it, choose a default, or treat the proposed posture in §3–§5 as the owner's decision. Until it is filled, no training opt-in or opt-out group is published and no training stance is claimed.</p>
+<pre><code class="language-text"></code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision slot</td>
+<td><strong>EMPTY / NOT SUPPLIED</strong></td>
+</tr>
+<tr>
+<td>Owner-supplied verbatim text</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Date of owner decision</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Filled by</td>
+<td>owner only — never an agent</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-local-verification-and-its-limits">7. Local verification and its limits<a class="headerlink" href="#7-local-verification-and-its-limits" title="Permanent link">&para;</a></h2>
+<p><code>tools/fixtures/discovery/check_discovery.py</code> performs offline, standard-library structural checks only: <code>robots.txt</code> presence and RFC 9309 group/<code>Sitemap:</code> lines; <code>sitemap.xml</code> XML parse, namespace, URL count and size limits; <code>atom.xml</code> RFC 4287 namespace and entry structure; <code>llms.txt</code> v2.1 structural markers and its "informal proposal, not a standard" self-label; <code>.md</code> alternates and <code>Link:</code> header declarations <strong>if present</strong> (absence is a skip, not a failure). It uses <strong>no network</strong>, writes nothing and returns 0 = all applicable checks pass, 1 = drift, 2 = input error. A pass is a structural observation, not proof of deployment, crawl behaviour, citation effect, policy enforcement or ethical compliance.</p>
+<h2 id="8-sources">8. Sources<a class="headerlink" href="#8-sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>future-stack/research/fs-16.md</code> §1.1, §3, §4, §6 — verified standards/proposals ledger, ethical line, and the note that the default posture is proposed, not the initiator's decision.</li>
+<li><code>robots.txt</code>, <code>llms.txt</code>, <code>sitemap.xml</code>, <code>atom.xml</code>, <code>AGENTS.md</code>, <code>docs/llms.md</code> — as-built artifacts described above.</li>
+<li>https://www.rfc-editor.org/rfc/rfc9309 · https://www.rfc-editor.org/rfc/rfc8288 · https://www.rfc-editor.org/rfc/rfc4287 · https://llmstxt.org/</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
