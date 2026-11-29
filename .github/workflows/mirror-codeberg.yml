@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+#
+# Durable, zero-cost mirror: GitHub is the primary public forge (founding vision),
+# Codeberg is a git-level mirror. The token lives only in the GitHub repository
+# secret CODEBERG_TOKEN; it is never printed, echoed or committed.
+name: Mirror to Codeberg
+
+on:
+  push:
+    branches:
+      - main
+      - gh-pages
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Clone full mirror from GitHub
+        run: |
+          set -euo pipefail
+          git clone --mirror "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" mirror.git
+          echo "clone_refs=$(git -C mirror.git show-ref | wc -l)"
+
+      - name: Push mirror to Codeberg
+        env:
+          MIRROR_URL: https://NedAktov:${{ secrets.CODEBERG_TOKEN }}@codeberg.org/NedAktov/HUMANUXUI.git
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if git -C mirror.git push --mirror "$MIRROR_URL" >/dev/null 2>&1; then
+              echo "mirror_push=ok attempt=${attempt}"
+              exit 0
+            fi
+            echo "mirror_push=retry attempt=${attempt}"
+            sleep $((attempt * 10))
+          done
+          echo "mirror_push=FAILED"
+          exit 1
+
+      - name: Verify mirrored main
+        env:
+          MIRROR_URL: https://NedAktov:${{ secrets.CODEBERG_TOKEN }}@codeberg.org/NedAktov/HUMANUXUI.git
+        run: |
+          set -euo pipefail
+          local_sha="$(git -C mirror.git rev-parse refs/heads/main)"
+          remote_sha="$(git ls-remote "$MIRROR_URL" refs/heads/main | cut -f1)"
+          echo "github_main=${local_sha}"
+          echo "codeberg_main=${remote_sha}"
+          test "$local_sha" = "$remote_sha"
