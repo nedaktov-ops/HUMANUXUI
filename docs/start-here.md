@@ -7,7 +7,7 @@
 
 > **Honest status: source document; strict build proven, gates red.** `python3 -m mkdocs build --strict --site-dir /tmp/hux-site` exited 0 with 89 built pages and an empty before/after manifest diff on 2026-11-29 (`evidence/build-strict.md`; GATE-1 #7). No site is deployed and no host exists — `site_url` is still `https://example.invalid/`. This is a source document, not a live site.
 
-Gate status, copied verbatim from [`../HUMANUXUI Vault/40-OPERATIONS/GATE-STATUS.md`](../HUMANUXUI%20Vault/40-OPERATIONS/GATE-STATUS.md):
+Gate status, copied verbatim from the project record `HUMANUXUI Vault/40-OPERATIONS/GATE-STATUS.md` (in the repository, excluded from this site):
 
 | Gate | Status |
 | --- | --- |
@@ -15,7 +15,7 @@ Gate status, copied verbatim from [`../HUMANUXUI Vault/40-OPERATIONS/GATE-STATUS
 | **GATE-1** | **NOT GREEN** |
 | **GATE-2** | **NOT GREEN — 0/6** |
 
-Wave 2 stays closed. Row-level counts and raw-evidence locations are in `40-OPERATIONS/GATE-STATUS.md`; nothing here claims a gate green. Zero-budget policy and the six-packet proof record: [`../HUMANUXUI Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md`](../HUMANUXUI%20Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md).
+Wave 2 stays closed. Row-level counts and raw-evidence locations are in `HUMANUXUI Vault/40-OPERATIONS/GATE-STATUS.md` in the repository; nothing here claims a gate green. Zero-budget policy and the six-packet proof record are in `HUMANUXUI Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md` and `ZERO-BUDGET-PROOF.md` in the repository (excluded from this site).
 
 ## What this is
 

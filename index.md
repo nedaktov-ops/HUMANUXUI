@@ -12,7 +12,7 @@ This is the public front door to the certified HUMANUXUI evidence corpus. Start 
 - **[25 psychology domains](docs/generated/25-domain-finder/)** — how humans think, feel, act, react, interact and behave.
 - **[332 tools](docs/generated/332-tool-index/)** — the full verified tool index.
 - **[Folklore register](docs/generated/folklore-register/)** — popular claims dismantled with primary evidence.
-- **[Founding vision](HUMANUXUI%20Vision/)** — the human-first rule that decides every disagreement.
+- **[Founding vision](HUMANUXUI%20Vision.md)** — the human-first rule that decides every disagreement.
 
 > **Honest status:** 1,566 repo entries certified at 96.4%; 627 psychology findings certified at 154/154 re-verified; 457 stack recommendations with 22 conflicts closed. All figures are sampled judgements dated 2026-11-28/29 — unsampled rows were not re-audited. No accessibility, "validated" or "wow" claim is made here.
 
