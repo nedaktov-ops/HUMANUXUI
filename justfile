@@ -208,3 +208,82 @@ _guard-engine:
       echo "HUX-GATE-ENGINE: missing required file {{engine_dir}}/evidence-map.json" >&2
       exit 1
     fi
+
+# ---- Later-fleet advisory checkers: invocable targets, off the gate ----------
+# Four advisory tools are exposed as real just recipes. Each has a fail-closed
+# guard: an absent checker or input is a hard non-zero, never a quiet omission.
+# None of these recipes is a dependency of the offline `verify` aggregate above,
+# whose five-line contract stays byte-for-byte unchanged, and no workflow file
+# is introduced. Report label stays NOT PROVEN (offline fixtures) throughout.
+#
+# The no-egress checker correctly reports findings on the real tree because
+# existing scripts carry detection vocabulary. A caller-supplied clean source
+# root (HUX_PRIVACY_ROOT) is therefore required: exit 0 then witnesses the
+# checker itself, and an unset root fails closed. This is an input selector,
+# never a relaxation switch.
+
+verify-privacy: _guard-privacy
+    {{python_bin}} "{{scripts_dir}}/hux_privacy.py" privacy --root "${HUX_PRIVACY_ROOT}" --format text
+
+verify-outcome: _guard-outcome
+    {{python_bin}} "{{scripts_dir}}/hux_outcome.py" calm --limit 1
+
+verify-tokens: _guard-tokens
+    {{python_bin}} "{{engine_dir}}/tokens/validate_tokens.py" --tokens "{{engine_dir}}/tokens/tokens.json" --css "{{engine_dir}}/tokens/tokens.css"
+
+verify-canon: _guard-canon
+    {{python_bin}} "{{scripts_dir}}/hux_engine.py" stats
+
+_guard-privacy:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_privacy.py" ]]; then
+      echo "HUX-GATE-PRIVACY: missing required checker {{scripts_dir}}/hux_privacy.py" >&2
+      exit 1
+    fi
+    if [[ -z "${HUX_PRIVACY_ROOT:-}" ]]; then
+      echo "HUX-GATE-PRIVACY: HUX_PRIVACY_ROOT is empty; privacy check is fail-closed" >&2
+      exit 1
+    fi
+    if [[ ! -d "$HUX_PRIVACY_ROOT" ]]; then
+      echo "HUX-GATE-PRIVACY: clean source root is missing: $HUX_PRIVACY_ROOT" >&2
+      exit 1
+    fi
+
+_guard-outcome:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_outcome.py" ]]; then
+      echo "HUX-GATE-OUTCOME: missing required checker {{scripts_dir}}/hux_outcome.py" >&2
+      exit 1
+    fi
+    if [[ ! -f "{{root}}/canon/data/findings.jsonl" ]]; then
+      echo "HUX-GATE-OUTCOME: missing required canon input {{root}}/canon/data/findings.jsonl" >&2
+      exit 1
+    fi
+
+_guard-tokens:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for f in validate_tokens.py tokens.json tokens.css; do
+      if [[ ! -f "{{engine_dir}}/tokens/$f" ]]; then
+        echo "HUX-GATE-TOKENS: missing required file {{engine_dir}}/tokens/$f" >&2
+        exit 1
+      fi
+    done
+
+_guard-canon:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_engine.py" ]]; then
+      echo "HUX-GATE-CANON: missing required wrapper {{scripts_dir}}/hux_engine.py" >&2
+      exit 1
+    fi
+    if [[ ! -f "{{engine_dir}}/python/hux_engine/cli.py" ]]; then
+      echo "HUX-GATE-CANON: missing required CLI {{engine_dir}}/python/hux_engine/cli.py" >&2
+      exit 1
+    fi
+    if [[ ! -f "{{root}}/canon/data/findings.jsonl" ]]; then
+      echo "HUX-GATE-CANON: missing required canon input {{root}}/canon/data/findings.jsonl" >&2
+      exit 1
+    fi

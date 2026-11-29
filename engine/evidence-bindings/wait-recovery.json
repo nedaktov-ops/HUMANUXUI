@@ -1,0 +1,1235 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0 OR MIT",
+  "SPDX-FileCopyrightText": "2026 HUMANUXUI Project Contributors",
+  "version": "0.1.0",
+  "label": "NOT PROVEN — advisory evidence, not a gate",
+  "advisory": {
+    "sampled": true,
+    "no_gate_authority": true,
+    "verified_against": "canon/data/findings.jsonl",
+    "explanation": "Every finding_id below was verified to exist in canon; all canon fields are copied verbatim and are not upgraded. confidence, replication_status, audit_verdict and source_provenance are advisory, not validated outcomes."
+  },
+  "bindings": {
+    "waitQuality": {
+      "waiting": [
+        {
+          "audit_verdict": "CONFIRMED",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Eight rules of thumb: occupied time feels shorter, pre-process waits feel longer, anxiety and uncertainty inflate waits, explanations help, unfair waits feel longer, valued services justify longer waits, solo waits feel longer. Maister explicitly framed them as testable propositions based on observation, not validated laws.",
+          "confidence": "LOW",
+          "confidence_note": "Source caveat: not peer reviewed; author says \"testable propositions\" drawn from anecdote and practitioner report; individual principles have mixed empirical support (see #8, #11).",
+          "content_hash": "sha256:447385288491f0d778d329e43d520fbf1f1e5b8cc9807ec21f5a35601603c775",
+          "design_implication": "Use the eight propositions as things to test in your own product; never cite them as \"proven by research\" without checking the specific principle.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://www.hbs.edu/faculty/Pages/item.aspx?num=21299",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "URL",
+              "locator": "https://davidmaister.com/articles/1/52/",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "956a4b8f-0570-51b5-9f63-27de276fd62f",
+          "id": "P19-F01",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:ffafb614e1fbe647edefed3e9c0b0c5f41d264b50041848010c39b793d65a90c",
+          "source_confidence_label": "LOW",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 14,
+            "table_row": 1
+          },
+          "supersedes": [],
+          "title": "Maister's eight propositions on the psychology of waiting lines",
+          "verb_tags": [
+            "feel",
+            "react"
+          ],
+          "vision_clauses": [
+            "challenge-dogma"
+          ],
+          "finding_id": "P19-F01",
+          "role": "grounding",
+          "note": "Maister's propositions are testable heuristics; do not present them as validated laws."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "When attention is directed to time, an internal \"gate\" lets more pulses accumulate and duration feels longer. When attention is consumed by a meaningful non-temporal task, the gate closes and time feels shorter. This is the mechanism behind \"occupied time feels shorter.\"",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational, widely replicated model; limits: most evidence comes from lab timing tasks in the seconds-to-minutes range.",
+          "content_hash": "sha256:4329687ef8227af48e749901f87ed0388110489ff3892e4ffd059e3aa3365ed1",
+          "design_implication": "During a genuine wait, let the user do useful work (pre-fill a form, preview or configure the incoming result) instead of staring at a spinner.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://www.montana.edu/rblock/documents/papers/ZakayBlock1995.pdf",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.3758/bf03209465",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "558daf41-c5c4-5d3d-89fb-ee85ae274caf",
+          "id": "P19-F02",
+          "last_verified": "2026-11-28",
+          "replication_status": "REPLICATED",
+          "source_cell_sha256": "sha256:7b003de12230c5c09b573e2cbdb6d3002e28bb61d7e09ef04d8a6e6d774443ed",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 15,
+            "table_row": 2
+          },
+          "supersedes": [],
+          "title": "Attentional-gate model (AGM) of prospective timing",
+          "verb_tags": [
+            "think",
+            "feel"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F02",
+          "role": "mechanism",
+          "note": "Attentional gate: meaningful work during a genuine wait closes the gate; latency stays measured separately."
+        },
+        {
+          "audit_verdict": "CONFIRMED",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "\"A watched pot never boils\": filling time with a service-relevant activity shortens felt waiting, while unrelated filler can become an additional annoyance rather than a help.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: mechanism is HIGH, but the specific service claim is observational; distraction backfires if filler is irritating or irrelevant (Maister's own \"Muzak\" example).",
+          "content_hash": "sha256:271fc9cbf815a123af9174e30875fe689df8980fe064586bf12d8f7f85f49019",
+          "design_implication": "Make the waiting state itself useful and related to the upcoming result; avoid decorative content that has nothing to do with the task.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://www.montana.edu/rblock/documents/papers/BlockGruber2014.pdf",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "003212ab-6878-5513-bdb9-1738bfcbd34b",
+          "id": "P19-F03",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:95459ff1aeb842e407371350daa78f1abc27f55db5ef3ab13db814d493bb1085",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 16,
+            "table_row": 3
+          },
+          "supersedes": [],
+          "title": "Occupied vs unoccupied time (Maister's first proposition, mechanistically explained)",
+          "verb_tags": [
+            "feel",
+            "interact"
+          ],
+          "vision_clauses": [
+            "hundred-x-improvement"
+          ],
+          "finding_id": "P19-F03",
+          "role": "grounding",
+          "note": "Filler must be service-relevant; useful work is recorded, not invented."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "The claim that unknown waits feel longer is plausible and common, but experiments disagree: some find shorter perceived estimates when expected duration is given, others find no effect on perceived time but higher perceived control and acceptability.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: peer-reviewed synthesis of mixed findings; limits: results depend on wait length and whether information is an estimate, a position, or an explanation.",
+          "content_hash": "sha256:29c318b82be4521073a1d7cd8f98bae5f9f225a23b9884ff69c778f9dae08dfe",
+          "design_implication": "Give a real estimate as a range plus updates; expect reliable gains in control and trust rather than guaranteed time compression.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1111/j.1464-0597.2006.00238.x",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "529e7d82-de5a-5eda-a514-f4cc422b195f",
+          "id": "P19-F08",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:c803a2ec7f3f9161c547b126c935bdd06fcef4ca20e0eefd76d2c9c8ae1a8551",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 21,
+            "table_row": 8
+          },
+          "supersedes": [],
+          "title": "Uncertain waits feel longer — empirically mixed result",
+          "verb_tags": [
+            "think",
+            "react"
+          ],
+          "vision_clauses": [
+            "challenge-dogma"
+          ],
+          "finding_id": "P19-F08",
+          "role": "caution",
+          "note": "Uncertainty findings are mixed; report ranges, not guaranteed time compression."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Explanations for a delay and explicit apologies make waits more tolerable and reduce customer irritation and rudeness toward staff; patients value proactive notification and apology.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: field/quasi-experimental and qualitative evidence; limits: Groth cautions an apology may be read as an admission of guilt in some settings.",
+          "content_hash": "sha256:0cc5dc0eec39f5e9318293613120767ce7f1d2024f9c8afd42e09520284a40ae",
+          "design_implication": "State what is happening, why, and what happens next; never invent a cause just to fill the silence.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1186/s12913-019-4301-0",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "b00450b6-fd89-532d-bb2e-35dfd7d2b073",
+          "id": "P19-F09",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:046d169dedc232a055543a168823495806c051409feb8e332ec4a8e7a5514c05",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 22,
+            "table_row": 9
+          },
+          "supersedes": [],
+          "title": "Explanation and apology reduce wait frustration",
+          "verb_tags": [
+            "feel",
+            "interact"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F09",
+          "role": "grounding",
+          "note": "State what is happening and what happens next; never invent a cause."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "People reliably overestimate how long they waited: one field study found nearly 23 minutes perceived for a 15-minute actual wait; transit riders reported waits about 1.21× observed, rising to at least 1.3× where there were no amenities.",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: multiple independent field studies; limits: magnitude varies with context, measurement method and wait length.",
+          "content_hash": "sha256:0eb398f8183d81fd81fefabc5b48ae4508e5da4b5b21337b417e555dd37d882c",
+          "design_implication": "Log real latency and perceived-wait ratings as separate measures; never substitute one for the other.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://sciencedirect.com/science/article/pii/S0965856416303494",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "56af73b9-be19-5ad3-b80f-e9a8ff6eb09e",
+          "id": "P19-F10",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:885540e9ada385d879a807152f40c208dc7347722eb014c0f3c691e3d278257b",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 23,
+            "table_row": 10
+          },
+          "supersedes": [],
+          "title": "Overestimation of waiting time (perceived vs actual are distinct constructs)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F10",
+          "role": "grounding",
+          "note": "Overestimation finding: keep objective latency and retrospective rating as separate records."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "In students awaiting exam grades and law graduates awaiting bar results, distress and \"time moving slowly\" were consistently linked across the wait, with tentative evidence that each worsened the other.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: three longitudinal studies; limits: correlational, student/professional-exam samples.",
+          "content_hash": "sha256:b53d11e0db9cd30381403dd87f93629968e1cf736c2060a55ff3070df76c19f9",
+          "design_implication": "For high-stakes waits, reduce uncertainty and give information that supports coping, not arousal.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1002/smi.2888",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "ec2ed5b2-681b-56f2-ac8a-37ab31a426ab",
+          "id": "P19-F22",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:ed46ee18d6193a556a353b562d398f84c067e97fe458f68367687cc190f07ba4",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 35,
+            "table_row": 22
+          },
+          "supersedes": [],
+          "title": "Distress and slow time form a downward spiral during real waits",
+          "verb_tags": [
+            "feel",
+            "behave"
+          ],
+          "vision_clauses": [
+            "human-first",
+            "challenge-dogma"
+          ],
+          "finding_id": "P19-F22",
+          "role": "caution",
+          "note": "High-stakes waits: reduce uncertainty and arousal; do not treat distress as a metric substitute."
+        }
+      ],
+      "progress_honesty": [
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Users prefer feedback that gives more information even when it makes the wait feel less \"reasonable\"; the constant-rate percent-done bar scored highest on both preference and reasonableness. Attentional-gate theory explains the reasonableness pattern.",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: peer-reviewed, three experiments; limits: lab task and relatively short waits.",
+          "content_hash": "sha256:d8dc55cd13b18e90da881847d5a59081b5050c439877017c9d9ca133d89d461a",
+          "design_implication": "Use honest percent-done indicators grounded in real work; do not hide the truth to make a wait feel shorter.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1177/0018720809345684",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "9ef73d93-38ee-54f4-8f52-a3586f72be3f",
+          "id": "P19-F13",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:de453f85c79697933b16eeb6f9bedc6b3d2e2f4761260805aaaaa06edbe90704",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 26,
+            "table_row": 13
+          },
+          "supersedes": [],
+          "title": "Progress indicators: preference and perceived duration diverge",
+          "verb_tags": [
+            "react",
+            "interact"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F13",
+          "role": "grounding",
+          "note": "Honest percent-done grounded in real work; do not hide truth to shorten felt wait."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "A remaining-time countdown increased frustration relative to an elapsed-time display; showing no time made waits feel longer and increased ambiguity about whether the system was working. Neither affected post-wait task performance.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: 425 participants, one online experiment; limits: only 10–60 s waits, visual reasoning task.",
+          "content_hash": "sha256:00f9139f846e5103c1e4a7df1ea213b86987984ca0eac9d79238575aabb4bbd1",
+          "design_implication": "Prefer honest elapsed or positional information for long or uncertain waits; A/B test before defaulting to a countdown.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1145/3772318.3790475",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "a3b18234-cd27-5c4c-aed9-d61572fe1f4b",
+          "id": "P19-F15",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:41599279b04c12935d5a70d0037e51722f3f93e095d37001156dda333628711f",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 28,
+            "table_row": 15
+          },
+          "supersedes": [],
+          "title": "Temporal feedback mode: countdown vs elapsed vs none",
+          "verb_tags": [
+            "feel",
+            "act"
+          ],
+          "vision_clauses": [
+            "challenge-dogma",
+            "no-recycled-recipes"
+          ],
+          "finding_id": "P19-F15",
+          "role": "caution",
+          "note": "Countdown vs elapsed findings are mixed; no timer-driven or fake progress."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Giving a customer two stamps already filled on a ten-stamp card made them persist more than customers given eight blank stamps; the effect depends on perceived progress, not value, and works best when a reason (even a specious one) is given.",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: field experiment plus lab studies; limits: loyalty-card context rather than waiting per se; ethical red flag, reported as a warning not a recommendation.",
+          "content_hash": "sha256:37d67da6ff1cad1086b2a28b942ac02abb37e7602204dae4e77e52b369b036b2",
+          "design_implication": "Ban invented progress, phantom stamps and unearned badges; count only real, verifiable steps and say what they mean.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/PSC.pdf",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.1086/500480",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "6edbcddf-1e3e-5717-ae3a-4a0b15df2330",
+          "id": "P19-F17",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:1a5f2c8652f83ac29a0b5a7906358dc1a6e91aed8b9bb76ec012cf0c9ba82210",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 30,
+            "table_row": 17
+          },
+          "supersedes": [],
+          "title": "Endowed progress effect — the archetypal fake progress effect",
+          "verb_tags": [
+            "act",
+            "behave"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F17",
+          "role": "grounding",
+          "note": "Archetypal fake-progress effect: ban invented progress; negative arm models it."
+        }
+      ],
+      "peak_end": [
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Knowing in advance that you will be asked about duration makes time feel longer (prospective); looking back, an interval feels longer when it contained many distinct events and shorter when it was routine (retrospective).",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational dissociation with meta-analytic support; limits: effect sizes depend on the timing task used.",
+          "content_hash": "sha256:6a9087d5f5baf9b83f449bb4889bbd0a4f1aa1837baa5a946b1ce8b7d0455e7e",
+          "design_implication": "Ask \"was that wait reasonable?\" after completion, not during it; design the ending carefully (#5) while leaving the live state truthful.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://www.montana.edu/rblock/documents/papers/ZakayBlock1997.pdf",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "URL",
+              "locator": "https://www.sciencedirect.com/science/article/abs/pii/S0376635700000863",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "4f172665-98a2-5498-b1b3-09c0903d6a3e",
+          "id": "P19-F04",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:a523cbc3d0cc23fe2863321e842a8a03d3521202d5c58b596cc639ca365231ab",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 17,
+            "table_row": 4
+          },
+          "supersedes": [],
+          "title": "Prospective vs retrospective timing dissociation",
+          "verb_tags": [
+            "think",
+            "feel"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F04",
+          "role": "grounding",
+          "note": "Prospective/retrospective dissociation: ask the rating after completion, not during."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "People remember an episode mostly by its worst moment and its final moment, not by the total amount of discomfort. In colonoscopy and lithotripsy patients, remembered pain tracked peak and last-three-minutes pain, not duration.",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational and replicated across domains; limits: demonstrated on painful medical episodes, not directly on digital loading states.",
+          "content_hash": "sha256:c24ad0b537febfe164a4e11017d847d393843ade63da4ede1e719f54ef3e83d8",
+          "design_implication": "End waits with an unmistakable, calm \"done\" moment; do the hardest verification early, never at the final instant; avoid a last-second error after apparent success.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://pubmed.ncbi.nlm.nih.gov/8857625/",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.1016/0304-3959(96)02994-6",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "0cb522c6-9d54-52a6-8dc2-1ea12bb58add",
+          "id": "P19-F05",
+          "last_verified": "2026-11-28",
+          "replication_status": "REPLICATED",
+          "source_cell_sha256": "sha256:2428a166b239bf650fa873681586477411bf38057612ca8fae613758f9ce940b",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 18,
+            "table_row": 5
+          },
+          "supersedes": [],
+          "title": "Peak-end rule",
+          "verb_tags": [
+            "feel",
+            "react"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P19-F05",
+          "role": "grounding",
+          "note": "Peak-end rule: engineer a calm, complete finish; the rating is retrospective."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "The length of an episode has little direct influence on the retrospective judgement of it; longer procedures were not remembered as more aversive.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: robust in lab and clinical work but context-dependent; limits: can fail when intensity escalates toward the end (#5).",
+          "content_hash": "sha256:454fb0d22762fad957f898173688e0c1b38ef3dabb8b5e26930e7d27711150a9",
+          "design_implication": "Track both experienced and remembered wait quality; do not assume every millisecond saved produces satisfaction.",
+          "domain": "P19-waiting-time-perception",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "URL",
+              "locator": "https://kahneman.scholar.princeton.edu/publications",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "5f385333-c5b4-507b-ac1d-e4b9c4cdb969",
+          "id": "P19-F06",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:0d00cc8b837e007a9330f43a2922ff9ca118f6d257e00db48235413883ef84ac",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 19,
+            "table_row": 6
+          },
+          "supersedes": [],
+          "title": "Duration neglect",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first",
+            "challenge-dogma"
+          ],
+          "finding_id": "P19-F06",
+          "role": "grounding",
+          "note": "Duration neglect: track experienced and remembered quality separately; milliseconds saved are not satisfaction."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Retrospective evaluation of an episode is dominated by its worst moment and its final moment; duration contributes relatively little. In one study people preferred more pain when it ended better.",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: classic plus replication/extensions; caveat: describes retrospective memory, not moment-to-moment welfare.",
+          "content_hash": "sha256:c6485c77ec50846bab6951fc946f37832bf7cb765c25477c1915434dfed65929",
+          "design_implication": "Eliminate sharp peaks (surprise errors, nags) and engineer a calm, complete finish; design the last screen deliberately.",
+          "domain": "P03-emotional-psychology",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1111/j.1467-9280.1993.tb00589.x",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.3758/PBR.15.1.96",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.1111/j.1467-9280.1993.tb00589.x](https://doi.org/10.1111/j.1467-9280.1993.tb00589.x",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.3758/PBR.15.1.96](https://doi.org/10.3758/PBR.15.1.96",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "949d7e9d-c23b-5e55-977c-00c485a7d663",
+          "id": "P03-F22",
+          "last_verified": "2026-11-28",
+          "replication_status": "REPLICATED",
+          "source_cell_sha256": "sha256:047358ae87a2652c709505792e578ea01c7dece4f2a436c6a5bdfb96f2b7e2ea",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P03-emotional-psychology.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 32,
+            "table_row": 22
+          },
+          "supersedes": [],
+          "title": "Peak-end rule / duration neglect",
+          "verb_tags": [
+            "feel",
+            "react"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P03-F22",
+          "role": "cross_domain_check",
+          "note": "Independent domain restatement of peak-end/duration neglect; advisory cross-check only."
+        }
+      ]
+    },
+    "recoveryGuarantee": {
+      "error_recovery": [
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "An error is usually the consequence of system conditions (latent holes in defences), not the cause of an accident. \"Human error\" is where the system finally becomes visible, not a full explanation. (think, act)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational and widely adopted in safety science. Caveat: the cheese diagram is a communication heuristic, not a quantitative predictive model.",
+          "content_hash": "sha256:ffdb8f16515e08f0db5cce99d56b5f89175d4c05e1c3c2c69641e49ff96cd663",
+          "design_implication": "Write errors as a description of a system/state problem first; audit the interface conditions (ambiguous labels, hidden state, no confirmation) before blaming the user in copy or telemetry.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1136/bmj.320.7237.768",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "eb81adfe-5cd0-52d6-9671-a7115f53ffae",
+          "id": "P18-F01",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:c1df9de61daae47203a7a92a7d7ae8a5c962c2751469db415a9b79a0b54e6a06",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 17,
+            "table_row": 1
+          },
+          "supersedes": [],
+          "title": "Reason's Swiss-cheese model; active failures vs latent conditions",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P18-F01",
+          "role": "grounding",
+          "note": "Attribute failure to system conditions, never the person."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "A slip is an execution failure — the intended action is not the action performed (e.g. hitting the wrong control during a routine flow). A mistake is a planning failure — the intention itself was wrong. Rasmussen adds skill-, rule- and knowledge-based performance levels, each with its characteristic error type. (think, act)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational taxonomy replicated across human-factors domains. Caveat: categories overlap in real incidents; use as a diagnostic lens, not a rigid label.",
+          "content_hash": "sha256:ac63d9030eb4a7288e2f39da8c5c5c1782cc8b41015bbe2b3222c82887291433",
+          "design_implication": "For slips: add confirmations, constraints, undo and clear state feedback at the point of action. For mistakes: expose the underlying goal/state and offer a correct path, not just a rejection.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1109/TSMC.1983.6313160",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "efdf9ecf-a193-5cc1-9679-4ae9021d26b5",
+          "id": "P18-F02",
+          "last_verified": "2026-11-28",
+          "replication_status": "REPLICATED",
+          "source_cell_sha256": "sha256:97da10cbb74039a5eb15f3fe9192aa9643d1f3e440a12ba3ac9ff6380561094f",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 18,
+            "table_row": 2
+          },
+          "supersedes": [],
+          "title": "Reason's slip–mistake distinction; Rasmussen's SRK levels",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first",
+            "challenge-dogma",
+            "hundred-x-improvement"
+          ],
+          "finding_id": "P18-F02",
+          "role": "grounding",
+          "note": "Slips/mistakes: confirmations, constraints, undo and a correct path at the point of action."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Preventing errors during acquisition can produce stronger later performance than trial-and-error learning in memory-impaired populations; the classic demonstration comes from discrimination learning with versus without errors. (act, behave)",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: robust in memory rehabilitation; weak as a general UX rule. Caveat: healthy learners often benefit from errors; do not generalise.",
+          "content_hash": "sha256:031deda4d867557f2bf9ab68f288d10ed9d991cb39c76abf53b667a239ad0531",
+          "design_implication": "Use constraints, good defaults and guided first attempts for high-stakes or irreversible operations — but see row 19 before concluding that all errors are harmful.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1080/09602019408401463",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.1901/jeab.1963.6-1",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "8b6714b6-ad7c-55c3-9ff4-2e0337d60635",
+          "id": "P18-F18",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:77f9c8b039e68eafa57f52244c7cd4d909df56e4c3071e22f3a37878b19b2bef",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 34,
+            "table_row": 18
+          },
+          "supersedes": [],
+          "title": "Errorless learning",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P18-F18",
+          "role": "grounding",
+          "note": "Constraints, defaults and guided first attempts for high-stakes or irreversible actions."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "A meta-analysis of 24 studies (N = 2,183) found training that explicitly encourages errors, active exploration and learning from errors beat error-avoidant training: d = 0.44 overall, d = 0.56 for post-training transfer and d = 0.80 for structurally novel (adaptive) transfer. (act, behave)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: peer-reviewed meta-analysis. Caveat: workplace training tasks, not direct evidence about end-user interface errors.",
+          "content_hash": "sha256:7002bba77779002e9c6bdedb655b126309d22892cc0e23b5e0333089e819b663",
+          "design_implication": "Provide sandboxes, previews and undo; let people experiment, then give specific feedback on what happened rather than blocking the attempt.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1037/0021-9010.93.1.59",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "d73b64e5-e39a-5059-b1f4-5bea5b34b419",
+          "id": "P18-F19",
+          "last_verified": "2026-11-28",
+          "replication_status": "META_ANALYSIS",
+          "source_cell_sha256": "sha256:b50d40f8162f789ab8bb160f8fc9cb8e0a206633e88d4973ac460c03021172a1",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 35,
+            "table_row": 19
+          },
+          "supersedes": [],
+          "title": "Error-management training (active exploration + error encouragement)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P18-F19",
+          "role": "grounding",
+          "note": "Sandboxes, previews and undo; let people experiment and give specific feedback rather than blocking."
+        }
+      ],
+      "feedback_intervention": [
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Feedback is not reliably beneficial: a meta-analysis found a moderate average gain (~d = 0.41) but roughly a third of feedback interventions reduced performance. The main culprit is feedback that directs attention to the self (\"what kind of person am I?\") instead of the task or the learning process. (think, behave)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational meta-analysis (607 effect sizes). Caveat: effect magnitude is context-dependent; the review itself launched a still-open debate about mechanisms.",
+          "content_hash": "sha256:c2602da5be4e046bb93e459289af8e36ca2aa6131d0b8be572c3587021e42698",
+          "design_implication": "Never make feedback about the person (\"You failed\", \"Genius!\", a public scoreboard). Aim it at the task, the strategy or the next step; measure whether it actually helps.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1037/0033-2909.119.2.254",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "5bdc6553-5142-5117-a463-35e6c403a781",
+          "id": "P18-F06",
+          "last_verified": "2026-11-28",
+          "replication_status": "META_ANALYSIS",
+          "source_cell_sha256": "sha256:3ffd9d2a765f2f79a4975a86da93c8cb9bd82ab7b34515e0dbd171c0189bdd25",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 22,
+            "table_row": 6
+          },
+          "supersedes": [],
+          "title": "Feedback Intervention Theory (FIT)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first",
+            "challenge-dogma"
+          ],
+          "finding_id": "P18-F06",
+          "role": "grounding",
+          "note": "Feedback must target task/strategy/next step, never the self; negative arm models self-blame."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": false,
+          "claim": "Feedback that changes thinking or behaviour should be nonevaluative, supportive, timely and specific, and can take the form of verification, explanation of the correct answer, hints or worked examples. Timing interacts with task type — \"instant\" is not always best. (act, interact)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: peer-reviewed synthesis. Caveat: mainly educational settings; optimal timing is task-dependent, not a single number. Archive alias preserved (soft-delete only) for duplicate-register pair 11; canonical owner domain P09 pending human approval.",
+          "content_hash": "sha256:29d5dfa691194767ed668baa4b20d282cae215b7465e35640975c38d28265e68",
+          "design_implication": "Replace verdict-only errors with a hint, a worked example or an explanation; preselect the timing to the task rather than firing feedback on every keystroke.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": "P09-F01",
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.3102/0034654307313795",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "8b6dda78-bc15-5165-97e0-b42ebc55601a",
+          "id": "P18-F07",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:6975bc105ad2b23dca2c0536d978af54aeb47991e56ea40344730e7264376d41",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 23,
+            "table_row": 7
+          },
+          "supersedes": [],
+          "title": "Formative feedback (Shute's synthesis)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P18-F07",
+          "role": "grounding",
+          "note": "Feedback nonevaluative, supportive, timely, specific; timing is task-dependent."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Effective feedback answers three questions and operates at task, process or self-regulation level. Self-level feedback (\"Good work!\", \"You are so smart\") is typically the least useful; task/process feedback moves learning. (think, interact)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: widely cited peer-reviewed review. Caveat: education research; effect-size headlines in this literature are debated, so use the structure, not a numeric promise.",
+          "content_hash": "sha256:3fb305e97e365039b2fcd1fc10e251173c58b10f76aabc7150b7bf3769da1ebb",
+          "design_implication": "Structure validation and error UI around the three questions; delete feedback that carries no orientation or next action.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.3102/003465430298487",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "f5b5436e-357d-5965-a17d-6e776eb061cd",
+          "id": "P18-F08",
+          "last_verified": "2026-11-28",
+          "replication_status": "CONTESTED",
+          "source_cell_sha256": "sha256:05ea31e70977ba631ef18435e0d6d3b1845ac1f13ff08ef66e13094ce71ebc64",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 24,
+            "table_row": 8
+          },
+          "supersedes": [],
+          "title": "Hattie & Timperley's feedback model (\"where am I going, how am I going, where to next?\")",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first",
+            "challenge-dogma"
+          ],
+          "finding_id": "P18-F08",
+          "role": "grounding",
+          "note": "Feedback answers where am I going / how am I going / where to next; self-level feedback is least useful."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "Across three double-blind randomised field experiments, critical feedback paired with an explicit assurance of high standards and belief that the student could meet them was trusted and led to better outcomes; the same criticism without that assurance was distrusted by minority students. (feel, interact, behave)",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: three double-blind field experiments. Caveat: US 7th-grade, inter-racial feedback context; transfer to adult software use is reasoned analogy.",
+          "content_hash": "sha256:a4b37d62e7164ab27f6da4ca1a05265b63626814f85252fc4b1d5e49e302392a",
+          "design_implication": "Put hard feedback inside a frame of high standards + confidence in the user's ability to meet them; avoid suspicion-triggering wording (\"Are you sure you want to be stupid?\").",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1037/a0033906",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "25ff1fee-c46e-5fd8-80a0-6b13314b4bba",
+          "id": "P18-F14",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:2336560c9eb82e44ef74c39fb23ec1fe9c4536a01616c2e90a100048ae2947e8",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 30,
+            "table_row": 14
+          },
+          "supersedes": [],
+          "title": "Wise feedback (critical feedback delivered inside a trust frame)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P18-F14",
+          "role": "grounding",
+          "note": "Hard feedback inside a high-standards + confidence frame; negative arm uses shame."
+        }
+      ],
+      "preserved_input": [
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "[interact] Interfaces feel better when objects of interest stay visible, actions are physical, incremental and rapidly reversible, and command syntax is replaced by manipulation of the object.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: seminal position paper with strong face validity. Limit: a design philosophy rather than a controlled experimental law; \"directness\" is partly rhetorical.",
+          "content_hash": "sha256:d92750ae8ca65c78334a60775fc9aa75e8422a7df304f6951ef52a641f562d90",
+          "design_implication": "Prefer drag, select, undo and immediate visual response over modal dialogs and typed commands; make every consequential action reversible.",
+          "domain": "P08-hci-psychology",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1109/MC.1983.1654471",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "017c55c8-9af2-594c-a3ed-815926972358",
+          "id": "P08-F15",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:89bde80a412254571bf66b3afeb1e430b31887a458c7fa03019a619fc2c1fe1c",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P08-hci-psychology.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 25,
+            "table_row": 15
+          },
+          "supersedes": [],
+          "title": "Direct manipulation",
+          "verb_tags": [
+            "feel",
+            "interact"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P08-F15",
+          "role": "grounding",
+          "note": "Direct manipulation: rapid, reversible actions and undo; consequential actions reversible before blocking."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "(react/act) After an interruption people take measurable seconds to resume; visible cues and preparation during the \"interruption lag\" speed resumption.",
+          "confidence": "HIGH",
+          "confidence_note": "Source caveat: foundational HCI finding replicated across tasks; caveat that measured lags are seconds in a lab resource-management task.",
+          "content_hash": "sha256:4d3644c3b9b4fb58c4681a16e22f1d092bfa1fb516bf8d277f78f99eaa2695a4",
+          "design_implication": "Defer non-urgent interruptions to safe boundaries; when interrupted, preserve the exact visual state and supply a clear \"resume here\" cue on return.",
+          "domain": "P20-attention-and-interruption",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.1016/S1071-5819(03)00023-5",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.1016/S1071-5819(03)00023-5](https://doi.org/10.1016/S1071-5819(03)00023-5",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "58e3f1d5-8a60-5c8e-958f-1f636e542a44",
+          "id": "P20-F06",
+          "last_verified": "2026-11-28",
+          "replication_status": "REPLICATED",
+          "source_cell_sha256": "sha256:4ff722a2c1b48131e5dec7ab36abcab38c303ab50c0115894b5a0d3aab64e054",
+          "source_confidence_label": "HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P20-attention-and-interruption.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 25,
+            "table_row": 6
+          },
+          "supersedes": [],
+          "title": "Resumption lag and the role of cues (Trafton et al.)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P20-F06",
+          "role": "grounding",
+          "note": "Preserve exact visual state and supply a resume cue; input survives interruption/failure."
+        },
+        {
+          "audit_verdict": "CONFIRMED",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "(react) Recovery from interruption is gradual, not instant; longer and more distracting interruptions produce longer resumption.",
+          "confidence": "MEDIUM",
+          "confidence_note": "Normalised MEDIUM–HIGH -> MEDIUM per ratified rule; original label preserved verbatim. Source caveat: peer-reviewed modelling plus data; specific timecourse depends on task.",
+          "content_hash": "sha256:32f2247a64c503e0c9d27f81ce5f3f053b38b99459b1a66850858b136e6dab34",
+          "design_implication": "Keep interruptions short and low-salience; do not stack alerts; allow a quiet recovery interval after any demand.",
+          "domain": "P20-attention-and-interruption",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.3758/bf03193094",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            },
+            {
+              "kind": "DOI",
+              "locator": "10.3758/bf03193094](https://doi.org/10.3758/bf03193094",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "0d851fd0-86d4-54d7-b8c7-5e9de57861ea",
+          "id": "P20-F08",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:1e73e1b3bc2fce96716a967a3a815e039768022fe0c7b028b7966a437f3c250e",
+          "source_confidence_label": "MEDIUM–HIGH",
+          "source_provenance": {
+            "file": "psychology-research/P20-attention-and-interruption.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 27,
+            "table_row": 8
+          },
+          "supersedes": [],
+          "title": "Timecourse of recovery from interruption (Altmann & Trafton)",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "challenge-dogma"
+          ],
+          "finding_id": "P20-F08",
+          "role": "caution",
+          "note": "Recovery from interruption is gradual; do not block with stacked demands."
+        },
+        {
+          "audit_verdict": "PARTIAL",
+          "canon_version": "1.0.0",
+          "canonical_owner": true,
+          "claim": "In work teams, beliefs that speaking up is interpersonally safe predicted more learning behaviour and more reported errors; people hide mistakes when the social cost of admitting them is high. (feel, interact, behave)",
+          "confidence": "MEDIUM",
+          "confidence_note": "Source caveat: foundational organisational study. Caveat: largely self-report/correlational; team context matters.",
+          "content_hash": "sha256:79df559611abfe53501d6b81632ada3cbb2690a83bbe38686e7902b036d1d7e4",
+          "design_implication": "Make error reporting frictionless and non-judgemental; thank reporters; never shame \"obvious\" questions in docs or forums.",
+          "domain": "P18-error-feedback-learning",
+          "duplicate_of": null,
+          "evidence": [
+            {
+              "kind": "DOI",
+              "locator": "10.2307/2666999",
+              "resolved_at": "2026-11-28",
+              "resolves": true
+            }
+          ],
+          "evidence_key": "d2f0d39c-7b69-5836-a465-13c2d59f6f9b",
+          "id": "P18-F21",
+          "last_verified": "2026-11-28",
+          "replication_status": "SINGLE_STUDY",
+          "source_cell_sha256": "sha256:bdb916ecaacbf11354a5ee1a7abfcccb997aa07e3781c812ccc1268da412549e",
+          "source_confidence_label": "MEDIUM",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 37,
+            "table_row": 21
+          },
+          "supersedes": [],
+          "title": "Psychological safety",
+          "verb_tags": [
+            "think"
+          ],
+          "vision_clauses": [
+            "human-first"
+          ],
+          "finding_id": "P18-F21",
+          "role": "grounding",
+          "note": "Psychological safety: frictionless, non-judgemental error reporting; escalation never shames."
+        }
+      ]
+    }
+  },
+  "stamp": "NOT PROVEN — advisory, not a validated outcome"
+}

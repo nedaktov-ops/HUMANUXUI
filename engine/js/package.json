@@ -10,11 +10,17 @@
   "exports": {
     ".": "./index.js",
     "./primitives/*": "./primitives/*.js",
+    "./adapters/*": "./adapters/*.js",
+    "./runtime": "./runtime.js",
+    "./hux": "./hux.js",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
+    "runtime.js",
+    "hux.js",
     "primitives/",
+    "adapters/",
     "README.md"
   ],
   "dependencies": {},

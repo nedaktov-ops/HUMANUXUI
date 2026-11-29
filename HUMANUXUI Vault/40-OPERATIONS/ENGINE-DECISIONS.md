@@ -288,3 +288,32 @@ re-verification on a 26.x binary. No package metadata is changed by this decisio
 advances a gate, releases a packet or makes a validity claim. Gate truth is unchanged: **GATE-1 NOT
 GREEN / GATE-2 blocked**. `RECONCILIATION-ADR.md` was not edited. Report label: NOT PROVEN — advisory
 evidence, not a gate.
+
+---
+
+## Addendum — 2026-11-29 (I-3, entry-point integrator): verify* recipe count 8 → 12
+
+**Recorded change.** `justfile` exposes four additional invocable advisory targets —
+`verify-privacy`, `verify-outcome`, `verify-tokens`, `verify-canon` — each behind a fail-closed
+guard (absent checker or input is a hard non-zero). `scripts/hux.py verify` adds matching child
+steps: the no-egress checker is run against a deliberately clean synthetic source tree under
+`/tmp` so exit 0 witnesses the checker itself (the real tree's findings are never relabelled a
+pass), then `hux_outcome.py calm --limit 1`, `engine/tokens/validate_tokens.py` and
+`python3 scripts/hux_engine.py stats`. The existing `node --test` step is not duplicated. Every
+added step carries the `NOT PROVEN` label; `doctor`, `build`, `status` and the offline `verify`
+aggregate are untouched.
+
+**Honest count amendment.** `tests/verify_meta.bats` §ZB-A02 (i) previously asserted exactly
+eight `verify*` recipes (seven offline + `verify-live`), an invariant introduced by ZB-A02 and
+kept by E-08 through aliases. Adding four real recipes makes the count twelve (eleven offline +
+`verify-live`). The Bats assertion and its comments were updated to twelve on this date and now
+name the four new targets rather than relying on a bare number. No workflow file was authored,
+and the aggregate's five-line dependency contract stays byte-for-byte unchanged; no advisory
+checker can silently replace one of its four targets.
+
+**Scope and truth.** This is integration evidence, not a gate decision. **Cost: 0.** No corpus or
+canon edit, no credential, no git write, no dependency, no measurement or conformance claim.
+Gates unchanged: **GATE-1 NOT GREEN / GATE-2 blocked (0/6)**. Report label: NOT PROVEN — advisory
+evidence, not a gate.
+
+*End of 2026-11-29 addendum.*

@@ -1,0 +1,612 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+// DOM adapters: bind the eleven pure primitives to real elements.
+//
+// Rules enforced here:
+//  - No DOM access at import. No module-scope `document`/`window`; every DOM
+//    touch happens inside a function, via the supplied root's ownerDocument.
+//  - Primitive logic is NEVER reimplemented. The eleven default arms are
+//    imported from ../index.js; the eleven Control arms are imported from their
+//    primitive files (the barrel deliberately exposes names only). A Control
+//    arm is invoked only when the caller passes `control: true`.
+//  - I/O is limited to caller-supplied adapters (write/readBack/report/
+//    onDone/onDecision/input). No external URL, analytics, network, storage
+//    or clock. Semantic HTML, ARIA live regions, keyboard-operable controls
+//    and prefers-reduced-motion are honoured.
+//  - Every emitted user-visible state carries the primitive's fixed stamp:
+//    NOT PROVEN — advisory, not a validated outcome.
+
+import {
+  verifiedCompletion,
+  honestProgress,
+  symmetricConsent,
+  blamelessError,
+  adaptiveDepth,
+  protectedAttention,
+  soundBudget,
+  waitQuality,
+  recoveryGuarantee,
+  informationScent,
+  localeReadiness
+} from '../index.js';
+
+import { verifiedCompletionControl } from '../primitives/verified-completion.js';
+import { honestProgressControl } from '../primitives/honest-progress.js';
+import { symmetricConsentControl } from '../primitives/symmetric-consent.js';
+import { blamelessErrorControl } from '../primitives/blameless-error.js';
+import { adaptiveDepthControl } from '../primitives/adaptive-depth.js';
+import { protectedAttentionControl } from '../primitives/protected-attention.js';
+import { soundBudgetControl } from '../primitives/sound-budget.js';
+import { waitQualityControl } from '../primitives/wait-quality.js';
+import { recoveryGuaranteeControl } from '../primitives/recovery-guarantee.js';
+import { informationScentControl } from '../primitives/information-scent.js';
+import { localeReadinessControl } from '../primitives/locale-readiness.js';
+
+const STAMP = 'NOT PROVEN — advisory, not a validated outcome';
+
+// --- DOM helpers (all invoked at call time, never at import) ----------------
+
+function requireDoc(root) {
+  const d = root && root.ownerDocument;
+  if (d && typeof d.createElement === 'function') return d;
+  if (typeof document !== 'undefined' && document && typeof document.createElement === 'function') {
+    return document;
+  }
+  throw new TypeError('mount requires a root element with an ownerDocument');
+}
+
+function make(doc, tag, attrs = {}, text) {
+  const el = doc.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === undefined || value === null) continue;
+    if (key === 'text') { el.textContent = String(value); continue; }
+    if (key === 'checked') { el.checked = value === true; continue; }
+    if (key === 'on') { el.addEventListener(value[0], value[1]); continue; }
+    el.setAttribute(key, String(value));
+  }
+  if (text !== undefined && text !== null) el.textContent = String(text);
+  return el;
+}
+
+// Prefer the stamp supplied by the primitive itself; keep the fixed literal
+// only as a safety net, never as a substitute for the primitive's decision.
+function stampOf(result) {
+  return result && typeof result.stamp === 'string' && result.stamp.length > 0
+    ? result.stamp
+    : STAMP;
+}
+
+function stampLine(doc, result) {
+  return make(doc, 'p', { class: 'hux-stamp' }, stampOf(result));
+}
+
+function shell(doc, name, useControl) {
+  return make(doc, 'section', {
+    class: `hux hux-${name}`,
+    'data-control': useControl ? 'true' : 'false'
+  });
+}
+
+function attach(root, element) {
+  if (typeof root.replaceChildren === 'function') root.replaceChildren();
+  else if ('textContent' in root) root.textContent = '';
+  root.appendChild(element);
+}
+
+function prefersReducedMotion(doc) {
+  const view = doc && doc.defaultView;
+  if (!view || typeof view.matchMedia !== 'function') return false;
+  try {
+    const mq = view.matchMedia('(prefers-reduced-motion: reduce)');
+    return !!(mq && mq.matches);
+  } catch {
+    return false;
+  }
+}
+
+// Motion is decorative only: record the OS preference and apply a transition
+// only when the user has not asked for reduced motion.
+function motionFor(doc, wrap, node) {
+  const reduced = prefersReducedMotion(doc);
+  wrap.setAttribute('data-reduced-motion', String(reduced));
+  if (reduced === false && node && node.style && typeof node.style === 'object') {
+    node.style.transition = 'opacity 200ms ease';
+  }
+  return reduced;
+}
+
+// --- Mount functions --------------------------------------------------------
+
+export function mountVerifiedCompletion({ root, write, readBack, onDone, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? verifiedCompletionControl({ write })
+    : verifiedCompletion({ write, readBack });
+
+  const wrap = shell(doc, 'verified-completion', useControl);
+  wrap.setAttribute('data-state', String(result.state || ''));
+  wrap.setAttribute('data-verified', String(result.verified === true));
+  wrap.setAttribute('data-optimistic', String(result.optimistic === true));
+
+  const region = make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-state'
+  }, `State: ${String(result.state || 'idle')} — ${stampOf(result)}`);
+  wrap.appendChild(region);
+  wrap.appendChild(stampLine(doc, result));
+
+  const stop = make(doc, 'button', { type: 'button', class: 'hux-stop' }, 'Stop');
+  stop.addEventListener('click', () => {
+    if (typeof result.stop === 'function') result.stop();
+  });
+  wrap.appendChild(stop);
+
+  attach(root, wrap);
+
+  // "Done" is surfaced and reported only when the primitive verified it.
+  if (result.done === true && typeof onDone === 'function') onDone(result);
+  return { result, element: wrap };
+}
+
+export function mountHonestProgress({ root, units, report, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const completed = typeof report === 'function' ? report() : undefined;
+  const result = useControl
+    ? honestProgressControl({ elapsedMs: Number(completed) || 0, durationMs: units })
+    : honestProgress({ units, completed });
+
+  const wrap = shell(doc, 'honest-progress', useControl);
+  wrap.setAttribute('data-timer-driven', String(result.timerDriven === true));
+
+  const bar = make(doc, 'progress', {
+    class: 'hux-progress',
+    max: String(result.max),
+    value: String(result.value),
+    'aria-valuemin': '0',
+    'aria-valuemax': String(result.max),
+    'aria-valuenow': String(result.value)
+  });
+  wrap.appendChild(bar);
+
+  // The label (including the stamp) is produced by the primitive, never here.
+  const label = make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-state'
+  }, String(result.label));
+  wrap.appendChild(label);
+  wrap.appendChild(stampLine(doc, result));
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountSymmetricConsent({ root, purposes = [], onDecision, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const list = Array.isArray(purposes) ? purposes : [];
+  const keys = list
+    .map((p) => (typeof p === 'string' ? p : p && p.id))
+    .filter((k) => k !== undefined && k !== null);
+  const decisions = Object.create(null);
+  const compute = () => (useControl
+    ? symmetricConsentControl({ purposes: list, decisions })
+    : symmetricConsent({ purposes: list, decisions }));
+
+  let result = compute();
+  const wrap = shell(doc, 'symmetric-consent', useControl);
+  const fieldset = make(doc, 'fieldset', { class: 'hux-fieldset' });
+  fieldset.appendChild(make(doc, 'legend', {}, 'Optional purposes'));
+
+  const firstEffect = keys.length ? result.effects[keys[0]] : null;
+  fieldset.setAttribute('data-value-first', String(firstEffect ? firstEffect.valueDeliveredBeforeAsk === true : true));
+  fieldset.setAttribute('data-withdrawal-immediate', String(firstEffect ? firstEffect.withdrawal.immediateLocalEffect === true : true));
+
+  const purposeBox = make(doc, 'div', { class: 'hux-purposes' });
+  const boxes = Object.create(null);
+  for (const key of keys) {
+    const effect = result.effects[key];
+    const input = make(doc, 'input', {
+      type: 'checkbox',
+      value: String(key),
+      'data-purpose': String(key),
+      'data-weight': String(effect && effect.classWeight),
+      checked: effect ? effect.defaultChecked === true : false
+    });
+    boxes[key] = input;
+    const label = make(doc, 'label', {}, String(key));
+    label.appendChild(input);
+    purposeBox.appendChild(label);
+  }
+  fieldset.appendChild(purposeBox);
+
+  const actions = make(doc, 'div', { class: 'hux-decisions' });
+  const weight = firstEffect ? String(firstEffect.classWeight) : 'equal';
+  const accept = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-decision': 'accept', 'data-weight': weight
+  }, 'Accept');
+  const reject = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-decision': 'reject', 'data-weight': weight
+  }, 'Reject');
+  const withdraw = make(doc, 'button', {
+    type: 'button',
+    class: 'hux-decision',
+    'data-decision': 'withdraw',
+    'data-same-place': String(firstEffect ? firstEffect.withdrawal.samePlace === true : true)
+  }, 'Withdraw');
+  actions.appendChild(accept);
+  actions.appendChild(reject);
+  actions.appendChild(withdraw);
+  fieldset.appendChild(actions);
+
+  const status = make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-state'
+  }, `Granted: ${result.granted.join(', ') || 'none'} — ${stampOf(result)}`);
+  fieldset.appendChild(status);
+  fieldset.appendChild(stampLine(doc, result));
+  wrap.appendChild(fieldset);
+  attach(root, wrap);
+
+  function refresh(decision) {
+    result = compute();
+    status.textContent = `Granted: ${result.granted.join(', ') || 'none'} — ${stampOf(result)}`;
+    for (const key of keys) {
+      boxes[key].checked = result.granted.includes(key);
+      boxes[key].setAttribute('data-weight', String(result.effects[key].classWeight));
+    }
+    if (typeof onDecision === 'function') onDecision({ decision, decisions, result });
+  }
+
+  for (const key of keys) {
+    boxes[key].addEventListener('change', () => {
+      decisions[key] = boxes[key].checked === true;
+      refresh('toggle');
+    });
+  }
+  accept.addEventListener('click', () => { for (const k of keys) decisions[k] = true; refresh('accept'); });
+  reject.addEventListener('click', () => { for (const k of keys) decisions[k] = false; refresh('reject'); });
+  withdraw.addEventListener('click', () => { for (const k of keys) decisions[k] = false; refresh('withdraw'); });
+
+  return { result, element: wrap };
+}
+
+export function mountBlamelessError({ root, condition, nextAction, input, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? blamelessErrorControl({ condition, nextAction, input })
+    : blamelessError({ condition, nextAction, input });
+
+  const wrap = shell(doc, 'blameless-error', useControl);
+  wrap.setAttribute('role', 'alert');
+  wrap.setAttribute('aria-live', 'assertive');
+  wrap.setAttribute('data-person-blame', String(result.personBlame === true));
+
+  const message = make(doc, 'p', { class: 'hux-message' }, `${result.message} — ${stampOf(result)}`);
+  wrap.appendChild(message);
+
+  if (result.nextAction) {
+    wrap.appendChild(make(doc, 'button', {
+      type: 'button', class: 'hux-next-action'
+    }, String(result.nextAction)));
+  }
+
+  const field = make(doc, 'label', { class: 'hux-input-label' }, 'Your input (preserved)');
+  const preserved = make(doc, 'textarea', {
+    class: 'hux-preserved-input',
+    'data-preserved': 'true'
+  });
+  preserved.value = result.inputPreserved === undefined || result.inputPreserved === null
+    ? ''
+    : String(result.inputPreserved);
+  field.appendChild(preserved);
+  wrap.appendChild(field);
+  wrap.appendChild(stampLine(doc, result));
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountAdaptiveDepth({ root, demonstrated, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? adaptiveDepthControl({ demonstrated })
+    : adaptiveDepth({ demonstrated });
+
+  const wrap = shell(doc, 'adaptive-depth', useControl);
+  wrap.setAttribute('data-depth', String(result.depth));
+  wrap.setAttribute('data-fade', String(result.fade));
+  wrap.setAttribute('data-motion', String(result.settings.motion));
+
+  const reduced = prefersReducedMotion(doc);
+  wrap.setAttribute('data-reduced-motion', String(reduced));
+
+  wrap.appendChild(make(doc, 'div', {
+    class: 'hux-worked-example',
+    'data-worked-first': String(result.workedExampleFirst === true)
+  }, 'Worked example'));
+
+  const annotations = make(doc, 'div', {
+    class: `hux-annotations${result.fade === 1 ? ' hux-faded' : ''}`,
+    'data-fade': String(result.fade),
+    'aria-hidden': result.fade === 1 ? 'true' : 'false'
+  }, 'Annotations');
+  // Motion is decorative only: keep the OS preference and never animate when
+  // the user asked for reduced motion.
+  if (reduced === false && annotations.style && typeof annotations.style === 'object') {
+    annotations.style.transition = 'opacity 200ms ease';
+    annotations.style.opacity = result.fade === 1 ? '0' : '1';
+  }
+  wrap.appendChild(annotations);
+  wrap.appendChild(stampLine(doc, result));
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountProtectedAttention({ root, events, boundaries, rules, urgent, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? protectedAttentionControl({ events, boundaries, rules, urgent })
+    : protectedAttention({ events, boundaries, rules, urgent });
+
+  const wrap = shell(doc, 'protected-attention', useControl);
+  wrap.setAttribute('data-manipulation', String(result.manipulation === true));
+  wrap.setAttribute('data-no-silent-nudges', String(result.noSilentNudges === true));
+  wrap.setAttribute('data-boundary-policy', String(result.boundaryPolicy || 'none'));
+
+  const schedule = make(doc, 'ul', { class: 'hux-schedule', role: 'list' });
+  for (const action of result.schedule) {
+    const id = action.id === undefined || action.id === null ? 'event' : String(action.id);
+    schedule.appendChild(make(doc, 'li', {
+      class: 'hux-event',
+      'data-action': String(action.action),
+      'data-silent': String(action.silent === true),
+      'data-urgent': String(action.urgent === true)
+    }, `${id}: ${String(action.reason || action.action)} — ${stampOf(result)}`));
+  }
+  wrap.appendChild(schedule);
+
+  wrap.appendChild(make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-state'
+  }, `Delivered ${result.counts.delivered}, deferred ${result.counts.deferred}, silent ${result.counts.silent} — ${stampOf(result)}`));
+
+  const announce = make(doc, 'button', { type: 'button', class: 'hux-announce' }, 'Announce deferred');
+  const deferred = make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-deferred'
+  }, `Nothing deferred — ${stampOf(result)}`);
+  announce.addEventListener('click', () => {
+    deferred.textContent = result.deferred.length
+      ? `Deferred: ${result.deferred.map((a) => String(a.id)).join(', ')} — ${stampOf(result)}`
+      : `Nothing deferred — ${stampOf(result)}`;
+  });
+  wrap.appendChild(announce);
+  wrap.appendChild(deferred);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, schedule);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountSoundBudget({ root, signals, budget, now, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? soundBudgetControl({ signals, budget, now })
+    : soundBudget({ signals, budget, now });
+
+  const wrap = shell(doc, 'sound-budget', useControl);
+  wrap.setAttribute('data-manipulation', String(result.manipulation === true));
+  wrap.setAttribute('data-quiet-everything', String(result.quietEverything === true));
+  wrap.setAttribute('data-visual-sync', String(result.visualSync === true));
+  wrap.setAttribute('data-max-concurrent', String(result.maxConcurrent));
+
+  const schedule = make(doc, 'ul', { class: 'hux-schedule', role: 'list' });
+  for (const action of result.schedule) {
+    const id = action.id === undefined || action.id === null ? 'signal' : String(action.id);
+    schedule.appendChild(make(doc, 'li', {
+      class: 'hux-signal',
+      'data-action': String(action.action),
+      'data-channel': String(action.channel),
+      'data-silent': String(action.silent === true)
+    }, `${id}: ${String(action.reason)} — ${stampOf(result)}`));
+  }
+  wrap.appendChild(schedule);
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.counts.audible} audible, ${result.counts.silent} silent, ${result.counts.deferred} deferred — ${stampOf(result)}`);
+  wrap.appendChild(status);
+
+  const quiet = make(doc, 'button', { type: 'button', class: 'hux-quiet' }, 'Quiet everything');
+  quiet.addEventListener('click', () => {
+    // Advisory user control: re-run the DEFAULT primitive with the quiet cap,
+    // never the manipulative Control arm.
+    const quietResult = soundBudget({
+      signals,
+      budget: { ...(budget && typeof budget === 'object' ? budget : {}), quietEverything: true },
+      now
+    });
+    status.textContent = `Quiet everything: ${quietResult.counts.audible} audible, ${quietResult.counts.silent} silent — ${stampOf(quietResult)}`;
+  });
+  wrap.appendChild(quiet);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, schedule);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountWaitQuality({ root, start, end, usefulWork, ratingCollected, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? waitQualityControl({ start, end, usefulWork, ratingCollected })
+    : waitQuality({ start, end, usefulWork, ratingCollected });
+
+  const wrap = shell(doc, 'wait-quality', useControl);
+  wrap.setAttribute('data-completed', String(result.objective.completed === true));
+  wrap.setAttribute('data-fake-progress', String(result.fakeProgress === true));
+  wrap.setAttribute('data-early-rating', String(result.retrospective.earlyRating === true));
+
+  const latency = result.objective.latencyMs === null
+    ? 'not measured'
+    : `${result.objective.latencyMs} ms`;
+  const objective = make(doc, 'p', { class: 'hux-objective' },
+    `Latency ${latency} from ${result.objective.measuredFrom} — ${stampOf(result)}`);
+  wrap.appendChild(objective);
+  wrap.appendChild(make(doc, 'p', { class: 'hux-retrospective' },
+    `${result.retrospective.note} — ${stampOf(result)}`));
+
+  const ask = make(doc, 'button', { type: 'button', class: 'hux-ask-rating' }, 'Ask for a rating');
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `Rating is a separate retrospective measure — ${stampOf(result)}`);
+  ask.addEventListener('click', () => {
+    const outcome = typeof result.ratingPrompt.ask === 'function'
+      ? result.ratingPrompt.ask()
+      : { asked: false, allowed: false, reason: 'no rating prompt' };
+    const detail = outcome.reason || (outcome.allowed ? 'after completion' : 'wait not complete');
+    status.textContent = `${outcome.asked === true ? 'Rating asked' : 'Rating not asked'}: ${detail} — ${stampOf(result)}`;
+  });
+  wrap.appendChild(ask);
+  wrap.appendChild(status);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, objective);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountRecoveryGuarantee({ root, condition, input, actions, recurring, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? recoveryGuaranteeControl({ condition, input, actions, recurring })
+    : recoveryGuarantee({ condition, input, actions, recurring });
+
+  const wrap = shell(doc, 'recovery-guarantee', useControl);
+  wrap.setAttribute('data-person-blame', String(result.personBlame === true));
+  wrap.setAttribute('data-input-lost', String(result.inputLost === true));
+  wrap.setAttribute('data-blocking', String(result.blocking === true));
+  wrap.setAttribute('data-escalation-required', String(result.escalation.required === true));
+
+  wrap.appendChild(make(doc, 'p', { class: 'hux-message', role: 'status', 'aria-live': 'polite' },
+    `${result.message} — ${stampOf(result)}`));
+
+  const field = make(doc, 'label', { class: 'hux-input-label' }, 'Your input (preserved)');
+  const preserved = make(doc, 'textarea', {
+    class: 'hux-preserved-input',
+    'data-preserved': 'true'
+  });
+  preserved.value = result.inputPreserved === undefined || result.inputPreserved === null
+    ? ''
+    : String(result.inputPreserved);
+  field.appendChild(preserved);
+  wrap.appendChild(field);
+
+  const actionsBox = make(doc, 'div', { class: 'hux-actions' });
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.workingActionCount} working actions — ${stampOf(result)}`);
+  for (const action of result.workingActions) {
+    const button = make(doc, 'button', {
+      type: 'button',
+      class: 'hux-action',
+      'data-action-id': String(action.id)
+    }, String(action.label));
+    button.addEventListener('click', () => {
+      const outcome = typeof action.run === 'function' ? action.run() : null;
+      status.textContent = `${action.label}: ${outcome ? 'done' : 'requested'} — ${stampOf(result)}`;
+    });
+    actionsBox.appendChild(button);
+  }
+  wrap.appendChild(actionsBox);
+  wrap.appendChild(status);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, actionsBox);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountInformationScent({ root, labels, targets, context, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? informationScentControl({ labels, targets, context })
+    : informationScent({ labels, targets, context });
+
+  const wrap = shell(doc, 'information-scent', useControl);
+  wrap.setAttribute('data-pass', String(result.pass === true));
+  wrap.setAttribute('data-vague-labels', String(result.counts.vagueLabels));
+  wrap.setAttribute('data-missing-previews', String(result.counts.missingPreviews));
+  wrap.setAttribute('data-multiple-salient', String(result.counts.multipleSalient === true));
+
+  const flags = make(doc, 'ul', { class: 'hux-flags', role: 'list' });
+  for (const flag of result.flags) {
+    flags.appendChild(make(doc, 'li', { class: 'hux-flag', 'data-code': String(flag.code) },
+      String(flag.message)));
+  }
+  wrap.appendChild(flags);
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.pass === true ? 'Scent checks clean' : `${result.flags.length} scent advisory flags`} — ${stampOf(result)}`);
+  const recheck = make(doc, 'button', { type: 'button', class: 'hux-recheck' }, 'Recheck');
+  recheck.addEventListener('click', () => {
+    const fresh = informationScent({ labels, targets, context });
+    status.textContent = `${fresh.pass === true ? 'Scent checks clean' : `${fresh.flags.length} scent advisory flags`} — ${stampOf(fresh)}`;
+  });
+  wrap.appendChild(recheck);
+  wrap.appendChild(status);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, flags);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountLocaleReadiness({ root, css, markup, strings, locale, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? localeReadinessControl({ css, markup, strings, locale })
+    : localeReadiness({ css, markup, strings, locale });
+
+  const wrap = shell(doc, 'locale-readiness', useControl);
+  wrap.setAttribute('data-pass', String(result.pass === true));
+  for (const [key, value] of Object.entries(result.checks)) {
+    wrap.setAttribute(`data-check-${key}`, String(value === true));
+  }
+
+  const checks = make(doc, 'ul', { class: 'hux-checks', role: 'list' });
+  for (const flag of result.flags) {
+    checks.appendChild(make(doc, 'li', { class: 'hux-flag', 'data-code': String(flag.code) },
+      String(flag.message)));
+  }
+  wrap.appendChild(checks);
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.pass === true ? 'Locale checks clean' : `${result.flags.length} locale advisory flags`} — ${stampOf(result)}`);
+  const recheck = make(doc, 'button', { type: 'button', class: 'hux-recheck' }, 'Recheck');
+  recheck.addEventListener('click', () => {
+    const fresh = localeReadiness({ css, markup, strings, locale });
+    status.textContent = `${fresh.pass === true ? 'Locale checks clean' : `${fresh.flags.length} locale advisory flags`} — ${stampOf(fresh)}`;
+  });
+  wrap.appendChild(recheck);
+  wrap.appendChild(status);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, checks);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}

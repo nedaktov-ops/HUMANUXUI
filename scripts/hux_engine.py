@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC-BY-SA-4.0
 # SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
-"""hux_engine.py — thin offline wrapper for the hux-engine audit CLI.
+"""hux_engine.py — thin offline wrapper for the hux-engine CLI.
 
 House style follows scripts/hux.py: ``--root`` is the project root, resolved
 from this file's location and never from the network. This wrapper does no git
 work, opens no socket, reads no credential and caches nothing; it only puts the
 in-tree package on sys.path and forwards argv to ``hux_engine.cli.main``.
 
-Exit codes are the CLI's: 0 no findings, 1 findings present, 2 input / usage
-error. Every report is stamped NOT PROVEN — advisory evidence, not a gate.
+Exit codes are the CLI's: ``audit`` 0 no findings / 1 findings present /
+2 input error; read-only query subcommands 0 rows / 2 input error / 3 no
+matches. Every report is stamped NOT PROVEN — advisory evidence, not a gate.
 """
 
 from __future__ import annotations

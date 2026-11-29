@@ -14,10 +14,18 @@ const PRIMITIVES = [
   'honestProgress',
   'symmetricConsent',
   'blamelessError',
-  'adaptiveDepth'
+  'adaptiveDepth',
+  'protectedAttention',
+  'soundBudget',
+  'waitQuality',
+  'recoveryGuarantee',
+  'informationScent',
+  'localeReadiness'
 ];
 
-test('barrel exports exactly the five primitives', () => {
+// Updated 2026-11-29 when Fleet 2 added six evidence-bound primitives and
+// Fleet 3 integrated them into the single public barrel (ED decision record).
+test('barrel exports exactly the eleven primitives', () => {
   for (const name of PRIMITIVES) assert.equal(typeof barrel[name], 'function');
   assert.deepEqual(Object.keys(barrel).sort(), [...PRIMITIVES, 'CONTROL_ARMS'].sort());
 });

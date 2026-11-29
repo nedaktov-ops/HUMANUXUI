@@ -25,6 +25,15 @@ Exit codes (part of the interface):
 Both representations are always produced and always stamped with ``LABEL``:
 ``--format`` selects the stdout representation, ``--report`` always receives
 the full JSON representation.
+
+Read-only canon-query subcommands (``findings``, ``repos``, ``find``, ``stats``,
+``path``) are also provided. They select whole, verbatim rows through E-02 or
+read the master plan directly; they never write, never touch the network and
+never claim a finding has been "validated". **Every** query output — success,
+no-match and input error — carries the exact ``LABEL`` stamp, so a copied row
+cannot be mistaken for a certified answer. Their exit codes are 0 success,
+2 input / usage error and 3 no matches; the ``audit`` codes above and its output
+bytes are unchanged.
 """
 
 from __future__ import annotations
@@ -38,13 +47,14 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 from . import rules as rules_mod
-from .canon import CanonError, LABEL
-from .query import search_findings
+from .canon import CanonError, LABEL, load_repos
+from .query import search_findings, stats
 from .version import __version__
 
 EXIT_CLEAN = 0
 EXIT_FINDINGS = 1
 EXIT_ERROR = 2
+EXIT_NO_MATCH = 3
 
 # Directories are scanned recursively; only source-text suffixes are read.
 TEXT_SUFFIXES = frozenset(
@@ -391,6 +401,220 @@ def _render_text(payload: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ---------------------------------------------------------------------------
+# Read-only canon-query subcommands (no fix mode, no network, no writes)
+# ---------------------------------------------------------------------------
+
+#: Repo fields searched by ``repos --text`` and ``find``.
+_REPO_TEXT_FIELDS = (
+    "id",
+    "repo",
+    "canonical_url",
+    "path",
+    "practice",
+    "summary",
+    "vision_contribution",
+    "mechanism",
+    "audit_verdict",
+    "link_status",
+)
+
+_PATH_HEADING = re.compile(r"^###\s+PATH\s+(\d{2})\s+—\s*(.*?)\s*$")
+
+
+def _resolve_root(root: str | None) -> Path:
+    """Project root for canon / master-plan reads; package-derived by default."""
+    return Path(root).resolve() if root else Path(__file__).resolve().parents[3]
+
+
+def _emit_json(obj: Any) -> None:
+    sys.stdout.write(
+        json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    )
+
+
+def _emit_stamped_json(command: str, rows: list[dict[str, Any]]) -> None:
+    """Wrap query rows in a stamped envelope; never emit a bare, context-free array.
+
+    The exact ``LABEL`` travels with every result so a row copied out of a
+    terminal cannot be read as a certified answer. This helper is used only by
+    the read-only query commands — the ``audit`` output path is untouched.
+    """
+    _emit_json(
+        {
+            "label": LABEL,
+            "command": command,
+            "count": len(rows),
+            "rows": rows,
+        }
+    )
+
+
+def _apply_limit(rows: list[dict[str, Any]], limit: int | None) -> list[dict[str, Any]]:
+    if limit is None:
+        return rows
+    if limit < 1:
+        raise AuditError("--limit must be a positive integer")
+    return rows[:limit]
+
+
+def _no_matches() -> int:
+    print(LABEL, file=sys.stderr)
+    print("no matches", file=sys.stderr)
+    return EXIT_NO_MATCH
+
+
+def _run_findings(args: argparse.Namespace) -> int:
+    """Verbatim rows from E-02 search_findings, deterministic by id."""
+    rows = search_findings(
+        verb=args.verb,
+        confidence=args.confidence,
+        domain=args.domain,
+        root=args.root,
+    )
+    rows = _apply_limit(rows, args.limit)
+    _emit_stamped_json("findings", rows)
+    return EXIT_CLEAN if rows else _no_matches()
+
+
+def _run_repos(args: argparse.Namespace) -> int:
+    """Verbatim rows from the 1,566 repo corpus, deterministic by id."""
+    rows = load_repos(args.root)
+    if args.path is not None:
+        rows = [row for row in rows if row["path"] == args.path]
+    if args.practice is not None:
+        rows = [row for row in rows if row["practice"] == args.practice]
+    if args.text is not None:
+        needle = args.text.strip().casefold()
+        if not needle:
+            raise AuditError("--text must not be empty")
+        rows = [
+            row
+            for row in rows
+            if any(
+                needle in str(row.get(field, "") or "").casefold()
+                for field in _REPO_TEXT_FIELDS
+            )
+        ]
+    rows = _apply_limit(rows, args.limit)
+    _emit_stamped_json("repos", rows)
+    return EXIT_CLEAN if rows else _no_matches()
+
+
+def _snippet(row: dict[str, Any], fields: Iterable[str], needle: str) -> str:
+    """Return '<field>: <flattened value>' for the first field that matched."""
+    for field in fields:
+        value = str(row.get(field, "") or "")
+        if needle in value.casefold():
+            return "%s: %s" % (field, " ".join(value.split())[:160])
+    return ""
+
+
+def _run_find(args: argparse.Namespace) -> int:
+    """Search findings and repos; print matched IDs with one snippet each."""
+    needle = args.query.strip().casefold()
+    if not needle:
+        raise AuditError("search query must not be empty")
+    lines: list[str] = []
+    for row in search_findings(query=args.query, root=args.root):
+        snippet = _snippet(
+            row, ("id", "domain", "title", "claim", "design_implication"), needle
+        )
+        lines.append("%s\t%s" % (row["id"], snippet))
+    for row in load_repos(args.root):
+        if not any(
+            needle in str(row.get(field, "") or "").casefold()
+            for field in _REPO_TEXT_FIELDS
+        ):
+            continue
+        lines.append("%s\t%s" % (row["id"], _snippet(row, _REPO_TEXT_FIELDS, needle)))
+    if not lines:
+        return _no_matches()
+    sys.stdout.write(LABEL + "\n")
+    for line in sorted(lines):
+        sys.stdout.write(line + "\n")
+    return EXIT_CLEAN
+
+
+def _run_stats(args: argparse.Namespace) -> int:
+    """Print E-02 stats(): frozen counts and verbatim distributions.
+
+    ``stats()`` already carries the exact ``LABEL`` field; no extra line is
+    added, so the stamped JSON stays machine-parseable.
+    """
+    _emit_json(stats(args.root))
+    return EXIT_CLEAN
+
+
+def _path_number(raw: str) -> str:
+    match = re.fullmatch(r"(?:PATH[\s-]*)?(\d{1,2})", raw.strip(), re.IGNORECASE)
+    if match is None:
+        raise AuditError("invalid path id: %r" % raw)
+    number = int(match.group(1))
+    if not 1 <= number <= 50:
+        raise AuditError("path id out of range 01-50: %r" % raw)
+    return "%02d" % number
+
+
+def _parse_paths(text: str) -> dict[str, list[str]]:
+    """Map zero-padded path ids to verbatim lines of their master-plan block."""
+    paths: dict[str, list[str]] = {}
+    current: str | None = None
+    block: list[str] = []
+
+    def store() -> None:
+        if current is None:
+            return
+        while block and not block[-1].strip():
+            block.pop()
+        paths[current] = list(block)
+
+    for raw in text.splitlines():
+        match = _PATH_HEADING.match(raw)
+        if match is not None:
+            store()
+            current = match.group(1)
+            block = [raw]
+            continue
+        if current is None:
+            continue
+        if raw.startswith("### "):
+            store()
+            current = None
+            block = []
+            continue
+        block.append(raw)
+    store()
+    return paths
+
+
+def _run_path(args: argparse.Namespace) -> int:
+    """Print the named practice path from research/00-master-plan.md."""
+    number = _path_number(args.path_id)
+    plan = _resolve_root(args.root) / "research" / "00-master-plan.md"
+    try:
+        text = plan.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise AuditError("cannot read master plan: %s" % exc) from exc
+    block = _parse_paths(text).get(number)
+    if block is None:
+        raise AuditError("path not found in master plan: %s" % args.path_id)
+    sys.stdout.write(LABEL + "\n")
+    sys.stdout.write("\n".join(block) + "\n")
+    return EXIT_CLEAN
+
+
+def _add_root_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--root",
+        default=None,
+        help=(
+            "project root holding canon/ and research/ "
+            "(default: derived from the installed package)"
+        ),
+    )
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hux-engine",
@@ -423,13 +647,48 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="project root holding canon/data for E-02 advisory lookup",
     )
+
+    findings = sub.add_parser(
+        "findings", help="print verbatim finding rows, sorted by id"
+    )
+    findings.add_argument("--verb", default=None, help="ratified verb tag filter")
+    findings.add_argument("--confidence", default=None, help="HIGH / MEDIUM / LOW")
+    findings.add_argument("--domain", default=None, help="exact canonical domain token")
+    findings.add_argument(
+        "--limit", type=int, default=None, help="max rows to print (positive integer)"
+    )
+    _add_root_arg(findings)
+
+    repos = sub.add_parser("repos", help="print verbatim repo rows, sorted by id")
+    repos.add_argument("--path", default=None, help="exact path id filter (e.g. 19)")
+    repos.add_argument(
+        "--practice", default=None, help="exact practice filter (e.g. 19.2)"
+    )
+    repos.add_argument(
+        "--text", default=None, help="case-insensitive substring over repo text fields"
+    )
+    repos.add_argument(
+        "--limit", type=int, default=None, help="max rows to print (positive integer)"
+    )
+    _add_root_arg(repos)
+
+    find = sub.add_parser("find", help="search findings and repos for a text needle")
+    find.add_argument("query", help="case-insensitive substring to search")
+    _add_root_arg(find)
+
+    stat = sub.add_parser("stats", help="print canon counts and distributions")
+    _add_root_arg(stat)
+
+    path = sub.add_parser(
+        "path", help="print a practice path from research/00-master-plan.md"
+    )
+    path.add_argument("path_id", help="path id, e.g. 19 or PATH-19")
+    _add_root_arg(path)
     return parser
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """CLI entry point. Returns 0 / 1 / 2 per the documented interface."""
-    args = _build_parser().parse_args(list(sys.argv[1:] if argv is None else argv))
-
+def _run_audit(args: argparse.Namespace) -> int:
+    """The original E-03 audit path — behaviour and exit codes are unchanged."""
     try:
         table = rules_mod.load_rules(args.rules)
         advisory = _resolve_advisory(table, args.root)
@@ -462,6 +721,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         sys.stdout.write(_render_text(payload))
 
     return EXIT_FINDINGS if findings else EXIT_CLEAN
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entry point: audit 0/1/2; query commands 0/2/3."""
+    args = _build_parser().parse_args(list(sys.argv[1:] if argv is None else argv))
+    if args.command == "audit":
+        return _run_audit(args)
+    dispatch = {
+        "findings": _run_findings,
+        "repos": _run_repos,
+        "find": _run_find,
+        "stats": _run_stats,
+        "path": _run_path,
+    }
+    try:
+        return dispatch[args.command](args)
+    except (AuditError, CanonError, OSError) as exc:
+        print("ERROR: %s" % exc, file=sys.stderr)
+        print(LABEL, file=sys.stderr)
+        return EXIT_ERROR
 
 
 if __name__ == "__main__":

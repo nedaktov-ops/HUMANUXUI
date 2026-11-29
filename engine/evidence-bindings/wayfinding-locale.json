@@ -1,0 +1,338 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0 OR MIT",
+  "SPDX-FileCopyrightText": "2026 HUMANUXUI Project Contributors",
+  "version": "0.1.0",
+  "label": "NOT PROVEN — advisory, not a validated outcome",
+  "advisory": {
+    "sampled": true,
+    "no_gate_authority": true,
+    "explanation": "Findings are sampled from canon; PARTIAL/SINGLE_STUDY statuses remain advisory. confidence, replication_status, audit_verdict and source_provenance are copied verbatim from canon and are not upgraded here. No human test or impressiveness measurement has been run."
+  },
+  "scope": "Wayfinding-and-locale gatekeeper: informationScent and localeReadiness. No country-flag stereotyping, no colour-only meaning, not a validated outcome.",
+  "bindings": {
+    "informationScent": [
+      {
+        "finding_id": "P09-F16",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 16
+        },
+        "role": "grounding",
+        "check": "vague-labels + destination-preview",
+        "bound_to": "informationScent",
+        "note": "Grounds the requirement that link text predict its destination concretely; the canon names vague labels such as \"Learn more\"/\"Solutions\". Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F20",
+        "confidence": "LOW",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 38,
+          "table_row": 20
+        },
+        "role": "grounding",
+        "check": "destination-preview",
+        "bound_to": "informationScent",
+        "note": "Grounds local elicitation of information-architecture mental models before category and label structure is fixed. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P08-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P08-hci-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 24,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "check": "vague-labels",
+        "bound_to": "informationScent",
+        "note": "Grounds adding perceivable signifiers (labels, icons, states) rather than relying on implied affordance. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P09-F13",
+        "confidence": "HIGH",
+        "replication_status": "META_ANALYSIS",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 32,
+          "table_row": 13
+        },
+        "role": "grounding",
+        "check": "destination-preview",
+        "bound_to": "informationScent",
+        "note": "Grounds signalling structure with headings, preview summaries and cueing that mark structure rather than decorate. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P15-F05",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P15-visual-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 5
+        },
+        "role": "grounding",
+        "check": "salient-budget",
+        "bound_to": "informationScent",
+        "note": "Grounds the one-salient-element-per-view budget: salient items are relative contrast, so keep the rest quiet. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P08-F16",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P08-hci-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 26,
+          "table_row": 16
+        },
+        "role": "grounding",
+        "check": "destination-preview",
+        "bound_to": "informationScent",
+        "note": "Grounds shrinking the gulf of evaluation by making destination/state visible before commitment. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P15-F24",
+        "confidence": "LOW",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P15-visual-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 42,
+          "table_row": 24
+        },
+        "role": "grounding",
+        "check": "vague-labels",
+        "bound_to": "informationScent",
+        "note": "Grounds pairing icons with text labels and testing comprehension with the actual audience. Advisory sampled finding; no gate authority."
+      }
+    ],
+    "localeReadiness": [
+      {
+        "finding_id": "P14-F19",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 19
+        },
+        "role": "grounding",
+        "check": "tone-context-notes",
+        "bound_to": "localeReadiness",
+        "note": "Grounds localisation beyond translation: budget in-market adaptation, examples, imagery and feedback. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F21",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 39,
+          "table_row": 21
+        },
+        "role": "grounding",
+        "check": "country-flag-branching",
+        "bound_to": "localeReadiness",
+        "note": "Grounds asking which script the audience uses instead of equating language with country; RTL is not an edge case. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F22",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 40,
+          "table_row": 22
+        },
+        "role": "grounding",
+        "check": "logical-properties + dir",
+        "bound_to": "localeReadiness",
+        "note": "Grounds structural dir and logical CSS properties over cosmetic direction styling that can be stripped. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F23",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 41,
+          "table_row": 23
+        },
+        "role": "grounding",
+        "check": "locale-calendar",
+        "bound_to": "localeReadiness",
+        "note": "Grounds letting locale settings choose the calendar and storing instants separately from calendar-aware dates. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F25",
+        "confidence": "LOW",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 43,
+          "table_row": 25
+        },
+        "role": "grounding",
+        "check": "tone-context-notes",
+        "bound_to": "localeReadiness",
+        "note": "Grounds tone/context readiness: high-context communication and silence must not be read as disengagement. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F24",
+        "confidence": "LOW",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 42,
+          "table_row": 24
+        },
+        "role": "grounding",
+        "check": "tone-context-notes",
+        "bound_to": "localeReadiness",
+        "note": "Grounds first-class low-bandwidth, low-literacy and shared-device defaults for next-billion users. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F01",
+        "confidence": "HIGH",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 1
+        },
+        "role": "grounding",
+        "check": "country-flag-branching",
+        "bound_to": "localeReadiness",
+        "note": "WEIRD critique: label research claims with their population; do not generalise a Western sample into a default. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F03",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 21,
+          "table_row": 3
+        },
+        "role": "grounding",
+        "check": "country-flag-branching",
+        "bound_to": "localeReadiness",
+        "note": "Ecological-fallacy critique: a country average is not a person; do not branch UI on national stereotypes. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F09",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 9
+        },
+        "role": "grounding",
+        "check": "colour-not-sole-carrier",
+        "bound_to": "localeReadiness",
+        "note": "Grounds never relying on colour alone; add text/icon/shape and validate status colours per market. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P14-F10",
+        "confidence": "HIGH",
+        "replication_status": "META_ANALYSIS",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P14-cross-cultural-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 10
+        },
+        "role": "grounding",
+        "check": "colour-not-sole-carrier",
+        "bound_to": "localeReadiness",
+        "note": "Grounds a locale-specific semantic colour layer and a non-colour signal for opposed meanings. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P15-F18",
+        "confidence": "MEDIUM",
+        "replication_status": "META_ANALYSIS",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P15-visual-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 18
+        },
+        "role": "grounding",
+        "check": "colour-not-sole-carrier",
+        "bound_to": "localeReadiness",
+        "note": "Grounds treating colour accessibility as a default requirement with locally collected prevalence data. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P15-F20",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P15-visual-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 38,
+          "table_row": 20
+        },
+        "role": "grounding",
+        "check": "colour-not-sole-carrier",
+        "bound_to": "localeReadiness",
+        "note": "Rejects universal colour rules such as \"blue = trust\" / \"green = go\"; state brand meaning in words. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P03-F26",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P03-emotional-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 26
+        },
+        "role": "grounding",
+        "check": "colour-not-sole-carrier",
+        "bound_to": "localeReadiness",
+        "note": "Colour-in-context critique: validate emotional claims in the actual context; do not import a colour-emotion chart. Advisory sampled finding; no gate authority."
+      }
+    ]
+  }
+}

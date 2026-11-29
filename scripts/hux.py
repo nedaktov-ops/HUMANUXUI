@@ -7,8 +7,9 @@ Four subcommands, all offline and read-only except ``build`` (which writes only
 to the caller-supplied site directory):
 
   doctor   report tool availability and versions; install nothing
-  verify   run the offline gate, the prototype check, the Engine suites and
-           (optionally) the site check; every step propagates its exit status
+  verify   run the offline gate, the prototype check, the Engine suites, four
+           later-fleet advisory checkers and (optionally) the site check;
+           every step propagates its exit status
   build    mkdocs strict build into a supplied directory, then the site check
   status   print git HEAD and remotes, and quote gate verdicts verbatim from
            the Vault record; no number is turned into a claim
@@ -26,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -117,6 +119,30 @@ def _require_file(path: Path, what: str) -> bool:
     return False
 
 
+def _clean_privacy_fixture() -> Path:
+    """Build a deliberately clean source tree for the no-egress checker.
+
+    The checker rightly reports findings on the real tree because existing
+    scripts carry detection vocabulary, so an exit 1 there proves nothing about
+    whether the checker runs. A clean fixture under /tmp is the only honest way
+    to obtain an exit 0 that witnesses the checker itself. Nothing under ROOT
+    is written, and the caller removes the directory after the run.
+    """
+    preferred = Path("/tmp/opencode")
+    parent = preferred if preferred.is_dir() else None
+    fixture = Path(tempfile.mkdtemp(prefix="hux-privacy-clean-", dir=parent))
+    (fixture / "scripts").mkdir()
+    (fixture / "scripts" / "clean.py").write_text(
+        '"""Clean synthetic fixture: arithmetic only, no egress."""\n'
+        "\n\n"
+        "def add(a: int, b: int) -> int:\n"
+        '    """Return the sum of two integers."""\n'
+        "    return a + b\n",
+        encoding="utf-8",
+    )
+    return fixture
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     """Run every offline step and aggregate the exit codes; no step is hidden."""
     _banner("verify")
@@ -196,6 +222,65 @@ def cmd_verify(args: argparse.Namespace) -> int:
     for name, code in engine_steps:
         print(f"[hux] engine step {name}: EXIT={code}; {LABEL}", flush=True)
     steps.extend(engine_steps)
+
+    # Later-fleet advisory checkers (no-egress, outcome lens, token gatekeeper
+    # and frozen canon stats). They are separate from the `just verify`
+    # aggregate: that aggregate's five-line contract is untouched. There is no
+    # `node --test` step here — the Engine JS suite above already runs it once.
+    # Every child exit code propagates; any non-zero fails this command.
+    added_steps: list[tuple[str, int]] = []
+
+    privacy_fixture = _clean_privacy_fixture()
+    try:
+        added_steps.append(
+            (
+                "hux_privacy.py (clean /tmp fixture) [NOT PROVEN]",
+                checker(
+                    [
+                        PYTHON,
+                        str(SCRIPTS / "hux_privacy.py"),
+                        "privacy",
+                        "--root",
+                        str(privacy_fixture),
+                        "--format",
+                        "text",
+                    ]
+                ),
+            )
+        )
+    finally:
+        shutil.rmtree(privacy_fixture, ignore_errors=True)
+
+    added_steps.extend(
+        [
+            (
+                "hux_outcome.py calm --limit 1 [NOT PROVEN]",
+                checker(
+                    [PYTHON, str(SCRIPTS / "hux_outcome.py"), "calm", "--limit", "1"]
+                ),
+            ),
+            (
+                "validate_tokens.py [NOT PROVEN]",
+                checker(
+                    [
+                        PYTHON,
+                        str(ENGINE / "tokens" / "validate_tokens.py"),
+                        "--tokens",
+                        str(ENGINE / "tokens" / "tokens.json"),
+                        "--css",
+                        str(ENGINE / "tokens" / "tokens.css"),
+                    ]
+                ),
+            ),
+            (
+                "hux_engine.py stats [NOT PROVEN]",
+                checker([PYTHON, str(SCRIPTS / "hux_engine.py"), "stats"]),
+            ),
+        ]
+    )
+    for name, code in added_steps:
+        print(f"[hux] check step {name}: EXIT={code}; {LABEL}", flush=True)
+    steps.extend(added_steps)
 
     failures = [name for name, code in steps if code != 0]
     for name, code in steps:

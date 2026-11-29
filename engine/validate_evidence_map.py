@@ -15,6 +15,12 @@ the rules file is absent (E-03 may still be building it), the cross-check is
 reported as NOT PROVEN on stdout/stderr and is *not* silently called a pass;
 all other checks remain enforced and a later build with rules.json present
 enforces the rule-ID check as a hard gate.
+
+Binding-file drift cross-check: the three files in engine/evidence-bindings/
+are validated on their own terms, then every one of their entries (nested
+subgroup lists are flattened) MUST appear verbatim under the same key in the
+merged map. Missing, altered or relabelled entries, a missing `sources` field,
+or a changed source label is a hard non-zero exit. No label is upgraded.
 """
 
 from __future__ import annotations
@@ -48,6 +54,25 @@ VERBATIM_FIELDS = (
 CLAIM_FIELDS = ("role", "note")
 FORBIDDEN_TOKENS = ("validated", "certified", "wow")
 FORBIDDEN_RE = re.compile(r"\b(" + "|".join(FORBIDDEN_TOKENS) + r")\b", re.IGNORECASE)
+
+# A forbidden token inside an explicit negation ("not a validated outcome",
+# "do not present them as validated laws") is a disclaimer, not a gate claim.
+# Such text is preserved verbatim; positive claims still fail closed.
+DISCLAIMER_RE = re.compile(
+    r"\b(?:not|never|no|without|cannot|ban|banned|avoid|reject)\b", re.IGNORECASE
+)
+DISCLAIMER_WINDOW = 60
+
+
+def forbidden_claim_token(text: str) -> str | None:
+    """Return the first un-negated forbidden token in ``text``, else None."""
+    for match in FORBIDDEN_RE.finditer(text):
+        before = text[max(0, match.start() - DISCLAIMER_WINDOW) : match.start()]
+        if DISCLAIMER_RE.search(before):
+            continue
+        return match.group(0)
+    return None
+
 
 PRIMITIVES = (
     "verifiedCompletion",
@@ -114,6 +139,21 @@ SEED_BY_PRIMITIVE = {
     ],
 }
 SEED_ALL = {fid for ids in SEED_BY_PRIMITIVE.values() for fid in ids}
+
+# The six primitive bindings consolidated from engine/evidence-bindings/. They
+# are primitives, not DP- rule IDs, so the rules.json vocabulary check does not
+# apply to them (canon resolution and every other check still do).
+BINDING_PRIMITIVES = (
+    "protectedAttention",
+    "soundBudget",
+    "waitQuality",
+    "recoveryGuarantee",
+    "informationScent",
+    "localeReadiness",
+)
+BINDING_FILES = ("attention-sound.json", "wait-recovery.json", "wayfinding-locale.json")
+DEFAULT_BINDINGS_DIR = Path(__file__).resolve().parent / "evidence-bindings"
+EXPECTED_SOURCES = [f"engine/evidence-bindings/{name}" for name in BINDING_FILES]
 
 
 class Result:
@@ -197,8 +237,7 @@ def extract_rule_ids(obj) -> set:
     return ids
 
 
-def check_binding_entry(key: str, pos: int, entry, findings: dict, res: Result) -> None:
-    where = f"binding[{key!r}][{pos}]"
+def check_entry(where: str, entry, findings: dict, res: Result) -> None:
     if not isinstance(entry, dict):
         res.error(f"{where}: entry is not an object")
         return
@@ -214,10 +253,10 @@ def check_binding_entry(key: str, pos: int, entry, findings: dict, res: Result) 
     for field in CLAIM_FIELDS:
         val = entry.get(field)
         if isinstance(val, str):
-            m = FORBIDDEN_RE.search(val)
-            if m:
+            token = forbidden_claim_token(val)
+            if token:
                 res.error(
-                    f"{where}: forbidden token {m.group(0)!r} in claim field {field!r}"
+                    f"{where}: forbidden token {token!r} in claim field {field!r}"
                 )
 
     fid = entry.get("finding_id")
@@ -232,8 +271,145 @@ def check_binding_entry(key: str, pos: int, entry, findings: dict, res: Result) 
         if field in entry and entry[field] != canon.get(field):
             res.error(
                 f"{where}: {field} not verbatim from canon "
-                f"(map={entry[field]!r}, canon={canon.get(field)!r})"
+                f"(entry={entry[field]!r}, canon={canon.get(field)!r})"
             )
+
+
+def check_binding_entry(key: str, pos: int, entry, findings: dict, res: Result) -> None:
+    check_entry(f"binding[{key!r}][{pos}]", entry, findings, res)
+
+
+def iter_source_entries(doc, label: str, res: Result):
+    """Flatten a binding file into (key, where, entry) triples.
+
+    A binding may be a flat list (attention-sound, wayfinding-locale) or an
+    object of subgroup lists (wait-recovery). Subgroup names are provenance,
+    not fields of an entry, so flattening preserves each entry verbatim.
+    """
+    bindings = doc.get("bindings")
+    if not isinstance(bindings, dict) or not bindings:
+        res.error(f"{label}: 'bindings' must be a non-empty object")
+        return []
+    out = []
+    for key, val in bindings.items():
+        if not isinstance(key, str):
+            res.error(f"{label}: binding key is not a string: {key!r}")
+            continue
+        if isinstance(val, list):
+            groups = [("", val)]
+        elif isinstance(val, dict) and val:
+            groups = [(f"{group}/", sub) for group, sub in val.items()]
+        else:
+            res.error(
+                f"{label}: binding[{key!r}] must be a non-empty list or object of lists"
+            )
+            continue
+        for prefix, entries in groups:
+            if not isinstance(entries, list) or not entries:
+                res.error(f"{label}: binding[{key!r}]{prefix} must be a non-empty list")
+                continue
+            for pos, entry in enumerate(entries):
+                out.append((key, f"{label}: binding[{key!r}][{prefix}{pos}]", entry))
+    return out
+
+
+def check_source_label(doc, label: str, field: str, res: Result) -> None:
+    value = doc.get(field)
+    if not isinstance(value, str) or not value.strip():
+        res.error(f"{label}: {field} must be a non-empty string")
+        return
+    if "NOT PROVEN" not in value:
+        res.error(
+            f"{label}: {field} must carry a NOT PROVEN advisory label, got {value!r}"
+        )
+        return
+    token = forbidden_claim_token(value)
+    if token:
+        res.error(f"{label}: forbidden claim token {token!r} in {field}")
+
+
+def validate_binding_sources(
+    bindings_dir: Path, map_doc, findings: dict, res: Result
+) -> dict:
+    """Validate the three binding files; reject any drift from the merged map."""
+    merged = map_doc.get("bindings") if isinstance(map_doc, dict) else None
+    if not isinstance(merged, dict):
+        merged = {}
+
+    docs: dict = {}
+    for name in BINDING_FILES:
+        label = f"source[{name}]"
+        doc = load_json(bindings_dir / name, label, res)
+        if doc is not None:
+            docs[name] = doc
+
+    keys: set = set()
+    checked = 0
+    drifted = 0
+    for name, doc in docs.items():
+        label = f"source[{name}]"
+        if doc.get("version") != EXPECTED_VERSION:
+            res.error(
+                f"{label}: version must be {EXPECTED_VERSION!r}, got {doc.get('version')!r}"
+            )
+        check_source_label(doc, label, "label", res)
+        if "stamp" in doc:
+            check_source_label(doc, label, "stamp", res)
+        for key, where, entry in iter_source_entries(doc, label, res):
+            keys.add(key)
+            checked += 1
+            check_entry(where, entry, findings, res)
+            target = merged.get(key)
+            if not isinstance(target, list):
+                res.error(
+                    f"drift: merged map has no binding[{key!r}] required by {name}"
+                )
+                drifted += 1
+                continue
+            if not any(isinstance(e, dict) and e == entry for e in target):
+                res.error(
+                    f"drift: {where} not present verbatim in merged map binding[{key!r}]"
+                )
+                drifted += 1
+
+    unexpected = keys - set(BINDING_PRIMITIVES)
+    if unexpected:
+        res.error(
+            f"source binding keys outside the consolidated primitives: {sorted(unexpected)}"
+        )
+    missing = set(BINDING_PRIMITIVES) - keys
+    if missing:
+        res.error(
+            f"consolidated primitives absent from binding files: {sorted(missing)}"
+        )
+
+    if isinstance(map_doc, dict):
+        if map_doc.get("sources") != EXPECTED_SOURCES:
+            res.error(
+                f"map: 'sources' must name the three binding files {EXPECTED_SOURCES!r}, "
+                f"got {map_doc.get('sources')!r}"
+            )
+        source_labels = map_doc.get("source_labels")
+        if not isinstance(source_labels, dict):
+            res.error("map: 'source_labels' must be an object preserving source labels")
+        else:
+            for name, doc in docs.items():
+                if source_labels.get(name) != doc.get("label"):
+                    res.error(
+                        f"drift: source_labels[{name!r}] no longer matches {name} label"
+                    )
+                if "stamp" in doc and source_labels.get(f"{name}:stamp") != doc.get(
+                    "stamp"
+                ):
+                    res.error(
+                        f"drift: source_labels[{name!r}:stamp] no longer matches {name} stamp"
+                    )
+
+    res.note(
+        f"binding-file drift cross-check: ENFORCED against {len(BINDING_FILES)} files "
+        f"({checked} source entries, {drifted} drift finding(s))"
+    )
+    return {"keys": keys, "checked": checked, "drifted": drifted}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -249,12 +425,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--rules", required=True, type=Path, help="path to hux_engine/rules.json"
     )
+    parser.add_argument(
+        "--bindings-dir",
+        type=Path,
+        default=DEFAULT_BINDINGS_DIR,
+        help="directory containing the three evidence binding files (drift cross-check)",
+    )
     args = parser.parse_args(argv)
 
     res = Result()
 
     doc = load_json(args.map, "map", res)
     findings = load_findings(args.findings, res)
+    src_stats = validate_binding_sources(args.bindings_dir, doc, findings, res)
+    source_keys = src_stats["keys"]
 
     if doc is not None:
         if doc.get("version") != EXPECTED_VERSION:
@@ -289,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(key, str):
             res.error(f"binding key is not a string: {key!r}")
             continue
-        if key in PRIMITIVES:
+        if key in PRIMITIVES or key in source_keys:
             pass
         else:
             res.rule_refs += 1
@@ -350,6 +534,9 @@ def main(argv: list[str] | None = None) -> int:
     print("bindings:", len(bindings))
     print("finding references checked:", res.finding_refs)
     print("rule-ID keys checked:", res.rule_refs)
+    print("binding files cross-checked:", ", ".join(BINDING_FILES))
+    print("source entries cross-checked:", src_stats["checked"])
+    print("consolidated primitive keys:", ", ".join(sorted(source_keys)))
     print("section 1.1 seeds resolved:", len(SEED_ALL))
     print(
         "verbatim canon fields: confidence/replication_status/audit_verdict/source_provenance"

@@ -75,6 +75,39 @@ are not relabelled as original to this package. Each hit attaches advisory
 finding IDs resolved through E-02 `search_findings` as citations only — no
 confidence, verdict or status is upgraded.
 
+## Read-only canon query CLI
+
+The 627 findings and 1,566 repo rows are queryable from the terminal without
+editing a byte of the canon. All five subcommands select whole, verbatim rows
+through E-02 (or read the master plan directly); they never write, never touch
+the network, have no fix mode and never claim a finding was "validated".
+
+```bash
+python3 scripts/hux_engine.py findings --verb act --confidence HIGH --limit 2
+python3 scripts/hux_engine.py findings --domain P07-persuasion-and-ethics
+python3 scripts/hux_engine.py repos --path 19 --practice 19.2 --limit 2
+python3 scripts/hux_engine.py repos --text 'dark patterns' --limit 5
+python3 scripts/hux_engine.py find 'dark pattern'
+python3 scripts/hux_engine.py stats
+python3 scripts/hux_engine.py path 19          # also accepts PATH-19
+```
+
+`findings` prints full canon rows sorted by id, filtered by one ratified verb
+(`think`, `feel`, `act`, `react`, `interact`, `behave`), one confidence level
+(`HIGH` / `MEDIUM` / `LOW`, case-insensitive) and/or one exact domain token.
+`repos` prints full corpus rows sorted by id, filtered by exact `path`, exact
+`practice` and/or a case-insensitive text substring. Both accept a positive
+`--limit`. `find <query>` prints matched finding and repo IDs with one matched
+field snippet each. `stats` prints the frozen counts (627 / 1,566) plus the
+verbatim distributions. `path <id>` prints the matching `### PATH nn — …` block
+from `research/00-master-plan.md` verbatim.
+
+Query exit codes: `0` = rows returned, `2` = input / usage error (bad verb,
+confidence, limit, path id, empty query, missing canon or master plan),
+`3` = no matches. The `audit` exit codes are unchanged: `0` = no findings,
+`1` = findings present, `2` = input / usage error. `--root` pins the canon /
+master-plan root for isolation, never as a relaxation of the checks.
+
 Python 3.11+ (3.15.2 target), standard library only. Metadata is in
 `pyproject.toml`; no dependencies are declared.
 
