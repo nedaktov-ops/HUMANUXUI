@@ -17,10 +17,9 @@
 
 site_name: HUMANUXUI — evidence corpus
 site_description: The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.
-site_url: https://example.invalid/
-# NOTE: example.invalid is an explicit placeholder. No repository, host or
-# deployment exists yet. Replace the host only when nedaktov-ops publishes a
-# real URL with human confirmation; until then no live URL is claimed.
+site_url: https://nedaktov-ops.github.io/HUMANUXUI/
+# NOTE: published 2026-11-29 by nedaktov-ops with the owner's explicit
+# confirmation. This is the real public site URL; no placeholder remains.
 
 docs_dir: .
 site_dir: site
