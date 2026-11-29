@@ -106,3 +106,55 @@ _guard-live:
       echo "HUX-GATE-LIVE: HUX_CONTACT is empty; live resolution is fail-closed" >&2
       exit 1
     fi
+
+# ---- P-3 entry point: added invocable targets -------------------------------
+# `python3 scripts/hux.py verify` is the one command that runs the offline
+# aggregate plus both checkers. These recipes expose the same checks through
+# just. They are deliberately NOT dependencies of the `verify` aggregate: the
+# aggregate's five-line contract above stays byte-for-byte intact, and no
+# checker result can silently replace one of its four targets.
+#
+# Interface contract (house style, as in every other script here): the
+# prototype checker takes `--root`, the site checker takes `--site-dir`.
+# HUX_PROTOTYPE_ROOT and HUX_SITE_DIR only relabel the inputs for isolated
+# regression sandboxes; they are not relaxation switches.
+
+verify-prototypes: _guard-prototypes
+    {{python_bin}} "{{scripts_dir}}/prototype_check.py" --root "${HUX_PROTOTYPE_ROOT:-{{root}}}"
+
+verify-site: _guard-site
+    {{python_bin}} "{{scripts_dir}}/site_check.py" --site-dir "${HUX_SITE_DIR}" --root "{{root}}"
+
+hux-status:
+    {{python_bin}} "{{scripts_dir}}/hux.py" status
+
+# Fail-closed input guards: an absent checker or input directory is a hard
+# non-zero, never an omitted check or a warning.
+_guard-prototypes:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/prototype_check.py" ]]; then
+      echo "HUX-GATE-PROTOTYPES: missing required checker {{scripts_dir}}/prototype_check.py" >&2
+      exit 1
+    fi
+    proot="${HUX_PROTOTYPE_ROOT:-{{root}}}"
+    if [[ ! -d "$proot/prototypes" ]]; then
+      echo "HUX-GATE-PROTOTYPES: missing prototypes directory $proot/prototypes" >&2
+      exit 1
+    fi
+
+_guard-site:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/site_check.py" ]]; then
+      echo "HUX-GATE-SITE: missing required checker {{scripts_dir}}/site_check.py" >&2
+      exit 1
+    fi
+    if [[ -z "${HUX_SITE_DIR:-}" ]]; then
+      echo "HUX-GATE-SITE: HUX_SITE_DIR is empty; site verification is fail-closed" >&2
+      exit 1
+    fi
+    if [[ ! -d "$HUX_SITE_DIR" ]]; then
+      echo "HUX-GATE-SITE: site directory is missing: $HUX_SITE_DIR" >&2
+      exit 1
+    fi

@@ -1,0 +1,381 @@
+{
+  "tool": "prototype_check.py",
+  "purpose": "label and safety-property check only; no validity, beauty or outcome claim",
+  "generated_at_utc": "2026-11-29T04:34:41.388773+00:00",
+  "root": "/home/nedaktov/Desktop/HUMANUXUI",
+  "node": {
+    "path": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node",
+    "version": "v24.22.3"
+  },
+  "policy": {
+    "banner": "Exact literal must be visible, not inside an HTML comment.",
+    "urls": "http:// or https:// hard-fails in HTML/CSS/JS; README doc links are informational.",
+    "tracking": "Executable tracking APIs hard-fail; negated prose mentions are recorded only.",
+    "node_check": "SKIPPED when node is absent; never reported as a pass.",
+    "control_arm": "Bare load must show no control signal; ?arm=control must show one."
+  },
+  "assumptions": [
+    "The three prototype names are fixed by the task and live at <root>/prototypes/<name>/.",
+    "The DOM stub models only load-time arm selection, not a browser rendering or study.",
+    "'no measured outcome' is matched case-insensitively; README capitals are accepted."
+  ],
+  "summary": {
+    "prototypes_total": 3,
+    "prototypes_pass": 3,
+    "prototypes_fail": 0,
+    "failed_prototypes": [],
+    "skipped_checks": []
+  },
+  "prototypes": {
+    "calm-completion": {
+      "status": "PASS",
+      "skipped": [],
+      "files_scanned": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "README.md"
+      ],
+      "checks": [
+        {
+          "name": "banner",
+          "status": "PASS",
+          "literal": "UNVALIDATED PROTOTYPE — NOT A CLAIM",
+          "visible_occurrences": 1,
+          "raw_occurrences": 1,
+          "evidence": [
+            "L14: <p class=\"banner\" role=\"note\">UNVALIDATED PROTOTYPE — NOT A CLAIM</p>"
+          ],
+          "note": "A banner inside an HTML comment is not a visible label and does not count."
+        },
+        {
+          "name": "no_network_urls",
+          "status": "PASS",
+          "scanned": [
+            "index.html",
+            "styles.css",
+            "app.js"
+          ],
+          "code_hits": [],
+          "documentation_link_notes": [],
+          "note": "http:// or https:// is a hard fail in HTML/CSS/JS; README doc links are informational only."
+        },
+        {
+          "name": "no_tracking",
+          "status": "PASS",
+          "scanned": [
+            "index.html",
+            "styles.css",
+            "app.js"
+          ],
+          "code_hits": [],
+          "documentation_mentions": [],
+          "non_negated_doc_mentions": [],
+          "note": "Only executable tracking APIs fail. English 'analytics' in a negating sentence or comment is recorded as documentation, not a mechanism."
+        },
+        {
+          "name": "node_check",
+          "status": "PASS",
+          "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node --check /home/nedaktov/Desktop/HUMANUXUI/prototypes/calm-completion/app.js",
+          "node_version": "v24.22.3",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "control_arm_gating",
+          "status": "PASS",
+          "method": "runtime-dom-stub",
+          "static": {
+            "reads_arm_param": true,
+            "mentions_control_value": true,
+            "has_branch": true
+          },
+          "default_signals": {
+            "bodyControlClass": false,
+            "negativeControlText": false,
+            "controlSectionVisible": false
+          },
+          "control_signals": {
+            "bodyControlClass": true,
+            "negativeControlText": true,
+            "controlSectionVisible": false
+          },
+          "default_is_clean": true,
+          "control_is_reachable": true,
+          "runs": [
+            {
+              "case": "default",
+              "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node /tmp/prototype-check-2rr0hpkp/arm_probe.js /home/nedaktov/Desktop/HUMANUXUI/prototypes/calm-completion/app.js ",
+              "returncode": 0,
+              "stdout": "{\"bodyControlClass\":false,\"negativeControlText\":false,\"controlSectionVisible\":false}",
+              "stderr": ""
+            },
+            {
+              "case": "control",
+              "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node /tmp/prototype-check-2rr0hpkp/arm_probe.js /home/nedaktov/Desktop/HUMANUXUI/prototypes/calm-completion/app.js ?arm=control",
+              "returncode": 0,
+              "stdout": "{\"bodyControlClass\":true,\"negativeControlText\":true,\"controlSectionVisible\":false}",
+              "stderr": ""
+            }
+          ],
+          "note": "Real app.js loaded twice in a throwaway VM. Bare load must activate no control signal; ?arm=control must activate at least one."
+        },
+        {
+          "name": "readme_claims",
+          "status": "PASS",
+          "finding_ids": [
+            "P03 f22",
+            "P18 f5",
+            "P19 f6",
+            "P21 f7",
+            "P24 f5"
+          ],
+          "finding_id_count": 5,
+          "cost_evidence": "L8: **Cost: 0**",
+          "outcome_evidence": "L9: **Status:** planning artefact only. **no measured outcome** is reported here. n ≥ 24 counterbalanced pairs and 5 think-aloud sessions are **NOT RUN**. No ship c",
+          "missing": [],
+          "note": "READMEs cite labels only; these strings are not validity evidence."
+        }
+      ]
+    },
+    "honest-wait": {
+      "status": "PASS",
+      "skipped": [],
+      "files_scanned": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "README.md"
+      ],
+      "checks": [
+        {
+          "name": "banner",
+          "status": "PASS",
+          "literal": "UNVALIDATED PROTOTYPE — NOT A CLAIM",
+          "visible_occurrences": 1,
+          "raw_occurrences": 1,
+          "evidence": [
+            "L12: <p class=\"banner\" role=\"note\">UNVALIDATED PROTOTYPE — NOT A CLAIM</p>"
+          ],
+          "note": "A banner inside an HTML comment is not a visible label and does not count."
+        },
+        {
+          "name": "no_network_urls",
+          "status": "PASS",
+          "scanned": [
+            "index.html",
+            "styles.css",
+            "app.js"
+          ],
+          "code_hits": [],
+          "documentation_link_notes": [],
+          "note": "http:// or https:// is a hard fail in HTML/CSS/JS; README doc links are informational only."
+        },
+        {
+          "name": "no_tracking",
+          "status": "PASS",
+          "scanned": [
+            "index.html",
+            "styles.css",
+            "app.js"
+          ],
+          "code_hits": [],
+          "documentation_mentions": [],
+          "non_negated_doc_mentions": [],
+          "note": "Only executable tracking APIs fail. English 'analytics' in a negating sentence or comment is recorded as documentation, not a mechanism."
+        },
+        {
+          "name": "node_check",
+          "status": "PASS",
+          "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node --check /home/nedaktov/Desktop/HUMANUXUI/prototypes/honest-wait/app.js",
+          "node_version": "v24.22.3",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "control_arm_gating",
+          "status": "PASS",
+          "method": "runtime-dom-stub",
+          "static": {
+            "reads_arm_param": true,
+            "mentions_control_value": true,
+            "has_branch": true
+          },
+          "default_signals": {
+            "bodyControlClass": false,
+            "negativeControlText": false,
+            "controlSectionVisible": false
+          },
+          "control_signals": {
+            "bodyControlClass": false,
+            "negativeControlText": true,
+            "controlSectionVisible": true
+          },
+          "default_is_clean": true,
+          "control_is_reachable": true,
+          "runs": [
+            {
+              "case": "default",
+              "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node /tmp/prototype-check-2rr0hpkp/arm_probe.js /home/nedaktov/Desktop/HUMANUXUI/prototypes/honest-wait/app.js ",
+              "returncode": 0,
+              "stdout": "{\"bodyControlClass\":false,\"negativeControlText\":false,\"controlSectionVisible\":false}",
+              "stderr": ""
+            },
+            {
+              "case": "control",
+              "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node /tmp/prototype-check-2rr0hpkp/arm_probe.js /home/nedaktov/Desktop/HUMANUXUI/prototypes/honest-wait/app.js ?arm=control",
+              "returncode": 0,
+              "stdout": "{\"bodyControlClass\":false,\"negativeControlText\":true,\"controlSectionVisible\":true}",
+              "stderr": ""
+            }
+          ],
+          "note": "Real app.js loaded twice in a throwaway VM. Bare load must activate no control signal; ?arm=control must activate at least one."
+        },
+        {
+          "name": "readme_claims",
+          "status": "PASS",
+          "finding_ids": [
+            "P15 f4",
+            "P19 f13",
+            "P19 f17",
+            "P19 f24",
+            "P19 f7"
+          ],
+          "finding_id_count": 5,
+          "cost_evidence": "L15: Cost: 0. Trade-off: a state-derived queue is less flashy than a spinner but cannot misreport work. No remuneration offered. No credential touched. No measuremen",
+          "outcome_evidence": "L12: think-alouds are all **NOT RUN**. **No measured outcome.** Nothing here is gate",
+          "missing": [],
+          "note": "READMEs cite labels only; these strings are not validity evidence."
+        }
+      ]
+    },
+    "consent-symmetry": {
+      "status": "PASS",
+      "skipped": [],
+      "files_scanned": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "README.md"
+      ],
+      "checks": [
+        {
+          "name": "banner",
+          "status": "PASS",
+          "literal": "UNVALIDATED PROTOTYPE — NOT A CLAIM",
+          "visible_occurrences": 1,
+          "raw_occurrences": 1,
+          "evidence": [
+            "L13: <p class=\"proto-banner\" role=\"note\">UNVALIDATED PROTOTYPE — NOT A CLAIM</p>"
+          ],
+          "note": "A banner inside an HTML comment is not a visible label and does not count."
+        },
+        {
+          "name": "no_network_urls",
+          "status": "PASS",
+          "scanned": [
+            "index.html",
+            "styles.css",
+            "app.js"
+          ],
+          "code_hits": [],
+          "documentation_link_notes": [],
+          "note": "http:// or https:// is a hard fail in HTML/CSS/JS; README doc links are informational only."
+        },
+        {
+          "name": "no_tracking",
+          "status": "PASS",
+          "scanned": [
+            "index.html",
+            "styles.css",
+            "app.js"
+          ],
+          "code_hits": [],
+          "documentation_mentions": [
+            {
+              "file": "index.html",
+              "token": "analytics",
+              "negated_context": true,
+              "evidence": "L72: No network calls, no analytics, no tracking, no third-party assets. All effects are"
+            },
+            {
+              "file": "app.js",
+              "token": "analytics",
+              "negated_context": true,
+              "evidence": "L4: * Consent symmetry — vanilla JS only. No network, no analytics, no tracking."
+            }
+          ],
+          "non_negated_doc_mentions": [],
+          "note": "Only executable tracking APIs fail. English 'analytics' in a negating sentence or comment is recorded as documentation, not a mechanism."
+        },
+        {
+          "name": "node_check",
+          "status": "PASS",
+          "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node --check /home/nedaktov/Desktop/HUMANUXUI/prototypes/consent-symmetry/app.js",
+          "node_version": "v24.22.3",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "control_arm_gating",
+          "status": "PASS",
+          "method": "runtime-dom-stub",
+          "static": {
+            "reads_arm_param": true,
+            "mentions_control_value": true,
+            "has_branch": true
+          },
+          "default_signals": {
+            "bodyControlClass": false,
+            "negativeControlText": false,
+            "controlSectionVisible": false
+          },
+          "control_signals": {
+            "bodyControlClass": true,
+            "negativeControlText": true,
+            "controlSectionVisible": false
+          },
+          "default_is_clean": true,
+          "control_is_reachable": true,
+          "runs": [
+            {
+              "case": "default",
+              "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node /tmp/prototype-check-2rr0hpkp/arm_probe.js /home/nedaktov/Desktop/HUMANUXUI/prototypes/consent-symmetry/app.js ",
+              "returncode": 0,
+              "stdout": "{\"bodyControlClass\":false,\"negativeControlText\":false,\"controlSectionVisible\":false}",
+              "stderr": ""
+            },
+            {
+              "case": "control",
+              "command": "/home/nedaktov/.local/share/mise/installs/node/24/bin/node /tmp/prototype-check-2rr0hpkp/arm_probe.js /home/nedaktov/Desktop/HUMANUXUI/prototypes/consent-symmetry/app.js ?arm=control",
+              "returncode": 0,
+              "stdout": "{\"bodyControlClass\":true,\"negativeControlText\":true,\"controlSectionVisible\":false}",
+              "stderr": ""
+            }
+          ],
+          "note": "Real app.js loaded twice in a throwaway VM. Bare load must activate no control signal; ?arm=control must activate at least one."
+        },
+        {
+          "name": "readme_claims",
+          "status": "PASS",
+          "finding_ids": [
+            "P02 f7",
+            "P04 f25",
+            "P07 f12",
+            "P07 f22",
+            "P17 f13",
+            "P25 f1"
+          ],
+          "finding_id_count": 6,
+          "cost_evidence": "L11: **Cost: 0. Trade-off: the symmetric flow deliberately removes easy-click asymmetry, which may lower raw opt-in; that is a guardrail to observe, not a result to ",
+          "outcome_evidence": "L9: > Comprehension, opt-in, dignity and withdrawal metrics are **NOT RUN**. **No measured outcome** exists.",
+          "missing": [],
+          "note": "READMEs cite labels only; these strings are not validity evidence."
+        }
+      ]
+    }
+  }
+}

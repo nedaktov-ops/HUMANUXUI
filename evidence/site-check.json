@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "certification_strips": {
+      "checked": [
+        "docs/generated/25-domain-finder/index.html",
+        "docs/generated/332-tool-index/index.html",
+        "docs/generated/50-path-finder/index.html",
+        "docs/generated/folklore-register/index.html"
+      ],
+      "expected_views": [
+        "docs/generated/25-domain-finder.md",
+        "docs/generated/332-tool-index.md",
+        "docs/generated/50-path-finder.md",
+        "docs/generated/folklore-register.md"
+      ],
+      "invalid": {},
+      "ok": true,
+      "values_rederived_from": [
+        "psychology-research/PSYCHOLOGY-FINAL-REPORT.md",
+        "research/FINAL-REPORT.md"
+      ]
+    },
+    "front_door": {
+      "expected_links": [
+        "HUMANUXUI%20Vision/",
+        "docs/generated/25-domain-finder/",
+        "docs/generated/332-tool-index/",
+        "docs/generated/50-path-finder/",
+        "docs/generated/folklore-register/",
+        "docs/start-here/"
+      ],
+      "missing": [],
+      "ok": true
+    },
+    "leaked_files": {
+      "files": [],
+      "ok": true
+    },
+    "prototypes": {
+      "expected": [
+        "prototypes/calm-completion/index.html",
+        "prototypes/consent-symmetry/index.html",
+        "prototypes/honest-wait/index.html"
+      ],
+      "missing": [],
+      "ok": true,
+      "required_literal": "UNVALIDATED PROTOTYPE \u2014 NOT A CLAIM",
+      "unlabelled": [],
+      "verified": [
+        "prototypes/calm-completion/index.html",
+        "prototypes/consent-symmetry/index.html",
+        "prototypes/honest-wait/index.html"
+      ]
+    },
+    "tracking_tokens": {
+      "hits": [],
+      "ok": true
+    }
+  },
+  "counts": {
+    "leaked_files": 0,
+    "pages": 97,
+    "prototype_pages": 3,
+    "strip_pages": 4
+  },
+  "failures": [],
+  "root": "/home/nedaktov/Desktop/HUMANUXUI",
+  "site_dir": "/tmp/hux-pages",
+  "tool": "site_check",
+  "verdict": "PASS"
+}

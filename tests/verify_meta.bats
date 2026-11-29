@@ -84,7 +84,7 @@ corrupt_sandbox_fixture() {
   printf '%s\n' '{"CORRUPTED_BY_W1A06_META":true}' > "$SANDBOX/$rel"
 }
 
-@test "entry point: exactly five fail-closed verify targets, no skip or hidden workflow" {
+@test "entry point: four core fail-closed verify targets, no skip or hidden workflow" {
   [ -f "$JUSTFILE" ]
 
   grep -Eq '^verify-structure:' "$JUSTFILE"
@@ -152,11 +152,13 @@ corrupt_sandbox_fixture() {
 
 # ---- ZB-A02: fail-closed live entry point ---------------------------------
 
-@test "ZB-A02 (i): exactly five offline targets plus verify-live; aggregate stays offline" {
+@test "ZB-A02 (i): eight invocable targets plus verify-live; aggregate stays offline" {
   [ -f "$JUSTFILE" ] || return 1
 
-  # The five offline invocable targets: the aggregate and its four checks.
-  for recipe in verify verify-structure verify-compare verify-controls verify-meta; do
+  # The seven offline invocable targets: the aggregate, its four checks and
+  # the two extra checker targets added by the P-3 entry point.
+  for recipe in verify verify-structure verify-compare verify-controls verify-meta \
+                verify-prototypes verify-site; do
     grep -Eq "^${recipe}:" "$JUSTFILE" || { echo "FAIL: missing offline target $recipe"; return 1; }
   done
 
@@ -166,15 +168,21 @@ corrupt_sandbox_fixture() {
   grep -Eq '^_guard-live:' "$JUSTFILE" \
     || { echo "FAIL: _guard-live prerequisite not defined"; return 1; }
 
-  # Exactly six verify* recipes: five offline + verify-live. No live path may
-  # be smuggled into the offline aggregate (live results never replace GATE-1).
+  # Exactly eight verify* recipes: seven offline + verify-live. No live path
+  # may be smuggled into the offline aggregate (live results never replace
+  # GATE-1), and the two extra checker targets stay separate from it too.
   local n
   n="$(grep -Ec '^verify(-[a-z]+)*:' "$JUSTFILE")"
-  [ "$n" -eq 6 ] || { echo "FAIL: expected 6 verify targets, found $n"; return 1; }
+  [ "$n" -eq 8 ] || { echo "FAIL: expected 8 verify targets, found $n"; return 1; }
   local agg
   agg="$(grep '^verify:' "$JUSTFILE" | head -n 1)"
   [[ "$agg" != *"verify-live"* ]] \
     || { echo "FAIL: live path leaked into offline aggregate"; return 1; }
+  [[ "$agg" != *"verify-prototypes"* && "$agg" != *"verify-site"* ]] \
+    || { echo "FAIL: extra checker target leaked into the aggregate"; return 1; }
+
+  grep -Eq '^hux-status:' "$JUSTFILE" \
+    || { echo "FAIL: hux-status recipe not defined"; return 1; }
 
   # Documented alias and fail-closed report contract.
   grep -Fq 'verify:live' "$JUSTFILE"
@@ -430,4 +438,87 @@ assert doc["summary"].get("gate") == "FAIL", "gate is not FAIL"
 PY
   [ "$status" -eq 0 ] \
     || { echo "FAIL: fail-closed artefact schema incomplete"; echo "$output"; return 1; }
+}
+
+# ---- P-3: entry-point minimalizer -----------------------------------------
+
+@test "P-3 (i): hux.py has no bypass switch and exposes exactly four subcommands" {
+  local hux="$SCRIPTS/hux.py"
+  [ -f "$hux" ] || { echo "FAIL: hux.py is missing"; return 1; }
+
+  # Literal 'skip' must occur zero times, including comments, case-insensitive.
+  # grep -c prints 0 and exits 1 when there is no match; run() keeps both.
+  run grep -Eic 'skip' "$hux"
+  [ "$output" -eq 0 ] \
+    || { echo "FAIL: 'skip' appears $output time(s) in hux.py"; return 1; }
+
+  ! grep -Eiq '\|\|[[:space:]]*true|--skip|--bypass|SKIP_|continue-on-error|force.?success|cached.?green' "$hux" \
+    || { echo "FAIL: hux.py carries a relaxation or forced-success path"; return 1; }
+
+  run python3 "$hux" --help
+  [ "$status" -eq 0 ] || { echo "FAIL: hux.py --help failed"; echo "$output"; return 1; }
+  for cmd in doctor verify build status; do
+    [[ "$output" == *"$cmd"* ]] || { echo "FAIL: subcommand $cmd not exposed"; echo "$output"; return 1; }
+  done
+}
+
+@test "P-3 (ii): missing site directory fails closed in hux verify and verify-site" {
+  local missing="$SANDBOX/no-such-site"
+
+  # A bad input is rejected before any checker is launched: no empty run, no
+  # omitted step, no report of success for a directory that does not exist.
+  run python3 "$SCRIPTS/hux.py" verify --site-dir "$missing"
+  [ "$status" -ne 0 ] \
+    || { echo "FAIL: hux verify accepted a missing site dir"; echo "$output"; return 1; }
+  [[ "$output" == *"FAIL-INPUT"* ]] \
+    || { echo "FAIL: hux verify gave no clear fail-closed input message"; echo "$output"; return 1; }
+
+  run env HUX_SITE_DIR="$missing" just --justfile "$JUSTFILE" verify-site
+  [ "$status" -ne 0 ] \
+    || { echo "FAIL: verify-site accepted a missing site dir"; echo "$output"; return 1; }
+  [[ "$output" == *"HUX-GATE-SITE"* ]] \
+    || { echo "FAIL: missing-dir guard not reported"; echo "$output"; return 1; }
+
+  run env -u HUX_SITE_DIR just --justfile "$JUSTFILE" verify-site
+  [ "$status" -ne 0 ] \
+    || { echo "FAIL: verify-site accepted an unset site dir"; echo "$output"; return 1; }
+  [[ "$output" == *"HUX-GATE-SITE"* ]] \
+    || { echo "FAIL: unset-dir guard not reported"; echo "$output"; return 1; }
+}
+
+@test "P-3 (iii): corrupted prototype copy fails verify-prototypes twice" {
+  [ -f "$SCRIPTS/prototype_check.py" ] \
+    || { echo "FAIL: prototype_check.py absent - corruption regression NOT PROVEN"; return 1; }
+
+  # Precondition: an untouched copy must pass. Without it a failing checker
+  # would make the corruption assertion pass for the wrong reason.
+  mkdir -p "$SANDBOX/clean/prototypes"
+  cp -R "$ROOT"/prototypes/. "$SANDBOX/clean/prototypes/"
+  run env HUX_PROTOTYPE_ROOT="$SANDBOX/clean" just --justfile "$JUSTFILE" verify-prototypes
+  [ "$status" -eq 0 ] \
+    || { echo "FAIL: clean prototype copy did not pass"; echo "$output"; return 1; }
+
+  mkdir -p "$SANDBOX/corrupt/prototypes"
+  cp -R "$ROOT"/prototypes/. "$SANDBOX/corrupt/prototypes/"
+  rm -f "$SANDBOX/corrupt/prototypes/consent-symmetry/app.js"
+  printf '%s\n' 'CORRUPTED_BY_P3_META' \
+    > "$SANDBOX/corrupt/prototypes/consent-symmetry/index.html"
+
+  local attempt
+  for attempt in 1 2; do
+    run env HUX_PROTOTYPE_ROOT="$SANDBOX/corrupt" just --justfile "$JUSTFILE" verify-prototypes
+    [ "$status" -ne 0 ] \
+      || { echo "FAIL: corrupted prototype went green (attempt $attempt)"; echo "$output"; return 1; }
+  done
+}
+
+@test "P-F1: absent node makes prototype_check fail closed (no pass on SKIP)" {
+  PY="$(command -v python3)"
+  [ -n "$PY" ]
+  [ -f "$ROOT/scripts/prototype_check.py" ]
+  # Absolute python path lets us hide node from PATH without hiding python.
+  mkdir -p /tmp/hux-no-node-path
+  if out="$(PATH=/tmp/hux-no-node-path "$PY" "$ROOT/scripts/prototype_check.py" --root "$ROOT" 2>&1)"; then rc=0; else rc=$?; fi
+  [ "$rc" -ne 0 ] || { echo "FAIL: missing node still exited 0"; return 1; }
+  [[ "$out" == *"SKIP"* ]] || { echo "FAIL: expected SKIP markers"; return 1; }
 }

@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+"""hux.py — the one entry point that tells the truth about HUMANUXUI.
+
+Four subcommands, all offline and read-only except ``build`` (which writes only
+to the caller-supplied site directory):
+
+  doctor   report tool availability and versions; install nothing
+  verify   run the offline gate, the prototype check and (optionally) the site
+           check; every step propagates its exit status
+  build    mkdocs strict build into a supplied directory, then the site check
+  status   print git HEAD and remotes, and quote gate verdicts verbatim from
+           the Vault record; no number is turned into a claim
+
+Hard rules, enforced by construction: no network, no credential, no git write,
+no publication, no relaxation switch and no cached result. A missing tool,
+checker, input directory or record is a hard non-zero, never an omitted step.
+Nothing here certifies a gate: every command ends with the label below.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Sequence
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+JUSTFILE = ROOT / "justfile"
+GATE_STATUS = ROOT / "HUMANUXUI Vault" / "40-OPERATIONS" / "GATE-STATUS.md"
+LABEL = "NOT PROVEN (offline fixtures)"
+PYTHON = sys.executable or "python3"
+
+# A gate verdict is quoted, never recomputed. Only lines that literally carry a
+# gate name and a verdict word are selected; contradictions between appendices
+# are retained on purpose rather than resolved into a single upbeat claim.
+_VERDICT = re.compile(r"GATE-[012]", re.IGNORECASE)
+_VERDICT_WORD = re.compile(r"NOT GREEN|GREEN|blocked", re.IGNORECASE)
+
+
+def _banner(command: str) -> None:
+    print(f"[hux] {command}")
+    print(f"[hux] report label: {LABEL}")
+
+
+def _run(command: Sequence[str], *, cwd: Path = ROOT) -> int:
+    """Run a child with inherited streams so its raw output is preserved."""
+    print(f"[hux] $ {' '.join(command)}", flush=True)
+    try:
+        result = subprocess.run(
+            [str(part) for part in command], cwd=str(cwd), check=False
+        )
+    except OSError as exc:
+        print(f"[hux] FAIL-EXEC: {exc}", file=sys.stderr)
+        return 127
+    print(f"[hux] EXIT={result.returncode}", flush=True)
+    return result.returncode
+
+
+def _version(command: Sequence[str]) -> str:
+    try:
+        result = subprocess.run(
+            [str(part) for part in command],
+            cwd=str(ROOT),
+            check=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+    except OSError:
+        return "UNAVAILABLE"
+    lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if result.returncode != 0 or not lines:
+        return "UNAVAILABLE"
+    return lines[0]
+
+
+def cmd_doctor(_: argparse.Namespace) -> int:
+    """Report availability; never install or fetch anything."""
+    _banner("doctor")
+    checks = (
+        ("python3", [PYTHON, "--version"]),
+        ("node", ["node", "--version"]),
+        ("just", ["just", "--version"]),
+        ("mkdocs", [PYTHON, "-m", "mkdocs", "--version"]),
+        ("reuse", [PYTHON, "-m", "reuse", "--version"]),
+    )
+    missing: list[str] = []
+    for name, command in checks:
+        executable = command[0]
+        on_path = shutil.which(str(executable)) is not None
+        version = _version(command) if on_path else "UNAVAILABLE"
+        state = "AVAILABLE" if version != "UNAVAILABLE" else "MISSING"
+        print(f"[hux] doctor {name}: {state} version={version}")
+        if state == "MISSING":
+            missing.append(name)
+    if missing:
+        print(
+            f"[hux] FAIL-INPUT: unavailable tools: {','.join(missing)}", file=sys.stderr
+        )
+        return 1
+    print("[hux] doctor: all five tools reported; no install attempted")
+    return 0
+
+
+def _require_file(path: Path, what: str) -> bool:
+    if path.is_file():
+        return True
+    print(f"[hux] FAIL-INPUT: missing {what}: {path}", file=sys.stderr)
+    return False
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Run every offline step and aggregate the exit codes; no step is hidden."""
+    _banner("verify")
+
+    if args.site_dir is not None:
+        site = Path(args.site_dir).expanduser()
+        if not site.is_dir():
+            print(
+                f"[hux] FAIL-INPUT: site dir is not a directory: {site}",
+                file=sys.stderr,
+            )
+            return 2
+
+    if not _require_file(JUSTFILE, "justfile"):
+        return 2
+
+    def checker(command: Sequence[str]) -> int:
+        script = Path(command[1])
+        if not script.is_file():
+            print(
+                f"[hux] FAIL-INPUT: missing required checker: {script}", file=sys.stderr
+            )
+            return 127
+        return _run(command)
+
+    steps: list[tuple[str, int]] = []
+    steps.append(("just verify", _run(["just", "--justfile", str(JUSTFILE), "verify"])))
+    steps.append(
+        (
+            "prototype_check.py",
+            checker([PYTHON, str(SCRIPTS / "prototype_check.py"), "--root", str(ROOT)]),
+        )
+    )
+    if args.site_dir is not None:
+        steps.append(
+            (
+                "site_check.py",
+                checker(
+                    [
+                        PYTHON,
+                        str(SCRIPTS / "site_check.py"),
+                        "--site-dir",
+                        str(Path(args.site_dir).expanduser()),
+                        "--root",
+                        str(ROOT),
+                    ]
+                ),
+            )
+        )
+
+    failures = [name for name, code in steps if code != 0]
+    for name, code in steps:
+        print(f"[hux] step {name}: EXIT={code}")
+    if failures:
+        print(f"[hux] VERDICT: FAILED steps = {','.join(failures)}", file=sys.stderr)
+        return 1
+    print("[hux] VERDICT: all invoked checks exited 0; " + LABEL)
+    return 0
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    """Strict mkdocs build, then the site checker; no publish, no network."""
+    _banner("build")
+    site = Path(args.site_dir).expanduser()
+    if not _require_file(SCRIPTS / "site_check.py", "site checker"):
+        return 2
+
+    build_code = _run(
+        [PYTHON, "-m", "mkdocs", "build", "--strict", "--site-dir", str(site)]
+    )
+    if build_code != 0:
+        print("[hux] VERDICT: build failed; site check not attempted", file=sys.stderr)
+        return 1
+
+    check_code = _run(
+        [
+            PYTHON,
+            str(SCRIPTS / "site_check.py"),
+            "--site-dir",
+            str(site),
+            "--root",
+            str(ROOT),
+        ]
+    )
+    if check_code != 0:
+        print("[hux] VERDICT: site check failed", file=sys.stderr)
+        return 1
+    print("[hux] VERDICT: build and site check exited 0; " + LABEL)
+    return 0
+
+
+def cmd_status(_: argparse.Namespace) -> int:
+    """Print git facts and quote gate verdicts; re-assess nothing."""
+    _banner("status")
+
+    for label, command in (
+        ("git HEAD", ["git", "rev-parse", "HEAD"]),
+        ("git remote URLs", ["git", "remote", "-v"]),
+    ):
+        print(f"[hux] --- {label} (read-only) ---")
+        if _run(command) != 0:
+            print(f"[hux] FAIL-EXEC: cannot report {label}", file=sys.stderr)
+            return 1
+
+    print(f"[hux] --- gate verdicts, quoted verbatim from {GATE_STATUS} ---")
+    print("[hux] not re-assessed; numbers and contradictions are retained as written")
+    if not _require_file(GATE_STATUS, "gate status record"):
+        return 2
+    text = GATE_STATUS.read_text(encoding="utf-8")
+    quoted = 0
+    for line in text.splitlines():
+        if _VERDICT.search(line) and _VERDICT_WORD.search(line):
+            print(f"VERBATIM | {line.strip()}")
+            quoted += 1
+    if quoted == 0:
+        print(
+            "[hux] FAIL-INPUT: no gate verdict lines found in record", file=sys.stderr
+        )
+        return 2
+    print(f"[hux] quoted {quoted} line(s); no verdict recomputed; " + LABEL)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="hux.py",
+        description="One truthful entry point for HUMANUXUI offline checks.",
+    )
+    subs = parser.add_subparsers(dest="command", required=True)
+
+    subs.add_parser(
+        "doctor", help="report tool availability and versions; install nothing"
+    )
+    verify = subs.add_parser(
+        "verify", help="run the offline gate and all checker steps"
+    )
+    verify.add_argument(
+        "--site-dir",
+        default=None,
+        help="also run the site checker against this existing directory",
+    )
+    build = subs.add_parser("build", help="strict mkdocs build then site check")
+    build.add_argument("--site-dir", required=True, help="output site directory")
+    subs.add_parser("status", help="print git facts and quoted gate verdicts")
+
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    handlers = {
+        "doctor": cmd_doctor,
+        "verify": cmd_verify,
+        "build": cmd_build,
+        "status": cmd_status,
+    }
+    return handlers[args.command](args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
