@@ -1,0 +1,228 @@
+{
+  "checked_at": "2026-11-29T01:46:11Z",
+  "label": "LIVE REGISTRY COMPARISON (not a certification gate)",
+  "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+  "registry": "Crossref -> OpenAlex -> Europe PMC",
+  "registry_chain": [
+    "Crossref",
+    "OpenAlex",
+    "Europe PMC"
+  ],
+  "config": {
+    "similarity_threshold": 0.8,
+    "year_tolerance": 1,
+    "method": "title + all author surnames + year +/- 1",
+    "http_200_is_not_truth": true,
+    "never_cache_429_as_success": true
+  },
+  "transport": {
+    "library": "python3-stdlib-urllib",
+    "user_agent_contact": "evidence@humanuxui.org",
+    "rate_limit_rps": 4.0,
+    "max_retries": 3,
+    "timeout_s": 12.0,
+    "request_budget": 12,
+    "request_count": 8
+  },
+  "requests": [
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/0022-3514.81.1.146",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/0022-3514.81.1.146",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1152/physrev.00041.2012",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1152/physrev.00041.2012",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1016/j.tra.2016.04.012",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1016/j.tra.2016.04.012",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1016/j.tra.2016.04.012",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1016/j.tra.2016.04.012",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    }
+  ],
+  "results": [
+    {
+      "finding_id": "P03-f09",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/0022-3514.81.1.146",
+        "pmid": null,
+        "finding_id": "P03-f09",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "keltner",
+          "lerner"
+        ],
+        "registry_surnames": [
+          "keltner",
+          "lerner"
+        ],
+        "claimed_year": 2001,
+        "registry_year": 2001,
+        "registry_title": "Fear, anger, and risk.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/0022-3514.81.1.146",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P18-f04",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1152/physrev.00041.2012",
+        "pmid": null,
+        "finding_id": "P18-f04",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "danielmeier",
+          "jocham",
+          "ullsperger"
+        ],
+        "registry_surnames": [
+          "danielmeier",
+          "jocham",
+          "ullsperger"
+        ],
+        "claimed_year": 2014,
+        "registry_year": 2014,
+        "registry_title": "Neurophysiology of Performance Monitoring and Adaptive Behavior",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1152/physrev.00041.2012",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P19-f10",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1016/j.tra.2016.04.012",
+        "pmid": null,
+        "finding_id": "P19-f10",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "fan",
+          "guthrie",
+          "levinson"
+        ],
+        "registry_surnames": [
+          "fan",
+          "guthrie",
+          "levinson"
+        ],
+        "claimed_year": 2016,
+        "registry_year": 2016,
+        "registry_title": "Waiting time perceptions at transit stops and stations: Effects of basic amenities, gender, and security",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1016/j.tra.2016.04.012",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P19-f11",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1016/j.tra.2016.04.012",
+        "pmid": null,
+        "finding_id": "P19-f11",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "fan",
+          "guthrie",
+          "levinson"
+        ],
+        "registry_surnames": [
+          "fan",
+          "guthrie",
+          "levinson"
+        ],
+        "claimed_year": 2016,
+        "registry_year": 2016,
+        "registry_title": "Waiting time perceptions at transit stops and stations: Effects of basic amenities, gender, and security",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1016/j.tra.2016.04.012",
+        "machine_id_kind": "doi"
+      }
+    }
+  ],
+  "summary": {
+    "claims": 4,
+    "MATCH": 4,
+    "MISMATCH": 0,
+    "NOT_FOUND": 0,
+    "NO_MACHINE_ID": 0,
+    "RESOLVER_ERROR": 0,
+    "gate": "PASS"
+  },
+  "proven": true,
+  "notes": []
+}

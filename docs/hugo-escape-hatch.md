@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+
 # Hugo escape hatch (0.170.1)
 
 > **This is a note, not a decision to adopt Hugo.** The chosen documentation generator is MkDocs NG **1.11.3** with NG Material **9.8.2**. Hugo **0.170.1** is the documented fallback if that stack cannot be installed or cannot complete `mkdocs build --strict` after a real attempt has been recorded.

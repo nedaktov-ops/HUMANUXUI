@@ -43,3 +43,25 @@ Authoritative plan → evidence → code (when code exists). Never let a tool's 
 ## 7. Known banned traps — stop and ask
 
 Stop and ask before adopting: a CLA or copyright assignment; `CC BY-SA` on code, SSPL/Elastic/BUSL or AGPL-by-default; hosted/per-user analytics, GA4, session replay or keypress logging; hosted AI as primary inference, autonomous write-access agents or manuscript egress; a proprietary docs/search/analytics SaaS as the only path; `llms.txt` treated as a standard; self-certification or "HTTP 200 means true"; any item in ADR §D4. If a requested tool falls in a banned class or an ADR §D4 row, do not implement it — stop and ask.
+
+## 8. SPDX/REUSE scope decision (2026-11-29)
+
+- **Headers applied to new non-certified files only.** The two-line SPDX header
+  (`CC-BY-SA-4.0` + `2026 HUMANUXUI Project Contributors`) was added to
+  `docs/decisions/ADR-0000.md`, `docs/hugo-escape-hatch.md` and the new
+  `evidence/reuse-lint.md`. `evidence/live-report.md` already carried it.
+  No vault historical record, corpus file or other agent's file was edited.
+- **Certified corpus tagging deferred.** The 78 certified files stay untagged
+  in this commit; SPDX tagging is a **separate, checksum-gated Stage-1 commit**
+  (ADR-0000 §D-0.6). `sha256sum -c evidence/baseline-current.sha256` exits 0
+  (78 OK / 0 FAILED) and the regenerated before/after manifest diff is empty —
+  zero corpus bytes rewritten.
+- **Invalid spaced ID corrected.** The canonical, hyphenated identifier
+  `CC-BY-SA-4.0` is used in every header applied here, correcting the invalid
+  spaced form `CC BY-SA-4.0` (space between `CC` and `BY`) that pinned `reuse`
+  6.3.0 reports as an invalid SPDX License Expression. Occurrences of that
+  spaced form in vault historical records, certified corpus prose and other
+  agents' files are **out of scope** and were not rewritten; they are recorded
+  as a known gap in `evidence/reuse-lint.md` §4. Whole-project `reuse lint`
+  remains exit 1 at Stage 0; only the in-scope `reuse lint-file` is a PASS.
+
