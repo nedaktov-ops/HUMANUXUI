@@ -12,7 +12,9 @@
 ## 1. Executive findings
 
 1. **D2 is real.** All nine files named by the reviewer still begin with a `#` heading, not an SPDX comment (re-checked from disk on 2026-11-29; see §5).
+<!-- REUSE-IgnoreStart -->
 2. **The reviewer's proposed fix is not valid SPDX.** The programme's existing convention, `<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->`, uses a **space** where the canonical SPDX short identifier requires a hyphen: `CC-BY-SA-4.0`. Pinned `reuse` 6.3.0 reports `invalid SPDX License Expression 'CC BY-SA-4.0'`, `no license identifier`, `no copyright notice`. Eight files in the tree currently carry this invalid form (§5.3).
+<!-- REUSE-IgnoreEnd -->
 3. **A bare license identifier is not REUSE-compliant either.** REUSE 3.3 requires a comment header to contain **one or more Copyright Notices** *and* **one or more `SPDX-License-Identifier` tag-value pairs**. `reuse lint` reports `no copyright notice` for a canonical bare identifier with no copyright tag. A D2 fix that only prepends the reviewer's one-liner would leave the files **still non-compliant** with the very standard the programme adopted.
 4. **Tool-verified fix:** put both tags at the top of the file in HTML comments (`<!-- ... -->`), using canonical IDs. Both accepted shapes are in §3; the primary recommendation keeps the identifier on **line 1** as `AGENTS.md` §5 requires and passes `reuse lint`.
 5. **The corpus boundary holds.** None of the nine files is one of the 78 certified corpus files (`research/`, `psychology-research/`, `future-stack/`, `HUMANUXUI Vision.md`, `HUMANUXUI Vision.docx`). SPDX's own guidance explicitly supports this sequencing: "You can start adding SPDX IDs to new files without changing anything already present in your codebase." Corpus tagging remains a separate, checksum-gated Stage-1 commit under ADR-0000 §D-0.6.
@@ -25,10 +27,14 @@
 | # | Source (URL) | What it verifies |
 | --- | --- | --- |
 | S1 | [REUSE Specification 3.3 — FSFE](https://reuse.software/spec-3.3/) | Comment headers are the RECOMMENDED method; must be as near the top as possible; a header **MUST contain one or more Copyright Notices and one or more `SPDX-License-Identifier` pairs**. Copyright prefixes: `SPDX-FileCopyrightText`, `Copyright`, `©`; holder is mandatory, year/contact are SHOULD. Defines covered vs ignored files and `REUSE.toml`. |
+<!-- REUSE-IgnoreStart -->
 | S2 | [SPDX — Handling License Info](https://spdx.dev/learn/handling-license-info/) | Short-identifier format on **one line**: begin-comment chars, `SPDX-License-Identifier:`, ID/expression, end-comment. Examples for `//`, `/* */`, `#`. States identifiers can be adopted gradually in new files without touching existing code, and that copyright notices are outside SPDX's scope and must not be removed. |
+<!-- REUSE-IgnoreEnd -->
 | S3 | [SPDX License List — CC-BY-SA-4.0](https://spdx.org/licenses/CC-BY-SA-4.0.html) | Canonical short identifier is exactly `CC-BY-SA-4.0` (hyphens). No standard license header. |
 | S4 | [SPDX License List — CC0-1.0](https://spdx.org/licenses/CC0-1.0.html) | Canonical short identifier is exactly `CC0-1.0`. |
+<!-- REUSE-IgnoreStart -->
 | S5 | [reuse tool README / API docs](https://reuse.readthedocs.io/en/latest/readme.html) | Tool implements REUSE 3.3; canonical example header contains `SPDX-FileCopyrightText` then `SPDX-License-Identifier: CC-BY-SA-4.0`; `annotate`, `lint`, `lint-file` commands; pre-commit hook pattern. |
+<!-- REUSE-IgnoreEnd -->
 | S6 | [`reuse lint` command reference](https://reuse.readthedocs.io/en/latest/man/reuse-lint.html) | Lint criteria: invalid SPDX expressions, missing license texts, unused license texts, and **files without copyright and/or license information** are non-compliant. `-l` emits one line per error; `--json`, `-q` available. |
 | S7 | [`reuse.comment` API — extension map](https://reuse.readthedocs.io/en/latest/api/reuse.comment.html) | Tool-verified source mapping: `.md` and `.markdown` → `HtmlCommentStyle` with `MULTI_LINE = ('<!--', '', '-->')`; `.docx`/`.json`/images → `UncommentableCommentStyle`. This is why HTML comments are the Markdown convention and why the `.docx` corpus file needs a different mechanism. |
 | S8 | [REUSE FAQ](https://reuse.software/faq/) | Quick-summary header form; `SPDX-FileCopyrightText` is recommended; `REUSE.toml` can license files you may not edit — but headers remain the portable preference; page states "nothing here is legal advice". |
@@ -98,9 +104,15 @@ This is what the tool itself emits and what real REUSE repos use (S9). It is lin
 ### 3.6 Forms to reject
 
 ```
+<!-- REUSE-IgnoreStart -->
 <!-- SPDX-License-Identifier: CC BY-SA-4.0 -->                  ← invalid ID (space); seen in 8 files
+<!-- REUSE-IgnoreEnd -->
+<!-- REUSE-IgnoreStart -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->                  ← valid ID but no copyright notice
+<!-- REUSE-IgnoreEnd -->
+<!-- REUSE-IgnoreStart -->
 <!-- SPDX-License-Identifier: CC BY-SA-4.0 -->                  ← both defects
+<!-- REUSE-IgnoreEnd -->
 ```
 Also reject YAML-frontmatter headers: banned by `AGENTS.md` §5 and unnecessary — the tool's real Markdown output is an HTML comment.
 
@@ -112,8 +124,12 @@ Each probe directory contained only `probe.md` plus verbatim copies of all four 
 
 | Case | First lines of `probe.md` | `reuse lint -l` result |
 | --- | --- | --- |
+<!-- REUSE-IgnoreStart -->
 | A | `<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->` | `invalid SPDX License Expression 'CC BY-SA-4.0'`; `no license identifier`; `no copyright notice` → **FAIL** |
+<!-- REUSE-IgnoreEnd -->
+<!-- REUSE-IgnoreStart -->
 | B | `<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->` | `no copyright notice` → **FAIL** |
+<!-- REUSE-IgnoreEnd -->
 | C | Multi-line HTML comment with copyright + `CC-BY-SA-4.0` | no file-level findings → **PASS** |
 | D | No header | `no license identifier`; `no copyright notice` → **FAIL** |
 | E | `reuse annotate --license CC-BY-SA-4.0 --copyright ...` | tool inserted multi-line header with auto-added year; lint then passed |
@@ -148,7 +164,9 @@ The reviewer already noted the same omission in pre-Wave-1 prose. A Wave-1-only 
 
 `AGENTS.md` · `CONTRIBUTING.md` · `docs/user-test/protocol.md` · `docs/user-test/round-1-record.md` · `LICENSE` · `README.md` · `SECURITY.md` · `HUMANUXUI Vault/40-OPERATIONS/REVIEWER-WAVE1.md`
 
+<!-- REUSE-IgnoreStart -->
 Note: `LICENSES/*.txt` must stay **verbatim** with no added header (S1/S8). `.gitignore` already uses `# SPDX-License-Identifier: CC0-1.0`; `#` is the correct comment delimiter there, but it still needs an `SPDX-FileCopyrightText` to be lint-clean.
+<!-- REUSE-IgnoreEnd -->
 
 ### 5.2 Optional alternative for the 78 corpus files
 
@@ -175,7 +193,9 @@ No step in 1–7 requires `git`. Only step 8 is a commit, and only nedaktov-ops 
    ```python
    from pathlib import Path
    import hashlib
+<!-- REUSE-IgnoreStart -->
    header = (b"<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->\n"
+<!-- REUSE-IgnoreEnd -->
              b"<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->\n\n")
    for rel, old_sha in targets.items():          # targets = the nine paths + recorded sha256
        p = Path(root) / rel

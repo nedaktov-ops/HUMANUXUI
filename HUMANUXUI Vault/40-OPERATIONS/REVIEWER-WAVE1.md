@@ -296,8 +296,12 @@ RESULT: PASS
 
 - **Files/lines (all line 1):** `canon/VOCABULARY.md:1`; `docs/start-here.md:1`; `docs/generated/50-path-finder.md:1`; `docs/generated/25-domain-finder.md:1`; `docs/generated/332-tool-index.md:1`; `docs/generated/folklore-register.md:1`; `docs/llms.md:1`; `docs/decisions/0001-licensing.md:1`; `evidence/watch/report.md:1`.
 - **Rule:** `AGENTS.md:36` — "SPDX identifier on the first line of each new Markdown file; no SPDX tag on the 78 corpus files at Stage 0."
+<!-- REUSE-IgnoreStart -->
 - **Contrast proving the rule was known:** `docs/user-test/round-1-record.md:1` and `docs/user-test/protocol.md:1` both start with `<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->`.
+<!-- REUSE-IgnoreEnd -->
+<!-- REUSE-IgnoreStart -->
 - **Recommended fix:** prepend `<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->` as line 1 of each of the nine files; for the four generated pages and the watch report, put it in the generator/template so regeneration preserves it. Do **not** add headers to any of the 78 corpus files. Note for PM: the same omission exists in pre-Wave-1 prose (`ADR-0000.md:1`, `DECISION-FREEZE.md:1`, `docs/decisions/` and vault cards), so decide whether this is a Wave-1-scoped fix or a single programme-wide remediation; either way the rule must be applied consistently or amended in `AGENTS.md`.
+<!-- REUSE-IgnoreEnd -->
 
 ### D3 — NOTE / NOT PROVEN — `mkdocs build --strict` cannot run
 

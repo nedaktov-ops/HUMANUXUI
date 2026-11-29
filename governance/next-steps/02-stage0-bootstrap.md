@@ -113,7 +113,9 @@ HUMANUXUI/                                ← git repo root, branch main
 
 ## 3. Content outlines — concrete, not aspirational
 
+<!-- REUSE-IgnoreStart -->
 Every new Markdown file begins with an SPDX comment as its **first line**, e.g. `<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->`. Canonical licence texts in `LICENSES/` are verbatim SPDX texts and carry no added header. No SPDX tag is added to any of the 78 corpus files at Stage 0 (§10-T1).
+<!-- REUSE-IgnoreEnd -->
 
 ### 3.1 `README.md` — the front door
 
@@ -374,7 +376,9 @@ Run after Step 8; every line must produce the stated evidence before any "Stage 
 - [ ] **78 files unchanged (hard proof):** `/tmp/hux-corpus-before.sha256` vs `/tmp/hux-corpus-after.sha256` → `diff` exits 0, prints nothing; manifest has exactly 78 lines.
 - [ ] **All 78 tracked:** for every hash in the manifest, `git ls-files --error-unmatch <path>` succeeds; none show as deleted.
 - [ ] **Expected file count:** `(git ls-files | wc -l)` equals `78 + 11 new bootstrap files + N governance overlay files`, where N is counted from `find governance -type f | wc -l` — no unexplained files.
+<!-- REUSE-IgnoreStart -->
 - [ ] **New files present and tagged:** each new `.md` line 1 is an SPDX comment; `LICENSES/{Apache-2.0,MIT,CC-BY-SA-4.0,CC0-1.0}.txt` exist and are non-empty; `.gitignore` line 1 is `# SPDX-License-Identifier: CC0-1.0`.
+<!-- REUSE-IgnoreEnd -->
 - [ ] **No corpus file was retagged:** `grep -rl 'SPDX-License-Identifier' research psychology-research future-stack 'HUMANUXUI Vision.md' 'HUMANUXUI Vision.docx'` → no output.
 - [ ] **DCO signed:** `git log -1 --pretty=%B` contains `Signed-off-by: <real name> <real email>`; it is a single-parent root commit.
 - [ ] **Commit contents as intended:** `git show --stat --oneline HEAD` lists `.gitignore`, `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `LICENSES/*`, `README.md`, `SECURITY.md`, `docs/decisions/ADR-0000.md`, the 78 corpus files, and `governance/`; nothing else.

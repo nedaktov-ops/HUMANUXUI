@@ -636,7 +636,9 @@ def write_reports(report: dict, evidence: Path) -> tuple[Path, Path]:
 
     summary = report["summary"]
     lines = [
+# REUSE-IgnoreStart
         "<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->",
+# REUSE-IgnoreEnd
         "<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->",
         "",
         "# Live registry comparison report",

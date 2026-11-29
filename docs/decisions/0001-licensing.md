@@ -48,7 +48,9 @@ Note: the reconciliation ADR also records `CDLA-Permissive-2.0` as the *dataset/
 
 **D-1.2 — Inbound is DCO 1.1 only; no CLA.** Contributions carry `Signed-off-by` via `git commit -s` under Developer Certificate of Origin 1.1. There is **no Contributor License Agreement** and no copyright assignment. A CLA with copyright assignment or a grant broader than the outbound licence is in the permanently banned class. A corporate CLA may only be considered *in addition to* DCO after counsel review, never as a silent replacement.
 
+<!-- REUSE-IgnoreStart -->
 **D-1.3 — Machine-readable export: SPDX 3.0.1.** Catalogue entries carry SPDX licence **expressions** (e.g. `MIT OR Apache-2.0`) in an **SPDX 3.0.1** export (graph model; software/data/AI profiles), not free-text labels. Per-file identifiers use the canonical `SPDX-License-Identifier:` form, with full texts in `LICENSES/`. A licence with no SPDX identifier is exported as `LicenseRef-*` plus full text and is **never** silently normalised to a permissive ID. Version caveat recorded from `fs-23.md`: spdx.dev's "Current Version" table still says 3.0 while a published 3.0.1 specification exists; ISO/IEC 5962:2021 standardised 2.2.1. Pin the export profile and re-check quarterly.
+<!-- REUSE-IgnoreEnd -->
 
 **D-1.4 — `NOASSERTION` is a stop sign.** Any entry whose scanner/upstream metadata is `NOASSERTION`, "Other", unversioned, missing, or "free to use"/"all rights reserved" free-text is classified **`BLOCKED`** and carries `ship=no`. Ambiguity is resolved by evidence, never by convenience. A `BLOCKED` row may not be promoted to `ship=yes` by a later edit that does not attach the resolving evidence. Open WebUI is the canonical control row in the inventory; Habitica is the second.
 
