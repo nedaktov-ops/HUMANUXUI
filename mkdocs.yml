@@ -1,0 +1,123 @@
+# HUMANUXUI — documentation build configuration
+#
+# Pinned stack: MkDocs NG 1.11.3 + Material for MkDocs (NG Material) 9.8.2.
+# Install, when a human authorises it, with:
+#   python3 -m pip install 'mkdocs==1.11.3' 'mkdocs-material==9.8.2'
+#
+# ZERO-REWRITE CONTRACT
+#   docs_dir is the project ROOT, so the 78 certified corpus files are the very
+#   bytes MkDocs renders. The builder only reads them and writes to site_dir.
+#   Proof is the manifest before/after diff, not this comment:
+#     python3 scripts/manifest.py --out /tmp/hux-docs-check.sha256
+#     diff -u /tmp/hux-corpus-before.sha256 /tmp/hux-docs-check.sha256
+#
+#   Non-corpus material (vault, governance, scripts, licences) is excluded from
+#   the built site. Nothing under research/, psychology-research/ or
+#   future-stack/ is edited, normalised or "prettified" here.
+
+site_name: HUMANUXUI — evidence corpus
+site_description: The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.
+site_url: https://example.invalid/
+# NOTE: example.invalid is an explicit placeholder. No repository, host or
+# deployment exists yet. Replace the host only when nedaktov-ops publishes a
+# real URL with human confirmation; until then no live URL is claimed.
+
+docs_dir: .
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  locale: en
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+  features:
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+
+# Offline search: Material's built-in lunr index is generated into the static
+# site. No analytics, no cookies, no tracking pixels, no hosted search SaaS.
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+
+# MkDocs 1.6+ gitignore-style patterns, relative to docs_dir (ROOT).
+# Dot-files and /templates/ are excluded implicitly, so .git is never served.
+exclude_docs: |
+  /mkdocs.yml
+  /site/
+  /HUMANUXUI Vault/
+  /governance/
+  /LICENSES/
+  /scripts/
+  /canon/
+  /evidence/
+  /invention/
+  /tools/
+  /README.md
+  /AGENTS.md
+  /CONTRIBUTING.md
+  /SECURITY.md
+  /LICENSE
+  /.gitignore
+
+# Corpus pages are intentionally reachable by deep link and local search
+# without every one being a navigation item. This silences "not in nav" notices
+# without weakening validation of the nav itself.
+not_in_nav: |
+  *
+
+# The certified corpus contains its own link conventions. Those source links
+# are evidence and are never rewritten to satisfy a site linter, so report
+# source-link quirks as info. Nav references remain warnings (they are ours).
+validation:
+  nav:
+    omitted_files: info
+    not_found: warn
+    absolute_links: info
+  links:
+    not_found: info
+    anchors: info
+    absolute_links: info
+    unrecognized_links: info
+
+nav:
+  - Start here: docs/start-here.md
+  - Generated views:
+      - 50-path finder: docs/generated/50-path-finder.md
+      - 25-domain finder: docs/generated/25-domain-finder.md
+      - 332-tool index: docs/generated/332-tool-index.md
+      - Folklore register: docs/generated/folklore-register.md
+  - Certified corpora:
+      - Research report (50 paths): research/FINAL-REPORT.md
+      - Psychology report (25 domains): psychology-research/PSYCHOLOGY-FINAL-REPORT.md
+      - Future-stack decision report: future-stack/STACK-DECISION-REPORT.md
+      - HUMANUXUI Vision: HUMANUXUI Vision.md
+  - Site notes:
+      - llms.txt proposal: docs/llms.md
+      - Hugo escape hatch: docs/hugo-escape-hatch.md
+      - ADR-0000: docs/decisions/ADR-0000.md
+      - User-test protocol: docs/user-test/protocol.md
+
+extra:
+  pinned_versions:
+    mkdocs_ng: 1.11.3
+    ng_material: 9.8.2
+    axe_core: "4.14.1 — smoke test only, not a conformance result"
+    hugo_escape_hatch: 0.170.1
+  conformance_floor: "WCAG 2.2 AA is a design floor, not a conformance claim"
+  search: "Local lunr index only — no analytics, cookies, tracking or hosted search SaaS"
+  corpus_integrity: "78 certified files served verbatim; manifest diff is the proof"

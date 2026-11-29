@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://humanuxui.org/schemas/finding.schema.json",
+  "title": "HUMANUXUI canonical finding",
+  "description": "Finding record for the derived canon (silver layer). Contract source: future-stack/research/fs-12.md section 3.2; data-contract fields per HUMANUXUI-STRATEGY-BIBLE.md section 10.2. The 78 archive files remain authoritative; this record is rebuildable, never hand-edited. JSON Schema dialect is pinned to 2020-12 so a future draft cannot silently reinterpret old records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "canon_version", "domain", "title", "claim",
+    "evidence", "confidence", "replication_status", "verb_tags",
+    "vision_clauses", "design_implication", "audit_verdict",
+    "last_verified", "content_hash", "source_provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+-F[0-9]{2,}$",
+      "examples": ["P09-F11"],
+      "description": "Human-facing stable key, e.g. P09-F11. Primary key; UUIDv5 evidence_key is the machine identity."
+    },
+    "canon_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the canon build that emitted this row."
+    },
+    "domain": {
+      "type": "string",
+      "examples": ["P09-cognitive-load"],
+      "description": "Canonical domain file stem the finding was extracted from."
+    },
+    "title": { "type": "string", "minLength": 3 },
+    "claim": { "type": "string", "minLength": 20 },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "A finding without a resolvable DOI/URL cannot be published (PSYCHOLOGY-FINAL-REPORT.md section 11.1).",
+      "items": {
+        "type": "object",
+        "required": ["kind", "locator"],
+        "properties": {
+          "kind": { "enum": ["DOI", "URL", "ISBN", "BOOK"] },
+          "locator": { "type": "string", "minLength": 4 },
+          "resolves": { "type": "boolean" },
+          "resolved_at": { "type": "string", "format": "date" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "confidence": {
+      "enum": ["HIGH", "MEDIUM", "LOW"],
+      "description": "Closed three-value enum (psychology-research/00-spec.md). Normalisation rule: every source label is mapped into this enum; MEDIUM-HIGH maps to MEDIUM with the original label preserved in source_confidence_label and the reason in confidence_note."
+    },
+    "source_confidence_label": {
+      "type": "string",
+      "examples": ["MEDIUM-HIGH"],
+      "description": "Verbatim original label from the source cell. Never rewritten; preserves the evidence when the enum is normalised."
+    },
+    "confidence_note": {
+      "type": "string",
+      "description": "Caveat and, where applicable, the normalisation rationale."
+    },
+    "replication_status": {
+      "enum": ["META_ANALYSIS", "REPLICATED", "SINGLE_STUDY", "CONTESTED",
+               "FAILED_REPLICATION", "ESTABLISHED_MYTH_CORRECTION", "NOT_APPLICABLE"]
+    },
+    "verb_tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Six-verb coverage vocabulary: think / feel / act / react / interact / behave. Closed set; no other verbs are ratified.",
+      "items": { "enum": ["think", "feel", "act", "react", "interact", "behave"] }
+    },
+    "vision_clauses": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Ratified crosswalk tokens from the V1-V9 clause index (see canon/VOCABULARY.md). Closed set: no token may be added without ratification.",
+      "items": { "enum": ["human-first", "anti-surveillance-local-first",
+                          "open-source", "challenge-dogma", "no-recycled-recipes",
+                          "hundred-x-improvement", "elegance-and-delight"] }
+    },
+    "design_implication": { "type": "string", "minLength": 20 },
+    "audit_verdict": {
+      "enum": ["CONFIRMED", "PARTIAL", "DOWNGRADED", "DEPRECATED"],
+      "description": "Independent reviewer verdict on this finding, not the researcher's confidence label."
+    },
+    "last_verified": { "type": "string", "format": "date" },
+    "canonical_owner": {
+      "type": "boolean",
+      "description": "true if this row owns the consolidated finding; false for an alias preserved in the archive."
+    },
+    "duplicate_of": {
+      "type": ["string", "null"],
+      "description": "Canonical id when this row is an alias; null for an owner."
+    },
+    "evidence_key": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUIDv5 per RFC 9562 over the frozen HUMANUXUI canon namespace and the lowercased DOI/canonical URL. Namespace: 5292f572-6c83-5f4c-a4d9-dd7e650089b6 (frozen; see canon/VOCABULARY.md)."
+    },
+    "supersedes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "sha256 of the canonicalised record content (normalised claim + sorted evidence locators + verdict fields), computed by the rebuild. Its input is deliberately NOT the verbatim source cell: see source_cell_sha256 and canon/VOCABULARY.md section 'content_hash rule'."
+    },
+    "source_cell_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "sha256 of the verbatim source table cell as it appears in the 78-file archive. Distinct input and distinct value from content_hash; proves the archive cell survived unchanged."
+    },
+    "source_provenance": {
+      "type": "object",
+      "required": ["file", "table_row", "ingested_at"],
+      "properties": {
+        "file": { "type": "string" },
+        "table_row": { "type": "integer", "minimum": 1 },
+        "line_no": { "type": "integer", "minimum": 1 },
+        "ingested_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

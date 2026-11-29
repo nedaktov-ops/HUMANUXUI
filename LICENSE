@@ -1,4 +1,5 @@
-<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
 
 # Licence policy — HUMANUXUI
 
@@ -7,10 +8,10 @@ This file is the **human-readable pointer and policy map**. It is not a substitu
 | File class | SPDX ID | Applies to | Canonical verbatim text |
 | --- | --- | --- | --- |
 | Code | `Apache-2.0 OR MIT` | Source code, scripts, configuration that is code | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt), [`LICENSES/MIT.txt`](LICENSES/MIT.txt) |
-| Prose | `CC BY-SA-4.0` | Documentation, README, governance prose, decision records, agent instructions | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
+| Prose | `CC-BY-SA-4.0` | Documentation, README, governance prose, decision records, agent instructions | [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt) |
 | Data | `CC0-1.0` | Data tables, corpora as data, and the `.gitignore` configuration | [`LICENSES/CC0-1.0.txt`](LICENSES/CC0-1.0.txt) |
 
-`CC BY-SA-4.0` applies to **prose only** — it is never applied to code. No CLA is required or accepted; see [CONTRIBUTING.md](CONTRIBUTING.md) for the DCO 1.1 sign-off rule.
+`CC-BY-SA-4.0` applies to **prose only** — it is never applied to code. No CLA is required or accepted; see [CONTRIBUTING.md](CONTRIBUTING.md) for the DCO 1.1 sign-off rule.
 
 **Honest gap note:** the 78 certified corpus files are committed **unchanged and therefore untagged at Stage 0**. Applying SPDX headers would alter their bytes and break the first-commit provenance manifest. REUSE tagging is deferred to a separately verified, checksum-gated Stage-1 commit; no `REUSE.toml` and no `reuse lint` gate exist at Stage 0.
 

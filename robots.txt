@@ -1,0 +1,12 @@
+# robots.txt for HUMANUXUI — grammar follows RFC 9309.
+# No host has been claimed and no site is deployed. The host in the Sitemap
+# field is an explicit placeholder (example.invalid); nedaktov-ops replaces it
+# only when a real URL is published with human confirmation.
+# No user-agent-specific rules: the certified corpus is open to every crawler.
+User-agent: *
+Allow: /
+Disallow: /HUMANUXUI%20Vault/
+Disallow: /scripts/
+Disallow: /mkdocs.yml
+
+Sitemap: https://example.invalid/sitemap.xml

@@ -1,0 +1,42 @@
+# HUMANUXUI licence inventory — CLASSIFICATION SKELETON, NOT A COMPLETED CENSUS
+# Packet W1-A11 (roadmap action 10; GATE-1 #9). Authority: docs/decisions/0001-licensing.md.
+# ENGINEERING GUIDANCE, NOT LEGAL ADVICE. No opinion on enforceability in any jurisdiction.
+# Data rows begin at the header line below; lines starting with '#' are comments/rules.
+# CORE COLUMNS: owner_repo, asset_class, licence, spdx_status, blocked, ship
+# PROVENANCE COLUMNS: source_url, evidence_note, verification_date
+# FIELD DOMAINS: blocked in {BLOCKED, REVIEW, NO}; ship in {yes, no}
+#   asset_class in {code, prose, data, instrument, dataset}
+#   spdx_status in {VERIFIED, DECLARED_UNVERIFIED, NOASSERTION}
+# CLASSIFICATION RULES
+# R1. Three outbound lanes: code = Apache-2.0 (default) or MIT (small tools); prose = CC-BY-SA-4.0; data = CC0-1.0. Never mix lanes in one file.
+# R2. spdx_status=VERIFIED means a steward/corpus-cited identifier exists. DECLARED_UNVERIFIED means upstream declares an ID but it has not been re-verified live.
+# R3. NOASSERTION is a STOP SIGN not a footnote: scanner/upstream metadata 'NOASSERTION', 'Other', missing or unversioned => blocked=BLOCKED.
+# R4. A row with blocked=BLOCKED must carry ship=no. No convenience promotion: changing ship requires attaching resolving evidence and a dated re-review.
+# R5. Source-available / fauxpen licences (SSPL, Elastic, BUSL, Open WebUI License branding clause, Ethical Source as 'open source') => blocked=BLOCKED; study-only.
+# R6. AGPL and GPL are not banned but are not the default: blocked=REVIEW (network obligations; GPL/AGPL combination rules). MPL and CC0 data rows likewise review until verified.
+# R7. Only spdx_status=VERIFIED AND blocked=NO may carry ship=yes. Every REVIEW row carries ship=no until cleared.
+# R8. A tool's OSI licence governs the implementation, not an underlying psychological construct. Instrument rows are governed by the permissions gate (0001-licensing.md D-1.7).
+# R9. Licence is per artefact and sometimes per checkpoint/version (e.g. Qwen checkpoints); pin the exact revision in evidence_note at census time.
+# NEGATIVE CONTROLS (planted from the certified corpus, not invented): Open WebUI = NOASSERTION / source-available; Habitica = 'Other/NOASSERTION'.
+# CENSUS STATUS: TODO — target 1,566 repos (research/FINAL-REPORT.md) and 332 tools (psychology report).
+#   These example rows are real catalogued tools but are NOT the census; counts are not faked. Licences are indicative until re-verified live.
+#   Result of the full census = NOT PROVEN until nedaktov-ops pastes raw output.
+owner_repo,asset_class,licence,spdx_status,blocked,ship,source_url,evidence_note,verification_date
+open-webui/open-webui,code,LicenseRef-OpenWebUI (source-available; branding-preservation clause),NOASSERTION,BLOCKED,no,https://github.com/open-webui/open-webui,NEGATIVE CONTROL fs-15 r4 + RECONCILIATION-ADR D3: not OSI open source; v0.13.x Tether/hosted-agent egress; private non-shipped study only; superseded by MIT Llama Chat,2026-11-29
+HabitRPG/habitica,code,UNKNOWN (GitHub 'Other'/NOASSERTION),NOASSERTION,BLOCKED,no,https://github.com/HabitRPG/habitica,NEGATIVE CONTROL P05/P04: licence listed as Other/NOASSERTION by GitHub; check before reuse; reward economy never copied as default,2026-11-29
+jspsych/jsPsych,code,MIT,VERIFIED,NO,yes,https://github.com/jspsych/jsPsych,Corpus-verified: P10 states MIT licensed; browser behavioural experiments; WebGazer extension,2026-11-29
+ggml-org/llama.cpp,code,MIT,VERIFIED,NO,yes,https://github.com/ggml-org/llama.cpp,Corpus-verified: fs-15 r4 MIT Llama Chat shipped reference v1.1.0; local-only; no account or cloud fallback,2026-11-29
+SurveyJS/survey-library,code,MIT,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/SurveyJS/survey-library,JSON survey schema in MASTER-RESEARCH-TABLE row 6; re-verify upstream SPDX id live before ship,2026-11-29
+matomo-org/matomo,code,GPL-3.0-or-later,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/matomo-org/matomo,Catalogued in P04/P05; copyleft review required; not the permissive default lane,2026-11-29
+plausible/analytics,code,AGPL-3.0-or-later,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/plausible/analytics,Catalogued in paths-06-10; AGPL network-obligation review; self-host only; no surveillance profiling,2026-11-29
+umami-software/umami,code,MIT,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/umami-software/umami,Catalogued in paths-06-10; declared permissive but not live-verified at census,2026-11-29
+formbricks/formbricks,code,BSD-3-Clause,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/formbricks/formbricks,Catalogued with CSAT/NPS/CES templates; implementation licence governs template text not the CSAT construct (D-1.7),2026-11-29
+getodk/collect,code,Apache-2.0,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/getodk/collect,MASTER-RESEARCH-TABLE row 9; permissive default lane candidate pending live re-verification,2026-11-29
+LimeSurvey/LimeSurvey,code,AGPL-3.0-or-later,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/LimeSurvey/LimeSurvey,MASTER-RESEARCH-TABLE row 5; AGPL review before any ship,2026-11-29
+syncthing/syncthing,code,MPL-2.0,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/syncthing/syncthing,Catalogued local-first sync tool; file-level copyleft review required,2026-11-29
+nextcloud/server,code,AGPL-3.0-or-later,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/nextcloud/server,Catalogued self-hosted stack; AGPL review before any ship,2026-11-29
+apache/pouchdb,code,Apache-2.0,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/apache/pouchdb,Catalogued offline/local data tool; default code lane candidate pending verification,2026-11-29
+tauri-apps/tauri,code,Apache-2.0 OR MIT,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/tauri-apps/tauri,Catalogued local-first runtime; dual-expression export per SPDX 3.0.1 after live verification,2026-11-29
+uswds/uswds,prose,CC0-1.0,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/uswds/uswds,Catalogued design system; confirm whether public-domain dedication or CC0 applies before classifying as data lane,2026-11-29
+omnidan/redux-undo,code,MIT,DECLARED_UNVERIFIED,REVIEW,no,https://github.com/omnidan/redux-undo,Catalogued in P05 as archived and unmaintained; archived status is a review flag independent of licence,2026-11-29
+jspsych/jsPsych:instrument,data,CC0-1.0 (metadata only),DECLARED_UNVERIFIED,REVIEW,no,https://github.com/jspsych/jsPsych,Instrument-permission seam: the MIT runtime is cleared but PANAS/SUS/PERMA/CSAT item text is governed by D-1.7 not by this licence,2026-11-29

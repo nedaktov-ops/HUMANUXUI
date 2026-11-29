@@ -1,4 +1,5 @@
-<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
 
 # HUMANUXUI — Human UX/UI
 
@@ -40,7 +41,7 @@ The sole authoritative build plan is `future-stack/reviews/RECONCILIATION-ADR.md
 | Class | Licence | Canonical text |
 | --- | --- | --- |
 | Code | `Apache-2.0 OR MIT` | `LICENSES/Apache-2.0.txt`, `LICENSES/MIT.txt` |
-| Prose and documentation | `CC BY-SA-4.0` | `LICENSES/CC-BY-SA-4.0.txt` |
+| Prose and documentation | `CC-BY-SA-4.0` | `LICENSES/CC-BY-SA-4.0.txt` |
 | Data and corpora | `CC0-1.0` | `LICENSES/CC0-1.0.txt` |
 
 Contributions use **DCO 1.1 sign-off**; there is **no CLA** and no copyright assignment. See [LICENSE](LICENSE) and [LICENSES/](LICENSES/). The 78 corpus files are committed unchanged and therefore untagged at Stage 0; REUSE tagging is a separately verified Stage-1 commit.

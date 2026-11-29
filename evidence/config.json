@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUMANUXUI evidence-gate configuration (ratification item)",
+  "status": "RATIFIED-BY-ADR",
+  "note": "Numbers and policies here are ratifications recorded from future-stack/reviews/RECONCILIATION-ADR.md v1.0 and HUMANUXUI-STRATEGY-BIBLE.md sections 1.1/6. They are configuration, not a gate result; a gate that cannot run is NOT PROVEN, never PASS.",
+  "similarity_threshold": 0.80,
+  "similarity_threshold_note": "Title Jaccard floor is 0.80 (ratified), not 0.85. Do not substitute 0.85.",
+  "comparison": {
+    "method": "title + all author surnames + year +/- 1",
+    "http_200_is_not_truth": true,
+    "never_cache_429_as_success": true,
+    "verdicts": ["MATCH", "MISMATCH", "NOT_FOUND", "NO_MACHINE_ID"]
+  },
+  "mismatch_policy": "MISMATCH => FAIL",
+  "mismatch_policy_note": "A metadata MISMATCH fails the row and the gate. There is no --skip-verification / fail-open path.",
+  "quarantine_policy": {
+    "rule": "quarantine => zero numerator",
+    "detail": "Rows with verdict NOT_FOUND or NO_MACHINE_ID (and any QUARANTINED row) are excluded from the numerator; the denominator is unchanged. A quarantined row never counts as PASS.",
+    "verdicts_quarantined": ["NOT_FOUND", "NO_MACHINE_ID"],
+    "repo_entry_verdict": "QUARANTINED"
+  },
+  "fail_closed": {
+    "skip_verification_allowed": false,
+    "report_label": "NOT PROVEN (offline fixtures)",
+    "negative_controls_required": true
+  },
+  "negative_controls": {
+    "E1": { "location": "P03 f9", "injected_fault": "false DOI", "expected": "NOT_FOUND" },
+    "E2": { "location": "P18 f4", "injected_fault": "sepsis DOI resolves to wrong paper", "expected": "MISMATCH" },
+    "E3": { "location": "P19 f10/f11", "injected_fault": "Fan & Chen author error", "expected": "CAUGHT" }
+  },
+  "sampling": {
+    "per_file_minimum": 3,
+    "per_cycle_minimum": 36,
+    "seed_pr": "fixed",
+    "seed_scheduled": "rotating ISO-week"
+  },
+  "uuidv5": {
+    "spec": "RFC 9562",
+    "namespace": "5292f572-6c83-5f4c-a4d9-dd7e650089b6",
+    "namespace_frozen": true,
+    "namespace_derivation": "UUIDv5(NAMESPACE_URL, 'https://humanuxui.org/schemas/canon-namespace') computed once, then frozen as the literal above; never recomputed or changed.",
+    "name_input": "lowercased DOI or canonical URL",
+    "rule": "evidence_key = UUIDv5(namespace, lowercased DOI or canonical URL)"
+  },
+  "confidence_normalisation": {
+    "closed_enum": ["HIGH", "MEDIUM", "LOW"],
+    "MEDIUM-HIGH": {
+      "maps_to": "MEDIUM",
+      "original_preserved_in": "source_confidence_label",
+      "reason_recorded_in": "confidence_note"
+    }
+  },
+  "archive_row_counts": {
+    "psychology_findings": 627,
+    "repo_entries": 1566,
+    "note": "Archive rows stay 627 / 1,566. Deduplication retires aliases from the canon view only; archive counts never change."
+  },
+  "schemas": {
+    "finding": "canon/schemas/finding.schema.json",
+    "repo_entry": "canon/schemas/repo-entry.schema.json",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+    "audit_strips": {
+      "_note": "Policy only: paths, regexes, labels, joins, caveat and markers. No score/date/sample number lives here; every number is extracted at build time from the certified audit reports by scripts/generate_cert_strips.py.",
+      "title": "Certification status",
+      "caveat": "unsampled rows not re-audited.",
+      "begin": "<!-- HUX:CERT-STRIP:BEGIN -->",
+      "end": "<!-- HUX:CERT-STRIP:END -->",
+      "failed_gates": [
+        {
+          "audit": "research/FINAL-REPORT.md",
+          "patterns": [
+            "Supervisor audit \\(first\\): (\\d+\\.\\d+)%"
+          ],
+          "label": "research first supervisor audit"
+        },
+        {
+          "audit": "psychology-research/PSYCHOLOGY-FINAL-REPORT.md",
+          "patterns": [
+            "= (\\d+\\.\\d+)%\\."
+          ],
+          "label": "psychology first independent evidence audit"
+        }
+      ],
+      "views": {
+        "docs/generated/50-path-finder.md": {
+          "audit": "research/FINAL-REPORT.md",
+          "score": {
+            "patterns": [
+              "Independent re-audit \\(final\\): (\\d+\\.\\d+)%"
+            ],
+            "suffix": "% relevance accuracy (independent re-audit)"
+          },
+          "date": {
+            "patterns": [
+              "\\*\\*Date:\\*\\* (\\d{1,2} \\w+ \\d{4}|\\d{4}-\\d{2}-\\d{2})"
+            ]
+          },
+          "sample": {
+            "patterns": [
+              "(\\d+/\\d+ real repos returned HTTP 200; \\d+/\\d+ negative controls returned 404)"
+            ],
+            "join": ""
+          }
+        },
+        "docs/generated/25-domain-finder.md": {
+          "audit": "psychology-research/PSYCHOLOGY-FINAL-REPORT.md",
+          "score": {
+            "patterns": [
+              "FINAL CERTIFICATION: CERTIFIED, (\\d+/\\d+ \\(100%\\))"
+            ],
+            "suffix": " re-verified at final certification"
+          },
+          "date": {
+            "patterns": [
+              "\\*\\*Date:\\*\\* (\\d{1,2} \\w+ \\d{4}|\\d{4}-\\d{2}-\\d{2})"
+            ]
+          },
+          "sample": {
+            "patterns": [
+              "\\*\\*Sample: (\\d+ findings)\\*\\*",
+              "Independent (\\d+-finding spot-check)"
+            ],
+            "join": ", plus a "
+          }
+        },
+        "docs/generated/332-tool-index.md": {
+          "audit": "psychology-research/PSYCHOLOGY-FINAL-REPORT.md",
+          "score": {
+            "patterns": [
+              "FINAL CERTIFICATION: CERTIFIED, (\\d+/\\d+ \\(100%\\))"
+            ],
+            "suffix": " re-verified at final certification"
+          },
+          "date": {
+            "patterns": [
+              "\\*\\*Date:\\*\\* (\\d{1,2} \\w+ \\d{4}|\\d{4}-\\d{2}-\\d{2})"
+            ]
+          },
+          "sample": {
+            "patterns": [
+              "\\*\\*Sample: (\\d+ findings)\\*\\*",
+              "Independent (\\d+-finding spot-check)"
+            ],
+            "join": ", plus a "
+          }
+        },
+        "docs/generated/folklore-register.md": {
+          "audit": "psychology-research/PSYCHOLOGY-FINAL-REPORT.md",
+          "score": {
+            "patterns": [
+              "FINAL CERTIFICATION: CERTIFIED, (\\d+/\\d+ \\(100%\\))"
+            ],
+            "suffix": " re-verified at final certification"
+          },
+          "date": {
+            "patterns": [
+              "\\*\\*Date:\\*\\* (\\d{1,2} \\w+ \\d{4}|\\d{4}-\\d{2}-\\d{2})"
+            ]
+          },
+          "sample": {
+            "patterns": [
+              "\\*\\*Sample: (\\d+ findings)\\*\\*",
+              "Independent (\\d+-finding spot-check)"
+            ],
+            "join": ", plus a "
+          }
+        }
+      }
+    }
+}

@@ -1,0 +1,62 @@
+{
+  "label": "NOT PROVEN (offline fixtures)",
+  "note": "Pure fixture data replaying the errors the certified audits actually found. Expected verdicts are asserted by scripts/controls.py; any deviation exits non-zero.",
+  "controls": [
+    {
+      "id": "E1",
+      "finding_id": "P03-f09",
+      "description": "P03 finding 9 historic false DOI: volume 79 instead of 81; 404 in Crossref and OpenAlex. Deliberately absent from the snapshots.",
+      "expected_verdict": "NOT_FOUND",
+      "claim": {
+        "finding_id": "P03-f09",
+        "doi": "10.1037/0022-3514.79.1.146",
+        "title": "Fear, anger, and risk",
+        "authors": ["Lerner", "Keltner"],
+        "year": 2001
+      }
+    },
+    {
+      "id": "E2",
+      "finding_id": "P18-f04",
+      "description": "P18 finding 4 historic sepsis DOI: HTTP 200, but resolves to Iskander et al. (sepsis), not Ullsperger et al. HTTP 200 is not truth.",
+      "expected_verdict": "MISMATCH",
+      "expect_http_status": 200,
+      "expect_reason_contains": "title Jaccard",
+      "claim": {
+        "finding_id": "P18-f04",
+        "doi": "10.1152/physrev.00037.2012",
+        "title": "Neurophysiology of performance monitoring and adaptive behavior",
+        "authors": ["Ullsperger", "Danielmeier", "Jocham"],
+        "year": 2014
+      }
+    },
+    {
+      "id": "E3",
+      "finding_id": "P19-f10/f11",
+      "description": "P19 findings 10 and 11 historic author error: 'Fan & Chen' for a paper by Fan, Guthrie & Levinson. The author-surname check must catch it.",
+      "expected_verdict": "MISMATCH",
+      "display": "CAUGHT",
+      "expect_reason_contains": "author surnames",
+      "claim": {
+        "finding_id": "P19-f10/f11",
+        "doi": "10.1016/j.tra.2016.04.012",
+        "title": "Waiting time perceptions at transit stops and stations: Effects of basic amenities, gender, and security",
+        "authors": ["Fan", "Chen"],
+        "year": 2016
+      }
+    },
+    {
+      "id": "E4",
+      "finding_id": "P99-no-id",
+      "description": "Coverage control: a claim with no DOI cannot be machine-verified and must fail closed as NO_MACHINE_ID.",
+      "expected_verdict": "NO_MACHINE_ID",
+      "claim": {
+        "finding_id": "P99-no-id",
+        "doi": null,
+        "title": "Unverifiable folklore claim",
+        "authors": [],
+        "year": null
+      }
+    }
+  ]
+}

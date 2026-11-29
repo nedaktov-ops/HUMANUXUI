@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No host exists yet. Every <loc> uses the explicit placeholder host
+     example.invalid; nedaktov-ops replaces it only when a real URL is
+     published with human confirmation. Pages point at the source documents —
+     the corpus bytes are not rewritten to produce this list. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://example.invalid/docs/start-here.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/docs/generated/50-path-finder.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/docs/generated/25-domain-finder.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/docs/generated/332-tool-index.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/docs/generated/folklore-register.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/research/FINAL-REPORT.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/psychology-research/PSYCHOLOGY-FINAL-REPORT.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/future-stack/STACK-DECISION-REPORT.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/docs/llms.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://example.invalid/docs/hugo-escape-hatch.md</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+</urlset>

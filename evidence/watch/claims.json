@@ -1,0 +1,88 @@
+{
+  "schema": "hux-watch-claims/v1",
+  "packet": "W1-A10",
+  "note": "Claim register for the watch signal. Proposals are watch-only labels, never CI gates. Read-only evidence; no corpus DOI minted until archival copies exist.",
+  "alert_route": "ntfy -> GitHub issue",
+  "miss_threshold": 2,
+  "slo3_ratchet": [
+    {"stage": "baseline", "target": "89%", "kind": "measured"},
+    {"stage": "first quarter", "target": ">=95%", "kind": "proposal"},
+    {"stage": "steady state", "target": ">=99%", "kind": "proposal"}
+  ],
+  "doi_mint": {
+    "corpus_doi_minted": false,
+    "blocked_by": "archival copies absent: SWHID + local WARC + third copy required"
+  },
+  "claims": [
+    {
+      "id": "PROP-llms-txt",
+      "subject": "llms.txt v2.1",
+      "class": "proposal",
+      "status": "watch-only",
+      "gate": "none (label only)",
+      "source": "informal proposal; CONTRIBUTING.md; fs-09",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "PROP-webmcp",
+      "subject": "WebMCP",
+      "class": "proposal",
+      "status": "watch-only",
+      "gate": "none (label only)",
+      "source": "informal proposal; RECONCILIATION-ADR section D2",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "PROP-wcag3",
+      "subject": "WCAG 3",
+      "class": "proposal",
+      "status": "watch-only",
+      "gate": "none (label only)",
+      "source": "draft, not a standard; D4 banned as conformance gate",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "PROP-apca",
+      "subject": "APCA",
+      "class": "proposal",
+      "status": "watch-only",
+      "gate": "none (label only)",
+      "source": "community proposal (SAPC/APCA Myndex); P15 f9",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "PROP-dtcg",
+      "subject": "DTCG",
+      "class": "proposal",
+      "status": "watch-only",
+      "gate": "none (label only)",
+      "source": "draft tokens format; JOHARI standards-vs-proposals gap",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "CLM-SLO3",
+      "subject": "SLO-3 DOI resolution (625 unique DOIs)",
+      "class": "slo",
+      "status": "tracking",
+      "baseline": "89%",
+      "ratchet": [">=95%", ">=99%"],
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "CLM-DOI-MINT",
+      "subject": "corpus DOI mint",
+      "class": "policy",
+      "status": "blocked",
+      "reason": "no archival copies (SWHID + WARC + third copy)",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "id": "CLM-P06-f16",
+      "subject": "P06 f16 belonging intervention 'halved the gap' (N=92)",
+      "class": "contested-claim",
+      "status": "watch-list",
+      "replication_status": "single-site, partially confirmed",
+      "last_verified": "2026-11-29"
+    }
+  ]
+}

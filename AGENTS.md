@@ -1,4 +1,5 @@
-<!-- SPDX-License-Identifier: CC BY-SA-4.0 -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
 
 # AGENTS.md — instructions for AI agents in this repository
 

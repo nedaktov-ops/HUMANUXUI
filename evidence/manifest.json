@@ -1,0 +1,23 @@
+{
+  "schema": "hux-evidence-manifest-v1",
+  "label": "NOT PROVEN (offline fixtures)",
+  "note": "Pure fixture data / lockfile for evidence (W1-A05). Corpus counts are the ratified baselines; fixture hashes make a tampered fixture exit non-zero. No live resolver, no skip flag.",
+  "expected": {
+    "paths": 50,
+    "domains": 25,
+    "tools": 332
+  },
+  "ratified": {
+    "jaccard_threshold": 0.8,
+    "mismatch_implies": "FAIL",
+    "verdicts": ["MATCH", "MISMATCH", "NOT_FOUND", "NO_MACHINE_ID"],
+    "fail_closed_verdicts": ["MISMATCH", "NOT_FOUND", "NO_MACHINE_ID"],
+    "report_label": "NOT PROVEN (offline fixtures)"
+  },
+  "fixtures_sha256": {
+    "fixtures/registry-snapshots/crossref.json": "18b9b5f398895ab6f8eeac31ab27f13d97114dda8c0f7e68b8f9e837c4680900",
+    "fixtures/registry-snapshots/openalex.json": "4d6f1b0966e4b625a9cb21f2f0bbb1ab85dbffbbac7a3af476c275b39bee79e5",
+    "evidence/corrected-rows.json": "f673b622404ce74bbfe5702da1b5c4f70bfcb9baa0df698f0f745807a33a9614",
+    "evidence/negative-controls.json": "57f12435433ec1e10061137a925e9b83076bcdc03c0b7eadbcfb3c41ab0f1133"
+  }
+}

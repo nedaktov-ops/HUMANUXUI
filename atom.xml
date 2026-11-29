@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Atom 1.0 / RFC 4287. No host exists yet: every IRIs below uses the
+     explicit placeholder example.invalid. Replace the host only when
+     nedaktov-ops publishes a real URL. Entries point at certification events;
+     no audit number is asserted in this hand-authored feed. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>urn:uuid:6b488c9f-ec81-5e32-b4ee-ee0e36b9a915</id>
+  <title>HUMANUXUI — certification events</title>
+  <subtitle>Corpus records, served verbatim. Failed audits remain visible.</subtitle>
+  <updated>2026-11-28T00:00:00Z</updated>
+  <author>
+    <name>HUMANUXUI evidence programme</name>
+  </author>
+  <link rel="self" href="https://example.invalid/atom.xml"/>
+  <link rel="alternate" href="https://example.invalid/docs/start-here.md"/>
+
+  <entry>
+    <id>urn:uuid:65126260-977f-59a9-a51b-d07f7dedd2a9</id>
+    <title>Research corpus: independent re-audit recorded alongside the failed first audit</title>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>The independent re-audit and the earlier failed first audit are both kept in view; sample scope and the unsampled caveat are stated in the report.</summary>
+    <link rel="alternate" href="https://example.invalid/research/FINAL-REPORT.md"/>
+  </entry>
+
+  <entry>
+    <id>urn:uuid:4e1d214e-25d6-5fd3-a010-8d5d32f46f1a</id>
+    <title>Psychology corpus: re-certification recorded alongside the failed first audit</title>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>The re-certification gate and the earlier needs-work audit are both kept in view; sampled findings and the unsampled caveat are stated in the report.</summary>
+    <link rel="alternate" href="https://example.invalid/psychology-research/PSYCHOLOGY-FINAL-REPORT.md"/>
+  </entry>
+
+  <entry>
+    <id>urn:uuid:ed8563ea-4511-5448-8b7b-cc887d4738b5</id>
+    <title>Future-stack decision report: conflicts closed</title>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>The stack decision record names its recommendation set and the conflicts closed by reviewer consistency.</summary>
+    <link rel="alternate" href="https://example.invalid/future-stack/STACK-DECISION-REPORT.md"/>
+  </entry>
+</feed>

@@ -1,0 +1,34 @@
+{
+  "label": "NOT PROVEN (offline fixtures)",
+  "note": "Pure fixture data. Post-correction claim rows: each was a historic error, now matching the committed registry snapshot. Every row must verdict MATCH so a future live gate can pass the verified set.",
+  "claims": [
+    {
+      "finding_id": "P03-f09",
+      "doi": "10.1037/0022-3514.81.1.146",
+      "title": "Fear, anger, and risk",
+      "authors": ["Lerner", "Keltner"],
+      "year": 2001
+    },
+    {
+      "finding_id": "P18-f04",
+      "doi": "10.1152/physrev.00041.2012",
+      "title": "Neurophysiology of performance monitoring and adaptive behavior",
+      "authors": ["Ullsperger", "Danielmeier", "Jocham"],
+      "year": 2014
+    },
+    {
+      "finding_id": "P19-f10",
+      "doi": "10.1016/j.tra.2016.04.012",
+      "title": "Waiting time perceptions at transit stops and stations: Effects of basic amenities, gender, and security",
+      "authors": ["Fan", "Guthrie", "Levinson"],
+      "year": 2016
+    },
+    {
+      "finding_id": "P19-f11",
+      "doi": "10.1016/j.tra.2016.04.012",
+      "title": "Waiting time perceptions at transit stops and stations: Effects of basic amenities, gender, and security",
+      "authors": ["Fan", "Guthrie", "Levinson"],
+      "year": 2016
+    }
+  ]
+}
