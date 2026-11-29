@@ -294,3 +294,17 @@ codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34
 **Gate truth restated (unchanged beyond #4):** **GATE-0 — GREEN (caveated)** — restored per §7's ruling with item #4 back to PASS; item #1 remains **PARTIAL** (three untracked files, disposition by `nedaktov-ops`/PM) and item #7 **PASS WITH CAVEAT** (IA independence caveat accepted, not waived), exactly as §7 records. **GATE-1 — NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`). **GATE-2 — blocked (0/6)**. Wave 2 stays closed. This update advances no gate beyond restoring #4 and makes no accessibility/validation/certification claim. No gate was run or claimed green by this recorder.
 
 **End of append.**
+
+---
+
+## 11. VOLUNTEER REFUSAL — dated 2026-11-29 (RECORD AGENT R-5)
+
+> **Recorder:** RECORD AGENT R-5 (*provenance recorder* — a refusal is a decision, not a defect to be worked around; never fabricate participation, never coerce, never mark a session complete without raw logs. Ran no gate, no git write, no credential, no corpus edit, no invented person, no green claim). This is an **appended, dated addendum**; §0–§10 are left intact. It changes no gate verdict — it restates the unchanged truth.
+
+- **Owner statement (verbatim, 2026-11-29):** "Refuse to attend the designated volunteer commitment." Source: `OWNER-DECISIONS.md` §5.
+- **Zero of five sessions run:** `docs/user-test/round-1-record.md:17` `Sessions run: 0 of 5. Raw logs pasted: 0 of 5. Issues confirmed by two reviewers: 0.`; seats S1–S5 (lines 31–35) all `NOT RUN`; `RESULT: NOT PROVEN` (lines 15, 299). **No session is booked.**
+- **No synthetic / agent / simulated substitute:** no agent, proxy, synthetic participant, simulated session or invented person may be used as a substitute for a real volunteer; no coercion or coerced participation is authorised; no session may be marked complete without its raw log.
+- **No validity claim:** no "accessible" / "validated" / conformance / "wow" claim may be published; `evidence/axe-smoke.md` stays `NOT PROVEN (smoke only)`, never a conformance result.
+- **No gate advanced:** GATE-1 check 8 stays **NOT PROVEN**; **GATE-1 — NOT GREEN**; **GATE-2 — blocked (0/6)**; **Wave 2 stays closed**. GATE-0 unchanged from §10 (GREEN, caveated). This addendum advances no gate.
+
+**End of addendum.**

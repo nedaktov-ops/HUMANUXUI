@@ -91,3 +91,14 @@ $ git ls-remote codeberg main
   - Run ID: `46222059923` — status `completed`, conclusion `success`, `headSha 02e1bf21f01725c96c181c42d554b5db53666c34`, started `2026-11-29T03:49:12Z`, updated `2026-11-29T03:49:20Z` (8s), url `https://github.com/nedaktov-ops/HUMANUXUI/actions/runs/46222059923`.
   - Log lines: `mirror_push=ok attempt=1`; `github_main=02e1bf21f01725c96c181c42d554b5db53666c34`; `codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34`.
 - **Gate reading:** this decision and its raw output restore GATE-0 item #4 to **PASS** and are recorded in `GATE-STATUS.md` §10. **No gate beyond GATE-0 is claimed green:** GATE-1 **NOT GREEN**, GATE-2 **blocked**. This section records a decision and its evidence; it is not a certification gate.
+
+---
+
+## 5. Volunteer commitment refusal — dated 2026-11-29 (RECORD AGENT R-5)
+
+> **Recorder:** RECORD AGENT R-5 (*provenance recorder* — a refusal is a decision, not a defect to be worked around; never fabricate participation, never coerce, never mark a session complete without raw logs. Ran no gate, performed no git write, read/handled no credential, edited no corpus/bible/charter/role-card/PM-board/supervisor/reviewer file, and invented no person). This section is **appended**; §1–§4 are left intact and unrenumbered. No gate is claimed green here.
+
+- **Owner statement (verbatim, 2026-11-29):** "Refuse to attend the designated volunteer commitment."
+- **Interpretation:** The owner will **not attend or participate as a volunteer** in the designated user-test commitment. **No session is booked.** **No coercion and no substitution are authorised** — the owner may not be replaced by an agent, a proxy, a synthetic/simulated participant or any invented person to satisfy the commitment. This is the owner's decision, recorded as such, **not** a defect to be worked around. It clarifies the earlier deferral "recruit later, keep building" (§1 row 4; PACE D-024 / D-028): recruitment is not merely deferred — the owner declines **this specific** volunteer commitment.
+- **Consequence:** GATE-1 check 8 (human-validity round 1) stays **NOT PROVEN** — 0 of 5 sessions run, 0 raw logs pasted. **GATE-1 stays NOT GREEN. Wave 2 remains blocked.** No "accessible" / "validated" / conformance claim may be published. Recruitment of **other** volunteers may proceed **only** if the owner explicitly authorises publishing the call (PACE D-031 Alternate).
+- **Recorder limits:** no gate was run or claimed green; no person invented; no participation fabricated; no coercion applied; no session marked complete. This section records a decision; it advances no gate.

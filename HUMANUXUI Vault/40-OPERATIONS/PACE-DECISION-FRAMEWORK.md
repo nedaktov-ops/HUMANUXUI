@@ -374,3 +374,27 @@
 ---
 
 **End of append.** D-030 is a scoped evidence/recording decision only; it advances no gate. The mirror run is **PROVEN** for what it measures and **NOT a certification gate**. No gate was run or claimed green beyond GATE-0 by this recorder.
+
+---
+
+## 14. Volunteer commitment refusal — D-031 (dated 2026-11-29)
+
+> **Recorder:** RECORD AGENT R-5 (*provenance recorder* — a refusal is a decision, not a defect to be worked around; never fabricate participation, never coerce, never mark a session complete without raw logs; no gate, no git write, no credential, no corpus edit, no invented person, no green claim). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-030 above are not altered by this append.
+> **Rule:** the Result below is a **recording of an owner decision (Cost: 0)**, not a gate pass. It records a refusal; it does not work around it. Gate truth copied verbatim from `GATE-STATUS.md` §2/§11: GATE-1 **NOT GREEN** (check 8 NOT PROVEN); five volunteer sessions **NOT RUN**; axe **SMOKE ONLY**; Wave 2 stays closed.
+
+### D-031 — Owner refuses the designated volunteer commitment
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (refusal); recorded by RECORD AGENT R-5 (provenance recorder — no gate, no git write, no credential, no green claim). Cost: 0.
+- **Context (file-backed):** `OWNER-DECISIONS.md` §5; `GATE-STATUS.md` §11; earlier deferral "recruit later, keep building" at `OWNER-DECISIONS.md` §1 row 4 / PACE D-024 / D-028, now clarified as a refusal of this specific commitment. **Owner statement (verbatim): "Refuse to attend the designated volunteer commitment."** `docs/user-test/round-1-record.md:17` `Sessions run: 0 of 5. Raw logs pasted: 0 of 5.`; seats S1–S5 (lines 31–35) all `NOT RUN`; `RESULT: NOT PROVEN`. No session is booked. The owner will not attend or participate as a volunteer; no coercion or substitution is authorised.
+- **Primary (P):** ADR-governed, evidence-first path — **keep the gate blocked**: leave GATE-1 check 8 **NOT RUN / NOT PROVEN**, the five seats `NOT RUN` and the raw-log count at 0/5; **continue non-volunteer work** only; record the refusal verbatim as a decision, never as a defect to be worked around; `Cost: 0`.
+- **Alternate (A):** Recruit **other** volunteers (re-open the volunteer call to new participants) **only if the owner explicitly authorises publishing the call** — an explicit owner instruction is required; absent it, no call is published and no recruitment begins. Any sessions run must be real and consented with raw logs pasted; this lane never substitutes the owner or any agent/synthetic participant. Reversible and logged; no gate advance by the act of authorisation alone.
+- **Contingency (C):** Degraded but safe — **documentation-only progress**: keep the protocol, consent, reciprocity and blank session register as the authoritative record and record this refusal and the blocked gate, but make **no human-validity claim** (no "accessible" / "validated" / conformance / "wow"); never upgrade documentation, the axe smoke, or a deferred/refused recruitment into a gate pass; never advances a gate.
+- **Emergency (E):** Freeze all writes and pushes, open a dated **incident note** in `40-OPERATIONS/`, notify the human owner and **freeze the gate** — never self-resolve. **Triggers:** any fabricated session, invented participant name, synthetic/agent/simulated participant used as a substitute, or any coerced participation. Fabrication/coercion is an incident, not a workaround.
+- **Chosen lane + rationale:** **PRIMARY** — the owner explicitly refused the designated volunteer commitment; with no session booked and no authorisation to publish a call, the gate stays blocked and non-volunteer work continues at zero cost. Alternate/Contingency/Emergency are defined above; no lane change recorded, no call published.
+- **Evidence required to close:** five real, consented volunteer sessions with raw logs pasted into `docs/user-test/round-1-record.md`, issues filed and triaged with regression checks and two-reviewer confirmation — and, if the participants are not the owner, an explicit owner authorisation to publish the call (Alternate). `evidence/axe-smoke.md` remains smoke-only and does not substitute.
+- **Result:** **RECORDED — NOT PROVEN. Cost: 0.** The refusal is recorded as an owner decision; GATE-1 check 8 stays **NOT PROVEN** (0/5 sessions), **GATE-1 NOT GREEN**, Wave 2 blocked; no gate advanced.
+- **Follow-up / unblock condition:** owner explicitly authorises publishing the call (Alternate), five real sessions run, `nedaktov-ops` pastes raw logs; only then may GATE-1 #8 be re-evaluated. **Wave 2 may NOT start until GATE-1 is green with pasted raw output and a named, non-author human sign-off.**
+
+---
+
+**End of append.** D-031 is an owner-decision record only; it advances no gate. Gate status unchanged: GATE-0 **GREEN (caveated)** per §7/§10, **GATE-1 NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`), **GATE-2 blocked (0/6)**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
