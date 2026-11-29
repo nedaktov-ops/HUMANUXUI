@@ -152,19 +152,22 @@ corrupt_sandbox_fixture() {
 
 # ---- ZB-A02: fail-closed live entry point ---------------------------------
 
-@test "ZB-A02 (i): seventeen invocable verify targets; aggregate stays offline" {
+@test "ZB-A02 (i): twenty-three invocable verify targets; aggregate stays offline" {
   [ -f "$JUSTFILE" ] || return 1
 
-  # The sixteen offline invocable targets: the aggregate, its four checks, the
-  # two checker targets added by P-3, the four advisory checkers wired by the
-  # Fleet 2/3 entry-point integration on 2026-11-29, and the five component
+  # The twenty-two offline invocable targets: the aggregate, its four checks,
+  # the two checker targets added by P-3, the four advisory checkers wired by
+  # the Fleet 2/3 entry-point integration on 2026-11-29, the five component
   # targets added by CODE AGENT X-7 on 2026-11-29 (verify-components, -sbom,
-  # -ledger, -pwa, -energy). The dated count amendment is recorded in
-  # VAULT/40-OPERATIONS/ENGINE-DECISIONS.md.
+  # -ledger, -pwa, -energy), and the six reverse-engineering targets added by
+  # CODE AGENT RE-I7 on 2026-11-29 (verify-reverse plus one per tool). The
+  # dated count amendment is recorded in VAULT/40-OPERATIONS/ENGINE-DECISIONS.md.
   for recipe in verify verify-structure verify-compare verify-controls verify-meta \
                 verify-prototypes verify-site \
                 verify-privacy verify-outcome verify-tokens verify-canon \
-                verify-components verify-sbom verify-ledger verify-pwa verify-energy; do
+                verify-components verify-sbom verify-ledger verify-pwa verify-energy \
+                verify-reverse verify-reverse-at-transcript verify-reverse-variance \
+                verify-reverse-infer verify-reverse-content-id verify-reverse-offline-audit; do
     grep -Eq "^${recipe}:" "$JUSTFILE" || { echo "FAIL: missing offline target $recipe"; return 1; }
   done
 
@@ -174,15 +177,16 @@ corrupt_sandbox_fixture() {
   grep -Eq '^_guard-live:' "$JUSTFILE" \
     || { echo "FAIL: _guard-live prerequisite not defined"; return 1; }
 
-  # Exactly seventeen verify* recipes: sixteen offline + verify-live. The count
-  # was eight until the four advisory targets were added (12), then five
-  # component targets were added by X-7 on 2026-11-29 (17); both amendments are
-  # recorded with dated notes in ENGINE-DECISIONS.md. No live path may be
-  # smuggled into the offline aggregate (live results never replace GATE-1),
-  # and the eleven extra checker targets stay separate from it too.
+  # Exactly twenty-three verify* recipes: twenty-two offline + verify-live.
+  # The count was eight until the four advisory targets were added (12), then
+  # five component targets were added by X-7 on 2026-11-29 (17), then six
+  # reverse-engineering targets were added by RE-I7 on 2026-11-29 (23). All
+  # three amendments are recorded with dated notes in ENGINE-DECISIONS.md.
+  # No live path may be smuggled into the offline aggregate (live results never
+  # replace GATE-1), and the seventeen extra checker targets stay separate.
   local n
   n="$(grep -Ec '^verify(-[a-z]+)*:' "$JUSTFILE")"
-  [ "$n" -eq 17 ] || { echo "FAIL: expected 17 verify targets, found $n"; return 1; }
+  [ "$n" -eq 23 ] || { echo "FAIL: expected 23 verify targets, found $n"; return 1; }
   local agg
   agg="$(grep '^verify:' "$JUSTFILE" | head -n 1)"
   [[ "$agg" != *"verify-live"* ]] \
@@ -192,7 +196,7 @@ corrupt_sandbox_fixture() {
       && "$agg" != *"verify-tokens"* && "$agg" != *"verify-canon"* \
       && "$agg" != *"verify-components"* && "$agg" != *"verify-sbom"* \
       && "$agg" != *"verify-ledger"* && "$agg" != *"verify-pwa"* \
-      && "$agg" != *"verify-energy"* ]] \
+      && "$agg" != *"verify-energy"* && "$agg" != *"verify-reverse"* ]] \
     || { echo "FAIL: extra checker target leaked into the aggregate"; return 1; }
 
   grep -Eq '^hux-status:' "$JUSTFILE" \

@@ -4,10 +4,12 @@
 // E-07 gate: the default import path. Negative controls must never be
 // reachable from the barrel; they are imported only by these gates.
 //
-// Updated 2026-11-29 (X-7 single-surface integrator): the barrel now exposes
-// the real thirteen-primitive surface. The earlier eleven-name list was stale
-// once mergeableState (X-2) and consentEffect (X-3) were integrated; this is a
-// factual correction, not a gate change.
+// Updated 2026-11-29 (RE-I7 single-surface integrator): the thirteen-name list
+// was stale once the four incorporated reverse-engineering primitives joined
+// the one public barrel. The real surface is seventeen default arms and
+// seventeen control-arm NAMES; `decodeDelta` and the four Control arms are
+// reached from primitive files, never from here. This is a dated expectation
+// fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,13 +29,19 @@ const PRIMITIVES = [
   'informationScent',
   'localeReadiness',
   'mergeableState',
-  'consentEffect'
+  'consentEffect',
+  // Added 2026-11-29 (RE-I7).
+  'consentGate',
+  'dntSignal',
+  'encodeDelta',
+  'trustedPairing'
 ];
 
-test('barrel exports exactly the thirteen primitives', () => {
-  assert.equal(PRIMITIVES.length, 13);
+test('barrel exports exactly the seventeen primitives', () => {
+  assert.equal(PRIMITIVES.length, 17);
   for (const name of PRIMITIVES) assert.equal(typeof barrel[name], 'function', name);
   assert.deepEqual(Object.keys(barrel).sort(), [...PRIMITIVES, 'CONTROL_ARMS'].sort());
+  assert.equal('decodeDelta' in barrel, false, 'the decoder companion stays in its primitive file');
 });
 
 test('barrel exposes only control-arm NAMES, never a control implementation', () => {
@@ -45,7 +53,12 @@ test('barrel exposes only control-arm NAMES, never a control implementation', ()
   }
 });
 
-test('the two integrated controls keep their isolated negative-arm names', () => {
+test('the incorporated controls keep their isolated negative-arm names', () => {
   assert.equal(barrel.CONTROL_ARMS.mergeableState, 'order-dependent-last-write-wins');
   assert.equal(barrel.CONTROL_ARMS.consentEffect, 'banner-only-without-withdrawal');
+  // RE-I7 (2026-11-29).
+  assert.equal(barrel.CONTROL_ARMS.consentGate, 'allow-all-without-grant');
+  assert.equal(barrel.CONTROL_ARMS.dntSignal, 'ignore-all-opt-out-signals');
+  assert.equal(barrel.CONTROL_ARMS.encodeDelta, 'order-dependent-wire-bytes');
+  assert.equal(barrel.CONTROL_ARMS.trustedPairing, 'auto-trust-without-confirmation');
 });

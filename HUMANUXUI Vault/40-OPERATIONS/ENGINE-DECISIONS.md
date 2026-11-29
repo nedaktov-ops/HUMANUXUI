@@ -352,3 +352,41 @@ measurement or conformance claim. Gates unchanged: **GATE-1 NOT GREEN / GATE-2
 blocked (0/6)**. Report label: NOT PROVEN — advisory evidence, not a gate.
 
 *End of 2026-11-29 X-7 addendum.*
+
+---
+
+## RE-I7 addendum (2026-11-29) — verified-target count 17 → 23
+
+**Recorded change.** On 2026-11-29 CODE AGENT RE-I7 added six invocable
+advisory targets: `verify-reverse` (aggregate) and one fail-closed child per
+incorporated tool — `verify-reverse-at-transcript`, `verify-reverse-variance`,
+`verify-reverse-infer`, `verify-reverse-content-id` and
+`verify-reverse-offline-audit` — each behind `_guard-reverse`, each preparing
+its own `/tmp/opencode` fixture and removing it on exit. `scripts/hux.py verify`
+adds five matching child steps; `hux_infer.py infer --check` exit 1 is recorded
+as a PASS of the refusal check only when the tool printed
+`cloud_fallback=false` and `local_ready=false`; every other exit fails closed.
+No `node --test` step is duplicated. `doctor`, `build`, `status` and the
+offline `verify` aggregate are untouched; the aggregate's five-line dependency
+contract stays byte-for-byte unchanged.
+
+**Honest count amendment.** `tests/verify_meta.bats` §ZB-A02 (i) asserted
+exactly seventeen `verify*` recipes after the X-7 addendum. Adding six real
+recipes makes the count twenty-three (twenty-two offline + `verify-live`). The
+Bats assertion, its recipe list and its comments were updated on this date.
+No workflow file was authored and no live path entered the offline aggregate.
+
+The same date integrated four incorporated reverse-engineering primitives into
+the public barrel and the declarative runtime (17 default arms / 17 control-arm
+names; `data-hux="consent-gate|dnt-signal|delta|pairing"`), and merged
+`consent-gate-dnt.json` and `delta-pairing.json` into the consolidated evidence
+map (25 → 29 keys, 144 → 161 entries, 78 → 95 source entries across seven
+binding files). All four negative arms stay behind `data-hux-control`.
+
+**Scope and truth.** This is integration evidence, not a gate decision.
+**Cost: 0.** No corpus or canon edit, no credential, no git write, no
+dependency, no measurement or conformance claim. Gates unchanged: **GATE-1 NOT
+GREEN / GATE-2 blocked (0/6)**. Report label: NOT PROVEN — advisory evidence,
+not a gate.
+
+*End of 2026-11-29 RE-I7 addendum.*

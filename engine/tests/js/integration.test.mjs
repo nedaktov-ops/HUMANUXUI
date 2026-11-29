@@ -2,15 +2,18 @@
 // SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
 //
 // Fleet 3 / I-1 integration gate: the public surface is the whole surface.
-// Proves all thirteen primitives leave the barrel, all thirteen behaviours boot
-// declaratively, every Control arm is isolated behind control:true, and the
-// original five behaviours are unchanged. Offline, deterministic; no real DOM,
-// clock, network, storage or analytics. No claim is made beyond these checks.
+// Proves all seventeen primitives leave the barrel, all seventeen behaviours
+// boot declaratively, every Control arm is isolated behind control:true, and
+// the original five behaviours are unchanged. Offline, deterministic; no real
+// DOM, clock, network, storage or analytics. No claim is made beyond these checks.
 //
 // Updated 2026-11-29 (X-7): the eleven-name surface was stale once mergeableState
 // (X-2) and consentEffect (X-3) were integrated. Their declarative names are
 // `merge` and `consent-effect`; consentEffect carries its stamp in `export`, so
 // the generic stamp assertion accepts that documented location.
+// Updated again 2026-11-29 (RE-I7): the four incorporated reverse-engineering
+// primitives join as the default arms `consent-gate`, `dnt-signal`, `delta` and
+// `pairing`; the surface is now seventeen. Dated expectation fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,7 +34,11 @@ import {
   mountInformationScent,
   mountLocaleReadiness,
   mountMergeableState,
-  mountConsentEffect
+  mountConsentEffect,
+  mountConsentGate,
+  mountDntSignal,
+  mountDelta,
+  mountPairing
 } from '../../js/adapters/dom.js';
 
 import { verifiedCompletion } from '../../js/primitives/verified-completion.js';
@@ -47,6 +54,10 @@ import { informationScent } from '../../js/primitives/information-scent.js';
 import { localeReadiness } from '../../js/primitives/locale-readiness.js';
 import { mergeableState } from '../../js/primitives/mergeable-state.js';
 import { consentEffect } from '../../js/primitives/consent-effect.js';
+import { consentGate } from '../../js/primitives/consent-gate.js';
+import { dntSignal } from '../../js/primitives/dnt-signal.js';
+import { encodeDelta } from '../../js/primitives/delta-encoding.js';
+import { trustedPairing } from '../../js/primitives/trusted-pairing.js';
 
 const ORIGINAL_FIVE = [
   'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError', 'adaptiveDepth'
@@ -58,18 +69,22 @@ const NEW_SIX = [
 // Added 2026-11-29 (X-7): two component primitives become part of the one
 // public barrel and of the declarative runtime surface.
 const INTEGRATED_TWO = ['mergeableState', 'consentEffect'];
-const PRIMITIVES = [...ORIGINAL_FIVE, ...NEW_SIX, ...INTEGRATED_TWO];
+// Added 2026-11-29 (RE-I7): four incorporated reverse-engineering default arms.
+const RE_INTEGRATED_FOUR = ['consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing'];
+const PRIMITIVES = [...ORIGINAL_FIVE, ...NEW_SIX, ...INTEGRATED_TWO, ...RE_INTEGRATED_FOUR];
 const BEHAVIOURS = [
   'completion', 'progress', 'consent', 'error', 'depth',
   'attention', 'sound', 'wait', 'recovery', 'scent', 'locale',
-  'merge', 'consent-effect'
+  'merge', 'consent-effect',
+  'consent-gate', 'dnt-signal', 'delta', 'pairing'
 ];
 const MOUNTS = [
   mountVerifiedCompletion, mountHonestProgress, mountSymmetricConsent,
   mountBlamelessError, mountAdaptiveDepth, mountProtectedAttention,
   mountSoundBudget, mountWaitQuality, mountRecoveryGuarantee,
   mountInformationScent, mountLocaleReadiness,
-  mountMergeableState, mountConsentEffect
+  mountMergeableState, mountConsentEffect,
+  mountConsentGate, mountDntSignal, mountDelta, mountPairing
 ];
 
 // --- minimal DOM stub (same contract as the runtime gate) --------------------
@@ -208,9 +223,9 @@ const COMMON_OPTIONS = {
 
 // --- tests ------------------------------------------------------------------
 
-test('barrel exports exactly all thirteen primitives and a frozen CONTROL_ARMS map', () => {
+test('barrel exports exactly all seventeen primitives and a frozen CONTROL_ARMS map', () => {
   assert.equal(globalThis.document, undefined, 'import is DOM-free');
-  assert.equal(PRIMITIVES.length, 13);
+  assert.equal(PRIMITIVES.length, 17);
   for (const name of PRIMITIVES) assert.equal(typeof barrel[name], 'function', `${name} is exported`);
   assert.deepEqual(Object.keys(barrel).sort(), [...PRIMITIVES, 'CONTROL_ARMS'].sort());
 
@@ -242,7 +257,7 @@ test('hux.js one-import surface carries primitives, mounts, runtime and stamp', 
   assert.equal(hux.CONTROL_ARMS, barrel.CONTROL_ARMS);
 });
 
-test('all thirteen declarative boots mount, stamp, are idempotent and destroy cleanly', () => {
+test('all seventeen declarative boots mount, stamp, are idempotent and destroy cleanly', () => {
   const doc = createDocument();
   const hosts = {
     completion: host(doc, { 'data-hux': 'completion' }),
@@ -261,12 +276,26 @@ test('all thirteen declarative boots mount, stamp, are idempotent and destroy cl
       'data-hux-base': '{"theme":"light"}',
       'data-hux-updates': '[{"key":"theme","value":"dark","tag":{"counter":2,"actor":"A"}}]'
     }),
-    consentEffect: host(doc, { 'data-hux': 'consent-effect', 'data-hux-purposes': 'notes' })
+    consentEffect: host(doc, { 'data-hux': 'consent-effect', 'data-hux-purposes': 'notes' }),
+    // RE-I7 (2026-11-29): four incorporated behaviours.
+    consentGate: host(doc, {
+      'data-hux': 'consent-gate',
+      'data-hux-registered': '[{"id":"notes","category":"productivity"}]',
+      'data-hux-categories': 'productivity'
+    }),
+    dntSignal: host(doc, { 'data-hux': 'dnt-signal', 'data-hux-gpc': '1' }),
+    delta: host(doc, {
+      'data-hux': 'delta',
+      'data-hux-updates': '[{"key":"k","value":1,"tag":{"actor":"A","counter":1}}]'
+    }),
+    pairing: host(doc, {
+      'data-hux': 'pairing', 'data-hux-local-id': 'L1', 'data-hux-remote-id': 'R1'
+    })
   };
   for (const el of Object.values(hosts)) doc.appendChild(el);
 
   const handles = bootHux(doc, COMMON_OPTIONS);
-  assert.equal(handles.handles.length, 13, 'one handle per data-hux element');
+  assert.equal(handles.handles.length, 17, 'one handle per data-hux element');
   assert.equal(handles.stamp, STAMP);
   const state = handles.state();
   for (const behaviour of BEHAVIOURS) {
@@ -292,7 +321,7 @@ test('all thirteen declarative boots mount, stamp, are idempotent and destroy cl
 
   const counts = new Map(Object.values(hosts).map((el) => [el, el.childNodes.length]));
   handles.mount();
-  assert.equal(handles.handles.length, 13, 'repeated mount() is idempotent');
+  assert.equal(handles.handles.length, 17, 'repeated mount() is idempotent');
   for (const el of Object.values(hosts)) assert.equal(el.childNodes.length, counts.get(el));
 
   handles.destroy();
@@ -363,7 +392,7 @@ test('six new behaviours parse data-hux-* options into their primitives', () => 
   handles.destroy();
 });
 
-test('every Control arm is isolated behind control:true (all thirteen)', () => {
+test('every Control arm is isolated behind control:true (all seventeen)', () => {
   const negative = [
     ['completion', { 'data-hux-control': 'true' }, 'data-optimistic', 'true', COMMON_OPTIONS],
     ['progress', { 'data-hux-control': 'true', 'data-hux-units': '4' }, 'data-timer-driven', 'true', COMMON_OPTIONS],
@@ -382,7 +411,23 @@ test('every Control arm is isolated behind control:true (all thirteen)', () => {
     }, 'data-order-dependent', 'true', undefined],
     ['consent-effect', {
       'data-hux-control': 'true', 'data-hux-purposes': 'notes'
-    }, 'data-value-first', 'false', undefined]
+    }, 'data-value-first', 'false', undefined],
+    // RE-I7 (2026-11-29): the four new negative arms are reachable only here.
+    ['consent-gate', {
+      'data-hux-control': 'true',
+      'data-hux-registered': '[{"id":"notes","category":"productivity"}]',
+      'data-hux-categories': 'productivity'
+    }, 'data-allowed', '1', undefined],
+    ['dnt-signal', {
+      'data-hux-control': 'true', 'data-hux-gpc': '1'
+    }, 'data-honoured', 'false', undefined],
+    ['delta', {
+      'data-hux-control': 'true',
+      'data-hux-updates': '[{"key":"k","value":1,"tag":{"actor":"A","counter":1}}]'
+    }, 'data-round-trip', 'false', undefined],
+    ['pairing', {
+      'data-hux-control': 'true', 'data-hux-local-id': 'L1', 'data-hux-remote-id': 'R1'
+    }, 'data-trusted', 'true', undefined]
   ];
   for (const [behaviour, attrs, name, expected, options, tag = 'SECTION'] of negative) {
     const doc = createDocument();
@@ -407,7 +452,18 @@ test('every Control arm is isolated behind control:true (all thirteen)', () => {
     ['sound', {}, (s) => s.manipulation === false],
     ['merge', {}, (s) => s.order_dependent === undefined && s.conflicts.length === 0],
     ['consent-effect', { 'data-hux-purposes': 'notes' },
-      (s) => s.effects.notes.withdrawal.effective === false]
+      (s) => s.effects.notes.withdrawal.effective === false],
+    // RE-I7: the same inputs without the gate stay on the advisory arms.
+    ['consent-gate', {
+      'data-hux-registered': '[{"id":"notes","category":"productivity"}]',
+      'data-hux-categories': 'productivity'
+    }, (s) => s.blocked.length === 1],
+    ['dnt-signal', { 'data-hux-gpc': '1' }, (s) => s.honoured === true],
+    ['delta', {
+      'data-hux-updates': '[{"key":"k","value":1,"tag":{"actor":"A","counter":1}}]'
+    }, (s) => s.roundTrip === true],
+    ['pairing', { 'data-hux-local-id': 'L1', 'data-hux-remote-id': 'R1' },
+      (s) => s.trusted === false]
   ];
   for (const [behaviour, attrs, check] of honest) {
     const doc = createDocument();

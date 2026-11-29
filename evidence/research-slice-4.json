@@ -1,0 +1,1708 @@
+{
+ "slice": 4,
+ "count": 119,
+ "links": {
+  "https://github.com/projectfluent/fluent.js": {
+   "url": "https://github.com/projectfluent/fluent.js",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "fluent.js",
+   "owner": "projectfluent",
+   "summary": "Mozilla's JavaScript implementation of the Fluent localization system.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.1"
+  },
+  "https://github.com/weblateorg/weblate": {
+   "url": "https://github.com/WeblateOrg/weblate",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "weblate",
+   "owner": "WeblateOrg",
+   "summary": "A translation management system integrated with version control.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.1"
+  },
+  "https://github.com/microsoft/fluentui": {
+   "url": "https://github.com/microsoft/fluentui",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md",
+    "research/paths-31-35.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "fluentui",
+   "owner": "microsoft",
+   "summary": "Microsoft's React component system with accessibility infrastructure.",
+   "mechanism": "",
+   "path": "41",
+   "practice": "41.1"
+  },
+  "https://github.com/globalizejs/globalize": {
+   "url": "https://github.com/globalizejs/globalize",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "globalize",
+   "owner": "globalizejs",
+   "summary": "JavaScript formatting built on official CLDR JSON data.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.3"
+  },
+  "https://github.com/uswds/uswds": {
+   "url": "https://github.com/uswds/uswds",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "uswds",
+   "owner": "uswds",
+   "summary": "A US federal design system including writing guidance.",
+   "mechanism": "",
+   "path": "37",
+   "practice": "37.1"
+  },
+  "https://github.com/get-alex/alex": {
+   "url": "https://github.com/get-alex/alex",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "alex",
+   "owner": "get-alex",
+   "summary": "A writing linter that flags insensitive or gendered phrasing.",
+   "mechanism": "",
+   "path": "37",
+   "practice": "37.2"
+  },
+  "https://github.com/cdimascio/py-readability-metrics": {
+   "url": "https://github.com/cdimascio/py-readability-metrics",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "py-readability-metrics",
+   "owner": "cdimascio",
+   "summary": "Scores text using several standard formulas.",
+   "mechanism": "",
+   "path": "37",
+   "practice": "37.3"
+  },
+  "https://github.com/lovell/sharp": {
+   "url": "https://github.com/lovell/sharp",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "sharp",
+   "owner": "lovell",
+   "summary": "A fast Node.js image resizing and conversion library.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.1"
+  },
+  "https://github.com/nuxt/image": {
+   "url": "https://github.com/nuxt/image",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "image",
+   "owner": "nuxt",
+   "summary": "Plug-and-play image optimization for Nuxt.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.1"
+  },
+  "https://github.com/pubkey/rxdb": {
+   "url": "https://github.com/pubkey/rxdb",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "rxdb",
+   "owner": "pubkey",
+   "summary": "A local-first reactive database with replication.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.1"
+  },
+  "https://github.com/mynameiswhm/brotli-webpack-plugin": {
+   "url": "https://github.com/mynameiswhm/brotli-webpack-plugin",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "brotli-webpack-plugin",
+   "owner": "mynameiswhm",
+   "summary": "A webpack plugin producing Brotli asset variants.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.2"
+  },
+  "https://github.com/remix-run/remix": {
+   "url": "https://github.com/remix-run/remix",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "remix",
+   "owner": "remix-run",
+   "summary": "A web framework built on web fundamentals.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.3"
+  },
+  "https://github.com/qwikdev/partytown": {
+   "url": "https://github.com/QwikDev/partytown",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "partytown",
+   "owner": "QwikDev",
+   "summary": "Moves resource-heavy third-party scripts into a web worker.",
+   "mechanism": "",
+   "path": "39",
+   "practice": "39.1"
+  },
+  "https://github.com/tbranyen/hyperlist": {
+   "url": "https://github.com/tbranyen/hyperlist",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "hyperlist",
+   "owner": "tbranyen",
+   "summary": "A virtual scroller able to handle millions of rows.",
+   "mechanism": "",
+   "path": "39",
+   "practice": "39.2"
+  },
+  "https://github.com/electricitymaps/electricitymaps-contrib": {
+   "url": "https://github.com/electricitymaps/electricitymaps-contrib",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "electricitymaps-contrib",
+   "owner": "electricitymaps",
+   "summary": "Open parsers for electricity carbon-intensity data.",
+   "mechanism": "",
+   "path": "39",
+   "practice": "39.3"
+  },
+  "https://github.com/mdn/content": {
+   "url": "https://github.com/mdn/content",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-46-50.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "content",
+   "owner": "mdn",
+   "summary": "Source of the MDN Web Docs.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.3"
+  },
+  "https://github.com/w3c/wai-aria-practices": {
+   "url": "https://github.com/w3c/wai-aria-practices",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "wai-aria-practices",
+   "owner": "w3c",
+   "summary": "W3C's accessible component patterns and examples.",
+   "mechanism": "",
+   "path": "40",
+   "practice": "40.1"
+  },
+  "https://github.com/mdn/webextensions-examples": {
+   "url": "https://github.com/mdn/webextensions-examples",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "webextensions-examples",
+   "owner": "mdn",
+   "summary": "Complete example Firefox extensions.",
+   "mechanism": "",
+   "path": "40",
+   "practice": "40.2"
+  },
+  "https://github.com/pinterest/gestalt": {
+   "url": "https://github.com/pinterest/gestalt",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "gestalt",
+   "owner": "pinterest",
+   "summary": "Pinterest's open components and design guidance.",
+   "mechanism": "",
+   "path": "40",
+   "practice": "40.3"
+  },
+  "https://github.com/plausible/analytics": {
+   "url": "https://github.com/plausible/analytics",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "analytics",
+   "owner": "plausible",
+   "summary": "Cookieless analytics with a self-hosted edition.",
+   "mechanism": "",
+   "path": "46",
+   "practice": "46.2"
+  },
+  "https://github.com/offen/offen": {
+   "url": "https://github.com/offen/offen",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "offen",
+   "owner": "offen",
+   "summary": "Analytics where the site owner holds the data and visitors keep control.",
+   "mechanism": "",
+   "path": "46",
+   "practice": "46.2"
+  },
+  "https://github.com/surveyjs/survey-library": {
+   "url": "https://github.com/surveyjs/survey-library",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-41-45.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "survey-library",
+   "owner": "surveyjs",
+   "summary": "Survey rendering library.",
+   "mechanism": "",
+   "path": "50",
+   "practice": "50.1"
+  },
+  "https://github.com/gohugoio/hugo": {
+   "url": "https://github.com/gohugoio/hugo",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "hugo",
+   "owner": "gohugoio",
+   "summary": "Static site generator.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.1"
+  },
+  "https://github.com/schemaorg/schemaorg": {
+   "url": "https://github.com/schemaorg/schemaorg",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "schemaorg",
+   "owner": "schemaorg",
+   "summary": "Structured-data vocabulary for the web.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.2"
+  },
+  "https://github.com/wikimedia/mediawiki": {
+   "url": "https://github.com/wikimedia/mediawiki",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "mediawiki",
+   "owner": "wikimedia",
+   "summary": "The wiki engine behind Wikipedia.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.2"
+  },
+  "https://github.com/codex-team/editor.js": {
+   "url": "https://github.com/codex-team/editor.js",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "editor.js",
+   "owner": "codex-team",
+   "summary": "Block-based editor. summary truncated in source",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.3"
+  },
+  "https://github.com/mbinorg/mbin": {
+   "url": "https://github.com/MbinOrg/mbin",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "mbin",
+   "owner": "MbinOrg",
+   "summary": "Federated content aggregator.",
+   "mechanism": "",
+   "path": "48",
+   "practice": "48.1"
+  },
+  "https://github.com/athou/commafeed": {
+   "url": "https://github.com/Athou/commafeed",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "commafeed",
+   "owner": "Athou",
+   "summary": "Web-based RSS reader you can host.",
+   "mechanism": "",
+   "path": "48",
+   "practice": "48.2"
+  },
+  "https://github.com/kiprotect/klaro": {
+   "url": "https://github.com/kiprotect/klaro",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "klaro",
+   "owner": "kiprotect",
+   "summary": "Open-source consent manager.",
+   "mechanism": "",
+   "path": "48",
+   "practice": "48.3"
+  },
+  "https://github.com/all-contributors/all-contributors": {
+   "url": "https://github.com/all-contributors/all-contributors",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "all-contributors",
+   "owner": "all-contributors",
+   "summary": "Bot that credits all contribution types.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.1"
+  },
+  "https://github.com/golang/proposal": {
+   "url": "https://github.com/golang/proposal",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "proposal",
+   "owner": "golang",
+   "summary": "Go's proposal process.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.2"
+  },
+  "https://github.com/firstcontributions/first-contributions": {
+   "url": "https://github.com/firstcontributions/first-contributions",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "first-contributions",
+   "owner": "firstcontributions",
+   "summary": "Project teaching beginners their first pull request.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.3"
+  },
+  "https://github.com/proginosko/leechblockng": {
+   "url": "https://github.com/proginosko/LeechBlockNG",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "LeechBlockNG",
+   "owner": "proginosko",
+   "summary": "Firefox extension blocking time-wasting sites.",
+   "mechanism": "",
+   "path": "50",
+   "practice": "50.2"
+  },
+  "https://github.com/friendica/friendica": {
+   "url": "https://github.com/friendica/friendica",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "friendica",
+   "owner": "friendica",
+   "summary": "Federated social network with user control.",
+   "mechanism": "",
+   "path": "50",
+   "practice": "50.2"
+  },
+  "https://github.com/ai/size-limit": {
+   "url": "https://github.com/ai/size-limit",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "size-limit",
+   "owner": "ai",
+   "summary": "Checks the real load-time cost of JavaScript packages and fails CI when a size budget is exceeded.",
+   "mechanism": "",
+   "path": "06",
+   "practice": "6.1"
+  },
+  "https://github.com/egoist/vue-content-loader": {
+   "url": "https://github.com/egoist/vue-content-loader",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "vue-content-loader",
+   "owner": "egoist",
+   "summary": "The Vue version of SVG skeleton loading placeholders.",
+   "mechanism": "",
+   "path": "06",
+   "practice": "6.3"
+  },
+  "https://github.com/gorhill/ublock": {
+   "url": "https://github.com/gorhill/uBlock",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "uBlock",
+   "owner": "gorhill",
+   "summary": "Efficient browser extension that blocks ads and trackers at the network level.",
+   "mechanism": "",
+   "path": "07",
+   "practice": "7.1"
+  },
+  "https://github.com/ggml-org/llama.cpp": {
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "llama.cpp",
+   "owner": "ggml-org",
+   "summary": "LLM inference in C/C++ for local machines.",
+   "mechanism": "",
+   "path": "20",
+   "practice": "20.1"
+  },
+  "https://github.com/awibox/react-cookie-consent-notification": {
+   "url": "https://github.com/awibox/react-cookie-consent-notification",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "react-cookie-consent-notification",
+   "owner": "awibox",
+   "summary": "A small React notification component for cookie consent messages.",
+   "mechanism": "",
+   "path": "07",
+   "practice": "7.3"
+  },
+  "https://github.com/automerge/automerge-repo": {
+   "url": "https://github.com/automerge/automerge-repo",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "automerge-repo",
+   "owner": "automerge",
+   "summary": "Storage-and-sync layer for Automerge documents.",
+   "mechanism": "",
+   "path": "31",
+   "practice": "31.2"
+  },
+  "https://github.com/redux-offline/redux-offline": {
+   "url": "https://github.com/redux-offline/redux-offline",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "redux-offline",
+   "owner": "redux-offline",
+   "summary": "Queues Redux actions while offline and replays them with retry logic when back online.",
+   "mechanism": "",
+   "path": "08",
+   "practice": "8.3"
+  },
+  "https://github.com/adobe/spectrum-css": {
+   "url": "https://github.com/adobe/spectrum-css",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "spectrum-css",
+   "owner": "adobe",
+   "summary": "Adobe's tokenised design system shipping multiple themes including dark and high contrast.",
+   "mechanism": "",
+   "path": "10",
+   "practice": "10.3"
+  },
+  "https://github.com/adobe/react-spectrum": {
+   "url": "https://github.com/adobe/react-spectrum",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md",
+    "research/paths-01-05.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "react-spectrum",
+   "owner": "adobe",
+   "summary": "Adobe's accessible component library.",
+   "mechanism": "",
+   "path": "45",
+   "practice": "45.3"
+  },
+  "https://github.com/tokens-studio/sd-transforms": {
+   "url": "https://github.com/tokens-studio/sd-transforms",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "sd-transforms",
+   "owner": "tokens-studio",
+   "summary": "Transforms adapting Tokens Studio exports for Style Dictionary.",
+   "mechanism": "",
+   "path": "43",
+   "practice": "43.1"
+  },
+  "https://github.com/styled-components/styled-components": {
+   "url": "https://github.com/styled-components/styled-components",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "context": "",
+   "repo": "styled-components",
+   "owner": "styled-components",
+   "summary": "CSS-in-JS with a ThemeProvider that supplies theme values while the app runs.",
+   "mechanism": "",
+   "path": "10",
+   "practice": "10.2"
+  },
+  "https://github.com/mohsen-rafiei/ux_datasets": {
+   "url": "https://github.com/mohsen-rafiei/UX_datasets",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "UX_datasets",
+   "owner": "mohsen-rafiei",
+   "summary": "A collection of real multi-method UX research datasets for teaching HCI and cognitive psychology.",
+   "mechanism": "",
+   "path": "01",
+   "practice": "1.1"
+  },
+  "https://github.com/orbenamy/nhb_2019": {
+   "url": "https://github.com/OrbenAmy/NHB_2019",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "NHB_2019",
+   "owner": "OrbenAmy",
+   "summary": "Analysis code from the Orben & Przybylski study of adolescent technology use and well-being.",
+   "mechanism": "",
+   "path": "01",
+   "practice": "1.2"
+  },
+  "https://github.com/laurent22/joplin": {
+   "url": "https://github.com/laurent22/joplin",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-01-05.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "joplin",
+   "owner": "laurent22",
+   "summary": "A privacy-focused note-taking app with sync on desktop and mobile, storing notes in plain formats.",
+   "mechanism": "",
+   "path": "29",
+   "practice": "29.2"
+  },
+  "https://github.com/bitwarden/clients": {
+   "url": "https://github.com/bitwarden/clients",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-01-05.md",
+    "research/paths-31-35.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "clients",
+   "owner": "bitwarden",
+   "summary": "Open-source web, extension, desktop and CLI clients for an encrypted password manager.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.1"
+  },
+  "https://github.com/hiukim/mind-ar-js": {
+   "url": "https://github.com/hiukim/mind-ar-js",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "mind-ar-js",
+   "owner": "hiukim",
+   "summary": "Browser AR with image and face tracking using TensorFlow.js.",
+   "mechanism": "",
+   "path": "02",
+   "practice": "2.2"
+  },
+  "https://github.com/ccampbell/mousetrap": {
+   "url": "https://github.com/ccampbell/mousetrap",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "mousetrap",
+   "owner": "ccampbell",
+   "summary": "A keyboard shortcut library.",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.2"
+  },
+  "https://github.com/angular/components": {
+   "url": "https://github.com/angular/components",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "components",
+   "owner": "angular",
+   "summary": "Angular's component infrastructure and Material components.",
+   "mechanism": "",
+   "path": "04",
+   "practice": "4.3"
+  },
+  "https://github.com/nickcolley/jest-axe": {
+   "url": "https://github.com/NickColley/jest-axe",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "jest-axe",
+   "owner": "NickColley",
+   "summary": "A Jest matcher that runs axe inside unit tests.",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.1"
+  },
+  "https://github.com/w3c/aria-practices": {
+   "url": "https://github.com/w3c/aria-practices",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "aria-practices",
+   "owner": "w3c",
+   "summary": "Worked examples of accessible UI patterns such as menus, sliders and dialogs.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.3"
+  },
+  "https://github.com/validator/validator": {
+   "url": "https://github.com/validator/validator",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "validator",
+   "owner": "validator",
+   "summary": "The Nu Html Checker (vnu).",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.3"
+  },
+  "https://github.com/testing-library/dom-testing-library": {
+   "url": "https://github.com/testing-library/dom-testing-library",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "dom-testing-library",
+   "owner": "testing-library",
+   "summary": "DOM testing utilities built around accessible queries.",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.3"
+  },
+  "https://github.com/vitest-dev/vitest": {
+   "url": "https://github.com/vitest-dev/vitest",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "vitest",
+   "owner": "vitest-dev",
+   "summary": "A Vite-powered test framework with component snapshot support.",
+   "mechanism": "",
+   "path": "04",
+   "practice": "4.1"
+  },
+  "https://github.com/videojs/video.js": {
+   "url": "https://github.com/videojs/video.js",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "video.js",
+   "owner": "videojs",
+   "summary": "An open-source HTML5 media player framework.",
+   "mechanism": "",
+   "path": "04",
+   "practice": "4.2"
+  },
+  "https://github.com/shuding/next-view-transitions": {
+   "url": "https://github.com/shuding/next-view-transitions",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "next-view-transitions",
+   "owner": "shuding",
+   "summary": "A library that brings the CSS View Transitions API to Next.js App Router.",
+   "mechanism": "",
+   "path": "05",
+   "practice": "5.1"
+  },
+  "https://github.com/joshwcomeau/react-flip-move": {
+   "url": "https://github.com/joshwcomeau/react-flip-move",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "react-flip-move",
+   "owner": "joshwcomeau",
+   "summary": "FLIP-based animation for DOM changes such as list reordering.",
+   "mechanism": "",
+   "path": "05",
+   "practice": "5.1"
+  },
+  "https://github.com/firefox-devtools/profiler": {
+   "url": "https://github.com/firefox-devtools/profiler",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "context": "",
+   "repo": "profiler",
+   "owner": "firefox-devtools",
+   "summary": "A web app for analysing Firefox performance profiles.",
+   "mechanism": "",
+   "path": "05",
+   "practice": "5.3"
+  },
+  "https://github.com/adobe-fonts/source-serif": {
+   "url": "https://github.com/adobe-fonts/source-serif",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "source-serif",
+   "owner": "adobe-fonts",
+   "summary": "An open-source serif family drawn for comfortable long-form reading.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.1"
+  },
+  "https://github.com/jxnblk/basscss": {
+   "url": "https://github.com/jxnblk/basscss",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "basscss",
+   "owner": "jxnblk",
+   "summary": "Small composable CSS modules including typography scale utilities.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.1"
+  },
+  "https://github.com/arrowtype/fonttools-intro": {
+   "url": "https://github.com/arrowtype/fonttools-intro",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "fonttools-intro",
+   "owner": "arrowtype",
+   "summary": "A beginner-friendly guide to FontTools with worked examples including variable-font instancing.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.2"
+  },
+  "https://github.com/t4rik/font-fallback-manager": {
+   "url": "https://github.com/t4rik/font-fallback-manager",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "font-fallback-manager",
+   "owner": "t4rik",
+   "summary": "Routes generic `system-ui` and CSS aliases to curated presets with per-language overrides.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.3"
+  },
+  "https://github.com/yasirdora/coloristic-core": {
+   "url": "https://github.com/Yasirdora/coloristic-core",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "coloristic-core",
+   "owner": "Yasirdora",
+   "summary": "A TypeScript colour engine for OKLCH palettes with semantic roles and WCAG contrast audits.",
+   "mechanism": "",
+   "path": "12",
+   "practice": "12.1"
+  },
+  "https://github.com/johnsmithca-sta/wcag-contrast-ci": {
+   "url": "https://github.com/johnsmithCA-sta/wcag-contrast-ci",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "wcag-contrast-ci",
+   "owner": "johnsmithCA-sta",
+   "summary": "Two dependency-free Python scripts: a WCAG contrast gate and a CSS token hygiene gate for CI.",
+   "mechanism": "",
+   "path": "12",
+   "practice": "12.2"
+  },
+  "https://github.com/supunlakmal/hooks": {
+   "url": "https://github.com/supunlakmal/hooks",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "hooks",
+   "owner": "supunlakmal",
+   "summary": "A hook collection with a documented `useDarkMode` that detects OS preference and persists an override.",
+   "mechanism": "",
+   "path": "12",
+   "practice": "12.3"
+  },
+  "https://github.com/da-war/react-native-micro-ui": {
+   "url": "https://github.com/da-war/react-native-micro-ui",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "react-native-micro-ui",
+   "owner": "da-war",
+   "summary": "A small UI kit containing a `SwipeActions` component for revealing row actions.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.1"
+  },
+  "https://github.com/owl-listener/inclusive-design-skills": {
+   "url": "https://github.com/owl-listener/inclusive-design-skills",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "inclusive-design-skills",
+   "owner": "owl-listener",
+   "summary": "A skill set for inclusive interfaces including a gesture-alternatives guide.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.1"
+  },
+  "https://github.com/felipe-software/react-native-back-gesture": {
+   "url": "https://github.com/felipe-software/react-native-back-gesture",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "react-native-back-gesture",
+   "owner": "felipe-software",
+   "summary": "Adds predictive back-gesture support to any React Native app.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.2"
+  },
+  "https://github.com/voiceui-js/jsvoice": {
+   "url": "https://github.com/VoiceUI-js/JSVoice",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "JSVoice",
+   "owner": "VoiceUI-js",
+   "summary": "Its Voice UI Kit ships a confirmation overlay and a repair module for \"that's not what I meant\".",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.2"
+  },
+  "https://github.com/katabase-ai/katakit": {
+   "url": "https://github.com/katabase-ai/katakit",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "katakit",
+   "owner": "katabase-ai",
+   "summary": "Uses typed event history with validated, replayable events for voice-to-visual UI.",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.2"
+  },
+  "https://github.com/k2-fsa/sherpa-onnx": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "sherpa-onnx",
+   "owner": "k2-fsa",
+   "summary": "Fully offline speech-to-text, TTS, diarization and VAD across mobile, embedded and desktop platforms.",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.3"
+  },
+  "https://github.com/ionic-team/capacitor-haptics": {
+   "url": "https://github.com/ionic-team/capacitor-haptics",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "capacitor-haptics",
+   "owner": "ionic-team",
+   "summary": "A single Haptics API for iOS, Android and web through Capacitor.",
+   "mechanism": "",
+   "path": "15",
+   "practice": "15.3"
+  },
+  "https://github.com/shanunanminda/native_haptics": {
+   "url": "https://github.com/shanuNanminda/native_haptics",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "context": "",
+   "repo": "native_haptics",
+   "owner": "shanuNanminda",
+   "summary": "A Flutter plugin wrapping native haptic engines on Android and iOS.",
+   "mechanism": "",
+   "path": "15",
+   "practice": "15.3"
+  },
+  "https://github.com/mac-s-g/react-json-view": {
+   "url": "https://github.com/mac-s-g/react-json-view",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "react-json-view",
+   "owner": "mac-s-g",
+   "summary": "A React viewer that renders JSON as a collapsible tree.",
+   "mechanism": "",
+   "path": "16",
+   "practice": "16.2"
+  },
+  "https://github.com/charkour/zundo": {
+   "url": "https://github.com/charkour/zundo",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "zundo",
+   "owner": "charkour",
+   "summary": "Undo/redo middleware for Zustand.",
+   "mechanism": "",
+   "path": "18",
+   "practice": "18.2"
+  },
+  "https://github.com/vercel/geist-font": {
+   "url": "https://github.com/vercel/geist-font",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "geist-font",
+   "owner": "vercel",
+   "summary": "Vercel's open Geist Sans and Mono variable fonts.",
+   "mechanism": "",
+   "path": "17",
+   "practice": "17.2"
+  },
+  "https://github.com/pair-code/what-if-tool": {
+   "url": "https://github.com/PAIR-code/what-if-tool",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "what-if-tool",
+   "owner": "PAIR-code",
+   "summary": "Google PAIR's visual model-probing tool.",
+   "mechanism": "",
+   "path": "18",
+   "practice": "18.1"
+  },
+  "https://github.com/simple-login/app": {
+   "url": "https://github.com/simple-login/app",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "app",
+   "owner": "simple-login",
+   "summary": "Email-alias back-end and web app.",
+   "mechanism": "",
+   "path": "19",
+   "practice": "19.2"
+  },
+  "https://github.com/yamanalab/ec-darkpattern": {
+   "url": "https://github.com/yamanalab/ec-darkpattern",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "ec-darkpattern",
+   "owner": "yamanalab",
+   "summary": "E-commerce dark-pattern dataset with baseline detectors.",
+   "mechanism": "",
+   "path": "19",
+   "practice": "19.3"
+  },
+  "https://github.com/keepassxreboot/keepassxc": {
+   "url": "https://github.com/keepassxreboot/keepassxc",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "context": "",
+   "repo": "keepassxc",
+   "owner": "keepassxreboot",
+   "summary": "Local open-source password manager.",
+   "mechanism": "",
+   "path": "20",
+   "practice": "20.2"
+  },
+  "https://github.com/pulsardev/vue-tour": {
+   "url": "https://github.com/pulsardev/vue-tour",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "vue-tour",
+   "owner": "pulsardev",
+   "summary": "A Vue tour plugin. summary truncated in source",
+   "mechanism": "",
+   "path": "21",
+   "practice": "21.3"
+  },
+  "https://github.com/atomiks/tippyjs": {
+   "url": "https://github.com/atomiks/tippyjs",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "tippyjs",
+   "owner": "atomiks",
+   "summary": "Tooltips and popovers anchored to elements.",
+   "mechanism": "",
+   "path": "21",
+   "practice": "21.3"
+  },
+  "https://github.com/ajv-validator/ajv-errors": {
+   "url": "https://github.com/ajv-validator/ajv-errors",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "ajv-errors",
+   "owner": "ajv-validator",
+   "summary": "Custom error messages for JSON Schema.",
+   "mechanism": "",
+   "path": "22",
+   "practice": "22.1"
+  },
+  "https://github.com/timolins/react-hot-toast": {
+   "url": "https://github.com/timolins/react-hot-toast",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "react-hot-toast",
+   "owner": "timolins",
+   "summary": "Small React toast library.",
+   "mechanism": "",
+   "path": "23",
+   "practice": "23.1"
+  },
+  "https://github.com/tonejs/tone.js": {
+   "url": "https://github.com/Tonejs/Tone.js",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "Tone.js",
+   "owner": "Tonejs",
+   "summary": "Web Audio framework.",
+   "mechanism": "",
+   "path": "23",
+   "practice": "23.3"
+  },
+  "https://github.com/regl-project/regl": {
+   "url": "https://github.com/regl-project/regl",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "regl",
+   "owner": "regl-project",
+   "summary": "Thin functional WebGL layer.",
+   "mechanism": "",
+   "path": "24",
+   "practice": "24.2"
+  },
+  "https://github.com/potree/potree": {
+   "url": "https://github.com/potree/potree",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "potree",
+   "owner": "potree",
+   "summary": "WebGL point-cloud viewer.",
+   "mechanism": "",
+   "path": "25",
+   "practice": "25.1"
+  },
+  "https://github.com/d3/d3": {
+   "url": "https://github.com/d3/d3",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "context": "",
+   "repo": "d3",
+   "owner": "d3",
+   "summary": "Data-driven SVG/Canvas charts.",
+   "mechanism": "",
+   "path": "25",
+   "practice": "25.2"
+  },
+  "https://github.com/de-panther/simple-webxr-teleporter": {
+   "url": "https://github.com/De-Panther/Simple-WebXR-Teleporter",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "Simple-WebXR-Teleporter",
+   "owner": "De-Panther",
+   "summary": "A small drop-in script that adds arc-style teleport movement to a WebXR scene.",
+   "mechanism": "",
+   "path": "26",
+   "practice": "26.1"
+  },
+  "https://github.com/copilotkit/copilotkit": {
+   "url": "https://github.com/copilotkit/copilotkit",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "copilotkit",
+   "owner": "copilotkit",
+   "summary": "An open-source frontend stack for agents providing controlled generative UI, shared state and human-in-the-loop confirmation.",
+   "mechanism": "",
+   "path": "28",
+   "practice": "28.3"
+  },
+  "https://github.com/pydantic/pydantic": {
+   "url": "https://github.com/pydantic/pydantic",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "pydantic",
+   "owner": "pydantic",
+   "summary": "A Python data-validation library using type hints, commonly used to check model output.",
+   "mechanism": "",
+   "path": "27",
+   "practice": "27.2"
+  },
+  "https://github.com/nvidia-nemo/guardrails": {
+   "url": "https://github.com/NVIDIA-NeMo/Guardrails",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "Guardrails",
+   "owner": "NVIDIA-NeMo",
+   "summary": "A toolkit for adding programmable safety and grounding checks to LLM applications.",
+   "mechanism": "",
+   "path": "27",
+   "practice": "27.3"
+  },
+  "https://github.com/anomalyco/opencode": {
+   "url": "https://github.com/anomalyco/opencode",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "opencode",
+   "owner": "anomalyco",
+   "summary": "An open-source terminal-based coding agent with explicit tool-permission prompts.",
+   "mechanism": "",
+   "path": "28",
+   "practice": "28.3"
+  },
+  "https://github.com/langchain-ai/langchain": {
+   "url": "https://github.com/langchain-ai/langchain",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "langchain",
+   "owner": "langchain-ai",
+   "summary": "A widely used framework for composing LLM applications out of chains, tools and retrieval steps.",
+   "mechanism": "",
+   "path": "28",
+   "practice": "28.2"
+  },
+  "https://github.com/inrupt/solid-client-js": {
+   "url": "https://github.com/inrupt/solid-client-js",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "solid-client-js",
+   "owner": "inrupt",
+   "summary": "A JavaScript library for reading, writing and permissioning data stored in a user's own Solid Pod.",
+   "mechanism": "",
+   "path": "30",
+   "practice": "30.3"
+  },
+  "https://github.com/jellyfin/jellyfin": {
+   "url": "https://github.com/jellyfin/jellyfin",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "jellyfin",
+   "owner": "jellyfin",
+   "summary": "A free self-hosted media server for your own movies and music.",
+   "mechanism": "",
+   "path": "29",
+   "practice": "29.2"
+  },
+  "https://github.com/w3c/vc-data-model": {
+   "url": "https://github.com/w3c/vc-data-model",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "vc-data-model",
+   "owner": "w3c",
+   "summary": "The W3C Verifiable Credentials specification for portable, checkable digital proofs.",
+   "mechanism": "",
+   "path": "30",
+   "practice": "30.3"
+  },
+  "https://github.com/openwallet-foundation/credo-ts": {
+   "url": "https://github.com/openwallet-foundation/credo-ts",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "credo-ts",
+   "owner": "openwallet-foundation",
+   "summary": "A TypeScript framework for decentralized identity and verifiable credentials.",
+   "mechanism": "",
+   "path": "30",
+   "practice": "30.3"
+  },
+  "https://github.com/microsoft/mixedrealitytoolkit-unity": {
+   "url": "https://github.com/microsoft/MixedRealityToolkit-Unity",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "context": "",
+   "repo": "MixedRealityToolkit-Unity",
+   "owner": "microsoft"
+  },
+  "https://github.com/powersync-ja/powersync-js": {
+   "url": "https://github.com/powersync-ja/powersync-js",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "powersync-js",
+   "owner": "powersync-ja",
+   "summary": "JavaScript SDKs that keep a local SQLite database synced with a backend.",
+   "mechanism": "",
+   "path": "31",
+   "practice": "31.2"
+  },
+  "https://github.com/chatmail/core": {
+   "url": "https://github.com/chatmail/core",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "core",
+   "owner": "chatmail",
+   "summary": "The Rust core behind chatmail/Delta Chat encrypted messaging apps.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.1"
+  },
+  "https://github.com/authzed/spicedb": {
+   "url": "https://github.com/authzed/spicedb",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "spicedb",
+   "owner": "authzed",
+   "summary": "A Zanzibar-inspired database for fine-grained relationship permissions.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.2"
+  },
+  "https://github.com/yelp/detect-secrets": {
+   "url": "https://github.com/Yelp/detect-secrets",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "detect-secrets",
+   "owner": "Yelp",
+   "summary": "Enterprise-friendly secret detection for code.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.3"
+  },
+  "https://github.com/gitleaks/gitleaks-action": {
+   "url": "https://github.com/gitleaks/gitleaks-action",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "gitleaks-action",
+   "owner": "gitleaks",
+   "summary": "A GitHub Action that runs Gitleaks.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.3"
+  },
+  "https://github.com/nativescript/nativescript": {
+   "url": "https://github.com/nativescript/nativescript",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "nativescript",
+   "owner": "nativescript",
+   "summary": "Write native apps with TypeScript and real native UI APIs.",
+   "mechanism": "",
+   "path": "33",
+   "practice": "33.2"
+  },
+  "https://github.com/serwist/serwist": {
+   "url": "https://github.com/serwist/serwist",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "serwist",
+   "owner": "serwist",
+   "summary": "A service-worker toolkit.",
+   "mechanism": "",
+   "path": "34",
+   "practice": "34.3"
+  },
+  "https://github.com/electron/electron": {
+   "url": "https://github.com/electron/electron",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "electron",
+   "owner": "electron",
+   "summary": "Cross-platform desktop apps.",
+   "mechanism": "",
+   "path": "35",
+   "practice": "35.3"
+  },
+  "https://github.com/kingsora/overlayscrollbars": {
+   "url": "https://github.com/KingSora/OverlayScrollbars",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "OverlayScrollbars",
+   "owner": "KingSora",
+   "summary": "A customisable overlay scrollbar plugin.",
+   "mechanism": "",
+   "path": "35",
+   "practice": "35.1"
+  },
+  "https://github.com/tanstack/router": {
+   "url": "https://github.com/TanStack/router",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "context": "",
+   "repo": "router",
+   "owner": "TanStack",
+   "summary": "A type-safe router for web apps.",
+   "mechanism": "",
+   "path": "35",
+   "practice": "35.3"
+  },
+  "https://github.com/tanstack/react-virtual": {
+   "url": "https://github.com/TanStack/react-virtual",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "react-virtual",
+   "owner": "TanStack",
+   "summary": "Headless virtualisation primitives.",
+   "mechanism": "",
+   "path": "41",
+   "practice": "41.2"
+  },
+  "https://github.com/brltty/brltty": {
+   "url": "https://github.com/brltty/brltty",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "brltty",
+   "owner": "brltty",
+   "summary": "Background screen reader for refreshable braille displays on Linux/Android/Windows.",
+   "mechanism": "",
+   "path": "41",
+   "practice": "41.3"
+  },
+  "https://github.com/ministrarepl/research_tool_white_label": {
+   "url": "https://github.com/MinistrarePL/research_tool_white_label",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "research_tool_white_label",
+   "owner": "MinistrarePL",
+   "summary": "Self-hosted card sorting, tree testing and first-click testing.",
+   "mechanism": "",
+   "path": "42",
+   "practice": "42.1"
+  },
+  "https://github.com/bestpractical/rt": {
+   "url": "https://github.com/bestpractical/rt",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "rt",
+   "owner": "bestpractical",
+   "summary": "Queue-based ticket tracking system.",
+   "mechanism": "",
+   "path": "42",
+   "practice": "42.3"
+  },
+  "https://github.com/lost-pixel/lost-pixel": {
+   "url": "https://github.com/lost-pixel/lost-pixel",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "lost-pixel",
+   "owner": "lost-pixel",
+   "summary": "Open visual regression runner.",
+   "mechanism": "",
+   "path": "44",
+   "practice": "44.3"
+  },
+  "https://github.com/webstudio-is/webstudio": {
+   "url": "https://github.com/webstudio-is/webstudio",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "webstudio",
+   "owner": "webstudio-is",
+   "summary": "Open visual web builder.",
+   "mechanism": "",
+   "path": "45",
+   "practice": "45.3"
+  },
+  "https://github.com/refinedev/refine": {
+   "url": "https://github.com/refinedev/refine",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "context": "",
+   "repo": "refine",
+   "owner": "refinedev",
+   "summary": "Open React framework for internal tools.",
+   "mechanism": "",
+   "path": "45",
+   "practice": "45.2"
+  }
+ }
+}

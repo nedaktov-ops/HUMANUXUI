@@ -141,9 +141,11 @@ class ComponentBindingTest(unittest.TestCase):
 
     def test_merged_map_preserves_23_originals_and_adds_two(self) -> None:
         bindings = self.doc["bindings"]
+        # Count amendment 2026-11-29 (RE-I7): 25 -> 29 keys, 144 -> 161
+        # entries after the four reverse-engineering bindings were merged.
         self.assertEqual(len(ORIGINAL_23), 23)
-        self.assertEqual(len(bindings), 25)
-        self.assertEqual(sum(len(v) for v in bindings.values()), 144)
+        self.assertEqual(len(bindings), 29)
+        self.assertEqual(sum(len(v) for v in bindings.values()), 161)
         for key in ORIGINAL_23:
             self.assertIn(key, bindings, key)
         for key, count in EXPECTED_COUNTS.items():
@@ -165,13 +167,16 @@ class ComponentBindingTest(unittest.TestCase):
                 self.doc["source_labels"][f"{name}:stamp"], src["stamp"], name
             )
 
-    def test_validator_crosschecks_all_five_binding_files(self) -> None:
+    def test_validator_crosschecks_all_binding_files(self) -> None:
+        # Updated 2026-11-29 (RE-I7): the validator now cross-checks seven
+        # binding files / 95 source entries / 29 map keys. Dated expectation
+        # fix, not a gate change; the X-2/X-3 keys stay present.
         result = _validate(MAP)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("E-06 evidence map OK", result.stdout)
-        self.assertIn("against 5 files", result.stdout)
-        self.assertIn("source entries cross-checked: 78", result.stdout)
-        self.assertIn("bindings: 25", result.stdout)
+        self.assertIn("against 7 files", result.stdout)
+        self.assertIn("source entries cross-checked: 95", result.stdout)
+        self.assertIn("bindings: 29", result.stdout)
         self.assertIn("consentEffect", result.stdout)
         self.assertIn("mergeableState", result.stdout)
         self.assertIn("binding-file drift cross-check: ENFORCED", result.stdout)

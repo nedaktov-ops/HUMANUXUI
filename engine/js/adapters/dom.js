@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 // SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
-// DOM adapters: bind the thirteen pure primitives to real elements.
+// DOM adapters: bind the seventeen pure primitives to real elements.
 //
 // Rules enforced here:
 //  - No DOM access at import. No module-scope `document`/`window`; every DOM
 //    touch happens inside a function, via the supplied root's ownerDocument.
-//  - Primitive logic is NEVER reimplemented. The thirteen default arms are
-//    imported from ../index.js; the thirteen Control arms are imported from their
-//    primitive files (the barrel deliberately exposes names only). A Control
-//    arm is invoked only when the caller passes `control: true`.
+//  - Primitive logic is NEVER reimplemented. The seventeen default arms are
+//    imported from ../index.js; the seventeen Control arms are imported from
+//    their primitive files (the barrel deliberately exposes names only). A
+//    Control arm is invoked only when the caller passes `control: true`.
 //  - I/O is limited to caller-supplied adapters (write/readBack/report/
 //    onDone/onDecision/input). No external URL, analytics, network, storage
 //    or clock. Semantic HTML, ARIA live regions, keyboard-operable controls
@@ -29,7 +29,11 @@ import {
   informationScent,
   localeReadiness,
   mergeableState,
-  consentEffect
+  consentEffect,
+  consentGate,
+  dntSignal,
+  encodeDelta,
+  trustedPairing
 } from '../index.js';
 
 import { verifiedCompletionControl } from '../primitives/verified-completion.js';
@@ -45,6 +49,16 @@ import { informationScentControl } from '../primitives/information-scent.js';
 import { localeReadinessControl } from '../primitives/locale-readiness.js';
 import { mergeableStateControl } from '../primitives/mergeable-state.js';
 import { consentEffectControl } from '../primitives/consent-effect.js';
+// RE-I7 (2026-11-29): four isolated negative arms plus the delta decoder
+// companion. The barrel exposes one default arm per primitive only; the
+// companion and all Control arms stay in their primitive files.
+import { consentGateControl } from '../primitives/consent-gate.js';
+import { dntSignalControl } from '../primitives/dnt-signal.js';
+import {
+  decodeDelta,
+  deltaEncodingControl
+} from '../primitives/delta-encoding.js';
+import { trustedPairingControl } from '../primitives/trusted-pairing.js';
 
 const STAMP = 'NOT PROVEN — advisory, not a validated outcome';
 
@@ -774,5 +788,256 @@ export function mountConsentEffect({
   attach(root, wrap);
   // A getter keeps runtime.state() live after a withdrawal: the same primitive
   // result object shape is exposed, never a separately maintained copy.
+  return { get result() { return result; }, element: wrap };
+}
+
+// --- RE-I7 integration mounts (2026-11-29) ----------------------------------
+// Four declarative views over the incorporated primitives. Each mount calls
+// the imported default arm (or the isolated Control arm only with
+// control:true); no primitive decision logic is reimplemented here. Every
+// user-visible state is keyboard-operable, reduced-motion aware and stamped
+// NOT PROVEN. A user action always re-runs a DEFAULT arm, never a Control.
+
+export function mountConsentGate({
+  root, registered = [], decisions, categories = [], control = false
+} = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const source = decisions !== null && typeof decisions === 'object' && !Array.isArray(decisions)
+    ? { ...decisions }
+    : {};
+  const compute = () => (useControl
+    ? consentGateControl({ registered, decisions: source, categories })
+    : consentGate({ registered, decisions: source, categories }));
+
+  let result = compute();
+  const wrap = shell(doc, 'consent-gate', useControl);
+  wrap.setAttribute('data-allowed', String(result.allowed.length));
+  wrap.setAttribute('data-blocked', String(result.blocked.length));
+  const declared = Array.isArray(categories) ? categories : [];
+  const keys = declared
+    .map((item) => (typeof item === 'string' ? item : item && item.id))
+    .filter((key) => typeof key === 'string' && key !== '');
+  wrap.setAttribute('data-categories', String(keys.length));
+
+  const render = (list, cls, empty) => {
+    const box = make(doc, 'ul', { class: cls, role: 'list' });
+    if (!list.length) box.appendChild(make(doc, 'li', { class: 'hux-empty' }, empty));
+    for (const id of list) {
+      box.appendChild(make(doc, 'li', { class: 'hux-behaviour', 'data-id': id },
+        `${id} — ${stampOf(result)}`));
+    }
+    return box;
+  };
+
+  const allowed = render(result.allowed, 'hux-allowed', 'none allowed before grant');
+  const blocked = render(result.blocked, 'hux-blocked', 'nothing blocked');
+  wrap.appendChild(make(doc, 'p', { class: 'hux-label' }, 'Allowed'));
+  wrap.appendChild(allowed);
+  wrap.appendChild(make(doc, 'p', { class: 'hux-label' }, 'Blocked'));
+  wrap.appendChild(blocked);
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.allowed.length} allowed, ${result.blocked.length} blocked — ${stampOf(result)}`);
+  const actions = make(doc, 'div', { class: 'hux-decisions' });
+  for (const key of keys) {
+    const grant = make(doc, 'button', {
+      type: 'button', class: 'hux-decision', 'data-decision': 'grant', 'data-category': key
+    }, `Grant ${key}`);
+    const withdraw = make(doc, 'button', {
+      type: 'button', class: 'hux-decision', 'data-decision': 'withdraw', 'data-category': key
+    }, `Withdraw ${key}`);
+    grant.addEventListener('click', () => { source[key] = true; refresh('grant'); });
+    withdraw.addEventListener('click', () => { source[key] = false; refresh('withdraw'); });
+    actions.appendChild(grant);
+    actions.appendChild(withdraw);
+  }
+  wrap.appendChild(actions);
+  wrap.appendChild(status);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, allowed);
+
+  function refresh() {
+    result = compute();
+    wrap.setAttribute('data-allowed', String(result.allowed.length));
+    wrap.setAttribute('data-blocked', String(result.blocked.length));
+    allowed.replaceChildren(...render(result.allowed, 'hux-allowed', 'none allowed before grant').childNodes);
+    blocked.replaceChildren(...render(result.blocked, 'hux-blocked', 'nothing blocked').childNodes);
+    status.textContent = `${result.allowed.length} allowed, ${result.blocked.length} blocked — ${stampOf(result)}`;
+  }
+
+  attach(root, wrap);
+  return { get result() { return result; }, element: wrap };
+}
+
+export function mountDntSignal({ root, gpc, dnt, localRules = [], control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  let gpcValue = gpc;
+  let dntValue = dnt;
+  const rules = Array.isArray(localRules) ? localRules.slice() : [];
+  const compute = () => (useControl
+    ? dntSignalControl({ gpc: gpcValue, dnt: dntValue, localRules: rules })
+    : dntSignal({ gpc: gpcValue, dnt: dntValue, localRules: rules }));
+
+  let result = compute();
+  const wrap = shell(doc, 'dnt-signal', useControl);
+  wrap.setAttribute('data-decision', String(result.decision));
+  wrap.setAttribute('data-honoured', String(result.honoured === true));
+  wrap.setAttribute('data-sources', result.sources.join(','));
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.decision}: ${result.sources.join(', ') || 'no sources'} — ${stampOf(result)}`);
+  const sources = make(doc, 'ul', { class: 'hux-sources', role: 'list' });
+  for (const source of result.sources) {
+    sources.appendChild(make(doc, 'li', { class: 'hux-source', 'data-source': source },
+      `${source} — ${stampOf(result)}`));
+  }
+  wrap.appendChild(status);
+  wrap.appendChild(sources);
+
+  const actions = make(doc, 'div', { class: 'hux-decisions' });
+  const gpcButton = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-signal': 'gpc'
+  }, 'Set GPC');
+  const dntButton = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-signal': 'dnt'
+  }, 'Set DNT');
+  gpcButton.addEventListener('click', () => {
+    gpcValue = gpcValue === true || gpcValue === '1' || gpcValue === 1 ? undefined : '1';
+    refresh('gpc');
+  });
+  dntButton.addEventListener('click', () => {
+    dntValue = dntValue === true || dntValue === '1' || dntValue === 1 ? undefined : '1';
+    refresh('dnt');
+  });
+  actions.appendChild(gpcButton);
+  actions.appendChild(dntButton);
+  wrap.appendChild(actions);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, sources);
+
+  function refresh() {
+    result = compute();
+    wrap.setAttribute('data-decision', String(result.decision));
+    wrap.setAttribute('data-honoured', String(result.honoured === true));
+    wrap.setAttribute('data-sources', result.sources.join(','));
+    sources.replaceChildren();
+    for (const source of result.sources) {
+      sources.appendChild(make(doc, 'li', { class: 'hux-source', 'data-source': source },
+        `${source} — ${stampOf(result)}`));
+    }
+    status.textContent = `${result.decision}: ${result.sources.join(', ') || 'no sources'} — ${stampOf(result)}`;
+  }
+
+  attach(root, wrap);
+  return { get result() { return result; }, element: wrap };
+}
+
+export function mountDelta({ root, updates = [], control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const list = Array.isArray(updates) ? updates.slice() : [];
+  // `forceDefault` is set by the advisory replay button: a user action must
+  // always re-run the canonical encoder, even when the mount is a Control.
+  const compute = (forceDefault = false) => {
+    const arm = useControl && !forceDefault;
+    const wire = arm
+      ? deltaEncodingControl({ updates: list })
+      : encodeDelta({ updates: list });
+    // The Control wire is deliberately not canonical; decoding it is neither
+    // required nor meaningful. The default wire must round-trip byte-for-byte.
+    let count = 0;
+    let roundTrip = false;
+    if (!arm) {
+      const decoded = decodeDelta(wire);
+      count = decoded.length;
+      roundTrip = encodeDelta({ updates: decoded }) === wire;
+    }
+    return Object.freeze({ wire, count, roundTrip, stamp: STAMP });
+  };
+
+  let result = compute();
+  const wrap = shell(doc, 'delta', useControl);
+  wrap.setAttribute('data-wire-length', String(result.wire.length));
+  wrap.setAttribute('data-count', String(result.count));
+  wrap.setAttribute('data-round-trip', String(result.roundTrip));
+
+  const wire = make(doc, 'code', { class: 'hux-wire', 'data-wire': result.wire }, result.wire);
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.count} canonical record(s); replay stable: ${result.roundTrip} — ${stampOf(result)}`);
+  wrap.appendChild(wire);
+  wrap.appendChild(status);
+
+  const replay = make(doc, 'button', { type: 'button', class: 'hux-replay' }, 'Re-encode');
+  replay.addEventListener('click', () => {
+    // A user action always re-runs the DEFAULT deterministic encoder, so a
+    // Control mount can never silently switch into its order-dependent arm.
+    result = compute(true);
+    wire.textContent = result.wire;
+    wire.setAttribute('data-wire', result.wire);
+    wrap.setAttribute('data-wire-length', String(result.wire.length));
+    wrap.setAttribute('data-count', String(result.count));
+    wrap.setAttribute('data-round-trip', String(result.roundTrip));
+    status.textContent = `${result.count} canonical record(s); replay stable: ${
+      result.roundTrip} — ${STAMP}`;
+  });
+  wrap.appendChild(replay);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, wire);
+
+  attach(root, wrap);
+  return { get result() { return result; }, element: wrap };
+}
+
+export function mountPairing({ root, localId, remoteId, confirmation, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  let confirmed = confirmation;
+  const compute = () => (useControl
+    ? trustedPairingControl({ localId, remoteId })
+    : trustedPairing({ localId, remoteId, confirmation: confirmed }));
+
+  let result = compute();
+  const wrap = shell(doc, 'pairing', useControl);
+  wrap.setAttribute('data-trusted', String(result.trusted === true));
+  wrap.setAttribute('data-reason', String(result.reason));
+  wrap.setAttribute('data-confirmed', String(result.confirmedRemoteId || ''));
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `Trusted: ${result.trusted === true} (${result.reason}) — ${stampOf(result)}`);
+  wrap.appendChild(status);
+
+  const actions = make(doc, 'div', { class: 'hux-decisions' });
+  const confirm = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-decision': 'confirm-pairing'
+  }, 'Confirm pairing');
+  const withdraw = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-decision': 'withdraw-pairing'
+  }, 'Withdraw confirmation');
+  confirm.addEventListener('click', () => {
+    // The default arm requires an explicit confirmation naming the remote id.
+    confirmed = remoteId;
+    refresh('confirm-pairing');
+  });
+  withdraw.addEventListener('click', () => {
+    confirmed = undefined;
+    refresh('withdraw-pairing');
+  });
+  actions.appendChild(confirm);
+  actions.appendChild(withdraw);
+  wrap.appendChild(actions);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, status);
+
+  function refresh() {
+    result = compute();
+    wrap.setAttribute('data-trusted', String(result.trusted === true));
+    wrap.setAttribute('data-reason', String(result.reason));
+    wrap.setAttribute('data-confirmed', String(result.confirmedRemoteId || ''));
+    status.textContent = `Trusted: ${result.trusted === true} (${result.reason}) — ${stampOf(result)}`;
+  }
+
+  attach(root, wrap);
   return { get result() { return result; }, element: wrap };
 }

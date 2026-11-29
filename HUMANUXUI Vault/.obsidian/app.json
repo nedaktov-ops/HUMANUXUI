@@ -1,4 +1,5 @@
 {
+  "showInlineTitle": false,
   "attachmentFolderPath": "_attachments",
   "newLinkFormat": "relative",
   "useMarkdownLinks": false

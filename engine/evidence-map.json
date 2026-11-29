@@ -8,7 +8,9 @@
     "engine/evidence-bindings/wait-recovery.json",
     "engine/evidence-bindings/wayfinding-locale.json",
     "engine/evidence-bindings/consent-effect.json",
-    "engine/evidence-bindings/mergeable-state.json"
+    "engine/evidence-bindings/mergeable-state.json",
+    "engine/evidence-bindings/consent-gate-dnt.json",
+    "engine/evidence-bindings/delta-pairing.json"
   ],
   "source_labels": {
     "attention-sound.json": "NOT PROVEN — advisory evidence, not a gate",
@@ -18,7 +20,11 @@
     "consent-effect.json": "NOT PROVEN — advisory evidence, not a gate",
     "consent-effect.json:stamp": "NOT PROVEN — advisory evidence, not a gate",
     "mergeable-state.json": "NOT PROVEN — advisory, not a validated outcome",
-    "mergeable-state.json:stamp": "NOT PROVEN — advisory, not a validated outcome"
+    "mergeable-state.json:stamp": "NOT PROVEN — advisory, not a validated outcome",
+    "consent-gate-dnt.json": "NOT PROVEN — advisory evidence, not a gate",
+    "consent-gate-dnt.json:stamp": "NOT PROVEN — advisory evidence, not a gate",
+    "delta-pairing.json": "NOT PROVEN — advisory, not a validated outcome",
+    "delta-pairing.json:stamp": "NOT PROVEN — advisory, not a validated outcome"
   },
   "advisory": {
     "sampled": true,
@@ -2985,6 +2991,303 @@
         "check": "inspectable-prediction",
         "bound_to": "mergeableState",
         "note": "Grounds inspectable, deterministic output and conflict reporting: show the change and its uncertainty before an error, not after. Advisory sampled finding; no gate authority."
+      }
+    ],
+    "consentGate": [
+      {
+        "finding_id": "P17-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 13
+        },
+        "role": "consent-choice-architecture",
+        "check": "default-deny-before-grant",
+        "bound_to": "consentGate",
+        "note": "Advisory sampled finding bound to consentGate by consent-choice-architecture; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 14
+        },
+        "role": "consent-comprehension",
+        "check": "category-level-decision",
+        "bound_to": "consentGate",
+        "note": "Advisory sampled finding bound to consentGate by consent-comprehension; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F15",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 29,
+          "table_row": 15
+        },
+        "role": "refusal-parity",
+        "check": "withdrawal-reblocks",
+        "bound_to": "consentGate",
+        "note": "Advisory sampled finding bound to consentGate by refusal-parity; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F16",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 30,
+          "table_row": 16
+        },
+        "role": "notice-habituation",
+        "check": "gate-not-banner",
+        "bound_to": "consentGate",
+        "note": "Advisory sampled finding bound to consentGate by notice-habituation; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P04-F25",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P04-motivation.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 25
+        },
+        "role": "autonomy",
+        "check": "no-implicit-grant",
+        "bound_to": "consentGate",
+        "note": "Advisory sampled finding bound to consentGate by autonomy; canon fields copied verbatim; carries no gate authority."
+      }
+    ],
+    "dntSignal": [
+      {
+        "finding_id": "P17-F02",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 16,
+          "table_row": 2
+        },
+        "role": "privacy-calculus",
+        "check": "signal-as-data",
+        "bound_to": "dntSignal",
+        "note": "Advisory sampled finding bound to dntSignal by privacy-calculus; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F03",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 17,
+          "table_row": 3
+        },
+        "role": "privacy-fatigue",
+        "check": "machine-readable-opt-out",
+        "bound_to": "dntSignal",
+        "note": "Advisory sampled finding bound to dntSignal by privacy-fatigue; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F04",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 18,
+          "table_row": 4
+        },
+        "role": "present-bias",
+        "check": "no-signal-default",
+        "bound_to": "dntSignal",
+        "note": "Advisory sampled finding bound to dntSignal by present-bias; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F05",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 5
+        },
+        "role": "context-dependence",
+        "check": "source-attribution",
+        "bound_to": "dntSignal",
+        "note": "Advisory sampled finding bound to dntSignal by context-dependence; canon fields copied verbatim; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F24",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 38,
+          "table_row": 24
+        },
+        "role": "comprehension",
+        "check": "local-rules",
+        "bound_to": "dntSignal",
+        "note": "Advisory sampled finding bound to dntSignal by comprehension; canon fields copied verbatim; carries no gate authority."
+      }
+    ],
+    "encodeDelta": [
+      {
+        "finding_id": "P17-F17",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 31,
+          "table_row": 17
+        },
+        "role": "grounding",
+        "check": "inspectable-prediction",
+        "bound_to": "encodeDelta",
+        "note": "Grounds an inspectable, explainable canonical wire string: show a plain, stable record with its version tag instead of an opaque log. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P09-F07",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 26,
+          "table_row": 7
+        },
+        "role": "grounding",
+        "check": "self-contained-representation",
+        "bound_to": "encodeDelta",
+        "note": "Grounds one self-contained record: key, value and version tag travel together in the same canonical string rather than a distant legend. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P24-F10",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P24-narrative-and-meaning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 10
+        },
+        "role": "grounding",
+        "check": "coherent-trace",
+        "bound_to": "encodeDelta",
+        "note": "Grounds a coherent, user-owned, replayable account of what was written: deterministic bytes leave a stable trace instead of an order-dependent one. Advisory sampled finding; no gate authority."
+      }
+    ],
+    "trustedPairing": [
+      {
+        "finding_id": "P17-F09",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 9
+        },
+        "role": "grounding",
+        "check": "explicit-trust",
+        "bound_to": "trustedPairing",
+        "note": "Grounds trust as an explicit vulnerability-based expectation: a device is trusted only after an explicit confirmation names that device. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 13
+        },
+        "role": "grounding",
+        "check": "explicit-confirmation",
+        "bound_to": "trustedPairing",
+        "note": "Grounds explicit confirmation with no pre-ticked or implicit trust; auto-trust is kept only in the isolated negative control. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "check": "comprehensible-consent",
+        "bound_to": "trustedPairing",
+        "note": "Grounds a meaningful, inspectable confirmation rather than a recorded click: the confirmed remote id is returned so it can be shown. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F05",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 5
+        },
+        "role": "caution",
+        "check": "no-implied-consent",
+        "bound_to": "trustedPairing",
+        "note": "Caution: low expressed concern is not permission; never infer pairing consent from silence or an absent confirmation. Advisory sampled finding; no gate authority."
       }
     ]
   }

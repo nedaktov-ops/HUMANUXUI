@@ -5,9 +5,13 @@
 // primitive. Offline, deterministic; no DOM, no clock dependency, no network.
 //
 // Updated 2026-11-29 (X-7): the earlier test hard-coded the old five-export
-// barrel. The real public surface is thirteen primitives; the five exercised
-// below are the original consumer example, the other eight are asserted by
-// name from the barrel. This is a dated expectation fix, not a gate change.
+// barrel. The real public surface was thirteen primitives; the five exercised
+// below are the original consumer example, the other eight were asserted by
+// name from the barrel.
+// Updated again 2026-11-29 (RE-I7): the one public barrel now carries seventeen
+// default arms; the four incorporated reverse-engineering primitives are
+// asserted by name too. `app.js` still exercises only the original five. These
+// are dated expectation fixes, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,21 +38,23 @@ import { symmetricConsentControl } from '../../engine/js/primitives/symmetric-co
 import { blamelessErrorControl } from '../../engine/js/primitives/blameless-error.js';
 import { adaptiveDepthControl } from '../../engine/js/primitives/adaptive-depth.js';
 
-// The real 13-primitive surface (2026-11-29). `app.js` still exercises only
-// the original five; the remaining eight are present in the barrel and carry
+// The real 17-primitive surface (RE-I7, 2026-11-29). `app.js` still exercises
+// only the original five; the other twelve are present in the barrel and carry
 // their own isolated control-arm names.
 const ALL_PRIMITIVES = [
   'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError',
   'adaptiveDepth', 'protectedAttention', 'soundBudget', 'waitQuality',
   'recoveryGuarantee', 'informationScent', 'localeReadiness',
-  'mergeableState', 'consentEffect'
+  'mergeableState', 'consentEffect',
+  // Added 2026-11-29 (RE-I7).
+  'consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing'
 ];
 
-test('barrel exports the thirteen primitives and the control-arm names', () => {
+test('barrel exports the seventeen primitives and the control-arm names', () => {
   for (const fn of [verifiedCompletion, honestProgress, symmetricConsent, blamelessError, adaptiveDepth]) {
     assert.equal(typeof fn, 'function');
   }
-  assert.equal(ALL_PRIMITIVES.length, 13);
+  assert.equal(ALL_PRIMITIVES.length, 17);
   for (const name of ALL_PRIMITIVES) assert.equal(typeof barrel[name], 'function', name);
   assert.deepEqual(Object.keys(CONTROL_ARMS).sort(), [...ALL_PRIMITIVES].sort());
 });

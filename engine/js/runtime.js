@@ -28,7 +28,11 @@ import {
   mountInformationScent,
   mountLocaleReadiness,
   mountMergeableState,
-  mountConsentEffect
+  mountConsentEffect,
+  mountConsentGate,
+  mountDntSignal,
+  mountDelta,
+  mountPairing
 } from './adapters/dom.js';
 
 export const STAMP = 'NOT PROVEN — advisory, not a validated outcome';
@@ -49,7 +53,14 @@ const BEHAVIOURS = Object.freeze({
   // primitives. The attribute value is the public spelling; data-hux-stamp and
   // the STAMP contract are applied unchanged by mount().
   merge: 'merge',
-  'consent-effect': 'consent-effect'
+  'consent-effect': 'consent-effect',
+  // RE-I7 (2026-11-29): four declarative behaviours for the incorporated
+  // reverse-engineering primitives. The attribute value is the public spelling;
+  // stamp and data-hux-control rules are applied unchanged by mount().
+  'consent-gate': 'consent-gate',
+  'dnt-signal': 'dnt-signal',
+  delta: 'delta',
+  pairing: 'pairing'
 });
 
 const DEFAULT_MOUNTS = Object.freeze({
@@ -65,7 +76,11 @@ const DEFAULT_MOUNTS = Object.freeze({
   scent: mountInformationScent,
   locale: mountLocaleReadiness,
   merge: mountMergeableState,
-  'consent-effect': mountConsentEffect
+  'consent-effect': mountConsentEffect,
+  'consent-gate': mountConsentGate,
+  'dnt-signal': mountDntSignal,
+  delta: mountDelta,
+  pairing: mountPairing
 });
 
 // --- pure helpers (no DOM access) -------------------------------------------
@@ -136,6 +151,14 @@ function pick(...values) {
     if (value !== undefined && value !== null) return value;
   }
   return undefined;
+}
+
+// Privacy-signal wire form: '1' and true are signals; a numeric 1 is NOT
+// silently coerced into one. Keep the attribute literal for the strict arm.
+function asSignal(value) {
+  if (value === undefined || value === null || typeof value === 'boolean') return value;
+  const s = String(value).trim();
+  return s === '1' ? '1' : value;
 }
 
 function readAttributes(element) {
@@ -278,6 +301,38 @@ function argsFor(behaviour, element, attrs, options) {
         decisions: pick(options.decisions, asObject(attrs.decisions)),
         adapters: pick(options.adapters, options.withdrawalAdapters),
         onWithdraw: pick(options.onWithdraw)
+      };
+    case 'consent-gate':
+      return {
+        ...common,
+        registered: pick(options.registered, asList(attrs.registered)),
+        decisions: pick(options.decisions, asObject(attrs.decisions)),
+        categories: pick(options.categories, asList(attrs.categories))
+      };
+    case 'dnt-signal':
+      return {
+        ...common,
+        gpc: pick(options.gpc, asSignal(attrs.gpc)),
+        dnt: pick(options.dnt, asSignal(attrs.dnt)),
+        localRules: pick(options.localRules, asList(attrs.localRules))
+      };
+    case 'delta':
+      return {
+        ...common,
+        updates: pick(options.updates, asList(attrs.updates))
+      };
+    case 'pairing':
+      return {
+        ...common,
+        localId: pick(options.localId, attrs.localId),
+        remoteId: pick(options.remoteId, attrs.remoteId),
+        // A confirmation is either a plain token string or a JSON object.
+        confirmation: pick(
+          options.confirmation,
+          attrs.confirmation !== undefined
+            ? (asObject(attrs.confirmation) ?? attrs.confirmation)
+            : undefined
+        )
       };
     default:
       return null;

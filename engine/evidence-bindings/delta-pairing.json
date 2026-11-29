@@ -1,0 +1,164 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0 OR MIT",
+  "SPDX-FileCopyrightText": "2026 HUMANUXUI Project Contributors",
+  "version": "0.1.0",
+  "label": "NOT PROVEN — advisory, not a validated outcome",
+  "advisory": {
+    "sampled": true,
+    "no_gate_authority": true,
+    "explanation": "Findings are sampled from canon. VERIFIED means audit_verdict CONFIRMED and every evidence row resolves:true in canon/data/findings.jsonl. confidence, replication_status, audit_verdict, last_verified and source_provenance are copied verbatim and are not upgraded here. No human test or impressiveness measurement has been run."
+  },
+  "scope": "Deterministic, replayable update wire format (sorted keys, stable separators, version tag, strict decode) and explicit device pairing (matching confirmation before trust). The isolated negative arms deltaEncodingControl (order-dependent bytes) and trustedPairingControl (auto-trust) are controls, never the default. Not a validated outcome.",
+  "mechanism_sources": [
+    "https://github.com/yjs/yjs",
+    "https://github.com/syncthing/syncthing"
+  ],
+  "verified_canon_ids": [
+    "P17-F17",
+    "P09-F07",
+    "P24-F10",
+    "P17-F09",
+    "P17-F13",
+    "P17-F14",
+    "P17-F05"
+  ],
+  "primitives": {
+    "encodeDelta": {
+      "file": "engine/js/primitives/delta-encoding.js",
+      "export": "encodeDelta",
+      "decode_export": "decodeDelta",
+      "control_export": "deltaEncodingControl"
+    },
+    "trustedPairing": {
+      "file": "engine/js/primitives/trusted-pairing.js",
+      "export": "trustedPairing",
+      "control_export": "trustedPairingControl"
+    }
+  },
+  "bindings": {
+    "encodeDelta": [
+      {
+        "finding_id": "P17-F17",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 31,
+          "table_row": 17
+        },
+        "role": "grounding",
+        "check": "inspectable-prediction",
+        "bound_to": "encodeDelta",
+        "note": "Grounds an inspectable, explainable canonical wire string: show a plain, stable record with its version tag instead of an opaque log. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P09-F07",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 26,
+          "table_row": 7
+        },
+        "role": "grounding",
+        "check": "self-contained-representation",
+        "bound_to": "encodeDelta",
+        "note": "Grounds one self-contained record: key, value and version tag travel together in the same canonical string rather than a distant legend. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P24-F10",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P24-narrative-and-meaning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 10
+        },
+        "role": "grounding",
+        "check": "coherent-trace",
+        "bound_to": "encodeDelta",
+        "note": "Grounds a coherent, user-owned, replayable account of what was written: deterministic bytes leave a stable trace instead of an order-dependent one. Advisory sampled finding; no gate authority."
+      }
+    ],
+    "trustedPairing": [
+      {
+        "finding_id": "P17-F09",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 9
+        },
+        "role": "grounding",
+        "check": "explicit-trust",
+        "bound_to": "trustedPairing",
+        "note": "Grounds trust as an explicit vulnerability-based expectation: a device is trusted only after an explicit confirmation names that device. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 13
+        },
+        "role": "grounding",
+        "check": "explicit-confirmation",
+        "bound_to": "trustedPairing",
+        "note": "Grounds explicit confirmation with no pre-ticked or implicit trust; auto-trust is kept only in the isolated negative control. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "check": "comprehensible-consent",
+        "bound_to": "trustedPairing",
+        "note": "Grounds a meaningful, inspectable confirmation rather than a recorded click: the confirmed remote id is returned so it can be shown. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F05",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 5
+        },
+        "role": "caution",
+        "check": "no-implied-consent",
+        "bound_to": "trustedPairing",
+        "note": "Caution: low expressed concern is not permission; never infer pairing consent from silence or an absent confirmation. Advisory sampled finding; no gate authority."
+      }
+    ]
+  },
+  "stamp": "NOT PROVEN — advisory, not a validated outcome"
+}

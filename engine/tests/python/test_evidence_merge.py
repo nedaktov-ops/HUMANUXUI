@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
 #
-# E-07 gate for the consolidated evidence map. The five binding files are
+# E-07 gate for the consolidated evidence map. The seven binding files are
 # advisory residue, not a canon: this test proves the merge is complete and
 # that drift between a binding file and the merged map fails closed. Mutated
 # maps and binding files are written only to isolated temporary sandboxes;
@@ -9,8 +9,11 @@
 #
 # Updated 2026-11-29 (X-7): consent-effect.json (9 entries) and
 # mergeable-state.json (5 entries) were merged into the map. The earlier
-# "23 keys / 130 entries" expectations were stale; the real surface is now
-# 25 keys / 144 entries and the drift cross-check covers 78 source entries.
+# "23 keys / 130 entries" expectations were stale; the real surface became
+# 25 keys / 144 entries and the drift cross-check covered 78 source entries.
+# Updated again 2026-11-29 (RE-I7): consent-gate-dnt.json (10 entries) and
+# delta-pairing.json (7 entries) joined the map; the real surface is now
+# 29 keys / 161 entries and the drift cross-check covers 95 source entries.
 
 from __future__ import annotations
 
@@ -38,6 +41,9 @@ SOURCE_FILES = (
     "wayfinding-locale.json",
     "consent-effect.json",
     "mergeable-state.json",
+    # RE-I7 (2026-11-29).
+    "consent-gate-dnt.json",
+    "delta-pairing.json",
 )
 SOURCE_KEYS = {
     "attention-sound.json": {"protectedAttention": 9, "soundBudget": 9},
@@ -45,6 +51,8 @@ SOURCE_KEYS = {
     "wayfinding-locale.json": {"informationScent": 7, "localeReadiness": 13},
     "consent-effect.json": {"consentEffect": 9},
     "mergeable-state.json": {"mergeableState": 5},
+    "consent-gate-dnt.json": {"consentGate": 5, "dntSignal": 5},
+    "delta-pairing.json": {"encodeDelta": 3, "trustedPairing": 4},
 }
 ORIGINAL_KEY_COUNTS = {
     "verifiedCompletion": 8,
@@ -116,13 +124,13 @@ class EvidenceMergeTest(unittest.TestCase):
         }
 
     def test_merged_count_and_labels(self) -> None:
-        """25 keys / 144 entries; all 23 originals preserved; labels unchanged."""
+        """29 keys / 161 entries; all 25 earlier keys preserved; labels unchanged."""
         bindings = self.doc["bindings"]
         expected_new = {
             key for doc in self.sources.values() for key in SOURCE_KEYS_FALLBACK(doc)
         }
-        self.assertEqual(len(bindings), 25)
-        self.assertEqual(sum(len(v) for v in bindings.values()), 144)
+        self.assertEqual(len(bindings), 29)
+        self.assertEqual(sum(len(v) for v in bindings.values()), 161)
         self.assertEqual(expected_new | set(ORIGINAL_KEY_COUNTS), set(bindings))
         for key, count in ORIGINAL_KEY_COUNTS.items():
             self.assertEqual(len(bindings[key]), count, key)
@@ -144,6 +152,9 @@ class EvidenceMergeTest(unittest.TestCase):
                 "wait-recovery.json:stamp",
                 "consent-effect.json:stamp",
                 "mergeable-state.json:stamp",
+                # RE-I7 (2026-11-29): both new files carry a stamp label too.
+                "consent-gate-dnt.json:stamp",
+                "delta-pairing.json:stamp",
             },
         )
         self.assertEqual(
@@ -167,8 +178,8 @@ class EvidenceMergeTest(unittest.TestCase):
         result = _validate(MAP)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("E-06 evidence map OK", result.stdout)
-        self.assertIn("bindings: 25", result.stdout)
-        self.assertIn("source entries cross-checked: 78", result.stdout)
+        self.assertIn("bindings: 29", result.stdout)
+        self.assertIn("source entries cross-checked: 95", result.stdout)
         self.assertIn("binding-file drift cross-check: ENFORCED", result.stdout)
         self.assertIn("rule-ID cross-check: ENFORCED", result.stdout)
 

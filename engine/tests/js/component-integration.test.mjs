@@ -7,6 +7,10 @@
 // mount correctly, and that neither primitive body was copied into an adapter
 // or a test. Offline, deterministic; zero-dependency fake DOM; no clock,
 // network, storage or analytics. NOT PROVEN — advisory, not a gate.
+//
+// Updated 2026-11-29 (RE-I7): the barrel/runtime surface is now seventeen
+// primitives and seventeen control-arm names; the four incorporated reverse-
+// engineering primitives join it. Dated expectation fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,11 +24,12 @@ const ROOT = new URL('../../', import.meta.url);
 const indexSrc = readFileSync(new URL('js/index.js', ROOT), 'utf8');
 const domSrc = readFileSync(new URL('js/adapters/dom.js', ROOT), 'utf8');
 
-const THIRTEEN = [
+const SEVENTEEN = [
   'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError',
   'adaptiveDepth', 'protectedAttention', 'soundBudget', 'waitQuality',
   'recoveryGuarantee', 'informationScent', 'localeReadiness',
-  'mergeableState', 'consentEffect'
+  'mergeableState', 'consentEffect',
+  'consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing'
 ];
 
 const CONTROL_NAMES = {
@@ -40,7 +45,11 @@ const CONTROL_NAMES = {
   informationScent: 'vague-labels-no-preview',
   localeReadiness: 'hard-coded-locale',
   mergeableState: 'order-dependent-last-write-wins',
-  consentEffect: 'banner-only-without-withdrawal'
+  consentEffect: 'banner-only-without-withdrawal',
+  consentGate: 'allow-all-without-grant',
+  dntSignal: 'ignore-all-opt-out-signals',
+  encodeDelta: 'order-dependent-wire-bytes',
+  trustedPairing: 'auto-trust-without-confirmation'
 };
 
 // --- compact DOM stub (import-safe, no real document) ------------------------
@@ -147,17 +156,17 @@ function byClass(node, name) {
 
 // --- tests ------------------------------------------------------------------
 
-test('one barrel: 13 primitives, 13 frozen control-arm names, no control bodies', () => {
+test('one barrel: 17 primitives, 17 frozen control-arm names, no control bodies', () => {
   assert.equal(globalThis.document, undefined, 'import is DOM-free');
-  assert.equal(THIRTEEN.length, 13);
-  assert.equal(Object.keys(barrel).length, 14);
-  for (const name of THIRTEEN) assert.equal(typeof barrel[name], 'function', name);
-  assert.deepEqual(Object.keys(barrel).sort(), [...THIRTEEN, 'CONTROL_ARMS'].sort());
+  assert.equal(SEVENTEEN.length, 17);
+  assert.equal(Object.keys(barrel).length, 18);
+  for (const name of SEVENTEEN) assert.equal(typeof barrel[name], 'function', name);
+  assert.deepEqual(Object.keys(barrel).sort(), [...SEVENTEEN, 'CONTROL_ARMS'].sort());
 
   const arms = barrel.CONTROL_ARMS;
   assert.equal(Object.isFrozen(arms), true);
   assert.deepEqual(arms, CONTROL_NAMES);
-  assert.equal(Object.keys(arms).length, 13);
+  assert.equal(Object.keys(arms).length, 17);
   assert.equal(Object.keys(barrel).some((name) => name.endsWith('Control')), false,
     'no negative control is reachable from the barrel');
 });
@@ -168,6 +177,13 @@ test('the one-import surface carries both new primitives, mounts and runtime', (
   assert.equal(hux.CONTROL_ARMS, barrel.CONTROL_ARMS);
   assert.equal(typeof hux.mountMergeableState, 'function');
   assert.equal(typeof hux.mountConsentEffect, 'function');
+  // RE-I7 (2026-11-29): four more default arms and declarative mounts.
+  for (const name of ['consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing']) {
+    assert.equal(hux[name], barrel[name], `${name} via the one-import surface`);
+  }
+  for (const name of ['mountConsentGate', 'mountDntSignal', 'mountDelta', 'mountPairing']) {
+    assert.equal(typeof hux[name], 'function', `${name} via the one-import surface`);
+  }
   assert.equal(hux.bootHux, bootHux);
   assert.equal(hux.STAMP, STAMP);
 });

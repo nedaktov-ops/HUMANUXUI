@@ -16,9 +16,10 @@ reported as NOT PROVEN on stdout/stderr and is *not* silently called a pass;
 all other checks remain enforced and a later build with rules.json present
 enforces the rule-ID check as a hard gate.
 
-Binding-file drift cross-check: the five files in engine/evidence-bindings/
+Binding-file drift cross-check: the seven files in engine/evidence-bindings/
 (three Fleet 2 files plus consent-effect.json and mergeable-state.json, added by
-X-7 on 2026-11-29) are validated on their own terms, then every one of their entries (nested
+X-7 on 2026-11-29, plus consent-gate-dnt.json and delta-pairing.json, added by
+RE-I7 on 2026-11-29) are validated on their own terms, then every one of their entries (nested
 subgroup lists are flattened) MUST appear verbatim under the same key in the
 merged map. Missing, altered or relabelled entries, a missing `sources` field,
 or a changed source label is a hard non-zero exit. No label is upgraded.
@@ -141,7 +142,7 @@ SEED_BY_PRIMITIVE = {
 }
 SEED_ALL = {fid for ids in SEED_BY_PRIMITIVE.values() for fid in ids}
 
-# The six primitive bindings consolidated from engine/evidence-bindings/. They
+# The twelve primitive bindings consolidated from engine/evidence-bindings/. They
 # are primitives, not DP- rule IDs, so the rules.json vocabulary check does not
 # apply to them (canon resolution and every other check still do).
 BINDING_PRIMITIVES = (
@@ -155,6 +156,11 @@ BINDING_PRIMITIVES = (
     # rule IDs, so the rules.json vocabulary check does not apply to them.
     "mergeableState",
     "consentEffect",
+    # RE-I7 (2026-11-29): four incorporated reverse-engineering primitives.
+    "consentGate",
+    "dntSignal",
+    "encodeDelta",
+    "trustedPairing",
 )
 BINDING_FILES = (
     "attention-sound.json",
@@ -162,6 +168,9 @@ BINDING_FILES = (
     "wayfinding-locale.json",
     "consent-effect.json",
     "mergeable-state.json",
+    # RE-I7 (2026-11-29): the two new binding files merged into the map.
+    "consent-gate-dnt.json",
+    "delta-pairing.json",
 )
 DEFAULT_BINDINGS_DIR = Path(__file__).resolve().parent / "evidence-bindings"
 EXPECTED_SOURCES = [f"engine/evidence-bindings/{name}" for name in BINDING_FILES]
@@ -342,7 +351,7 @@ def check_source_label(doc, label: str, field: str, res: Result) -> None:
 def validate_binding_sources(
     bindings_dir: Path, map_doc, findings: dict, res: Result
 ) -> dict:
-    """Validate the five binding files; reject any drift from the merged map."""
+    """Validate the seven binding files; reject any drift from the merged map."""
     merged = map_doc.get("bindings") if isinstance(map_doc, dict) else None
     if not isinstance(merged, dict):
         merged = {}
@@ -397,7 +406,7 @@ def validate_binding_sources(
     if isinstance(map_doc, dict):
         if map_doc.get("sources") != EXPECTED_SOURCES:
             res.error(
-                f"map: 'sources' must name the five binding files {EXPECTED_SOURCES!r}, "
+                f"map: 'sources' must name the seven binding files {EXPECTED_SOURCES!r}, "
                 f"got {map_doc.get('sources')!r}"
             )
         source_labels = map_doc.get("source_labels")
@@ -440,7 +449,7 @@ def main(argv: list[str] | None = None) -> int:
         "--bindings-dir",
         type=Path,
         default=DEFAULT_BINDINGS_DIR,
-        help="directory containing the five evidence binding files (drift cross-check)",
+        help="directory containing the seven evidence binding files (drift cross-check)",
     )
     args = parser.parse_args(argv)
 

@@ -1,0 +1,201 @@
+{
+  "main": {
+    "id": "70f36d09a7237ed8",
+    "type": "split",
+    "children": [
+      {
+        "id": "b23d84ac91c9671d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "63cc22bcbfa0f038",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "40-OPERATIONS/ANALYSIS-A-VISION-BIBLE.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ANALYSIS-A-VISION-BIBLE"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "bba9c99d83ef008f",
+    "type": "split",
+    "children": [
+      {
+        "id": "2182081655b2a8ec",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2f9ab66384b4f00c",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "4bf1e586dad69b0a",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "cdad0c3021a5a1a4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "406e465e4bbf09d0",
+    "type": "split",
+    "children": [
+      {
+        "id": "107e4d25ea4ae45a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d59d60e0d1b85dfb",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "40-OPERATIONS/ANALYSIS-A-VISION-BIBLE.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "b89b2aaa205ac00b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "40-OPERATIONS/ANALYSIS-A-VISION-BIBLE.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "a04f1b7cbfabcd11",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "e42c65c47798fa87",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "1bf9c638746f9aa9",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "40-OPERATIONS/ANALYSIS-A-VISION-BIBLE.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "2f9ab66384b4f00c",
+  "lastOpenFiles": [
+    "40-OPERATIONS/REVIEWER-REVERSE-ENGINEERING.md",
+    "30-EVIDENCE/reviews/handoffs/RE-I1..RE-I7-handoff.md",
+    "40-OPERATIONS/AGENT-TEAMS.md",
+    "30-EVIDENCE/SOURCE-INDEX.md",
+    "20-ROLES/04-NEDAKTOV-OPS-CHARTER.md",
+    "20-ROLES/03-PROJECT-ARCHITECT.md",
+    "20-ROLES/02-CUSTOM-RECIPE-SUPERVISOR.md",
+    "20-ROLES/01-CUSTOM-RECIPE-REVIEWER.md",
+    "10-BIBLE/HUMANUXUI-STRATEGY-BIBLE.md"
+  ]
+}

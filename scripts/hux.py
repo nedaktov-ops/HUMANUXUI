@@ -24,6 +24,7 @@ Nothing here certifies a gate: every command ends with the label below.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -39,6 +40,7 @@ ENGINE = ROOT / "engine"
 ENGINE_TESTS = ENGINE / "tests"
 GATE_STATUS = ROOT / "HUMANUXUI Vault" / "40-OPERATIONS" / "GATE-STATUS.md"
 LABEL = "NOT PROVEN (offline fixtures)"
+TMP_PARENT = Path("/tmp/opencode")
 PYTHON = sys.executable or "python3"
 
 # A gate verdict is quoted, never recomputed. Only lines that literally carry a
@@ -171,6 +173,119 @@ def _pwa_fixture() -> tuple[Path, Path]:
         print(f"[hux] FAIL-INPUT: cannot prepare PWA fixture: {exc}", file=sys.stderr)
         raise
     return site, out
+
+
+def _reverse_at_fixture(directory: Path) -> Path:
+    """Write a shape-valid transcript fixture. No AT session, no claim."""
+    payload = {
+        "session_id": "AT-SESSION-0001",
+        "seat": "S3",
+        "tool": "NVDA",
+        "version": "1.0",
+        "task_id": "T1",
+        "spoken_phrases": ["Catalogue, heading level one", "Two findings and an entry"],
+        "navigation_steps": ["focus moved to search", "activated results link"],
+        "result": {
+            "unaided_completion": True,
+            "sighted_help_needed": False,
+            "verdict": "CONFIRMED",
+        },
+        "reviewer": [
+            {
+                "reviewer_id": "R1",
+                "independent_of_author": True,
+                "verdict": "CONFIRMED",
+            },
+            {
+                "reviewer_id": "R2",
+                "independent_of_author": False,
+                "verdict": "CONFIRMED",
+            },
+        ],
+        "measurement_status": "NO MEASUREMENT — NOT PROVEN",
+    }
+    path = directory / "transcript.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def _reverse_cid_fixture(directory: Path) -> Path:
+    """Three known bytes for the SHA-256 content-identifier check."""
+    path = directory / "abc.bin"
+    path.write_bytes(b"abc")
+    return path
+
+
+def _reverse_pages_fixture(directory: Path) -> Path:
+    """A tiny local artifact pair for the static offline-shell audit.
+
+    Both files are written under /tmp/opencode and removed by the caller. The
+    manifest and worker carry no URL, network call or tracking token, and the
+    worker declares one relative HTML precache path. Nothing under ROOT is
+    written. No browser is opened: the audit is static, NOT PROVEN.
+    """
+    out = directory / "hux-pages"
+    if out.exists():
+        shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "manifest.webmanifest").write_text(
+        json.dumps(
+            {
+                "name": "RE-I7 local fixture",
+                "start_url": "./",
+                "scope": "./",
+                "icons": [],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (out / "sw.js").write_text(
+        '/* local advisory fixture; NOT PROVEN */\nvar PRECACHE = ["index.html"];\n',
+        encoding="utf-8",
+    )
+    return out
+
+
+def _run_refusal_check(command: Sequence[str]) -> int:
+    """``hux infer --check``: exit 1 is a PASS of the refusal check ONLY when
+    the script explicitly reported ``cloud_fallback=false`` and
+    ``local_ready=false``. Every other exit is a hard failure; no cloud
+    fallback, no inference run and no relaxation is introduced here.
+    """
+    print(f"[hux] $ {' '.join(command)}", flush=True)
+    try:
+        result = subprocess.run(
+            [str(part) for part in command],
+            cwd=str(ROOT),
+            check=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+    except OSError as exc:
+        print(f"[hux] FAIL-EXEC: {exc}", file=sys.stderr)
+        return 127
+    sys.stdout.write(
+        result.stdout if result.stdout.endswith("\n") else result.stdout + "\n"
+    )
+    print(f"[hux] EXIT={result.returncode}", flush=True)
+    text = result.stdout
+    refused = "cloud_fallback=false" in text and "local_ready=false" in text
+    if result.returncode == 0:
+        print("[hux] local configuration present; " + LABEL)
+        return 0
+    if result.returncode == 1 and refused:
+        print("[hux] refusal check PASS: NOT READY, cloud_fallback=false; " + LABEL)
+        return 0
+    print(
+        "[hux] FAIL-REFUSAL: exit 1 without cloud_fallback=false, or unexpected "
+        "exit; " + LABEL,
+        file=sys.stderr,
+    )
+    return 1
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
@@ -361,6 +476,98 @@ def cmd_verify(args: argparse.Namespace) -> int:
     for name, code in component_steps:
         print(f"[hux] component step {name}: EXIT={code}; {LABEL}", flush=True)
     steps.extend(component_steps)
+
+    # RE-I7 (2026-11-29): five invocable steps for the incorporated reverse-
+    # engineering tools. They are separate from the `just verify` aggregate and
+    # from doctor/build/status, whose contracts are untouched. Every label
+    # carries NOT PROVEN; a bad fixture or an unexpected refusal exit fails
+    # this command. No step is a gate claim, a network call or a new tool.
+    reverse_steps: list[tuple[str, int]] = []
+    at_dir: Path | None = None
+    cid_dir: Path | None = None
+    try:
+        TMP_PARENT.mkdir(parents=True, exist_ok=True)
+        at_dir = Path(tempfile.mkdtemp(prefix="hux-reverse-at-", dir=TMP_PARENT))
+        cid_dir = Path(tempfile.mkdtemp(prefix="hux-reverse-cid-", dir=TMP_PARENT))
+        at_fixture = _reverse_at_fixture(at_dir)
+        cid_fixture = _reverse_cid_fixture(cid_dir)
+        pages = _reverse_pages_fixture(TMP_PARENT)
+        reverse_steps.extend(
+            [
+                (
+                    "at_transcript.py (valid /tmp fixture) [NOT PROVEN]",
+                    checker(
+                        [
+                            PYTHON,
+                            str(SCRIPTS / "at_transcript.py"),
+                            "at-transcript",
+                            "--file",
+                            str(at_fixture),
+                        ]
+                    ),
+                ),
+                (
+                    "hux_variance.py variance --command python3 -c print(1) [NOT PROVEN]",
+                    checker(
+                        [
+                            PYTHON,
+                            str(SCRIPTS / "hux_variance.py"),
+                            "variance",
+                            "--command",
+                            f"{PYTHON} -c 'print(1)'",
+                            "--runs",
+                            "2",
+                        ]
+                    ),
+                ),
+                (
+                    "hux_infer.py infer --check (refusal check) [NOT PROVEN]",
+                    _run_refusal_check(
+                        [PYTHON, str(SCRIPTS / "hux_infer.py"), "infer", "--check"]
+                    ),
+                ),
+                (
+                    "hux_content_id.py content-id /tmp fixture [NOT PROVEN]",
+                    checker(
+                        [
+                            PYTHON,
+                            str(SCRIPTS / "hux_content_id.py"),
+                            "content-id",
+                            str(cid_fixture.name),
+                            "--root",
+                            str(cid_dir),
+                        ]
+                    ),
+                ),
+                (
+                    "hux_offline_audit.py --site-dir /tmp/opencode/hux-pages [NOT PROVEN]",
+                    checker(
+                        [
+                            PYTHON,
+                            str(SCRIPTS / "hux_offline_audit.py"),
+                            "offline-audit",
+                            "--site-dir",
+                            str(pages),
+                        ]
+                    ),
+                ),
+            ]
+        )
+    except OSError as exc:
+        print(
+            f"[hux] FAIL-INPUT: cannot prepare reverse-engineering fixtures: {exc}",
+            file=sys.stderr,
+        )
+        reverse_steps.append(
+            ("reverse-engineering fixture preparation [NOT PROVEN]", 2)
+        )
+    finally:
+        for directory in (at_dir, cid_dir, TMP_PARENT / "hux-pages"):
+            if directory is not None:
+                shutil.rmtree(directory, ignore_errors=True)
+    for name, code in reverse_steps:
+        print(f"[hux] reverse step {name}: EXIT={code}; {LABEL}", flush=True)
+    steps.extend(reverse_steps)
 
     failures = [name for name, code in steps if code != 0]
     for name, code in steps:

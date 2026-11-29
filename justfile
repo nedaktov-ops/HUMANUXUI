@@ -366,3 +366,90 @@ _guard-energy:
       echo "HUX-GATE-ENERGY: missing required checker {{scripts_dir}}/hux_energy.py" >&2
       exit 1
     fi
+
+# ---- RE-I7: incorporated reverse-engineering tool targets (2026-11-29) -------
+# Six invocable targets expose the five tools built by RE-I1..RE-I6 and their
+# aggregate. Each child has a fail-closed input guard and prepares its own tiny
+# /tmp fixture; none is a dependency of the offline `verify` aggregate, whose
+# five-line contract stays byte-for-byte unchanged. No workflow file and no
+# relaxation is introduced; report label stays NOT PROVEN (offline fixtures).
+# hux_infer.py --check exit 1 is a PASS of the refusal check ONLY when the
+# tool reported cloud_fallback=false and local_ready=false; any other exit
+# fails closed. No cloud fallback and no inference run exists in these recipes.
+
+verify-reverse: verify-reverse-at-transcript verify-reverse-variance verify-reverse-infer verify-reverse-content-id verify-reverse-offline-audit
+    @echo "HUX verify-reverse: five incorporated-tool checks passed (report label: NOT PROVEN - offline fixtures)"
+
+verify-reverse-at-transcript: _guard-reverse
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fixture="$(mktemp -d /tmp/opencode/hux-reverse-at.XXXXXX)"
+    trap 'rm -rf "$fixture"' EXIT
+    cat > "$fixture/transcript.json" <<'JSON'
+    {"session_id":"AT-SESSION-0001","seat":"S3","tool":"NVDA","version":"1.0","task_id":"T1",
+     "spoken_phrases":["Catalogue, heading level one","Two findings and an entry"],
+     "navigation_steps":["focus moved to search","activated results link"],
+     "result":{"unaided_completion":true,"sighted_help_needed":false,"verdict":"CONFIRMED"},
+     "reviewer":[{"reviewer_id":"R1","independent_of_author":true,"verdict":"CONFIRMED"},
+                 {"reviewer_id":"R2","independent_of_author":false,"verdict":"CONFIRMED"}],
+     "measurement_status":"NO MEASUREMENT — NOT PROVEN"}
+    JSON
+    "{{python_bin}}" "{{scripts_dir}}/at_transcript.py" at-transcript --file "$fixture/transcript.json"
+
+verify-reverse-variance: _guard-reverse
+    #!/usr/bin/env bash
+    set -euo pipefail
+    "{{python_bin}}" "{{scripts_dir}}/hux_variance.py" variance --command "{{python_bin}} -c 'print(1)'" --runs 2
+
+verify-reverse-infer: _guard-reverse
+    #!/usr/bin/env bash
+    set -euo pipefail
+    set +e
+    output="$("{{python_bin}}" "{{scripts_dir}}/hux_infer.py" infer --check 2>&1)"
+    code=$?
+    set -e
+    printf '%s\n' "$output"
+    if [[ "$code" -eq 0 ]]; then
+      echo "hux infer: configuration presence reported; NOT PROVEN"
+    elif [[ "$code" -eq 1 && "$output" == *"cloud_fallback=false"* && "$output" == *"local_ready=false"* ]]; then
+      echo "hux infer: refusal check PASS (NOT READY, cloud_fallback=false); NOT PROVEN"
+    else
+      echo "HUX-GATE-REVERSE: unexpected hux infer result (exit=$code)" >&2
+      exit 1
+    fi
+
+verify-reverse-content-id: _guard-reverse
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fixture="$(mktemp -d /tmp/opencode/hux-reverse-cid.XXXXXX)"
+    trap 'rm -rf "$fixture"' EXIT
+    printf 'abc' > "$fixture/abc.bin"
+    "{{python_bin}}" "{{scripts_dir}}/hux_content_id.py" content-id abc.bin --root "$fixture"
+
+verify-reverse-offline-audit: _guard-reverse
+    #!/usr/bin/env bash
+    set -euo pipefail
+    pages=/tmp/opencode/hux-pages
+    trap 'rm -rf "$pages"' EXIT
+    rm -rf "$pages"
+    mkdir -p "$pages"
+    cat > "$pages/manifest.webmanifest" <<'JSON'
+    {"name":"RE-I7 local fixture","start_url":"./","scope":"./","icons":[]}
+    JSON
+    printf '/* local advisory fixture; NOT PROVEN */\nvar PRECACHE = ["index.html"];\n' > "$pages/sw.js"
+    "{{python_bin}}" "{{scripts_dir}}/hux_offline_audit.py" offline-audit --site-dir "$pages"
+
+_guard-reverse:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v "{{python_bin}}" >/dev/null || { echo "HUX-GATE-REVERSE: {{python_bin}} missing" >&2; exit 1; }
+    for f in at_transcript.py hux_variance.py hux_infer.py hux_content_id.py hux_offline_audit.py; do
+      if [[ ! -f "{{scripts_dir}}/$f" ]]; then
+        echo "HUX-GATE-REVERSE: missing required checker {{scripts_dir}}/$f" >&2
+        exit 1
+      fi
+    done
+    if [[ ! -d /tmp/opencode ]]; then
+      echo "HUX-GATE-REVERSE: /tmp/opencode is missing" >&2
+      exit 1
+    fi
