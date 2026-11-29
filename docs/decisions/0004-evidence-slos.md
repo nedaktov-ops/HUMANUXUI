@@ -4,11 +4,11 @@
 
 # 0004 — Proposed SLOs for evidence freshness
 
-- **Status:** PROPOSED — **UNRATIFIED**. Advisory only; not a CI gate, not a
-  certification, not an achieved result.
-- **Owner (ratification): UNRATIFIED — `[NAMED HUMAN — to be confirmed]`**.
-  No person is invented by this recorder. The owner slot stays literal until a
-  named human ratifies the targets in a dated commit.
+- **Status:** ACCEPTED — owner ratification recorded 2026-11-29. Advisory only;
+  not a CI gate, not a certification, not an achieved result.
+- **Owner (ratification): ACCEPTED — Ned Aktov — 2026-11-29**.
+  The name is supplied by the owner, not invented by this recorder. Ratification
+  is documentary and dated; it does not turn a proposal into a measurement.
 - **Decision owner role:** evidence steward (role assigned, human not named);
   ratification requires a named non-author sign-off per the independence rule.
 - **Date recorded:** 2026-11-29.
@@ -20,6 +20,8 @@
   `psychology-research/PSYCHOLOGY-FINAL-REPORT.md` (both 2026-11-28, sampled).
 - **Related evidence:** `evidence/watch/report.md` (real `--dry-run` output),
   `evidence/watch/claims.json`, `docs/decisions/0002-stack-runtime.md`.
+
+**Ratification addendum (2026-11-29):** the owner's "Ratify everything" decision is recorded in `40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md` §1 row 6. The body below is preserved verbatim: every target remains a **proposed engineering choice, not a measured achievement**, and the honesty notes at the end stand unchanged. A signed slot does not supply human evidence, does not run a live audit, and does not turn an automated check into human validation.
 
 ## Decision (proposed, not ratified)
 

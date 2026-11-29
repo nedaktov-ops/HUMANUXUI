@@ -22,11 +22,14 @@ export { consentEffect } from './primitives/consent-effect.js';
 // default (advisory) arm; the negative control arms stay inside their primitive
 // files. `decodeDelta` is the decoder companion of `encodeDelta` and is reached
 // by importing the primitive file directly, as are all Control arms — the
-// barrel exposes exactly one default arm per primitive (17 in total).
+// barrel exposes exactly one default arm per primitive (17 at that point).
+// Composed on 2026-11-29: oneJob is the eighteenth default arm. Its negative
+// control stays isolated in primitives/one-job.js and is never re-exported here.
 export { consentGate } from './primitives/consent-gate.js';
 export { dntSignal } from './primitives/dnt-signal.js';
 export { encodeDelta } from './primitives/delta-encoding.js';
 export { trustedPairing } from './primitives/trusted-pairing.js';
+export { oneJob } from './primitives/one-job.js';
 
 // Names only. The Control implementations are deliberately NOT re-exported
 // from the default path; reach them by importing the primitive file directly
@@ -55,5 +58,8 @@ export const CONTROL_ARMS = Object.freeze({
   consentGate: 'allow-all-without-grant',
   dntSignal: 'ignore-all-opt-out-signals',
   encodeDelta: 'order-dependent-wire-bytes',
-  trustedPairing: 'auto-trust-without-confirmation'
+  trustedPairing: 'auto-trust-without-confirmation',
+  // Composed single job (2026-11-29): one default arm; the optimistic-done
+  // implementation (oneJobControl) stays in its primitive file, never here.
+  oneJob: 'optimistic-done'
 });

@@ -6,10 +6,11 @@
 //
 // Updated 2026-11-29 (RE-I7 single-surface integrator): the thirteen-name list
 // was stale once the four incorporated reverse-engineering primitives joined
-// the one public barrel. The real surface is seventeen default arms and
-// seventeen control-arm NAMES; `decodeDelta` and the four Control arms are
-// reached from primitive files, never from here. This is a dated expectation
-// fix, not a gate change.
+// the one public barrel. Updated again 2026-11-29: the composed single job
+// (`oneJob`) is the eighteenth default arm. The real surface is eighteen default
+// arms and eighteen control-arm NAMES; `decodeDelta`, `oneJobControl` and the
+// other Control arms are reached from primitive files, never from here. This is
+// a dated expectation fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,14 +35,17 @@ const PRIMITIVES = [
   'consentGate',
   'dntSignal',
   'encodeDelta',
-  'trustedPairing'
+  'trustedPairing',
+  // Composed single job (2026-11-29).
+  'oneJob'
 ];
 
-test('barrel exports exactly the seventeen primitives', () => {
-  assert.equal(PRIMITIVES.length, 17);
+test('barrel exports exactly the eighteen primitives', () => {
+  assert.equal(PRIMITIVES.length, 18);
   for (const name of PRIMITIVES) assert.equal(typeof barrel[name], 'function', name);
   assert.deepEqual(Object.keys(barrel).sort(), [...PRIMITIVES, 'CONTROL_ARMS'].sort());
   assert.equal('decodeDelta' in barrel, false, 'the decoder companion stays in its primitive file');
+  assert.equal('oneJobControl' in barrel, false, 'the optimistic single-job control stays isolated');
 });
 
 test('barrel exposes only control-arm NAMES, never a control implementation', () => {
@@ -61,4 +65,6 @@ test('the incorporated controls keep their isolated negative-arm names', () => {
   assert.equal(barrel.CONTROL_ARMS.dntSignal, 'ignore-all-opt-out-signals');
   assert.equal(barrel.CONTROL_ARMS.encodeDelta, 'order-dependent-wire-bytes');
   assert.equal(barrel.CONTROL_ARMS.trustedPairing, 'auto-trust-without-confirmation');
+  // Composed single job: the name is here; its implementation is not.
+  assert.equal(barrel.CONTROL_ARMS.oneJob, 'optimistic-done');
 });

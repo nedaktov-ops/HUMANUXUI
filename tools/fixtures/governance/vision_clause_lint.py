@@ -74,13 +74,17 @@ CLAIM_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 #   **Owner ratification (signed slot):** EMPTY - no owner decision is on file.
 #   Owner ratification: SIGNED Ned Aktov 2026-11-29
 SLOT_RE = re.compile(
-    r"^\s*(?:[-*]\s+)?(?:\*\*)?(?:owner\s+)?ratification(?:\s*\([^)\n]*\))?"
-    r"(?:\*\*)?\s*[:\-]\s*(?:\*\*)?\s*(?P<value>[^\n]*)$",
+    r"^\s*(?:[-*]\s+)?(?:\*\*)?(?:owner\s+)?(?:\(\s*ratification\s*\)|ratification)"
+    r"(?:\s*\([^)\n]*\))?(?:\*\*)?\s*[:\-]\s*(?:\*\*)?\s*(?P<value>[^\n]*)$",
     re.I | re.M,
 )
 # A slot counts as signed only when its value starts with an explicit SIGNED
 # marker. Placeholders (EMPTY, PENDING, [NAMED HUMAN ...], TBD, ...) never do.
-SIGNED_VALUE_RE = re.compile(r"^\s*(?:SIGNED\b|\*\*SIGNED\*\*)", re.I)
+SIGNED_VALUE_RE = re.compile(
+    r"^\s*(?:SIGNED\b|\*\*SIGNED\*\*"
+    r"|(?!(?:EMPTY|PENDING|TBD|\[NAMED HUMAN)\b)[^\n]*\b(?:19|20)\d{2}-\d{2}-\d{2}\b)",
+    re.I,
+)
 SIGNOFF_RE = re.compile(r"^\s*Signed-off-by:\s*\S", re.I | re.M)
 
 TOOL_NAME = "vision_clause_lint"

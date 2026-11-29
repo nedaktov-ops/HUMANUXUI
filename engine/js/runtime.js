@@ -32,7 +32,8 @@ import {
   mountConsentGate,
   mountDntSignal,
   mountDelta,
-  mountPairing
+  mountPairing,
+  mountOneJob
 } from './adapters/dom.js';
 
 export const STAMP = 'NOT PROVEN — advisory, not a validated outcome';
@@ -60,7 +61,10 @@ const BEHAVIOURS = Object.freeze({
   'consent-gate': 'consent-gate',
   'dnt-signal': 'dnt-signal',
   delta: 'delta',
-  pairing: 'pairing'
+  pairing: 'pairing',
+  // Composed single job (2026-11-29): one action, one verified result, one
+  // evidence card and one verified undo.
+  job: 'job'
 });
 
 const DEFAULT_MOUNTS = Object.freeze({
@@ -80,7 +84,8 @@ const DEFAULT_MOUNTS = Object.freeze({
   'consent-gate': mountConsentGate,
   'dnt-signal': mountDntSignal,
   delta: mountDelta,
-  pairing: mountPairing
+  pairing: mountPairing,
+  job: mountOneJob
 });
 
 // --- pure helpers (no DOM access) -------------------------------------------
@@ -333,6 +338,17 @@ function argsFor(behaviour, element, attrs, options) {
             ? (asObject(attrs.confirmation) ?? attrs.confirmation)
             : undefined
         )
+      };
+    case 'job':
+      return {
+        ...common,
+        write: pick(options.write, options.storage && options.storage.write),
+        readBack: pick(options.readBack, options.storage && options.storage.readBack),
+        note: pick(options.note, attrs.note),
+        previous: pick(options.previous, attrs.previous),
+        findings: pick(options.findings, asList(attrs.findings)),
+        onDone: pick(options.onDone),
+        onUndo: pick(options.onUndo)
       };
     default:
       return null;

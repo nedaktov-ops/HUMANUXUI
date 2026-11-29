@@ -8,9 +8,11 @@
 // or a test. Offline, deterministic; zero-dependency fake DOM; no clock,
 // network, storage or analytics. NOT PROVEN — advisory, not a gate.
 //
-// Updated 2026-11-29 (RE-I7): the barrel/runtime surface is now seventeen
+// Updated 2026-11-29 (RE-I7): the barrel/runtime surface was seventeen
 // primitives and seventeen control-arm names; the four incorporated reverse-
-// engineering primitives join it. Dated expectation fix, not a gate change.
+// engineering primitives joined it. Updated again 2026-11-29: the composed
+// single job (`oneJob`) is the eighteenth default arm and control-arm name.
+// Dated expectation fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,12 +26,13 @@ const ROOT = new URL('../../', import.meta.url);
 const indexSrc = readFileSync(new URL('js/index.js', ROOT), 'utf8');
 const domSrc = readFileSync(new URL('js/adapters/dom.js', ROOT), 'utf8');
 
-const SEVENTEEN = [
+const EIGHTEEN = [
   'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError',
   'adaptiveDepth', 'protectedAttention', 'soundBudget', 'waitQuality',
   'recoveryGuarantee', 'informationScent', 'localeReadiness',
   'mergeableState', 'consentEffect',
-  'consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing'
+  'consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing',
+  'oneJob'
 ];
 
 const CONTROL_NAMES = {
@@ -49,7 +52,8 @@ const CONTROL_NAMES = {
   consentGate: 'allow-all-without-grant',
   dntSignal: 'ignore-all-opt-out-signals',
   encodeDelta: 'order-dependent-wire-bytes',
-  trustedPairing: 'auto-trust-without-confirmation'
+  trustedPairing: 'auto-trust-without-confirmation',
+  oneJob: 'optimistic-done'
 };
 
 // --- compact DOM stub (import-safe, no real document) ------------------------
@@ -156,17 +160,17 @@ function byClass(node, name) {
 
 // --- tests ------------------------------------------------------------------
 
-test('one barrel: 17 primitives, 17 frozen control-arm names, no control bodies', () => {
+test('one barrel: 18 primitives, 18 frozen control-arm names, no control bodies', () => {
   assert.equal(globalThis.document, undefined, 'import is DOM-free');
-  assert.equal(SEVENTEEN.length, 17);
-  assert.equal(Object.keys(barrel).length, 18);
-  for (const name of SEVENTEEN) assert.equal(typeof barrel[name], 'function', name);
-  assert.deepEqual(Object.keys(barrel).sort(), [...SEVENTEEN, 'CONTROL_ARMS'].sort());
+  assert.equal(EIGHTEEN.length, 18);
+  assert.equal(Object.keys(barrel).length, 19);
+  for (const name of EIGHTEEN) assert.equal(typeof barrel[name], 'function', name);
+  assert.deepEqual(Object.keys(barrel).sort(), [...EIGHTEEN, 'CONTROL_ARMS'].sort());
 
   const arms = barrel.CONTROL_ARMS;
   assert.equal(Object.isFrozen(arms), true);
   assert.deepEqual(arms, CONTROL_NAMES);
-  assert.equal(Object.keys(arms).length, 17);
+  assert.equal(Object.keys(arms).length, 18);
   assert.equal(Object.keys(barrel).some((name) => name.endsWith('Control')), false,
     'no negative control is reachable from the barrel');
 });

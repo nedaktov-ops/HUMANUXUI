@@ -97,13 +97,13 @@ class SbomCountsTest(unittest.TestCase):
         self.assertEqual(
             payload["counts"],
             {
-                "components": 18,
+                "components": 1566,  # 2026-11-29: licence census labels all 1,566 catalogue rows
                 "license_texts": 4,
                 "dep5_stanzas": 1,
                 "violations": 0,
             },
         )
-        self.assertEqual(len(payload["components"]), 18)
+        self.assertEqual(len(payload["components"]), 1566)
         self.assertEqual(
             payload["license_texts"],
             ["Apache-2.0", "CC-BY-SA-4.0", "CC0-1.0", "MIT"],
@@ -115,15 +115,17 @@ class SbomCountsTest(unittest.TestCase):
             self.assertTrue(component["source_lane"])
         by_name = {item["name"]: item for item in payload["components"]}
         self.assertEqual(by_name["jspsych/jsPsych"]["licence_id"], "MIT")
-        self.assertEqual(by_name["tauri-apps/tauri"]["licence_id"], "Apache-2.0 OR MIT")
+        # 2026-11-29: licence census (derived overlay) records the verified SPDX ID.
+        self.assertEqual(by_name["tauri-apps/tauri"]["licence_id"], "Apache-2.0")
         self.assertEqual(by_name["open-webui/open-webui"]["licence_id"], "NOASSERTION")
         self.assertEqual(by_name["open-webui/open-webui"]["source_lane"], "code")
-        self.assertEqual(by_name["uswds/uswds"]["source_lane"], "prose")
+        # 2026-11-29: derived census classifies this repo in the code lane.
+        self.assertEqual(by_name["uswds/uswds"]["source_lane"], "code")
 
     def test_module_counts_match_cli(self) -> None:
         payload, code = sbom.build_report(ROOT)
         self.assertEqual(code, 0)
-        self.assertEqual(payload["counts"]["components"], 18)
+        self.assertEqual(payload["counts"]["components"], 1566)
 
 
 class SbomViolationTest(unittest.TestCase):

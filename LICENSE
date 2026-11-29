@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Ned Aktov -->
 
 # Licence policy — HUMANUXUI
+
+> **Copyright holder:** Ned Aktov (owner decision 4, 2026-11-29; recorded in `HUMANUXUI Vault/40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md` §1 row 4). This names the holder only; it is **not** a change to the licence grant, a copyright assignment or a CLA, and is not legal advice. The 78 certified corpus files were **not** edited; their inherited `SPDX-FileCopyrightText` headers remain byte-unchanged, and reconciling them is deferred to a separate checksum-proven commit.
 
 This file is the **human-readable pointer and policy map**. It is not a substitute for the licence texts: the authoritative, verbatim SPDX texts live in [`LICENSES/`](LICENSES/) and were fetched from `spdx/license-list-data`, never hand-typed. Where a per-file SPDX tag is present, that tag governs; this file summarises the policy.
 

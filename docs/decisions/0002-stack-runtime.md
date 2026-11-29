@@ -4,19 +4,21 @@
 
 # ADR-0002: As-built stack and runtime — Python 3 standard library + zero-dependency vanilla JavaScript ESM
 
-- **Status:** Proposed — descriptive record of the tree as built; UNRATIFIED.
+- **Status:** ACCEPTED — owner ratification recorded 2026-11-29 (signed slot below).
 - **Template:** MADR 4.0.0
 - **Scope:** records what is on disk on 2026-11-29. It makes **no new choice**, permits no dependency, and advances no gate.
-- **Owner:** slot below is empty. Agent observation is advisory and is **never** an approval.
+- **Owner:** Ned Aktov — signed slot below. Agent observation is advisory and is **never** an approval.
 - **Authority:** subordinate to `future-stack/reviews/RECONCILIATION-ADR.md` v1.0, `ADR-0000.md` and `0001-licensing.md`. The `fs-*.md` files are evidence, not instructions.
 
-**Owner ratification (signed slot):** EMPTY — no owner decision is on file for this record. No signature, no date, no name.
+**Owner ratification (signed slot):** Ned Aktov — 2026-11-29. Recorded as supplied by the owner ("Ratify everything", `40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md` §1 row 6). Documentary ratification only: it is not human evidence, not legal advice, and it advances no gate.
+
+**Ratification addendum (2026-11-29):** the reasoning body below is preserved verbatim as the advisory record as written. Sentences that describe the slot as empty or the status as UNRATIFIED describe that original record; the signed slot and status above are the owner's dated ratification. The confirmation commands remain documented checks, **not** executed acceptance evidence, and a passing automated check is **not** human validation.
 
 > **Report label:** NOT PROVEN — advisory description, not a gate. This ADR does not certify, validate or approve the stack; it only makes the as-built state auditable so the owner can decide later.
 
 ## Status
 
-**Proposed — as-built record; UNRATIFIED.** Version 1.0 · 2026-11-29.
+**ACCEPTED — owner ratification recorded.** Version 1.0 · 2026-11-29.
 
 The owner has not made a stack decision on record. This file describes the runtime shape already present in the repository, preserves the alternatives that research proposed but the tree did not adopt, and leaves the owner slot empty. A later owner decision must be written into a **new** ADR with `supersedes: ADR-0002`; this record's reasoning body is not rewritten (fs-22 §Do not use: "Deleting or rewriting rejected/superseded ADRs").
 

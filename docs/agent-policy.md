@@ -77,3 +77,18 @@ These are design constraints, not optional polish. They hold regardless of the �
 - `future-stack/research/fs-16.md` §1.1, §3, §4, §6 — verified standards/proposals ledger, ethical line, and the note that the default posture is proposed, not the initiator's decision.
 - `robots.txt`, `llms.txt`, `sitemap.xml`, `atom.xml`, `AGENTS.md`, `docs/llms.md` — as-built artifacts described above.
 - https://www.rfc-editor.org/rfc/rfc9309 · https://www.rfc-editor.org/rfc/rfc8288 · https://www.rfc-editor.org/rfc/rfc4287 · https://llmstxt.org/
+
+---
+
+## 9. Owner decision 2026-11-29 — "allow all" (project documentation)
+
+> **Recorder:** ARCHITECT A-1 (*honest rule-change recorder*). Recorded under explicit owner authority; no human signature is forged and no person is invented. Source: `HUMANUXUI Vault/40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md` §1 row 9.
+
+- **Owner decision (verbatim substance, 2026-11-29):** decision 9 — **"Allow all."**
+- **What it records:** the owner's choice, **for this project's documentation**, to allow all agents/crawlers (an `User-agent: *` / `Allow: /` posture — no named crawler groups are published). This is a documented access-policy choice only; no host is claimed by this record and no deployment or crawl is asserted by it.
+- **Explicit note — limits of this decision (binding):**
+  - This is **the owner's choice for project documentation**, not a **licence grant**, not a **copyright assignment**, and not a change to any SPDX identifier or the terms in `LICENSE` / `CITATION.cff`.
+  - It is **not permission to collect user data**. The §5 "no data harvesting" standing non-goals (no extraction UX, no bulk corpus endpoint, no dossiers, no analytics/cookies/session replay, no third-party transfer, no adversarial traps) remain fully in force.
+  - It does **not** fill, alter or stand in for the §6 owner-only verbatim AI-training slot, which remains **EMPTY / NOT SUPPLIED**. No agent may treat "allow all" as a training opt-in or as the owner's AI-training decision.
+  - It does not make any "validated", "accessible", conformance or green-gate claim; no gate was run or greened by this record.
+- **Status:** decision recorded in project documentation; structural checks in §7 remain advisory observations, not proof of deployment, crawl behaviour, citation effect, policy enforcement or ethical compliance.

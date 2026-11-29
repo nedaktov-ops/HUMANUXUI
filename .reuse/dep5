@@ -3,5 +3,5 @@ Upstream-Name: HUMANUXUI
 Source: https://github.com/nedaktov-ops/HUMANUXUI
 
 Files: *.pyc
-Copyright: 2026 HUMANUXUI Project Contributors
+Copyright: 2026 Ned Aktov
 License: CC0-1.0

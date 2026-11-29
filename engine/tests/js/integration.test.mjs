@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
 //
 // Fleet 3 / I-1 integration gate: the public surface is the whole surface.
-// Proves all seventeen primitives leave the barrel, all seventeen behaviours
-// boot declaratively, every Control arm is isolated behind control:true, and
+// Proves the default arms leave the barrel, every registered behaviour boots
+// declaratively, every mounted Control arm is isolated behind control:true, and
 // the original five behaviours are unchanged. Offline, deterministic; no real
 // DOM, clock, network, storage or analytics. No claim is made beyond these checks.
 //
@@ -13,7 +13,9 @@
 // the generic stamp assertion accepts that documented location.
 // Updated again 2026-11-29 (RE-I7): the four incorporated reverse-engineering
 // primitives join as the default arms `consent-gate`, `dnt-signal`, `delta` and
-// `pairing`; the surface is now seventeen. Dated expectation fix, not a gate change.
+// `pairing`; the surface became seventeen. Updated again 2026-11-29: the composed
+// single job (`oneJob`, data-hux="job") is the eighteenth default arm. Dated
+// expectation fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -38,7 +40,8 @@ import {
   mountConsentGate,
   mountDntSignal,
   mountDelta,
-  mountPairing
+  mountPairing,
+  mountOneJob
 } from '../../js/adapters/dom.js';
 
 import { verifiedCompletion } from '../../js/primitives/verified-completion.js';
@@ -71,12 +74,16 @@ const NEW_SIX = [
 const INTEGRATED_TWO = ['mergeableState', 'consentEffect'];
 // Added 2026-11-29 (RE-I7): four incorporated reverse-engineering default arms.
 const RE_INTEGRATED_FOUR = ['consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing'];
-const PRIMITIVES = [...ORIGINAL_FIVE, ...NEW_SIX, ...INTEGRATED_TWO, ...RE_INTEGRATED_FOUR];
+// Composed on 2026-11-29: one job, one verified result, one evidence card, one undo.
+const COMPOSED_ONE = ['oneJob'];
+const PRIMITIVES = [
+  ...ORIGINAL_FIVE, ...NEW_SIX, ...INTEGRATED_TWO, ...RE_INTEGRATED_FOUR, ...COMPOSED_ONE
+];
 const BEHAVIOURS = [
   'completion', 'progress', 'consent', 'error', 'depth',
   'attention', 'sound', 'wait', 'recovery', 'scent', 'locale',
   'merge', 'consent-effect',
-  'consent-gate', 'dnt-signal', 'delta', 'pairing'
+  'consent-gate', 'dnt-signal', 'delta', 'pairing', 'job'
 ];
 const MOUNTS = [
   mountVerifiedCompletion, mountHonestProgress, mountSymmetricConsent,
@@ -84,7 +91,7 @@ const MOUNTS = [
   mountSoundBudget, mountWaitQuality, mountRecoveryGuarantee,
   mountInformationScent, mountLocaleReadiness,
   mountMergeableState, mountConsentEffect,
-  mountConsentGate, mountDntSignal, mountDelta, mountPairing
+  mountConsentGate, mountDntSignal, mountDelta, mountPairing, mountOneJob
 ];
 
 // --- minimal DOM stub (same contract as the runtime gate) --------------------
@@ -223,9 +230,9 @@ const COMMON_OPTIONS = {
 
 // --- tests ------------------------------------------------------------------
 
-test('barrel exports exactly all seventeen primitives and a frozen CONTROL_ARMS map', () => {
+test('barrel exports exactly all eighteen primitives and a frozen CONTROL_ARMS map', () => {
   assert.equal(globalThis.document, undefined, 'import is DOM-free');
-  assert.equal(PRIMITIVES.length, 17);
+  assert.equal(PRIMITIVES.length, 18);
   for (const name of PRIMITIVES) assert.equal(typeof barrel[name], 'function', `${name} is exported`);
   assert.deepEqual(Object.keys(barrel).sort(), [...PRIMITIVES, 'CONTROL_ARMS'].sort());
 
@@ -257,7 +264,7 @@ test('hux.js one-import surface carries primitives, mounts, runtime and stamp', 
   assert.equal(hux.CONTROL_ARMS, barrel.CONTROL_ARMS);
 });
 
-test('all seventeen declarative boots mount, stamp, are idempotent and destroy cleanly', () => {
+test('all eighteen declarative boots mount, stamp, are idempotent and destroy cleanly', () => {
   const doc = createDocument();
   const hosts = {
     completion: host(doc, { 'data-hux': 'completion' }),
@@ -290,12 +297,18 @@ test('all seventeen declarative boots mount, stamp, are idempotent and destroy c
     }),
     pairing: host(doc, {
       'data-hux': 'pairing', 'data-hux-local-id': 'L1', 'data-hux-remote-id': 'R1'
+    }),
+    // Composed single job: the runtime passes the shared write/readBack through.
+    job: host(doc, {
+      'data-hux': 'job',
+      'data-hux-note': 'typed note',
+      'data-hux-previous': 'earlier note'
     })
   };
   for (const el of Object.values(hosts)) doc.appendChild(el);
 
   const handles = bootHux(doc, COMMON_OPTIONS);
-  assert.equal(handles.handles.length, 17, 'one handle per data-hux element');
+  assert.equal(handles.handles.length, 18, 'one handle per data-hux element');
   assert.equal(handles.stamp, STAMP);
   const state = handles.state();
   for (const behaviour of BEHAVIOURS) {
@@ -321,7 +334,7 @@ test('all seventeen declarative boots mount, stamp, are idempotent and destroy c
 
   const counts = new Map(Object.values(hosts).map((el) => [el, el.childNodes.length]));
   handles.mount();
-  assert.equal(handles.handles.length, 17, 'repeated mount() is idempotent');
+  assert.equal(handles.handles.length, 18, 'repeated mount() is idempotent');
   for (const el of Object.values(hosts)) assert.equal(el.childNodes.length, counts.get(el));
 
   handles.destroy();
@@ -392,7 +405,7 @@ test('six new behaviours parse data-hux-* options into their primitives', () => 
   handles.destroy();
 });
 
-test('every Control arm is isolated behind control:true (all seventeen)', () => {
+test('every mounted Control arm is isolated behind control:true', () => {
   const negative = [
     ['completion', { 'data-hux-control': 'true' }, 'data-optimistic', 'true', COMMON_OPTIONS],
     ['progress', { 'data-hux-control': 'true', 'data-hux-units': '4' }, 'data-timer-driven', 'true', COMMON_OPTIONS],

@@ -1,9 +1,17 @@
 # SPDX-License-Identifier: CC-BY-SA-4.0
-# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
-# No grant, funding, copyright-assignment or CLA claim is made in this file.
+# SPDX-FileCopyrightText: 2026 Ned Aktov
+# Copyright holder set to Ned Aktov by owner decision 4 (2026-11-29), recorded in
+# HUMANUXUI Vault/40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md §1 row 4. This sets
+# the copyright holder only — it is not a licence grant, a copyright assignment or
+# a CLA, and is not legal advice. The 78 certified corpus files were NOT edited;
+# their inherited headers remain byte-unchanged and reconciliation is deferred to
+# a separate checksum-proven commit. No person is invented: Ned Aktov is the
+# owner-supplied principal name.
+# No grant, funding or CLA claim is made in this file.
 # Provenance is recorded in the `notes`/`abstract` fields and in
-# evidence/baseline-current.sha256; no person is invented (corporate author only).
+# evidence/baseline-current.sha256.
 cff-version: 1.2.0
+copyright: "Copyright 2026 Ned Aktov"
 message: "If you use either HUMANUXUI certified corpus, cite the corpus you used."
 type: dataset
 title: "HUMANUXUI certified research corpora (UX/UI practice report and human-psychology report)"

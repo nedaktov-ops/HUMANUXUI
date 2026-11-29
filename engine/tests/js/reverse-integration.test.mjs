@@ -28,12 +28,13 @@ const indexSrc = readFileSync(new URL('js/index.js', ROOT), 'utf8');
 const runtimeSrc = readFileSync(new URL('js/runtime.js', ROOT), 'utf8');
 const domSrc = readFileSync(new URL('js/adapters/dom.js', ROOT), 'utf8');
 
-const SEVENTEEN = [
+const EIGHTEEN = [
   'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError',
   'adaptiveDepth', 'protectedAttention', 'soundBudget', 'waitQuality',
   'recoveryGuarantee', 'informationScent', 'localeReadiness',
   'mergeableState', 'consentEffect',
-  'consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing'
+  'consentGate', 'dntSignal', 'encodeDelta', 'trustedPairing',
+  'oneJob'
 ];
 
 const NEW_FOUR = {
@@ -154,13 +155,13 @@ const NEW_HOSTS = {
 
 // --- tests ------------------------------------------------------------------
 
-test('one barrel: 17 default arms, 17 frozen control-arm names, no control bodies', () => {
+test('one barrel: 18 default arms, 18 frozen control-arm names, no control bodies', () => {
   assert.equal(globalThis.document, undefined, 'import is DOM-free');
-  assert.equal(SEVENTEEN.length, 17);
-  assert.deepEqual(Object.keys(barrel).sort(), [...SEVENTEEN, 'CONTROL_ARMS'].sort());
-  for (const name of SEVENTEEN) assert.equal(typeof barrel[name], 'function', name);
+  assert.equal(EIGHTEEN.length, 18);
+  assert.deepEqual(Object.keys(barrel).sort(), [...EIGHTEEN, 'CONTROL_ARMS'].sort());
+  for (const name of EIGHTEEN) assert.equal(typeof barrel[name], 'function', name);
   assert.equal(Object.isFrozen(barrel.CONTROL_ARMS), true);
-  assert.equal(Object.keys(barrel.CONTROL_ARMS).length, 17);
+  assert.equal(Object.keys(barrel.CONTROL_ARMS).length, 18);
   for (const [name, arm] of Object.entries(NEW_FOUR)) {
     assert.equal(barrel.CONTROL_ARMS[name], arm, `${name} control name`);
   }

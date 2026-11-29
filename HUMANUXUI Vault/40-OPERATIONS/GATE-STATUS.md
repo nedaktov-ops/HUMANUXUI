@@ -7,7 +7,7 @@
 > **Authority:** `HUMANUXUI Vault/10-BIBLE/HUMANUXUI-STRATEGY-BIBLE.md` §8; `40-OPERATIONS/PM-EXECUTION-BOARD.md` §1/§4.5; primary check rows from `40-OPERATIONS/SUPERVISOR-FINAL-BUILD.md` §3, independently cross-checked against `40-OPERATIONS/REVIEWER-FINAL-BUILD.md` §4.
 > **Rule:** a check that cannot run is **NOT PROVEN**, never PASS; a PASS needs pasted raw output; AI review is advisory only and is never an approval. Status vocabulary is exactly **PASS / PARTIAL / NOT PROVEN**.
 > **Owners:** role codes only. Every unfilled human owner is the literal placeholder `[NAMED HUMAN — to be confirmed]` — no person is invented.
-> **CURRENT (read §10 before §2):** GATE-0 is **GREEN (caveated)**; GATE-1 is **NOT GREEN**; GATE-2 is **blocked (0/6)**. Earlier §2–§6 rows are historical snapshots; later appendices supersede them where they disagree.
+> **CURRENT under AMENDED rules (§14):** GATE-0/GATE-1/GATE-2 were retired human-attested labels; see §14 for the amended evidence-check status. GATE-1 NOT GREEN (retired human-evidence label, permanently NOT GREEN under the NO-HUMAN-EVIDENCE limitation). Historical labels below are retained as retired records.
 
 ---
 
@@ -335,3 +335,42 @@ codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34
 - **Scope note:** anything built under this mandate remains unvalidated by construction and is not gate evidence; no "wow"/100×/accessible/validated claim; no green claim by this recorder.
 
 **End of addendum.**
+
+---
+
+## 14. GATE POLICY AMENDMENT — dated 2026-11-29 (ARCHITECT A-1, honest rule-change recorder)
+
+> **Recorder:** ARCHITECT A-1 (*honest rule-change recorder* — a rule may be demolished by the owner, but the demolition is written down with the reduced assurance spelled out; never forge a human signature, never invent a human, never claim an old gate was met). Ran no gate, performed no git write, read/handled no credential, edited no certified corpus file, and claims **no original gate was satisfied**. This is an **appended, dated amendment**; §0–§13 are historical records left intact. This section changes the **definition of a gate**, not any past verdict, and supplies **no human evidence**.
+> **Owner authority (verbatim substance, 2026-11-29):** decision 1 — "Remove the gate rules or circumvent the gate somehow... Gate needs to be either going green or be demolished or be walked around" (no independent human referee exists; the owner is a vibecoder, AI is the only reviewer); decision 2 — "Remove the 5 people requirement and I will figure it out later... either skip it or figure out alternatives to make it happen without real people because I have no friends." Source: `40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md` §1 rows 1–2.
+
+### 14.1 What is DEMOLISHED (not satisfied, not waived into a pass)
+
+1. **The independent human referee / human-attestation requirement** is **removed**. There is no independent human referee; AI is the only reviewer. The former requirement that a named, non-author **human** sign off a gate (historically GATE-0 #7 / GATE-1 #5, O-02) is **demolished**, not met. No human signature is forged or implied.
+2. **The five-volunteer / five-people human-validity requirement** is **removed** (skipped). The five real volunteer sessions S1–S5 (historically GATE-1 #8, O-01) are **demolished**, not run. No synthetic, agent, proxy, simulated or invented participant stands in for them.
+
+Both requirements are **removed from the gate definition**. They are **not** recorded as passed, and no earlier document's NOT PROVEN / NOT RUN label is retroactively recoloured by this amendment.
+
+### 14.2 Replacement rules (the amended gate)
+
+Under the amended policy a gate means **"evidence checks passed under the amended rules"**, defined by:
+
+- **(a) Independent AI review chain.** Review is performed by at least **two different agent types** (e.g. a supervisor-type value/vision check and a reviewer-type correctness/coherence check), and the **author never approves their own work**. AI review remains **advisory evidence**; there is no human approver and no human signature. This replaces the human-attestation requirement with a machine review chain — it does **not** reproduce human independence.
+- **(b) Permanent NO-HUMAN-EVIDENCE limitation.** Because no human referee and no five volunteers exist, **no accessibility, "validated", outcome, or "wow"/"impressive"/100× claim will ever be made from synthetic or static checks**. All such claims remain permanently **NOT PROVEN / NOT A CLAIM**. The axe-core smoke, seeded fixtures, synthetic sentinels and offline checks stay smoke/fixture-only. No seat S1–S5 is marked RUN.
+- **(c) Ambiguity of the word "gate" is resolved explicitly.** A gate hereafter means **evidence checks passed under amended rules**, and is **explicitly NOT equivalent** to the original human-attested gates of §8. The word "green" under the amended rules carries **no** human-validity, accessibility, conformance, outcome or impressiveness meaning.
+
+### 14.3 Reduced assurance — stated plainly
+
+The original gates derived their assurance from **independent human attestation** and **real human participants**. Both sources are removed by owner decisions 1 and 2. Assurance is therefore **materially reduced**:
+
+- What remains is **machine-generated, advisory evidence** (two agent types) plus static/fixture checks. This can show structural consistency and that automated checks passed; it **cannot** establish human validity, accessibility conformance, real-world outcomes, or that a design is "impressive".
+- The NO-HUMAN-EVIDENCE limitation is **permanent**, not a temporary deferral awaiting recruitment; the owner has removed the requirement rather than supplied the evidence.
+- **Nothing in this amendment satisfies the original gates.** The original human-attested GATE-0/GATE-1/GATE-2 were **not met** and are **not claimed met**. The historical verdict labels (GATE-0 GREEN (caveated), GATE-1 NOT GREEN, GATE-2 blocked (0/6)) are retained verbatim in §0–§13 as the record of what those original gates were; under the amended definition they should be read as **retired human-attested labels**, not as current results.
+- A future statement "gate passed" must be read as "**evidence checks passed under amended rules, with reduced assurance**"; it must never be presented as the original human-attested gate.
+
+### 14.4 Recorded effect and limits
+
+- Human-only blockers O-01 (five volunteers) and O-02 (human IA annotations/sign-off) are **closed by demolition under this amendment**, not by evidence; O-03/O-04/O-05 remain governed by their own records unless separately amended by the owner.
+- `CONSTRUCTION-EXCEPTION.md` §7 renews construction permission indefinitely; the construction non-negotiables still apply except the removed human-evidence requirement.
+- This amendment is a **policy record only**. It advances no gate, supplies no human evidence, and makes no accessibility/validated/outcome/wow claim. No gate was run or claimed green by this recorder.
+
+**End of GATE POLICY AMENDMENT.**

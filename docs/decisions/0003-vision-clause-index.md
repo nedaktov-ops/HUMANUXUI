@@ -4,19 +4,21 @@
 
 # ADR-0003: Vision clause index V1–V9 — working index, not a decision
 
-- **Status:** Proposed — working index only; UNRATIFIED.
+- **Status:** ACCEPTED — owner ratification recorded 2026-11-29 (signed slot below).
 - **Template:** MADR 4.0.0
 - **Scope:** collects the two V1–V9 mappings already present in the tree so an owner can choose. It resolves neither conflict and approves nothing.
-- **Owner:** slot below is empty. An agent's reading of the vision is evidence, not an owner decision.
+- **Owner:** Ned Aktov — signed slot below. An agent's reading of the vision is evidence, not an owner decision.
 - **Authority:** the founding text is `HUMANUXUI Vision.md` (verbatim). Every `Vn` mapping below is a **working address**, not founder wording.
 
-**Owner ratification (signed slot):** EMPTY — no owner decision is on file. No signature, no date, no name. The owner has not selected between Index A and Index B.
+**Owner ratification (signed slot):** Ned Aktov — 2026-11-29. Recorded as supplied by the owner ("Ratify everything", `40-OPERATIONS/OWNER-DECISIONS-2026-11-29.md` §1 row 6). Documentary ratification only: it is not human evidence and it advances no gate.
+
+**Ratification addendum (2026-11-29):** the body below is preserved verbatim as the advisory record as written, including the stated V4/V5/V9 conflict and both candidate indexes. Sentences that describe the slot as empty or the status as UNRATIFIED describe that original record; the signed slot and status above are the owner's dated ratification. The lint check documented below is a structural check, **not** ratification of V1–V9 and **not** human validation.
 
 > **Report label:** NOT PROVEN — advisory index, not a gate. V1–V9 and the canon vocabulary remain **UNRATIFIED** for the purposes of this record.
 
 ## Status
 
-**Proposed — working index; UNRATIFIED.** Version 1.0 · 2026-11-29.
+**ACCEPTED — owner ratification recorded.** Version 1.0 · 2026-11-29.
 
 `future-stack/research/fs-22.md:30` calls its V1–V9 table "a close reading of `HUMANUXUI Vision.md` by this researcher, not an initiator-authored numbering" and says a ratifying ADR is required. `canon/VOCABULARY.md` §1 carries a **different** V1–V9 mapping and labels it "(ratified)" while citing `RECONCILIATION-ADR.md` §3A. No signed owner decision resolving the two is present in `docs/decisions/` — the two existing records are `ADR-0000.md` (Stage-0 bootstrap) and `0001-licensing.md` (licensing architecture), neither of which addresses the clause index.
 

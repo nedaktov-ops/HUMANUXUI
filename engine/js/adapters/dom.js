@@ -33,7 +33,8 @@ import {
   consentGate,
   dntSignal,
   encodeDelta,
-  trustedPairing
+  trustedPairing,
+  oneJob
 } from '../index.js';
 
 import { verifiedCompletionControl } from '../primitives/verified-completion.js';
@@ -1037,6 +1038,123 @@ export function mountPairing({ root, localId, remoteId, confirmation, control = 
     wrap.setAttribute('data-confirmed', String(result.confirmedRemoteId || ''));
     status.textContent = `Trusted: ${result.trusted === true} (${result.reason}) — ${stampOf(result)}`;
   }
+
+  attach(root, wrap);
+  return { get result() { return result; }, element: wrap };
+}
+
+// --- Composed single job (2026-11-29) ----------------------------------------
+// One action, one verified result, one evidence card and one undo. This mount
+// is a thin declarative view over the oneJob primitive: every displayed fact
+// (verdict, quoted note, finding IDs, confidence labels, backend, privacy
+// statement and stamp) is read from the primitive's result. No decision logic
+// is reimplemented here, and oneJobControl is never imported or mounted.
+
+export function mountOneJob({
+  root, write, readBack, note, previous, findings, onDone, onUndo
+} = {}) {
+  const doc = requireDoc(root);
+
+  // A user action always re-runs the DEFAULT arm with the current values.
+  const compute = () => oneJob({ write, readBack, note, previous, findings });
+  let result = compute();
+
+  const wrap = shell(doc, 'job', false);
+  const heading = make(doc, 'h2', { class: 'hux-job-heading' });
+  const quoted = make(doc, 'p', { class: 'hux-job-note' });
+  const statement = make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-job-statement'
+  });
+
+  const evidenceBox = make(doc, 'div', { class: 'hux-evidence' });
+  evidenceBox.appendChild(make(doc, 'p', { class: 'hux-evidence-label' }, 'Evidence'));
+  const findingList = make(doc, 'ul', {
+    class: 'hux-findings',
+    role: 'list',
+    'data-finding-count': '0'
+  });
+  evidenceBox.appendChild(findingList);
+
+  const undoStatus = make(doc, 'p', {
+    role: 'status',
+    'aria-live': 'polite',
+    class: 'hux-undo-status'
+  }, 'Undo restores the previous note.');
+
+  const actions = make(doc, 'div', { class: 'hux-job-actions' });
+  const save = make(doc, 'button', {
+    type: 'button', class: 'hux-save'
+  }, 'Save and show proof');
+  const undo = make(doc, 'button', {
+    type: 'button', class: 'hux-undo'
+  }, 'Undo');
+  actions.appendChild(save);
+  actions.appendChild(undo);
+
+  const stampNode = stampLine(doc, result);
+
+  wrap.appendChild(heading);
+  wrap.appendChild(quoted);
+  wrap.appendChild(statement);
+  wrap.appendChild(evidenceBox);
+  wrap.appendChild(undoStatus);
+  wrap.appendChild(actions);
+  wrap.appendChild(stampNode);
+  motionFor(doc, wrap, evidenceBox);
+
+  function render() {
+    const evidence = result.evidence || {};
+    wrap.setAttribute('data-done', String(result.done === true));
+    wrap.setAttribute('data-backend', String(evidence.backend || ''));
+    wrap.setAttribute('data-findings', (evidence.findingIds || []).join(','));
+    wrap.setAttribute('data-undo-exact', 'false');
+
+    // No "Done" card is shown when the read-back could not be confirmed.
+    heading.textContent = result.done === true ? 'Done — verified' : 'Not verified';
+    quoted.textContent = String(result.quotedNote === undefined || result.quotedNote === null
+      ? '' : result.quotedNote);
+    statement.textContent = typeof evidence.statement === 'string' && evidence.statement !== ''
+      ? evidence.statement
+      : 'not saved — read-back did not match; your note was kept';
+
+    findingList.replaceChildren();
+    const rows = Array.isArray(evidence.findings) ? evidence.findings : [];
+    findingList.setAttribute('data-finding-count', String(rows.length));
+    for (const row of rows) {
+      const id = row && row.id !== undefined && row.id !== null ? String(row.id) : '';
+      const confidence = row && typeof row.confidence === 'string' && row.confidence !== ''
+        ? ` (${row.confidence})`
+        : '';
+      findingList.appendChild(make(doc, 'li', {
+        class: 'hux-finding',
+        'data-id': id,
+        'data-confidence': row && row.confidence ? String(row.confidence) : ''
+      }, `${id}${confidence}`));
+    }
+    stampNode.textContent = stampOf(result);
+  }
+
+  render();
+
+  save.addEventListener('click', () => {
+    result = compute();
+    render();
+    if (result.done === true && typeof onDone === 'function') onDone(result);
+  });
+
+  undo.addEventListener('click', () => {
+    const report = typeof result.undo === 'function'
+      ? result.undo()
+      : { exact: false, stamp: STAMP };
+    const exact = !!(report && report.exact === true);
+    wrap.setAttribute('data-undo-exact', String(exact));
+    undoStatus.textContent = exact
+      ? `restored and read back — exact match — ${stampOf(report)}`
+      : `restore could not be confirmed — ${stampOf(report)}`;
+    if (typeof onUndo === 'function') onUndo(report);
+  });
 
   attach(root, wrap);
   return { get result() { return result; }, element: wrap };
