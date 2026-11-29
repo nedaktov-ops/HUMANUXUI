@@ -1,0 +1,1884 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ADR-RC-000: Reconciled Future-Stack Decision Record (HUMANUXUI) - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-rc-000-reconciled-future-stack-decision-record-humanuxui" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-RC-000: Reconciled Future-Stack Decision Record (HUMANUXUI)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authoritative-resolution-read-this-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AUTHORITATIVE RESOLUTION — read this first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d1-the-single-coherent-primary-stack-by-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D1. The single coherent primary stack, by stage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="D1. The single coherent primary stack, by stage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-0-day-one-no-code-yet-all-26-files-agree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 0 — day one, no code yet (all 26 files agree)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-the-evidence-gate-strongest-cross-file-consensus-adopt-unchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 — the evidence gate (strongest cross-file consensus; adopt unchanged)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-2-optional-layers-each-earned-by-a-named-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2 — optional layers, each earned by a named trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deferred-no-day-one-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred (no day-one decision)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rejected-do-not-adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected (do not adopt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d2-conflict-register-final-resolutions-c-01-c-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D2. Conflict register — final resolutions (C-01 … C-22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d3-supervisor-off-vision-substitutions-strike-or-substitute-before-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D3. Supervisor off-vision substitutions (strike or substitute before build)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d4-banned-conflict-classes-incorporated-unchanged-supervisor-3b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D4. Banned conflict classes — incorporated unchanged (supervisor §3B)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amendment-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amendment procedure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction instructions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correction instructions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#superseded-notes-exact-file-rec-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUPERSEDED notes (exact file + rec number)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#banner-clarification-only-not-superseded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Banner / clarification only (NOT superseded)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-rc-000-reconciled-future-stack-decision-record-humanuxui">ADR-RC-000: Reconciled Future-Stack Decision Record (HUMANUXUI)<a class="headerlink" href="#adr-rc-000-reconciled-future-stack-decision-record-humanuxui" title="Permanent link">&para;</a></h1>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p><strong>Accepted — authoritative. Version 1.0 · 2026-11-29.</strong> Supersedes every conflicting recommendation in <code>future-stack/research/fs-01.md</code> … <code>fs-26.md</code>. Owner: reconciliation architect. Amendment rule: §Amendment procedure.</p>
+<hr />
+<h2 id="authoritative-resolution-read-this-first">AUTHORITATIVE RESOLUTION — read this first<a class="headerlink" href="#authoritative-resolution-read-this-first" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>This ADR is the single authoritative resolution of the HUMANUXUI future-stack research fleet. Where any <code>fs-*.md</code> recommendation conflicts with this ADR, this ADR wins.</strong> A builder follows this document only; the 26 research files are evidence, not a build plan. Each superseded recommendation must carry the exact note <code>SUPERSEDED — see RECONCILIATION-ADR.md</code> (§Correction instructions). Conflicts that are <strong>scope differences</strong> (C-20) or <strong>unstated preconditions</strong> (A-01…A-10) are not contradictions: they are handled by adding banners, not by supersession. No claim here was re-researched; this record adjudicates the evidence already gathered in <code>reviewer-consistency.md</code> and <code>supervisor-vision-check.md</code>.</p>
+</blockquote>
+<p><strong>Override index — exact file + recommendation superseded by this ADR:</strong></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Superseded rec #</th>
+<th>File</th>
+<th>Superseded rec #</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fs-01</td>
+<td>r3, r4, r15, r17</td>
+<td>fs-14</td>
+<td>r14</td>
+</tr>
+<tr>
+<td>fs-02</td>
+<td>r1 (reword), r3, r4, r10, r13</td>
+<td>fs-15</td>
+<td>r4</td>
+</tr>
+<tr>
+<td>fs-03</td>
+<td>r1, r15</td>
+<td>fs-16</td>
+<td>§6 checks (banner only)</td>
+</tr>
+<tr>
+<td>fs-04</td>
+<td>r1, r16 (r3/r7 retained with caveat)</td>
+<td>fs-17</td>
+<td>none</td>
+</tr>
+<tr>
+<td>fs-05</td>
+<td>r1</td>
+<td>fs-18</td>
+<td>none (banner only)</td>
+</tr>
+<tr>
+<td>fs-06</td>
+<td>r3 + headline</td>
+<td>fs-19</td>
+<td>none (banner only)</td>
+</tr>
+<tr>
+<td>fs-07</td>
+<td>r2, r3, r10, r15, adoption step 12</td>
+<td>fs-20</td>
+<td>r10</td>
+</tr>
+<tr>
+<td>fs-08</td>
+<td>r15 (version), r18</td>
+<td>fs-21</td>
+<td>r13, r16</td>
+</tr>
+<tr>
+<td>fs-09</td>
+<td>r6, r10, r11, r15, r23</td>
+<td>fs-22</td>
+<td>none (deferred)</td>
+</tr>
+<tr>
+<td>fs-10</td>
+<td>r4, r5, r16</td>
+<td>fs-23</td>
+<td>none (cosmetic meta-paragraph)</td>
+</tr>
+<tr>
+<td>fs-11</td>
+<td>r2 (scope/Starlight framing)</td>
+<td>fs-24</td>
+<td>r9 (r1–r13 banner only)</td>
+</tr>
+<tr>
+<td>fs-12</td>
+<td>r4, r15</td>
+<td>fs-25</td>
+<td>none</td>
+</tr>
+<tr>
+<td>fs-13</td>
+<td>r5, r8 (r7 clarified)</td>
+<td>fs-26</td>
+<td>r13</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>The fleet of 26 research files is disciplined but not jointly shippable. <code>reviewer-consistency.md</code> found <strong>22 conflicts</strong> (3 foundation blockers, 9 substantive, 10 version/status), 12 overstatements, 10 unstated assumptions and 12 factual risks; it certified the evidence gate as strong but withheld a "jointly shippable" verdict. <code>supervisor-vision-check.md</code> rated all 26 files HIGH VALUE / ON_TRACK but found <strong>two individually off-vision recommendations</strong> that must be struck or substituted before build, and three un-ratified integration splits. The Vision (line 14) fixes the constants: an <strong>open-source GitHub repo</strong>, human-first, anti-surveillance, local control, reversibility, "no recycled recipes", "holy shit this is impressive". <code>00-spec.md</code> fixes the reality: <strong>no git, no code, no README, no LICENSE, no CI</strong>. This ADR is the integration pass both reviewers called for; it does not re-open settled evidence.</p>
+<hr />
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<h3 id="d1-the-single-coherent-primary-stack-by-stage">D1. The single coherent primary stack, by stage<a class="headerlink" href="#d1-the-single-coherent-primary-stack-by-stage" title="Permanent link">&para;</a></h3>
+<h4 id="stage-0-day-one-no-code-yet-all-26-files-agree">Stage 0 — day one, no code yet (all 26 files agree)<a class="headerlink" href="#stage-0-day-one-no-code-yet-all-26-files-agree" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Stored source of truth:</strong> CommonMark 0.31.2 + GFM 0.29 pipe tables in Git 2.56.1, <strong>no vendor extensions in stored files</strong>; JSON Schema 2020-12 contracts; MADR 4.0.0 ADRs in <code>docs/decisions/</code>.</li>
+<li><strong>Licensing / governance:</strong> code Apache-2.0 or MIT; prose CC BY-SA-4.0; data CC0-1.0; <strong>DCO 1.1, no CLA</strong>; REUSE spec 3.3 / CLI <strong>6.3.0</strong> (C-07).</li>
+<li><strong>Forge:</strong> <strong>GitHub primary</strong> (Vision line 14) with GitHub Actions as the enforcement substrate; <strong>Codeberg as a git-level <code>git push --mirror</code> mirror only</strong>; Forgejo self-host as the exit ramp (C-02). "Canonical" is recorded socially in ADR-0001, with fs-07's governance warning attached.</li>
+<li><strong>Bootstrap sequence:</strong> <code>git init</code> → README → LICENSE(S) → CONTRIBUTING → SECURITY → AGENTS.md → ADR-0000 → commit both corpora <strong>unchanged</strong>. <strong>No framework, no site generator, no backend, no database before this exists.</strong></li>
+<li><strong>Publisher decided here, installed at first publish (C-01):</strong> MkDocs NG <strong>1.11.3</strong> + NG Material <strong>9.8.2</strong> — zero content rewrite of the 47-file, 5,604-pipe-line, zero-frontmatter corpus; Node-free; offline search; built-in <code>llms.txt</code>/<code>.md</code> twins.</li>
+</ul>
+<h4 id="stage-1-the-evidence-gate-strongest-cross-file-consensus-adopt-unchanged">Stage 1 — the evidence gate (strongest cross-file consensus; adopt unchanged)<a class="headerlink" href="#stage-1-the-evidence-gate-strongest-cross-file-consensus-adopt-unchanged" title="Permanent link">&para;</a></h4>
+<ul>
+<li>One <code>just verify</code> command; <code>just</code> 1.59.0 + <code>mise</code> 2026.11.14; GitHub Actions with SHA/workflow-lockfile pinned actions.</li>
+<li><strong>Crossref → OpenAlex → Europe PMC/PubMed</strong> resolvers; compare <strong>title + author surnames + year</strong> against the in-file claim — never "HTTP 200 means true"; mandatory <strong>negative controls</strong>; <code>NOT_FOUND</code>/<code>NO_MACHINE_ID</code> quarantine; <strong>never fail open</strong>.</li>
+<li><strong>≥80%</strong> relevance floor via <code>(PASS + 0.5×WEAK)/total</code>; <strong>independent re-auditor who is not the author</strong>; ≥3-finding-per-file random spot-check; "correction applied" is never proof.</li>
+<li>Derived rebuildable canon: JSONL + SQLite <strong>3.54.1</strong> (<code>@sqlite.org/sqlite-wasm@3.54.1-build1</code>, C-22), stable IDs (UUIDv5, RFC 9562), Parquet snapshots; <strong>Python 3.15.2 + Pydantic 2 + markdown-it-py</strong> ETL (C-03).</li>
+<li>Supply-chain floor at first lockfile: CycloneDX 1.7 primary / SPDX <strong>3.0.1</strong> export; SLSA <strong>v1.2</strong> Build L2, level stated honestly (C-05/C-06); <strong>Dependabot</strong> default, Renovate <strong>45.4.0</strong> only for multi-forge/grouped updates, never both (C-09).</li>
+</ul>
+<h4 id="stage-2-optional-layers-each-earned-by-a-named-trigger">Stage 2 — optional layers, each earned by a named trigger<a class="headerlink" href="#stage-2-optional-layers-each-earned-by-a-named-trigger" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Decision</th>
+<th>Named trigger</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docs publisher</td>
+<td>MkDocs NG 1.11.3 + NG Material 9.8.2 (static first, JS progressive enhancement)</td>
+<td>First publication</td>
+<td>fs-11 (C-01)</td>
+</tr>
+<tr>
+<td>Interactive island site</td>
+<td><strong>Astro 7.4.x</strong>, optional only; <strong>Hugo 0.170.1</strong> as 10-year single-binary escape hatch</td>
+<td>A real interactive-UI requirement, or a reversibility drill</td>
+<td>fs-01, fs-04, fs-06 (C-01/C-19)</td>
+</tr>
+<tr>
+<td>Site basics</td>
+<td>WCAG <strong>2.2 AA</strong> floor; axe-core 4.14.1 = smoke test only; real AT (NVDA/Orca/VoiceOver via Guidepup) mandatory before any "accessible" claim; APCA advisory only</td>
+<td>Any accessibility claim</td>
+<td>fs-03, fs-17, fs-18 (C-12)</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td><code>robots.txt</code> RFC 9309; Atom 1.0 RFC 4287; sitemap; <code>/llms.txt</code> <strong>v2.1 as an informal proposal</strong>; <code>.md</code> alternates; JSON-LD 1.1 + schema.org 30.1</td>
+<td>First public site</td>
+<td>fs-14, fs-16</td>
+</tr>
+<tr>
+<td>JS/TS tooling</td>
+<td>TypeScript <strong>7.0.x</strong> on Node <strong>26.13.1 LTS</strong>; <code>typescript@6.x</code> only as a transitive peer inside Astro/Vite until embedded tools migrate (single-coexistence sentence, C-04); Vitest 5.1.2 / Playwright 1.65.1</td>
+<td>A real interactive island or shipped CLI</td>
+<td>fs-02, fs-04, fs-20 (C-03)</td>
+</tr>
+<tr>
+<td>Compiled helper</td>
+<td>Go <strong>1.27.4</strong> single binary — not the primary language</td>
+<td>Measured profiler result: &gt;2 s routine command</td>
+<td>fs-01 r15 (reworded), fs-02, fs-04</td>
+</tr>
+<tr>
+<td>Local data / sync</td>
+<td>None → Dexie/SQLite WASM 3.54.1-build1 + OPFS → Yjs 13.6.x or Automerge 3.5.0 → self-hosted Electric only if Postgres shapes are needed</td>
+<td>User-visible interactive state / offline collaboration</td>
+<td>fs-04, fs-13 (C-10/C-22)</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>GitHub Pages primary; Caddy 2.11.9 self-host proof; Codeberg/GitLab mirrors</td>
+<td>Publication; domain + DNS acquired as a Stage-1 prerequisite cost</td>
+<td>fs-06 (A-02)</td>
+</tr>
+<tr>
+<td>Agent access</td>
+<td>MCP <strong>2026-07-28</strong> stateless stdio server, read-only tools, <code>AGENTS.md</code>; WebMCP/A2A watch only</td>
+<td>User demand for agent queries</td>
+<td>fs-14, fs-15, fs-16</td>
+</tr>
+<tr>
+<td>AI features</td>
+<td>Local Ollama/llama.cpp/GGUF, per-checkpoint Apache-2.0 verification, OSAID 1.0 gate, AG-UI approval events, <strong>MIT Llama Chat</strong> as shipped reference; no hosted inference by default</td>
+<td>A named human-first AI feature</td>
+<td>fs-15 (D3)</td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td><strong>None at launch</strong>; if needed, self-hosted Plausible CE 3.2.2, opt-in Formbricks/LimeSurvey, aggregate-only</td>
+<td>A named decision the metric informs</td>
+<td>fs-19, fs-24 (C-20)</td>
+</tr>
+<tr>
+<td>Long-term integrity</td>
+<td>Software Heritage SWHIDs, local ArchiveBox/WARC, scheduled freshness SLOs, signed tags, restic backups; no self-certification</td>
+<td>Certification published at all</td>
+<td>fs-25</td>
+</tr>
+</tbody>
+</table>
+<h4 id="deferred-no-day-one-decision">Deferred (no day-one decision)<a class="headerlink" href="#deferred-no-day-one-decision" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>OpenAPI contract:</strong> publish <strong>3.1.2</strong> as day-one contract with 3.2.1 as a named watch item — but Stage 0 has no HTTP API, so this is deferred until a named external consumer appears (C-11, fs-04 r16 / fs-14 r14 superseded).</li>
+<li><strong>Release automation:</strong> the whole release-please vs semantic-release choice is deferred until a real package is published; human-reviewed release PR (fs-05/fs-07) preferred on reversibility grounds (C-16/C-21).</li>
+<li><strong>Codeberg-canonical, Nix/Bazel, Docusaurus, hosted docs SaaS, Starlight/MDX codemod, network-service model</strong> — all deferred or watch-only.</li>
+</ul>
+<h4 id="rejected-do-not-adopt">Rejected (do not adopt)<a class="headerlink" href="#rejected-do-not-adopt" title="Permanent link">&para;</a></h4>
+<p>False positives explicitly checked and <strong>not</strong> live conflicts: MCP 2026-07-28 vs 2025-11-25, <code>llms.txt</code> proposal vs standard, Vercel Hobby disqualification vs deployment. Rejected as foundations: Rust/Zig/Mojo/Bun/Deno "for prestige" (fs-02 anti-hype rule), Next.js as default, WCAG 3 as conformance target, APCA as gate, WASM 3.0/WASI 0.3 as foundation, <code>llms.txt</code> as standard, hosted proprietary docs/search SaaS, cloud-only BaaS. See §D4 for the full banned class list.</p>
+<hr />
+<h3 id="d2-conflict-register-final-resolutions-c-01-c-22">D2. Conflict register — final resolutions (C-01 … C-22)<a class="headerlink" href="#d2-conflict-register-final-resolutions-c-01-c-22" title="Permanent link">&para;</a></h3>
+<p>Legend: <strong>B</strong> blocker · <strong>S</strong> substantive · <strong>N</strong> version/status nit. "Superseded" names the losing file/recommendation; where a losing claim is retained as a watch item, the watch signal is stated.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sev</th>
+<th>Final decision</th>
+<th>Superseded file / rec</th>
+<th>Rationale (one line)</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>B</td>
+<td><strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> day-one publisher; Astro 7.4.x optional island site; Hugo 0.170.1 escape hatch; no Starlight/MDX codemod</td>
+<td>fs-01 r3, r4; fs-03 r1 + scope; fs-04 r1; fs-06 r3 + headline; fs-12 r15</td>
+<td>Only fs-11 measured the 47-file, 5,604-pipe-line, zero-frontmatter corpus; others chose a generator without examining it.</td>
+<td>A real interactive-UI requirement appears; Hugo/Astro reversibility drill fails.</td>
+</tr>
+<tr>
+<td>C-02</td>
+<td>B</td>
+<td><strong>GitHub primary</strong> forge + Actions; Codeberg <strong>git-level mirror</strong>; Forgejo exit ramp; record "canonical" in ADR-0001 with fs-07 warning</td>
+<td>fs-07 r2, r3, §3; fs-05 r1 (false "already a repo")</td>
+<td>Vision names GitHub and 8 of 26 reports' enforcement stack depends on it; git-level mirroring preserves fs-07's governance concern.</td>
+<td>GitHub ToS/AI-training change, or repo moved off GitHub.</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td>B</td>
+<td><strong>TypeScript 7.0.x on Node 26 LTS</strong> for JS/TS tooling; Python 3.15.2 for corpus ETL; Go 1.27.4 conditional single-binary option; no Rust/Zig/Mojo/Bun/Deno for prestige</td>
+<td>fs-01 r15 (reword); fs-11 r2 ("Python-only"); fs-04 r3 (clarified)</td>
+<td>fs-02 separates "best recent" from "best for THIS project"; fs-04 supplies the concrete TS-7 API caveat.</td>
+<td>A profiler result &gt;2 s routine command; embedded tool still pinned to TS 6.</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td>S</td>
+<td>One sentence: pin <code>typescript@7.0.x</code> for our tool; allow <code>typescript@6.x</code> as transitive peer inside Astro/Vite</td>
+<td>fs-02 r1 + §3 retire row (6.x as "rollback bridge")</td>
+<td>Both files verify official sources; they answer install-version vs coexisting-version, not the same question.</td>
+<td>Embedded tools migrate to TS 7 API → drop peer exception.</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>S</td>
+<td><strong>SLSA v1.2</strong>, target Build L2, achieved level stated honestly; fs-02 r13 demoted to watch</td>
+<td>fs-02 r13</td>
+<td>fs-08 saw the retirement banners; fs-10/fs-21 independently agree on v1.2.</td>
+<td>A target spec is cited as v1.0/v1.1 anywhere.</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>S</td>
+<td>"SPDX <strong>3.0.1</strong> is current community spec; <strong>ISO/IEC 5962:2021 names 2.2.1</strong>; Ed.2 under publication"</td>
+<td>fs-21 r16 (ISO parenthetical)</td>
+<td>fs-08 and fs-23 checked ISO directly; fs-21 did not.</td>
+<td>ISO Ed.2 publishes → revisit the number.</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td>N</td>
+<td>Pin <code>reuse</code> CLI <strong>6.3.0</strong> with REUSE spec <strong>3.3</strong></td>
+<td>fs-09 r15 (6.2.0)</td>
+<td>fs-23 gives an explicit release date and pins it in its adoption path.</td>
+<td>New official CLI release with spec change.</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td>N</td>
+<td>Do <strong>not</strong> assert an exact "current" Cosign version: "Cosign <strong>v3.x</strong> — pin whatever you actually install (official 3.1.4; Homebrew 3.1.6; aggregator 3.1.5)"</td>
+<td>fs-10 r16 (HIGH exact version); fs-09 r23 (exact version)</td>
+<td>fs-08 alone reconciled all three sources and admitted the API fetch was unreadable; bundle format is the load-bearing claim.</td>
+<td>Official releases page becomes machine-readable.</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td>S</td>
+<td>Pin <strong>45.4.0</strong> if Renovate chosen; <strong>Dependabot</strong> is the GitHub-native default; never run both bots</td>
+<td>fs-09 r6, fs-21 r13 (Renovate primary); fs-08 r15 (patch numbers)</td>
+<td>fs-05's zero-infrastructure default avoids AGPL-3.0 obligations; corroborated by fs-09/fs-21 on version.</td>
+<td>Multi-forge or grouped-update requirement becomes real.</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>S</td>
+<td>Pin npm <strong>0.6.1</strong> in a lockfile; describe status "<strong>pre-1.0 — treat as alpha for production</strong>"</td>
+<td>fs-13 r8 ("stable pre-1.0")</td>
+<td>fs-13 explains the registry skew; fs-04's "Alpha" is the safer operational label.</td>
+<td>Upstream publishes a 1.0 or retires the package.</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>S</td>
+<td>Publish <strong>3.1.2</strong> day-one contract; 3.2.1 watch with named trigger; <strong>deferred</strong> until a named external consumer</td>
+<td>fs-04 r16 (3.2.1 first); fs-14 r14 (3.2.1 primary)</td>
+<td>fs-01 wins on day-one tooling maturity; fs-14 on spec currency; no HTTP API exists at Stage 0.</td>
+<td>A named external consumer requires 3.2.1 features.</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td>N</td>
+<td>"W3C Recommendation, <strong>5 October 2023</strong> (editorially updated 12 December 2024)"; conformance target unchanged (2.2 AA)</td>
+<td>fs-03 r15 (date)</td>
+<td>fs-17 has the original Recommendation date; fs-03 likely cites the editorial update.</td>
+<td>WCAG 3 leaves draft — still not a target.</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td>N</td>
+<td>Re-verify and pin <strong>one exact Semgrep version</strong> in the lockfile</td>
+<td>fs-09 r11 (1.187.0); fs-10 r4 (1.186.0)</td>
+<td>Neither better evidenced; one-week snapshot skew, not a foundation decision.</td>
+<td>Next official release changes the pin.</td>
+</tr>
+<tr>
+<td>C-14</td>
+<td>N</td>
+<td>Pin <strong>one CodeQL CLI version</strong>; keep the "major tag vs SHA pin" exception documented</td>
+<td>fs-09 r10; fs-10 r5</td>
+<td>One-week snapshot skew; both already agree on the trade-off.</td>
+<td>New CLI changelog entry.</td>
+</tr>
+<tr>
+<td>C-15</td>
+<td>N</td>
+<td>Pin scorecard-action <strong>v2.6.0</strong></td>
+<td>fs-08 r18 (v2.5.0)</td>
+<td>Three independent files agree on v2.6.0; fs-08 is stale.</td>
+<td>New action release.</td>
+</tr>
+<tr>
+<td>C-16</td>
+<td>N</td>
+<td>Pin release-please <strong>17.11.2</strong>, gh <strong>2.106.0</strong>; release automation deferred (C-21)</td>
+<td>fs-07 r15 (17.11.1), adoption step 12 (gh 2.105.0)</td>
+<td>fs-05 verified later releases individually.</td>
+<td>A real package is published → reopen automation.</td>
+</tr>
+<tr>
+<td>C-17</td>
+<td>N</td>
+<td><strong>Do not pin gitsign</strong>; SSH commit signing is the default</td>
+<td>fs-07 r10 (v0.18.0); fs-08 r11 already LOW/watch</td>
+<td>fs-08 explicitly refused to resolve a 0.7.1/0.13.0 discrepancy.</td>
+<td>A consistent first-party version policy appears.</td>
+</tr>
+<tr>
+<td>C-18</td>
+<td>S</td>
+<td>"Deno is in a Cloudflare transition with explicitly limited long-term maintenance; <strong>not a sole runtime</strong>"; drop "until Oct 2027"</td>
+<td>fs-02 r4 (exact date); fs-04 watch rows (reword)</td>
+<td>fs-04 has the broader signal; both agree on the actionable conclusion.</td>
+<td>First-party policy page produced.</td>
+</tr>
+<tr>
+<td>C-19</td>
+<td>S</td>
+<td>"Astro: MIT, OpenCollective-funded; team joined Cloudflare Jan 2026 (MEDIUM — confirm)"; watch Cloudflare licence/deployment changes</td>
+<td>fs-01 r3, fs-03 r1 (governance framing)</td>
+<td>fs-04 introduces a material ownership claim the others omit; funding and ownership coexist.</td>
+<td>Cloudflare changes Astro's licence/deployment terms.</td>
+</tr>
+<tr>
+<td>C-20</td>
+<td>S</td>
+<td><strong>Scope difference, not contradiction.</strong> Keep "no backend at Stage 0" as a ship gate; fs-19/fs-24/fs-16/fs-06/fs-17 are Stage 2+ opt-in</td>
+<td>none superseded — add banner to fs-19 r2–r4, fs-24 r1–r13, fs-16 §6, fs-06, fs-17</td>
+<td>fs-04/fs-13 scope to day-one value; the others scope to later stages and mostly say so.</td>
+<td>A builder reads fs-24's adoption path as stage-zero work.</td>
+</tr>
+<tr>
+<td>C-21</td>
+<td>N</td>
+<td><strong>Defer</strong> release automation; if forced now, fs-07/fs-05 human-reviewed release PR beats fs-22 fully automated version derivation</td>
+<td>fs-22 (semantic-release primary) recorded as rejected option</td>
+<td>Both verified; they answer "reviewable PR" vs "automated version" differently; all already defer.</td>
+<td>First published package.</td>
+</tr>
+<tr>
+<td>C-22</td>
+<td>N</td>
+<td>Pin <code>@sqlite.org/sqlite-wasm@3.54.1-build1</code> (engine <strong>3.54.1</strong>); 3.55.0 news is a watch signal</td>
+<td>fs-13 r5 (engine cell), fs-13 r7 (clarify)</td>
+<td>fs-01/fs-04/fs-12 agree on 3.54.1; fs-13 itself says pin <code>3.54.1-build1</code>.</td>
+<td>Official 3.55.0 WASM build actually ships.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="d3-supervisor-off-vision-substitutions-strike-or-substitute-before-build">D3. Supervisor off-vision substitutions (strike or substitute before build)<a class="headerlink" href="#d3-supervisor-off-vision-substitutions-strike-or-substitute-before-build" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Rec</th>
+<th>Off-vision item</th>
+<th>Final action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fs-15</td>
+<td><strong>r4</strong></td>
+<td>Open WebUI v0.13.5 — <code>NOASSERTION</code> source-available licence with branding-preservation clause; v0.13.x agent/Tether egress</td>
+<td><strong>Superseded.</strong> Substitute llama.cpp's <strong>MIT-licensed Llama Chat</strong> as the shipped reference; Open WebUI only as a private, non-shipped study of approval UX with Tether/agent features disabled.</td>
+</tr>
+<tr>
+<td>fs-26</td>
+<td><strong>r13</strong></td>
+<td>GitHub Copilot code review — proprietary, paid, sends manuscript text to a vendor; "advisory" does not cure egress</td>
+<td><strong>Superseded.</strong> Delete as written, or replace with a <strong>self-hosted local model</strong>; AI review is never an approver.</td>
+</tr>
+</tbody>
+</table>
+<p>The supervisor's §3C "recommended-but-flagged tensions" (GitHub Actions, Cloudflare/Netlify preview tiers, gitsign, Sigstore public log, TruffleHog egress, Renovate AGPL, MCP Registry preview, Ollama/OpenCode cloud features, copyleft analytics servers, Figma/token registries) are <strong>allowed under spec §47</strong> because warnings are explicit; monitor at adoption, no supersession.</p>
+<h3 id="d4-banned-conflict-classes-incorporated-unchanged-supervisor-3b">D4. Banned conflict classes — incorporated unchanged (supervisor §3B)<a class="headerlink" href="#d4-banned-conflict-classes-incorporated-unchanged-supervisor-3b" title="Permanent link">&para;</a></h3>
+<p>These are exclusions, not recommendations; the ADR carries them forward as permanent bans. No change from the supervisor's finding.</p>
+<ol>
+<li><strong>fs-06</strong> — Vercel Hobby (AI-training clause, arbitration, unilateral removal).</li>
+<li><strong>fs-24</strong> — GA4/adtech, session replay, per-user heatmaps, keypress/scroll recording, cookie walls, pre-ticked/hidden reject, personal data in analytics <code>props</code>.</li>
+<li><strong>fs-15</strong> — hosted AI APIs as primary inference, engagement analytics, webcam emotion inference, Llama 4 Community Licence / Gemma ToU as "open source", autonomous write-access agents.</li>
+<li><strong>fs-23</strong> — CLA with copyright assignment, SSPL/Elastic/BUSL, Hippocratic-as-open-source, CC BY-SA on code, AGPL as default.</li>
+<li><strong>fs-14</strong> — vendor-proprietary tool formats as primary integration, <code>window.openai.*</code> aliases, closed/paid hosted vector index as only query path.</li>
+<li><strong>fs-16</strong> — Cloudflare AI Labyrinth, blanket AI-crawler blocks, <code>robots.txt</code> as enforcement, <code>llms-full.txt</code> dump, trusting UA strings.</li>
+<li><strong>fs-25</strong> — closed paid-only link-monitor SaaS, HTTP-200-as-live, ≥10-per-practice quota, single archival copy, self-certification.</li>
+<li><strong>fs-05</strong> — Lighthouse/axe-core as dark-pattern or real-AT detectors, auto-merge on green checks, Crossref Metadata Plus, bare <code>curl -I</code> as authority.</li>
+<li><strong>fs-03</strong> — Next.js as default, RSC for static content, Wix/Squarespace/Webflow-hosted, WCAG 3 as conformance claim.</li>
+<li><strong>fs-11</strong> — hosted proprietary docs/search/analytics SaaS, Docusaurus as default, MDX as default authoring.</li>
+<li><strong>fs-06</strong> — Netlify old-free-tier budgeting, Cloudflare Pages as default, IPFS = permanent, Arweave as only live host, closed site builders.</li>
+<li><strong>fs-19</strong> (flag table) — Vercel Speed Insights, GA4 recipe, Sentry/Datadog RUM SaaS, LHCI <code>temporary-public-storage</code>.</li>
+<li><strong>fs-18</strong> — proprietary token registry / Figma as only copy, <code>forced-color-adjust: none</code>, paid a11y/token SaaS as gate, Storybook 11 beta.</li>
+<li><strong>fs-20</strong> — Cypress paid dashboard, cloud-only link checkers/screenshot-diff that upload the corpus, <code>test.skip</code>/disabled suites.</li>
+<li><strong>fs-22</strong> — hosted commercial decision platforms as canonical record, GitHub Releases as only changelog, permanent <code>0.y.z</code>, lowercase <code>must</code> in normative docs.</li>
+</ol>
+<p><strong>Open conditions from the supervisor, not yet satisfied:</strong> (i) the two §3A substitutions above are satisfied by D3; (ii) this integration pass ratifies the V1–V9 clause index, one generator and one forge — done here; (iii) the <strong>generative layer</strong> ("unseen-before" interaction concepts, aesthetics/"wow") remains <strong>unmet</strong> and is the vision's sharpest gap — no research file proposes one; (iv) Cloudflare/Netlify ToS for AI-training clauses must be verified before adopting any preview/mirror tier.</p>
+<hr />
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<p><strong>Easier:</strong> A builder has one stack, not 26 parallel defaults. The three foundation blockers (docs generator, forge, language) are closed; every version/status nit has one pin or an explicit "do not assert". The evidence gate and accessibility floor — the fleet's strongest work — ship unchanged. Git-level mirroring keeps the Codeberg governance exit ramp without stranding GitHub-native enforcement.</p>
+<p><strong>Harder / accepted costs:</strong> MkDocs NG's bus factor is 1 and its support date is maintainer-stated, not contractual (accept; keep Hugo r4 as escape hatch). Renovate's grouped-update convenience is forgone to avoid AGPL-3.0 obligations. Proprietary/paid review and AI-UI options are dropped even when flagged. Some pins (Semgrep, CodeQL) require a fresh re-verification at adoption rather than being decided here. The generative/"wow" layer is still a document that must be commissioned — this ADR makes the project safe and durable, not yet "holy shit this is impressive".</p>
+<p><strong>Neutral:</strong> Several "conflicts" were scope differences (C-20) or false positives; they are recorded as banners, not re-decisions, so no working code is invalidated.</p>
+<hr />
+<h2 id="alternatives">Alternatives<a class="headerlink" href="#alternatives" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Why not adopted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astro 7 as day-one publisher (fs-01/03/04/12)</td>
+<td>Forces a 47-file frontmatter codemod and a Node runtime for no day-one benefit; not derived from corpus measurement. Retained as optional island site.</td>
+</tr>
+<tr>
+<td>Hugo as primary (fs-06)</td>
+<td>Same corpus-blind choice; retained as 10-year single-binary escape hatch.</td>
+</tr>
+<tr>
+<td>Codeberg canonical, GitHub mirror-only (fs-07)</td>
+<td>Strands 8 of 26 reports' enforcement stack and contradicts Vision line 14; retained as git mirror.</td>
+</tr>
+<tr>
+<td>TS 7 clean single version (fs-02 as originally written)</td>
+<td>TS 7 has no programmatic API; embedded Astro/Vite tools need 6.x today. Coexistence is a fact, not a rollback bridge.</td>
+</tr>
+<tr>
+<td>Go or Python as primary implementation language</td>
+<td>fs-01's Go row is about compatibility guarantees; fs-11's Python-only limits JS richness. Go is conditional; Python is ETL.</td>
+</tr>
+<tr>
+<td>Merging bots / running Renovate primary</td>
+<td>AGPL-3.0 obligations and zero-infrastructure default favour Dependabot.</td>
+</tr>
+<tr>
+<td>Keeping Open WebUI and Copilot review as "flagged" recommendations</td>
+<td>Flagging does not cure a non-OSI licence or manuscript egress; both are struck or substituted.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="amendment-procedure">Amendment procedure<a class="headerlink" href="#amendment-procedure" title="Permanent link">&para;</a></h2>
+<p>A future finding updates this ADR <strong>only</strong> through this sequence — no researcher may amend a superseded <code>fs-*.md</code> row directly and claim it live:</p>
+<ol>
+<li><strong>Evidence.</strong> Submit a dated finding with a live official source and the exact claim it overturns; quote the current ADR row. Version-only snapshot skew is not evidence of a change in kind.</li>
+<li><strong>Independent reviewer.</strong> A reviewer who did not author the finding re-checks the source and confirms the conflict is real (not a scope difference or false positive). If it is a scope difference, add a banner instead of amending a decision.</li>
+<li><strong>Vision check.</strong> Re-run the supervisor test: open source at every layer, human-first, anti-surveillance, reversible, no recycled recipe. A tool that fails is rejected regardless of currency.</li>
+<li><strong>Record.</strong> Bump version and date, add a dated amendment line here, update the affected row(s) in D1/D2 and the override index, and update the <code>SUPERSEDED — see RECONCILIATION-ADR.md</code> notes in §Correction instructions. State which prior decision is superseded; never leave two live defaults.</li>
+<li><strong>Reversibility.</strong> Keep the displaced decision in §Alternatives with its reason, so a later reversal is cheap.</li>
+</ol>
+<hr />
+<h2 id="correction-instructions">Correction instructions<a class="headerlink" href="#correction-instructions" title="Permanent link">&para;</a></h2>
+<p>A correction fleet applies these mechanically. For every rec number below, insert the exact note <strong><code>SUPERSEDED — see RECONCILIATION-ADR.md</code></strong> at the start of that recommendation's "Recommended technology / tool" cell (or the section named). Do not delete the row. For "banner only" files, insert a first-line banner instead — these are scope/precondition clarifications, <strong>not</strong> supersessions.</p>
+<h3 id="superseded-notes-exact-file-rec-number">SUPERSEDED notes (exact file + rec number)<a class="headerlink" href="#superseded-notes-exact-file-rec-number" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Rec # to annotate</th>
+<th>Reason (conflict ID)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fs-01</td>
+<td>r3</td>
+<td>Astro primary + OpenCollective-only governance → C-01, C-19</td>
+</tr>
+<tr>
+<td>fs-01</td>
+<td>r4</td>
+<td>Hugo as "fallback" → retained only as 10-year escape hatch (C-01)</td>
+</tr>
+<tr>
+<td>fs-01</td>
+<td>r15</td>
+<td>"Go for compiled tooling" → conditional single binary only (C-03)</td>
+</tr>
+<tr>
+<td>fs-01</td>
+<td>r17</td>
+<td>WASM 3.0 "current spec" wording → "spec release; W3C status unconfirmed" (O-08/F-05)</td>
+</tr>
+<tr>
+<td>fs-02</td>
+<td>r1</td>
+<td>add TS 6.x coexistence sentence (C-04)</td>
+</tr>
+<tr>
+<td>fs-02</td>
+<td>r3</td>
+<td>§3 retire row: 6.x is a coexistence requirement, not a rollback bridge (C-04)</td>
+</tr>
+<tr>
+<td>fs-02</td>
+<td>r4</td>
+<td>Deno "maintenance until October 2027" → drop precise promise (C-18)</td>
+</tr>
+<tr>
+<td>fs-02</td>
+<td>r10</td>
+<td>WASM 3.0 W3C status wording (O-08/F-05)</td>
+</tr>
+<tr>
+<td>fs-02</td>
+<td>r13</td>
+<td>SLSA v1.0 → v1.2, demote to watch (C-05)</td>
+</tr>
+<tr>
+<td>fs-03</td>
+<td>r1</td>
+<td>"Choose Astro 7.4.x" → conditional on future interactive site; governance caveat (C-01, C-19, O-07)</td>
+</tr>
+<tr>
+<td>fs-03</td>
+<td>r15</td>
+<td>WCAG date → 5 Oct 2023, editorially updated 12 Dec 2024 (C-12)</td>
+</tr>
+<tr>
+<td>fs-04</td>
+<td>r1</td>
+<td>Astro as day-one publisher → MkDocs NG (C-01)</td>
+</tr>
+<tr>
+<td>fs-04</td>
+<td>r16</td>
+<td>"write 3.2.1 first" → 3.1.2 day-one watch/deferred (C-11)</td>
+</tr>
+<tr>
+<td>fs-05</td>
+<td>r1</td>
+<td>"already a GitHub repo" → future-state gate (C-02, O-03)</td>
+</tr>
+<tr>
+<td>fs-06</td>
+<td>r3 + headline</td>
+<td>Hugo primary → escape hatch (C-01)</td>
+</tr>
+<tr>
+<td>fs-07</td>
+<td>r2</td>
+<td>Codeberg canonical → GitHub primary (C-02)</td>
+</tr>
+<tr>
+<td>fs-07</td>
+<td>r3</td>
+<td>GitHub mirror-only → Codeberg git mirror (C-02)</td>
+</tr>
+<tr>
+<td>fs-07</td>
+<td>r10</td>
+<td>gitsign pin → do not pin; SSH signing default (C-17)</td>
+</tr>
+<tr>
+<td>fs-07</td>
+<td>r15</td>
+<td>release-please 17.11.1 → 17.11.2 (C-16)</td>
+</tr>
+<tr>
+<td>fs-07</td>
+<td>adoption step 12</td>
+<td>gh 2.105.0 → 2.106.0 (C-16)</td>
+</tr>
+<tr>
+<td>fs-08</td>
+<td>r15</td>
+<td>Renovate patch versions → 45.4.0 if chosen; Dependabot default (C-09)</td>
+</tr>
+<tr>
+<td>fs-08</td>
+<td>r18</td>
+<td>scorecard-action v2.5.0 → v2.6.0 (C-15)</td>
+</tr>
+<tr>
+<td>fs-09</td>
+<td>r6</td>
+<td>Renovate primary → Dependabot default (C-09)</td>
+</tr>
+<tr>
+<td>fs-09</td>
+<td>r10</td>
+<td>CodeQL CLI → re-pin one version (C-14)</td>
+</tr>
+<tr>
+<td>fs-09</td>
+<td>r11</td>
+<td>Semgrep → re-pin one version (C-13)</td>
+</tr>
+<tr>
+<td>fs-09</td>
+<td>r15</td>
+<td>REUSE 6.2.0 → 6.3.0 (C-07)</td>
+</tr>
+<tr>
+<td>fs-09</td>
+<td>r23</td>
+<td>exact Cosign version → "v3.x, pin what you install" (C-08)</td>
+</tr>
+<tr>
+<td>fs-10</td>
+<td>r4</td>
+<td>Semgrep → re-pin one version (C-13)</td>
+</tr>
+<tr>
+<td>fs-10</td>
+<td>r5</td>
+<td>CodeQL CLI → re-pin one version (C-14)</td>
+</tr>
+<tr>
+<td>fs-10</td>
+<td>r16</td>
+<td>Cosign v3.1.6 HIGH → v3.x / MEDIUM (C-08)</td>
+</tr>
+<tr>
+<td>fs-11</td>
+<td>r2</td>
+<td>"Python-only" framing + Starlight day-one → Python ETL only; MkDocs NG primary (C-01, C-03)</td>
+</tr>
+<tr>
+<td>fs-12</td>
+<td>r4</td>
+<td>Pydantic "MIT licence" → licence not verified, MEDIUM (O-01/F-01)</td>
+</tr>
+<tr>
+<td>fs-12</td>
+<td>r15</td>
+<td>Astro/Eleventy publisher → MkDocs NG; IRI conditional (C-01, A-05)</td>
+</tr>
+<tr>
+<td>fs-13</td>
+<td>r5</td>
+<td>SQLite engine 3.55.0 → pin 3.54.1-build1 / engine 3.54.1 (C-22)</td>
+</tr>
+<tr>
+<td>fs-13</td>
+<td>r8</td>
+<td>"stable pre-1.0" → "pre-1.0 — treat as alpha" (C-10, O-05/F-03)</td>
+</tr>
+<tr>
+<td>fs-13</td>
+<td>r7</td>
+<td>clarification only: pin the build, 3.55.0 is a watch item (C-22)</td>
+</tr>
+<tr>
+<td>fs-14</td>
+<td>r14</td>
+<td>OAS 3.2.1 primary → 3.1.2 day-one, 3.2.1 watch, deferred (C-11)</td>
+</tr>
+<tr>
+<td>fs-15</td>
+<td>r4</td>
+<td>Open WebUI → MIT Llama Chat (supervisor §3A)</td>
+</tr>
+<tr>
+<td>fs-20</td>
+<td>r10</td>
+<td>Hypothesis "commonly MIT" → remove licence claim (O-06/F-04)</td>
+</tr>
+<tr>
+<td>fs-21</td>
+<td>r13</td>
+<td>Renovate primary → Dependabot default (C-09)</td>
+</tr>
+<tr>
+<td>fs-21</td>
+<td>r16</td>
+<td>"SPDX 3.0 = ISO/IEC 5962:2021" → delete parenthetical (C-06, O-02/F-02)</td>
+</tr>
+<tr>
+<td>fs-24</td>
+<td>r9</td>
+<td>GPC "150M+ users" → attribute to GPC site, move to risk column (O-12)</td>
+</tr>
+<tr>
+<td>fs-26</td>
+<td>r13</td>
+<td>Copilot code review → delete or self-hosted local model (supervisor §3A)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="banner-clarification-only-not-superseded">Banner / clarification only (NOT superseded)<a class="headerlink" href="#banner-clarification-only-not-superseded" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Banner to insert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fs-05 (whole report)</td>
+<td>"All controls activate after Stage 0 <code>git init</code> + GitHub repo creation; no repo exists today." (A-01)</td>
+</tr>
+<tr>
+<td>fs-06, fs-16 §6, fs-19 r2–r4, fs-24 r1–r13, fs-17 r2</td>
+<td>"Stage 2+ opt-in only — these do not override fs-04/fs-13 Stage 0 no-backend ship gate." (C-20, A-07)</td>
+</tr>
+<tr>
+<td>fs-11 (scope)</td>
+<td>"I treat the full 47-file research corpus, not just the two summary reports, as the published asset." (A-04)</td>
+</tr>
+<tr>
+<td>fs-11 r2</td>
+<td>label support date "maintainer-stated, not contractual" (O-11)</td>
+</tr>
+<tr>
+<td>fs-12 r15, fs-18 r5/r6, fs-03 r5/r9</td>
+<td>mark conditional on the C-01/C-03 resolution; React primitives only if a React island is chosen (A-05, A-10)</td>
+</tr>
+<tr>
+<td>fs-18, fs-20, fs-21 (first line)</td>
+<td>"Assumes the TypeScript/Node decision in fs-02 is adopted; if docs stay Python-only, rows X–Y are future/interactive-site only." (A-06)</td>
+</tr>
+<tr>
+<td>fs-09, fs-10, fs-22, fs-26</td>
+<td>"Native GitHub controls apply only while the repo stays on GitHub (C-02 ADR)." (A-08)</td>
+</tr>
+<tr>
+<td>fs-02/fs-04 Deno watch rows</td>
+<td>state common core only; drop "until Oct 2027" (C-18)</td>
+</tr>
+<tr>
+<td>fs-23</td>
+<td>remove the trailing <code>**Final reply contract:**</code> meta-paragraph before publication (structural nit)</td>
+</tr>
+<tr>
+<td>fs-01 r61</td>
+<td>split the local <code>HUMANUXUI Vision.md</code> out of the "Verified source" URL column (cosmetic)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="compliance">Compliance<a class="headerlink" href="#compliance" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Authority:</strong> this ADR overrides all 26 <code>fs-*.md</code> recommendations where they conflict; the override index and §Correction instructions are exhaustive. Builder reads this file only.</li>
+<li><strong>Note-form exception (R-08/R-09 accepted):</strong> for <code>fs-13</code> r7 the exact note is present as a clarification-only marker; for <code>fs-15</code> r4 and <code>fs-26</code> r13 the D3-specific form <code>SUPERSEDED — OFF-VISION, see RECONCILIATION-ADR.md §D3</code> is accepted in place of the generic string because it names the exact clause that substitutes the recommendation. Both forms are compliant.</li>
+<li><strong>Vision:</strong> human-first, anti-surveillance, open source at every layer, local-first, reversible, no recycled recipe — enforced by §D3 substitutions and §D4 banned classes. The one unmet vision demand (generative/"wow" layer) is declared open, not claimed satisfied.</li>
+<li><strong>Reality:</strong> no code, no git, no CI at Stage 0; no framework before bootstrap; no backend before a named trigger.</li>
+<li><strong>Evidence over assertion:</strong> every pin is either adopted from the better-evidenced file or explicitly re-verified at adoption; no "done" without a passing check; independent re-auditor and negative controls preserved unchanged.</li>
+<li><strong>Reversibility:</strong> GitHub primary keeps a git-level Codeberg/Forgejo exit; MkDocs NG keeps the Hugo escape hatch; displaced options live in §Alternatives.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

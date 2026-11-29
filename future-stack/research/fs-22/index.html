@@ -1,0 +1,1487 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-22/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-22 — Architecture Decision Records & Technical Governance - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-22-architecture-decision-records-technical-governance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-22 — Architecture Decision Records &amp; Technical Governance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vision-clause-index-humanuxui-local-proposed-v1v9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vision clause index (HUMANUXUI-local, proposed V1–V9)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-exact-adr-template-humanuxui-should-adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exact ADR template HUMANUXUI should adopt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-22-architecture-decision-records-technical-governance">FS-22 — Architecture Decision Records &amp; Technical Governance<a class="headerlink" href="#fs-22-architecture-decision-records-technical-governance" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F22 (HUMANUXUI future-stack fleet) · <strong>Domain:</strong> decision governance · <strong>Verified:</strong> 2026-11-29
+<strong>Sources:</strong> official project sites, standards bodies, and package registries only; every URL below was fetched live.</p>
+<hr />
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>This report covers the <strong>decision layer</strong> of HUMANUXUI: how a technology choice becomes a traceable, revisable, human-readable record; how that record is versioned, published, deprecated and eventually superseded; and how every record is bound back to a clause of the founding vision so that "design for humans first" remains an enforceable constraint rather than a slogan. It covers ADR formats (MADR, Nygard, Y-Statement), ADR tooling (creation, indexing, rendering, linting), RFC-style proposal gates, decision logs, semantic versioning, changelog conventions, deprecation policy, and normative-language conventions.</p>
+<p>This matters disproportionately to HUMANUXUI. The project currently has <strong>two certified Markdown corpora and no repository, code, README, licence or CI</strong>. The very first engineering act is therefore a <em>governance</em> act: choosing how decisions will be recorded before there is anything to decide. The vision also demands "no recipes being re-used and recycled" and "challenge dogma and standards" — which creates a real tension with adopting standard ADR formats. The resolution proposed here is: <strong>adopt the standard container (MADR) and use the container's own extension points to encode HUMANUXUI's non-standard content (vision clauses, human-outcome tests).</strong> That preserves auditability without importing someone else's architecture.</p>
+<p>The governance flow proposed is:</p>
+<pre><code class="language-text">substantial idea
+   → pre-RFC discussion (issue / discussion, human-outcome first)
+      → RFC proposal (PR, open critique, explicit &quot;what would break this&quot;)
+         → decision point (ADR written in MADR 4.0.0 + vision-clause front matter)
+            → implementation PR links to ADR id
+               → CHANGELOG entry (Keep a Changelog) + SemVer bump
+                  → ADR status: accepted → deprecated → superseded (never rewritten)
+</code></pre>
+<hr />
+<h2 id="vision-clause-index-humanuxui-local-proposed-v1v9">Vision clause index (HUMANUXUI-local, proposed V1–V9)<a class="headerlink" href="#vision-clause-index-humanuxui-local-proposed-v1v9" title="Permanent link">&para;</a></h2>
+<p>To tie an ADR to the founding vision, the vision needs stable addresses. These IDs are <strong>a close reading of <code>HUMANUXUI Vision.md</code> by this researcher, not an initiator-authored numbering</strong>; ADR-0001 must ratify them. Quotes are verbatim substrings.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Founding clause (verbatim anchor)</th>
+<th>Governance meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V1</strong></td>
+<td>"bring together best case practices in the industry regarding UX and UI"</td>
+<td>Evidence required: cite the practice and why it is best.</td>
+</tr>
+<tr>
+<td><strong>V2</strong></td>
+<td>"most of the internet is switching towards making websites, social media platforms, apps, and everything in between optimised for AI to collect and use data"</td>
+<td>Anti-surveillance test: does the choice add to the data-collection machinery?</td>
+</tr>
+<tr>
+<td><strong>V3</strong></td>
+<td>"an open source GitHub repo that is helping designers bring the newest technologies and open source tools"</td>
+<td>Open licence, foundation/multi-party governance, no paid-only runtime.</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td>"the most important emphasis is that the outcomes of those designs are designed for humans"</td>
+<td>Primary acceptance criterion; outweighs novelty.</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td>"No recipes being re-used and recycled"</td>
+<td>Must name what is <em>new</em> here, not just which stack was copied.</td>
+</tr>
+<tr>
+<td><strong>V6</strong></td>
+<td>"What's been done well before needs to be 100x improved. What's been done badly before has to be a lesson that we have learned from and we don't make the same mistakes again"</td>
+<td>Every ADR must name the prior mistake being avoided.</td>
+</tr>
+<tr>
+<td><strong>V7</strong></td>
+<td>"elegant, intelligent, creative, unseen-before solutions"</td>
+<td>Craft/dignity criterion; complexity must be justified.</td>
+</tr>
+<tr>
+<td><strong>V8</strong></td>
+<td>"challenge dogma and standards by switching things to a new dimension"</td>
+<td>Deviation is allowed if argued; conformity is never the rationale by itself.</td>
+</tr>
+<tr>
+<td><strong>V9</strong></td>
+<td>"design for humans first, with modern open-source technology serving that goal — never the reverse"</td>
+<td>Tie-breaker for conflicts between V3/V8 and V4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>00-spec demand codes</strong> (used below): S1 open source at every layer · S2 human-first · S3 anti-surveillance/local-first · S4 standards-based/durable · S5 challenge dogma, name deprecations · S6 verified currency.</p>
+<hr />
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Primary ADR format / template</td>
+<td><strong>MADR — Markdown Architectural Decision Records, full annotated template</strong> (<code>docs/decisions/NNNN-title-with-dashes.md</code>)</td>
+<td><strong>4.0.0</strong>, stable (released 2024-09-17); npm package <code>madr</code> also 4.0.0; dual-licensed <code>MIT OR CC0-1.0</code></td>
+<td>https://adr.github.io/madr/</td>
+<td>V1 (industry best practice, evidence-backed), V6 (MADR itself is a decision log of its own template decisions — mistakes recorded, not repeated), S4. Deliberately chosen as a <em>container</em>, not an architecture.</td>
+<td>Plain Markdown + git = zero runtime dependency, portable forever; full template forces "Considered Options" so dogma must be argued (V5/V8); maintained by a foundation-style org with published decision history.</td>
+<td>MADR explicitly says no tooling supports all of 4.0.0's development version; full template is long — use the minimal template for trivial decisions. Its "architectural" framing must be widened to all significant decisions (MADR itself endorses "Any Decision Record").</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Minimal format / fallback</td>
+<td><strong>Nygard ADR</strong> (Title, Context, Decision, Status, Consequences) — original 5-field article</td>
+<td>Original article <strong>2011-11-15</strong>, stable, CC0 (Cognitect/Nu Holdings); no versioning (pattern, not software)</td>
+<td>https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions</td>
+<td>V6 ("what's been done badly… a lesson"): Nygard's "avoid blind acceptance and blind reversal" is exactly the failure mode HUMANUXUI's ADRs must prevent. Useful when MADR is too heavy.</td>
+<td>CC0 public-domain dedication; the most widely tooled ADR shape; nothing to upgrade.</td>
+<td>Loses "Considered Options" trade-off analysis, which is the part HUMANUXUI most needs. Keep as reference, not primary. The canonical URL moved from thinkrelevance.com to cognitect.com — do not cite the dead URL.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Decision status lifecycle &amp; immutability</td>
+<td><code>status: proposed / rejected / accepted / deprecated / superseded by ADR-NNNN</code> + "only status mutates" rule</td>
+<td><strong>MADR 4.0.0</strong> status field + Nygard 2011 supersede rule; stable</td>
+<td>https://adr.github.io/madr/</td>
+<td>V6 (don't repeat mistakes — a superseded ADR keeps the <em>reason</em> for the old choice), V4 (humans can see why), S5 (deprecation is explicit, never silent).</td>
+<td>Reversibility: a decision can be revisited without rewriting history; git already provides the audit trail.</td>
+<td>MADR warns front matter "pretends to be more accurate than it can be" — enforce allowed values in CI, not by prose. Bare "rejected" ADRs must be retained; deleting them destroys the lesson.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Metadata carrier</td>
+<td><strong>YAML front matter</strong> for <code>status</code>, <code>date</code>, <code>decision-makers</code>, <code>consulted</code>, <code>informed</code> (MADR's own ADR-0013)</td>
+<td>MADR <strong>0013</strong>, stable (part of 4.0.0)</td>
+<td>https://adr.github.io/madr/decisions/0013-use-yaml-front-matter-for-meta-data.html</td>
+<td>V1/V4: shortens the body to the human-readable essence; machine-readable metadata lets the project report "which decisions affect human outcomes?" without parsing prose.</td>
+<td>Tools can parse it; rendering is a presentation choice, not a data-model lock-in.</td>
+<td>MADR lists real cons: rendering not standardised, not all Markdown parsers accept front matter, and status values can look more precise than they are. Pin the parser in CI.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Vision traceability</strong> (the governance mechanism this report exists to propose)</td>
+<td>Add HUMANUXUI-local front matter keys <code>vision-clauses: [V4, V6, V9]</code> and <code>human-outcome-test: "..."</code>; require at least one <code>## Decision Drivers</code> bullet to quote a V-clause verbatim</td>
+<td><strong>HUMANUXUI-local v0.1 — proposed, not upstream</strong>; no upstream version; RFC 2119 keywords borrowed from BCP 14</td>
+<td>https://adr.github.io/madr/decisions/0013-use-yaml-front-matter-for-meta-data.html (enabling standard) + local <code>HUMANUXUI Vision.md</code></td>
+<td>Directly implements the preservation note ("return to this document when in doubt") as a <em>checkable</em> link; makes V4/V9 the tie-breaker at decision time rather than in hindsight; satisfies S2/S5.</td>
+<td>Uses MADR's blessed extension point, so no body section is invented and every MADR tool still renders the file. Unknown front-matter keys are typically ignored, not rejected — verify against chosen renderer.</td>
+<td><strong>This key is not endorsed by the MADR project</strong> — it is our convention. Clause IDs can drift if the vision is edited; a CI check must validate every ID against an indexed copy of the vision. Do not let this become a checkbox: require the prose driver too.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ADR authoring CLI (Nygard-shaped)</td>
+<td><strong><code>adr-tools</code> (npryce)</strong> — shell CLI: <code>adr init</code>, <code>adr new</code>, <code>adr new -s N</code> (supersede)</td>
+<td><strong>version not verified</strong> — repository has no version tags (159 commits, active); tool code GPL-3.0-or-later, ADR content it adds is CC BY 4.0</td>
+<td>https://github.com/npryce/adr-tools</td>
+<td>V1/V6: mature, tiny, understandable shell scripts; doing nothing more than numbering and status transitions is a deliberate rejection of heavyweight tooling theatre.</td>
+<td>No service, no account, no database; text files remain in git; any POSIX shell can run it.</td>
+<td>Per 00-spec, unverifiable version ⇒ LOW confidence. GPL-3.0-or-later applies to the <strong>tool</strong>, not to generated ADRs (CC BY 4.0) — do not vendor the source into the repo if that matters. Relies on <code>$EDITOR</code>.</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ADR authoring + publication (optional, watch)</td>
+<td><strong>Log4brains</strong> — docs-as-code ADR manager with local preview and static-site build (MADR is its default template)</td>
+<td><strong>1.1.0</strong> stable, Apache-2.0, Node ≥18 (npm registry <code>latest</code>); GitHub repo 1.6k stars</td>
+<td>https://github.com/thomvaill/log4brains</td>
+<td>V3 (Apache-2.0, self-hostable static output, no hosted account), V1, S3 — the canonical record stays in the repo; publishing is a build artefact.</td>
+<td>Outputs a plain static site (GitHub/GitLab Pages, S3 or any host); Markdown stays portable if the tool dies.</td>
+<td>Last npm release 1.1.0 dates to Dec 2024 (~2 years stale at verification) — maintenance watch. Adds Node/npm as a build dependency to an otherwise dependency-free decision layer. Needs <code>vision-clause</code> front matter to survive its template.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Decision-log index</td>
+<td><strong><code>adr-log</code></strong> — generates/updates <code>index.md</code> from ADRs</td>
+<td><strong>2.1.2</strong> (per the official ADR-org tooling list) — but the <em>same page</em> also lists it under "interesting, but unmaintained tooling"</td>
+<td>https://github.com/adr/adr-log</td>
+<td>V6/V1: a single navigable index is what turns a pile of ADRs into a usable decision log for new designers; no proprietary UI.</td>
+<td>Plain generated Markdown; trivially replaceable by a CI script.</td>
+<td>Contradictory maintenance signals on the official list — <strong>do not make it a hard dependency</strong>; a 10-line index script is the fallback.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ADR rendering (watch item)</td>
+<td><strong><code>adr-viewer</code></strong> — Python static renderer with Mermaid support</td>
+<td><strong>1.4.0</strong> stable (2024-04-21), MIT; <code>1.5.0rc1</code> has sat unreleased since 2024-07-07</td>
+<td>https://pypi.org/pypi/adr-viewer/json</td>
+<td>V3/V7: clean readable output, open licence, static files, local server mode (<code>--serve</code>) — no surveillance-facing analytics or hosted service.</td>
+<td>Static HTML; the ADRs remain the source of truth. Mermaid diagrams support V6's "show the previous mistake and the new design".</td>
+<td>Stalled release candidate; Python 3.8–3.11 classifiers while current Python is newer. Prefer Log4brains or a plain Jekyll/MkDocs page unless Mermaid is essential.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ADR lint / quality gate</td>
+<td><strong><code>markdownlint-cli</code></strong> using MADR's shipped <code>.markdownlint</code> config, run in CI</td>
+<td><strong>0.50.1</strong> stable, MIT, Node ≥22 (npm registry <code>latest</code>)</td>
+<td>https://github.com/DavidAnson/markdownlint</td>
+<td>V1/V7: consistent formatting is the "elegant" part of an ADR; the gate prevents the record decaying into unreadable notes. MADR ships a config and a workflow example.</td>
+<td>Deterministic local check; no network; config is versioned with the repo.</td>
+<td>Adds a Node toolchain; MADR's config must be extended (not replaced) to validate our <code>vision-clauses</code> values. MD025 must be disabled per MADR's own template comment.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Proposal gate for substantial changes</td>
+<td><strong>RFC process modelled on Rust RFCs</strong> — pre-RFC discussion → PR → critique → final comment period → merge/close/postpone → implementing issue</td>
+<td>Living process document, <strong>no version</strong> (by design); active repo, 8,396 commits, dual Apache-2.0/MIT</td>
+<td>https://github.com/rust-lang/rfcs</td>
+<td>V5/V8: creates a legitimate place for "out-of-the-box" proposals before an ADR freezes the decision; the rule "substantial changes need a design process, minor ones do not" protects speed.</td>
+<td>Copy the <em>pattern</em>, not the bureaucracy: PR-based, public, text-based, no vendor platform required. Accepted RFCs become ADRs; rejected ones become "rejected" ADRs.</td>
+<td>Rust's 10-calendar-day FCP and sub-team structure do not scale to a new project — our ADR-0003 must define a shorter local FCP explicitly. Rust itself says "do not squash or rebase commits after they are visible on the PR" — unusual; decide consciously whether to copy that.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Normative language in standards/ADRs</td>
+<td><strong>RFC 2119 + RFC 8174 (BCP 14)</strong> keywords: MUST / MUST NOT / SHOULD / SHOULD NOT / MAY, uppercase only</td>
+<td><strong>RFC 2119</strong> (1997) + <strong>RFC 8174</strong> (2017, updates 2119); both BCP 14, stable</td>
+<td>https://www.rfc-editor.org/rfc/rfc8174</td>
+<td>V8/S4: lets HUMANUXUI write its own UX standards with unambiguous requirement levels — "challenge dogma" is stronger when the new standard is precisely worded.</td>
+<td>IETF-stable, freely available, no dependency. SemVer and Conventional Commits both define their rules using these keywords.</td>
+<td>RFC 8174: <strong>only UPPERCASE carries the special meaning</strong>; lowercase "must" is ordinary English. Write a house rule requiring the BCP 14 preamble in any HUMANUXUI standard document.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Versioning</td>
+<td><strong>Semantic Versioning 2.0.0</strong> (MAJOR.MINOR.PATCH, pre-release, build metadata)</td>
+<td><strong>2.0.0</strong>, stable (CC BY 3.0); spec site also archives 2.0.0-rc.1/rc.2 and 1.0.0</td>
+<td>https://semver.org/</td>
+<td>S4/V6: version numbers <em>mean</em> something — users can see whether an upgrade breaks them; rule 7 mandates a MINOR release carrying a deprecation before removal in MAJOR.</td>
+<td>The dominant portable convention; understood by every ecosystem; a public API declaration is the only prerequisite.</td>
+<td><code>0.y.z</code> means "anything MAY change" — do not hide behind it forever (ADR must define the 1.0.0 exit criterion). "v1.2.3" is a tag name, not a SemVer string. Do not silently modify released versions.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Changelog convention</td>
+<td><strong>Keep a Changelog 1.1.0</strong> (<code>CHANGELOG.md</code>, <code>## [Unreleased]</code>, Added/Changed/Deprecated/Removed/Fixed/Security, ISO-8601 dates, <code>[YANKED]</code>)</td>
+<td>Spec <strong>1.1.0</strong>, stable (MIT); the site's own live changelog has reached 1.1.2</td>
+<td>https://keepachangelog.com/en/1.1.0/</td>
+<td>S5/V4: "changelogs are for humans, not machines" and "when people upgrade… it should be painfully clear when something will break" — a direct expression of the human-first clause. Deprecation is a first-class section.</td>
+<td>Portable uppercase file, no platform dependence; explicit linkable versions and dates; <code>[YANKED]</code> for security pulls.</td>
+<td>Keep a Changelog states there is <strong>no</strong> formal standard changelog format — this is a convention, not a spec. GitHub Releases alone are non-portable (see "Do not use").</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Commit-message convention</td>
+<td><strong>Conventional Commits 1.0.0</strong> (<code>feat:</code>, <code>fix:</code>, <code>BREAKING CHANGE:</code> / <code>!</code>)</td>
+<td><strong>1.0.0</strong>, stable (CC BY 3.0)</td>
+<td>https://www.conventionalcommits.org/en/v1.0.0/</td>
+<td>V1/V6: an explicit, human-and-machine-readable history; <code>BREAKING CHANGE</code> maps to MAJOR so breakage cannot be hidden — the "lesson learned" is searchable.</td>
+<td>Dovetails with SemVer; enables changelog generation; tool-agnostic and language-agnostic.</td>
+<td>Commit messages are <em>not</em> a changelog (Keep a Changelog explicitly rejects commit-log diffs as changelogs). Other types have no SemVer effect unless breaking. Do not force casual contributors to learn it — squash and let maintainers write the final message.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Automated release / version derivation</td>
+<td><strong><code>semantic-release</code></strong> — derives version + release notes from commits in CI</td>
+<td><strong>26.0.1</strong> stable, MIT (npm registry <code>latest</code>); core engine refactored to <code>@semantic-release/core</code>; several plugins still beta; Node ≥26.13</td>
+<td>https://github.com/semantic-release/semantic-release</td>
+<td>V3/S6: removes "the immediate connection between human emotions and version numbers"; fully scriptable and self-hostable in CI, no proprietary release service.</td>
+<td>Deterministic releases; npm provenance / signed attestations improve supply-chain trust (S4). Supports any language via plugins.</td>
+<td><strong>Defer until a real published API exists.</strong> Heavy CI dependency; current release requires Node ≥26.13; <code>@semantic-release/core</code> and several plugins are beta. Default preset is Angular conventions, so configure it to Conventional Commits.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Deprecation policy (composite)</td>
+<td>SemVer FAQ rule (deprecate in MINOR, remove in MAJOR) + Keep a Changelog <code>Deprecated</code> / <code>[YANKED]</code> + ADR <code>deprecated → superseded by</code></td>
+<td>SemVer <strong>2.0.0</strong> + Keep a Changelog <strong>1.1.0</strong>, both stable</td>
+<td>https://semver.org/</td>
+<td>V6/HUMANUXUI preservation note: nothing is deleted without recording why; S5: name what is retired and why. Human users get at least one release of warning.</td>
+<td>Three independent records (code version, changelog, ADR) make silent breakage nearly impossible.</td>
+<td>Policy is only as good as its enforcement: add a CI check that any <code>BREAKING CHANGE</code> commit references an ADR id and a changelog entry. No single upstream document defines the composite — it is our assembly of two stable specs.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Standards alignment for architecture description (watch)</td>
+<td><strong>ISO/IEC/IEEE 42010:2011</strong> ADR information items (Appendix A) as a <em>checklist</em>, not a template</td>
+<td><strong>2011</strong> edition cited by the ADR GitHub organization; ISO's own page returned HTTP 403 (paywalled) — primary status unverified</td>
+<td>https://adr.github.io/adr-templates/</td>
+<td>S4/V8: satisfies "standards-based and durable" without accepting the standard as a recipe — use its nine items as a completeness check, then deviate deliberately.</td>
+<td>An international standard reference survives tooling churn; checklist form is vendor-neutral.</td>
+<td><strong>Paywalled text not verified first-hand</strong>; per 00-spec this is LOW. Do not reproduce the standard; link only. MADR already covers most items.</td>
+<td>LOW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation count: 18.</strong></p>
+<hr />
+<h2 id="the-exact-adr-template-humanuxui-should-adopt">The exact ADR template HUMANUXUI should adopt<a class="headerlink" href="#the-exact-adr-template-humanuxui-should-adopt" title="Permanent link">&para;</a></h2>
+<p>Adopt <strong>MADR 4.0.0 full template</strong> verbatim for the body, with <strong>three HUMANUXUI-local front-matter keys</strong> (<code>vision-clauses</code>, <code>human-outcome-test</code>, <code>supersedes</code>) and one local rule (a Decision Driver must quote a vision clause). Nothing else is invented. Store as <code>docs/decisions/NNNN-title-with-dashes.md</code>, lowercase, dashes, sequential non-reused numbers; <code>NNNN</code> is also the ADR id referenced from commits and the changelog.</p>
+<pre><code class="language-markdown">---
+# MADR 4.0.0 standard fields
+title: &lt;short title, representative of solved problem and found solution&gt;
+status: &lt;proposed | rejected | accepted | deprecated | superseded by ADR-NNNN&gt;
+date: &lt;YYYY-MM-DD when the decision was last updated&gt;
+decision-makers: &lt;list everyone involved&gt;
+consulted: &lt;two-way communication: subject-matter experts&gt;
+informed: &lt;one-way communication: kept up to date&gt;
+# HUMANUXUI-local extension (v0.1, ratify in ADR-0001)
+vision-clauses: [V4, V6, V9]
+human-outcome-test: &quot;&lt;observable statement of how a human is better off&gt;&quot;
+supersedes: &lt;ADR-NNNN or null&gt;
+---
+
+# &lt;short title&gt;
+
+## Context and Problem Statement
+{2–3 sentences or an illustrative story. Link the issue / RFC that prompted it.
+State explicitly which prior mistake is being avoided — Vision V6.}
+
+## Decision Drivers
+* {driver quoting a vision clause verbatim, e.g. 'V4: the outcomes of those designs are designed for humans'}
+* {other forces: technical, political, social, project-local}
+* {decision driver N}
+
+## Considered Options
+* {option 1}
+* {option 2}
+* {option 3}
+
+## Decision Outcome
+Chosen option: &quot;{option 1}&quot;, because {justification against the drivers above}.
+
+### Consequences
+* Good, because {positive consequence — name the human benefit, not only the technical one}
+* Bad, because {negative consequence — what capability or convenience is given up}
+* Neutral, because {if relevant; MADR 4.0.0 permits &quot;neutral&quot;}
+
+### Confirmation
+{How compliance will be checked: CI rule, review checklist, test, or metric.
+MADR classifies this as optional; HUMANUXUI makes it REQUIRED — an unconfirmable
+decision is not a decision.}
+
+## Pros and Cons of the Options
+
+### {option 1}
+{description / example / pointer to evidence — S6}
+* Good, because {argument}
+* Neutral, because {argument}
+* Bad, because {argument}
+
+### {option 2}
+…
+
+## More Information
+{Links to the RFC, the vision clause text, evidence gathered, and the agreed
+date/condition for revisiting this decision. Use BCP 14 MUST/SHOULD/MAY only
+in UPPERCASE when writing normative statements.}
+</code></pre>
+<p><strong>Local rules, in one paragraph.</strong> <code>vision-clauses</code> must contain at least one of V1–V9 from the ratified index; CI checks membership. <code>human-outcome-test</code> must be falsifiable — "faster" is not, "a first-time designer can export their work without an account" is. <code>### Confirmation</code> is mandatory locally (MADR marks it optional). The body's section order is never changed; MADR's own decisions 0002 (no numbers in headings), 0005 (dashes in filenames), 0011 (asterisk list marker) and 0012 (curly-brace placeholders) are kept as-is so external tooling keeps working. Metadata changes (<code>status</code>, <code>date</code>) are allowed; the reasoning body is immutable — create <code>ADR-NNNN</code> with <code>supersedes</code> instead.</p>
+<p><strong>First three ADRs to write:</strong> <code>0000-use-madr-with-vision-traceability.md</code> (self-referential, mirroring MADR's own 0000), <code>0001-ratify-vision-clause-index.md</code> (freezes V1–V9), <code>0002-decision-governance-tooling.md</code> (chooses plain Markdown + lint first; defers Log4brains/semantic-release).</p>
+<p><strong>One worked example of the traceability rule:</strong> an ADR choosing a local-first data store would carry <code>vision-clauses: [V2, V4, V9]</code>, <code>human-outcome-test: "a designer's work is readable and exportable with no account and no network"</code>, and a Decision Driver beginning <code>V9: design for humans first, with modern open-source technology serving that goal — never the reverse</code>. A reviewer can reject the ADR in one line if the test is not falsifiable or the driver is absent.</p>
+<hr />
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why (with verified source)</th>
+<th>Vision clause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GitHub Releases as the only changelog</strong></td>
+<td>Keep a Changelog: "GitHub Releases create a non-portable changelog that can only be displayed to users within the context of GitHub" — vendor lock-in and poor discoverability. Keep <code>CHANGELOG.md</code> as source; mirror to Releases if desired. https://keepachangelog.com/en/1.1.0/</td>
+<td>S1/S4</td>
+</tr>
+<tr>
+<td><strong>Commit-log diffs pasted as a changelog</strong></td>
+<td>Keep a Changelog "Commit log diffs": "they're full of noise… merge commits, commits with obscure titles, documentation changes." https://keepachangelog.com/en/1.1.0/</td>
+<td>V7/V4</td>
+</tr>
+<tr>
+<td><strong>Silent breaking changes and ignored deprecations</strong></td>
+<td>Keep a Changelog "Ignoring Deprecations"; SemVer rules 7–8 and its deprecation FAQ. A major bump without a prior deprecating MINOR is a broken promise. https://semver.org/</td>
+<td>V6/V4</td>
+</tr>
+<tr>
+<td><strong>Permanent <code>0.y.z</code> versioning</strong></td>
+<td>SemVer rule 4: "Anything MAY change at any time. The public API SHOULD NOT be considered stable." Indefinite 0.x hides breakage from humans. Define an exit criterion for 1.0.0. https://semver.org/</td>
+<td>V4/S4</td>
+</tr>
+<tr>
+<td><strong>Lowercase <code>must</code>/<code>should</code> in normative documents</strong></td>
+<td>RFC 8174: only ALL-CAPS keywords have the defined meaning; lowercase has ordinary English meaning. https://www.rfc-editor.org/rfc/rfc8174</td>
+<td>S4</td>
+</tr>
+<tr>
+<td><strong>Hosted/commercial decision platforms as the canonical record</strong> (<code>ReflectRally</code>, <code>Loqbooq</code>, <code>adr.zone</code>)</td>
+<td>The official ADR tooling list labels these commercial or web-based. They are <strong>not verified as surveillant</strong> — the concern is data-egress, account dependency and vendor lock-in for the project's memory. Keep the canonical record as plain text in git; treat hosted tools as optional read-only views. https://adr.github.io/adr-tooling/</td>
+<td>V2/V3/S3</td>
+</tr>
+<tr>
+<td><strong><code>adr-log</code> as a hard dependency</strong></td>
+<td>The official tooling page both lists it at 2.1.2 <em>and</em> files it under "interesting, but unmaintained tooling". Use a local script instead. https://adr.github.io/adr-tooling/</td>
+<td>S4</td>
+</tr>
+<tr>
+<td><strong><code>adr-viewer</code> 1.5.0rc1</strong></td>
+<td>Release candidate from 2024-07-07 never promoted to stable; stable 1.4.0 is from 2024-04-21. Do not pin a pre-release for a durable record. https://pypi.org/pypi/adr-viewer/json</td>
+<td>S6</td>
+</tr>
+<tr>
+<td><strong>Vendoring <code>adr-tools</code> source into the repo</strong></td>
+<td>Tool code is GPL-3.0-or-later; only the ADR content it adds is CC BY 4.0. Installing it as an external CLI is fine; copying its source imposes copyleft. https://github.com/npryce/adr-tools</td>
+<td>V3</td>
+</tr>
+<tr>
+<td><strong>"Recycled stacks" and undocumented best practice</strong></td>
+<td>V5 ("No recipes being re-used and recycled") and V8 ("challenge dogma"). Concretely: do not record an ADR whose Decision Outcome is "because everyone uses it". Every ADR must name the considered options and the prior mistake (V6). Source: vision document + MADR full template's mandatory <code>Considered Options</code>.</td>
+<td>V5/V6/V8</td>
+</tr>
+<tr>
+<td><strong>Deleting or rewriting rejected/superseded ADRs</strong></td>
+<td>Nygard: "If a decision is reversed, we will keep the old one around, but mark it as superseded… it <em>was</em> the decision, but is <em>no longer</em> the decision." https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions</td>
+<td>V6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p>The project has only Markdown research files and no git. Sequence is chosen so that <strong>day one needs no installs and no hosted service</strong>.</p>
+<ol>
+<li><strong>Stage 0 — git + the record (day one, ~30 minutes).</strong> <code>git init</code>; add <code>README.md</code>, <code>LICENSE</code> (pick an OSI-approved open licence — that choice itself gets an ADR), and <code>docs/decisions/</code>. Copy MADR 4.0.0's <code>adr-template.md</code> and <code>.markdownlint</code> from the <code>madr@4.0.0</code> package (<code>npm pack madr@4.0.0</code> or download from the release tag). Write <code>0000-use-madr-with-vision-traceability.md</code>. No tool installation required — MADR is Markdown. Copy <code>HUMANUXUI Vision.md</code> into the repo unchanged as the canonical, human-readable source for V1–V9.</li>
+<li><strong>Stage 1 — ratify the governance contract.</strong> Write <code>0001-ratify-vision-clause-index.md</code> and <code>0002-decision-governance-tooling.md</code>. Add a small CI workflow running <code>markdownlint-cli</code> with MADR's config plus a local script that validates <code>vision-clauses</code> values against the clause index and requires <code>### Confirmation</code>. A failing check must block merge — evidence over assertion.</li>
+<li><strong>Stage 2 — make decisions, not tooling.</strong> As the future-stack recommendations are adopted, write one ADR per significant choice using the exact template above. Every implementation PR references its ADR id. Add a generated <code>docs/decisions/index.md</code> with a script; do not adopt <code>adr-log</code> yet.</li>
+<li><strong>Stage 3 — RFC gate for the genuinely new.</strong> For any "out-of-the-box" proposal (V5/V8), open a discussion, then a PR containing an RFC with motivation, drawbacks and alternatives; hold a short, locally-defined final comment period; merge to an ADR or close to a "rejected" ADR. Model: https://github.com/rust-lang/rfcs. Keep minor changes on the normal PR path.</li>
+<li><strong>Stage 4 — shipping hygiene.</strong> Add <code>CHANGELOG.md</code> in Keep a Changelog format with <code>## [Unreleased]</code>; declare SemVer 2.0.0 in the README; adopt Conventional Commits with a squash-merge workflow so casual contributors are not burdened; write the composite deprecation policy as an ADR. Add a CI rule: every <code>BREAKING CHANGE</code> commit must cite an ADR and a changelog entry.</li>
+<li><strong>Stage 5 — optional tools, only when the need is real.</strong> If a published decision site is wanted, evaluate Log4brains 1.1.0 (verify it preserves the local front-matter keys in its template first). If a package is actually published, evaluate <code>semantic-release</code> 26.0.1 on the project's Node version. Watch items only: <code>adr-viewer</code>, <code>adr-log</code>, ISO/IEC/IEEE 42010 checklist, Backstage ADR plugin (useful only with an existing Backstage portal).</li>
+<li><strong>Stage 6 — sustain.</strong> On every vision amendment, open a new ADR re-ratifying the clause index and record which existing ADRs must be re-checked (<code>supersedes</code> chain). Review "accepted" ADRs quarterly for a filled-in <code>Confirmation</code> section; an ADR with no confirmation is a candidate for <code>deprecated</code>.</li>
+</ol>
+<hr />
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption → event that breaks it</th>
+<th>Watch signal</th>
+<th>Affected #</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MADR stays compatible with plain Markdown + front matter.</td>
+<td>New MADR release or <code>develop</code> template changes; check https://github.com/adr/madr/releases and its CHANGELOG.</td>
+<td>1, 3, 4, 5</td>
+</tr>
+<tr>
+<td>The <code>vision-clauses</code> key is accepted/ignored harmlessly by the chosen renderer.</td>
+<td>Rendered ADR page drops or escapes front matter; tool release notes on YAML handling. Test in CI on every tool upgrade.</td>
+<td>5, 7, 9</td>
+</tr>
+<tr>
+<td>The founding vision stays stable enough for V1–V9 to be durable.</td>
+<td>Any commit touching <code>HUMANUXUI Vision.md</code>; initiator amends a clause. Re-ratify immediately.</td>
+<td>5 (all ADRs depend on it)</td>
+</tr>
+<tr>
+<td><code>adr-tools</code> remains usable and its licence stays as verified.</td>
+<td>No new commits for 12 months; licence change; upstream archive notice. Version is unverified — re-check before pinning.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Log4brains resumes maintenance / keeps MADR 4.x as default.</td>
+<td>npm <code>latest</code> tag moving past 1.1.0; GitHub release page; issue #-level maintenance signals.</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>adr-log</code> is actually maintained (the official list contradicts itself).</td>
+<td>New commits/releases; or the ADR org moves it fully to "unmaintained".</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>adr-viewer</code> promotes an RC or advances past 1.4.0.</td>
+<td>PyPI <code>version</code> field at https://pypi.org/pypi/adr-viewer/json.</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>markdownlint-cli</code> Node requirement stays compatible with the project's CI runtime.</td>
+<td><code>engines.node</code> in the npm registry metadata (currently ≥22).</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Rust's RFC process remains a good lightweight model.</td>
+<td>Changes to https://github.com/rust-lang/rfcs README / FCP rules.</td>
+<td>11</td>
+</tr>
+<tr>
+<td>BCP 14 keywords remain unambiguous.</td>
+<td>New RFC updating 2119 or 8174 at https://www.rfc-editor.org/.</td>
+<td>12</td>
+</tr>
+<tr>
+<td>SemVer 2.0.0 stays the stable specification.</td>
+<td>semver.org news / a promoted 3.0.0 specification.</td>
+<td>13, 17</td>
+</tr>
+<tr>
+<td>Keep a Changelog keeps the <code>Deprecated</code> / <code>[YANKED]</code> vocabulary.</td>
+<td>New version at https://keepachangelog.com/ and its CHANGELOG.</td>
+<td>14, 17</td>
+</tr>
+<tr>
+<td>Conventional Commits 1.0.0 stays stable and tool support persists.</td>
+<td>New spec version at https://www.conventionalcommits.org/.</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>semantic-release</code> plugins leave beta and Node requirement is achievable.</td>
+<td><code>@semantic-release/core</code>, <code>commit-analyzer</code>, <code>release-notes-generator</code> stable releases; Node support policy.</td>
+<td>16</td>
+</tr>
+<tr>
+<td>ISO/IEC/IEEE 42010 text can be consulted legitimately and remains current.</td>
+<td>ISO catalogue page becomes accessible; a superseding edition appears.</td>
+<td>18</td>
+</tr>
+<tr>
+<td>The project's API never stabilises, so "deprecate in MINOR, remove in MAJOR" has no meaning.</td>
+<td>Still <code>0.y.z</code> after the first public release; no documented 1.0.0 exit criterion.</td>
+<td>13, 17</td>
+</tr>
+<tr>
+<td>ADRs stop being consulted (governance decay).</td>
+<td>No ADR cited in recent PRs; accepted ADRs with empty <code>Confirmation</code>; decisions made without a linked ADR.</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ISO/IEC/IEEE 42010</strong>: the ISO catalogue page returned <strong>HTTP 403</strong> (paywall). The 2011 edition and its nine ADR information items are reported only from the ADR GitHub organization's public page, not from the paid standard. Confidence set to LOW; do not reproduce the standard's text.</li>
+<li><strong><code>adr-tools</code> version</strong>: no version tags found on the repository; per the 00-spec rule, the version cell says <code>version not verified</code> and confidence is LOW. Licence text <em>was</em> verified from the raw <code>LICENSE.txt</code> (GPL-3.0-or-later for the tool, CC BY 4.0 for added content).</li>
+<li><strong><code>adr-log</code></strong>: the official ADR tooling page inconsistently lists it both as supported (2.1.2) and as "interesting, but unmaintained tooling". I did not resolve which is authoritative; treated as a watch item.</li>
+<li><strong>Log4brains</strong>: version 1.1.0 is from the npm registry <code>latest</code> metadata, not a GitHub release tag I could read; the visible npm artefact dates to Dec 2024, so ~2 years of apparent staleness at verification date. Its README mentions a <code>@beta</code> channel — not evaluated.</li>
+<li><strong><code>semantic-release</code></strong>: 26.0.1 is registry-verified. Its README describes a move to <code>@semantic-release/core</code>; several plugin dependencies are beta at verification and its <code>engines.node</code> is <code>&gt;=26.13</code>. Treat the Node requirement as a real adoption gate.</li>
+<li><strong><code>vision-clauses</code>, <code>human-outcome-test</code>, <code>supersedes</code></strong> are <strong>my proposed local extension</strong>, not MADR fields and not endorsed by the MADR project. The front-matter mechanism is MADR-sanctioned (ADR-0013); the specific keys are not. Renderer behaviour for unknown keys should be tested, not assumed.</li>
+<li><strong>V1–V9 clause IDs</strong> are my numbering of the founder's prose, not the founder's. They must be ratified in ADR-0001; an unratified index is a governance liability, not an asset.</li>
+<li><strong>Keep a Changelog</strong> has spec version 1.1.0 while its own site changelog has reached 1.1.2; I report the spec version, as that is what a project cites.</li>
+<li><strong>RFC 2119</strong> is from 1997 and updated by RFC 8174 (2017); both are stable but 2119's "often capitalized" wording is superseded — the uppercase-only rule comes from 8174.</li>
+<li><strong>"Commercial / hosted" tools</strong> are flagged for data-egress and lock-in risk, <strong>not</strong> accused of surveillance; no source was found that verifies any surveillance claim about them.</li>
+<li><strong>Versions are a snapshot taken 2026-11-29</strong> from live official sources. Note the explicit requirement in 00-spec to mark pre-release/experimental: <code>1.5.0rc1</code> (adr-viewer), <code>@beta</code> Log4brains channel, and beta <code>semantic-release</code> plugins are marked as such above; nothing here is presented as verified beyond that date.</li>
+<li>The <strong>MADR site states there is currently no tooling supporting the 4.0.0 development template in full</strong>; the "full annotated template" I propose is designed for humans and CI, not guaranteed to round-trip through every ADR tool.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

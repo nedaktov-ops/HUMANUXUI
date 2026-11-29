@@ -1,0 +1,1649 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-05/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Fs 05 - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-05-cicd-and-automation-for-the-humanuxui-evidence-gate" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fs 05
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-concrete-job-designs-the-automated-evidence-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Concrete job designs — the automated evidence gate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Concrete job designs — the automated evidence gate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-design-principles-non-negotiable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Design principles (non-negotiable)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-job-extract-canonical-jsonl-and-drift-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Job extract — canonical JSONL and drift detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-job-resolve-doi-the-doilink-resolver-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Job resolve-doi — the DOI/link resolver gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-job-spotcheck-36-the-36-finding-random-spot-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Job spotcheck-36 — the 36-finding random spot-check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-job-resolve-links-liveness-for-1566-github-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Job resolve-links — liveness for 1,566 GitHub URLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-scheduling-caches-rate-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Scheduling, caches, rate limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-output-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Output contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-worked-regression-cases-from-the-real-audits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Worked regression cases from the real audits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<blockquote>
+<p><strong>BANNER (A-01):</strong> All controls activate after Stage 0 <code>git init</code> + GitHub repo creation; no repo exists today.</p>
+</blockquote>
+<h1 id="fs-05-cicd-and-automation-for-the-humanuxui-evidence-gate">FS-05 — CI/CD and automation for the HUMANUXUI evidence gate<a class="headerlink" href="#fs-05-cicd-and-automation-for-the-humanuxui-evidence-gate" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F05 (HUMANUXUI future-stack fleet — automation specialist)
+<strong>Date:</strong> 2026-11-29
+<strong>Verification basis:</strong> live release pages and official docs fetched/searched on 2026-11-29; live resolver probes against Crossref, OpenAlex and PubMed E-utilities run in the same session (raw responses retained in the evidence buffer). Versions marked <code>verified 2026-11</code> were not taken from memory.</p>
+<hr />
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This research covers the automation layer for an open-source research-and-patterns repository whose product is <strong>verified claims</strong>: GitHub Actions workflow design, task runners (<code>just</code>, <code>mise</code>, <code>task</code>), scheduled re-audit jobs, DOI and URL resolvers (Crossref, OpenAlex, PMID), rate-limit and retry policy, reproducible/sampled verification, caches, branch protection, dependency pinning and release automation. It matters more here than in a normal code repo because HUMANUXUI's two assets are dated certificates — <code>research/FINAL-REPORT.md</code> (96.4% relevance accuracy, 1,566 repo links) and <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code> (154/154 re-verified findings, ~98% fleet-wide estimate) — and <strong>every one of those links and DOIs decays silently over time</strong>. A certificate that was true on 28 November 2026 becomes an unverifiable claim the moment a DOI is republished, a repo is archived, a registry rate-limits the checker, or a contributor edits a finding row. The automation layer is therefore not CI plumbing: it is the mechanism that keeps "evidence over assertion" true after the humans who wrote the audits have moved on. The design constraints come straight from the founding vision: open source at every layer, no paid-only runtime, local-first reproduction (<code>act</code>, caches, plain-text evidence files), standards-based identifiers (DOI/Handle, PMID, open metadata APIs), and a human-first outcome — a <em>calm, reversible, explainable</em> gate whose verdict can always be re-opened by a reader, not a proprietary score they must trust.</p>
+<p>A second, sharper constraint comes from the psychology audit history: the first audit found two false DOIs and six relevance stretches; the re-certification found the "Fan &amp; Chen" author misattribution <strong>via a 36-finding random spot-check, not via DOI existence checks</strong>. That is the single most important design fact in this document: a gate that only checks "does the DOI resolve?" would have passed the corpus at 154/154 and still shipped a wrong author string. The automation must compare <em>metadata against the in-file claim</em>, and it must sample rows nobody was told to fix.</p>
+<hr />
+<h2 id="2-recommendations-table">2. Recommendations table<a class="headerlink" href="#2-recommendations-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>CI workflow engine and scheduled re-audit</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — GitHub Actions (<code>on: pull_request</code>, <code>on: schedule</code>, <code>on: workflow_dispatch</code>, job matrix)</td>
+<td>GA platform; actions/checkout <strong>v7.0.1</strong> (2026-07-20), actions/cache <strong>v6.1.0</strong> / <strong>v5.1.0</strong> (2026-06-26)</td>
+<td>https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows ; https://github.com/actions/checkout/releases/latest</td>
+<td>Bootstrap the GitHub repository as Stage 0 (no repo exists today); then the gate becomes a visible check on every contribution, not a private judgement. Cron + manual dispatch re-audit links that rot after merge.</td>
+<td>YAML workflows are an open, portable spec; the same jobs run locally under <code>act</code> and in any fork. Evidence artifacts are plain JSON, not a vendor dashboard.</td>
+<td>Scheduled workflows run only on the default branch and can be delayed under high load — do not promise minute precision. GitHub-hosted minutes are a platform dependency; keep jobs cheap and caches warm. Vendor platform, though the workflow definition itself is portable.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Checkout and untrusted-PR safety</td>
+<td><code>actions/checkout</code></td>
+<td><strong>v7.0.1</strong> latest (2026-07-20, Node 24); v4→v4.4.0, v5→v5.1.0, v6→v6.1.0 backports; v7 refuses fork-PR checkout under <code>pull_request_target</code>/<code>workflow_run</code> by default</td>
+<td>https://github.com/actions/checkout/releases ; https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/</td>
+<td>Anti-surveillance in practice: a public contribution repo must not execute a fork's code with the base token. The "pwn request" fix is a human-safety property, not just a security checkbox.</td>
+<td>Floating major tags keep receiving backports; pinning to a SHA plus Dependabot gives both reproducibility and updates.</td>
+<td>v5+ requires runner ≥2.327.1, v6 container-git ≥2.329.0. Do <strong>not</strong> add <code>allow-unsafe-pr-checkout</code> to silence a blocked fork check. Use <code>pull_request</code>, not <code>pull_request_target</code>, for the evidence gate.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Resolver cache across jobs and runs</td>
+<td><code>actions/cache</code></td>
+<td><strong>v6.1.0 / v5.1.0</strong> (2026-06-26); v4.3.0 still maintained; 10 GB/repo pool, 7-day last-access TTL</td>
+<td>https://github.com/actions/cache/releases ; https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows</td>
+<td>Caching resolved DOI metadata means contributors get fast local-style feedback and registries get fewer redundant hits — politeness to public infrastructure is part of human-first.</td>
+<td>Cache key = hash of the corpus + resolver scripts + shard + week, so the cache is content-addressed <em>and</em> refreshes on the weekly re-audit.</td>
+<td>Cache misses are not errors unless you check <code>cache-hit</code>; 7-day eviction means a stale cache can never serve as permanent proof. Never cache a 429 as a "resolved" record.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Passing evidence between sharded jobs</td>
+<td><code>actions/upload-artifact</code> + <code>actions/download-artifact</code></td>
+<td><strong>v7.0.2</strong> / <strong>v8.0.2</strong> (both 2026-10-07; v7/v8 improve 429 retry handling)</td>
+<td>https://github.com/actions/upload-artifact/releases/latest ; https://github.com/actions/download-artifact/releases/latest</td>
+<td>Each shard's verdict file is a dated, downloadable artifact — a reader can inspect <em>how</em> a claim was verified, not just see a green tick.</td>
+<td>Artifacts make the audit reproducible and portable: download them locally and re-run the comparator offline.</td>
+<td>Artifacts are not permanent storage; publish the summary JSON into the repo (<code>evidence/</code>) on a schedule if long-term traceability is required.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>One reproducible command surface</td>
+<td><code>just</code> (justfile)</td>
+<td><strong>1.59.0</strong> (stable, 2026-10-15), licence <strong>CC0-1.0</strong>, MSRV 1.89</td>
+<td>https://github.com/casey/just/releases/tag/1.59.0 ; https://crates.io/crates/just</td>
+<td>A single <code>just verify</code> that runs doctor + structure + DOI + links + spot-check makes the gate legible to a designer who does not read YAML. This is the "one config, one truth" pattern proven in NedCode4.</td>
+<td><code>justfile</code> is plain text, dependency-free, cross-platform; 1.59.0 adds <code>[cache(environment)]</code>, useful for keying the local evidence cache explicitly.</td>
+<td><code>install.sh</code> without <code>--tag</code> calls GitHub APIs and can fail on shared/IP-rate-limited CI — pin <code>--tag 1.59.0</code>. <code>just</code> is a runner, not a sandbox: recipes must not silently skip checks.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Toolchain pinning across laptop and CI</td>
+<td><code>mise</code></td>
+<td><strong>2026.11.14</strong> (calendar version, 2026-11-24), MIT; ships experimental <code>cache.sandbox</code> (Landlock)</td>
+<td>https://github.com/jdx/mise/releases/tag/v2026.11.14 ; https://mise.jdx.dev/releases.html</td>
+<td>One <code>mise.toml</code> pins <code>just</code>, <code>lychee</code>, <code>gh</code>, Python to the exact versions the evidence was produced with — a re-audit in 2028 does not silently use different binaries.</td>
+<td>Calendar versioning with <code>min_version</code> + lockfile gives explicit reproducibility; same config in shell, editor and CI.</td>
+<td>Ships several releases a week — pin exact version and commit the lock, never <code>latest</code>. <code>cache.sandbox</code> is explicitly experimental and Linux-only; watch item, not a required gate.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Alternative task runner / remote includes</td>
+<td><code>task</code> (Taskfile.dev)</td>
+<td><strong>v3.54.0</strong> (stable, 2026-10-01), MIT; v3.54.0 fixed remote Taskfile cache poisoning (GHSA-679p-658w-m3wr)</td>
+<td>https://github.com/go-task/task/releases/tag/v3.54.0</td>
+<td>Useful if the fleet later wants shareable, versioned "audit playbook" Taskfiles across several research repos without duplicating scripts.</td>
+<td>YAML Taskfiles with remote includes and a single binary are portable across machines and CI.</td>
+<td>Do <strong>not</strong> run both <code>just</code> and <code>task</code> as competing sources of truth. Remote Taskfiles are a supply-chain surface: pin by tag/SHA and never include from an untrusted host. Keep as a watch item behind <code>just</code>.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Local rehearsal of the whole gate</td>
+<td><code>act</code></td>
+<td><strong>v0.2.99</strong> (2026-11-28), MIT; v0.2.95/v0.2.96 were security releases (path traversal, allowlist smuggling)</td>
+<td>https://github.com/nektos/act/releases ; https://nektosact.com/usage/runners.html</td>
+<td>Local-first: a contributor can run the exact CI job before pushing, with no cloud round trip and no data leaving the machine.</td>
+<td>The workflow YAML stays the single source of truth; <code>act</code> removes the "works only on GitHub" excuse.</td>
+<td>It is a Docker simulation, not GitHub: no OIDC, no real <code>GITHUB_TOKEN</code>, no GitHub cache service, macOS/Windows runners need <code>-P ...=-self-hosted</code>. Pin ≥ v0.2.97 (security fixes). Never treat an <code>act</code> pass as the required check.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Link-liveness and negative controls</td>
+<td><code>lychee</code></td>
+<td><strong>0.24.2</strong> stable (2026-05-01), Apache-2.0 OR MIT; <code>nightly</code> tag is pre-release; exit codes 0/1/2/3</td>
+<td>https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2 ; https://github.com/lycheeverse/lychee/blob/master/README.md</td>
+<td>One async Rust binary checks all 1,566 GitHub links and every publisher URL locally, with per-host throttling, retries, a disk cache and explicit exclusion patterns — no paid link-check SaaS.</td>
+<td>Config in <code>lychee.toml</code> (schema generated from the installed version) travels with the repo; <code>--cache-exclude-status '429,500..502'</code> prevents a rate-limit response from being cached as success.</td>
+<td>Publisher bot blocks (OUP returned 403 in the real audit) and GitHub rate limits produce false failures; use <code>--method head,get</code>, <code>GITHUB_TOKEN</code>, conservative <code>--host-concurrency</code>, and a manual quarantine instead of auto-failing on ambiguous statuses. Do not pin <code>nightly</code>.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Issue/PR automation for gate findings</td>
+<td>GitHub CLI <code>gh</code></td>
+<td><strong>v2.106.0</strong> (2026-11-25), MIT — security release fixing seven vulnerabilities; update promptly</td>
+<td>https://github.com/cli/cli/releases/tag/v2.106.0</td>
+<td>The FINAL-REPORT recommends "one issue per row"; <code>gh issue create</code> and <code>gh pr comment</code> turn a failed verification into a trackable, human-readable artifact with a label, rather than a silent red cross.</td>
+<td><code>gh api</code> works with any GITHUB_TOKEN and is scriptable; the same commands work locally and in Actions.</td>
+<td>v2.106.0 fixed terminal escape-sequence handling — keep <code>gh</code> current on every runner. Fork PRs get read-only tokens; never write issues from an untrusted <code>pull_request</code> checkout.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Primary DOI resolver</td>
+<td>Crossref REST API</td>
+<td><strong>v1</strong> (only supported version; breaking changes require a new major); polite pool: 10 DOI lookups/s, 3 concurrent; public 5/s, 1 concurrent; limits revised 2026-07-21</td>
+<td>https://www.crossref.org/documentation/retrieve-metadata/api-versioning ; https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication ; https://www.crossref.org/blog/announcing-changes-to-rest-api-rate-limits</td>
+<td>Open, standards-based metadata from a non-profit infrastructure body; no key required, no proprietary index, no surveillance of readers. Live probe of the corrected P03 f9 DOI returned <code>message-version: 1.0.0</code> with Lerner &amp; Keltner, JPSP 81(1), 146–159.</td>
+<td>DOI is a durable handle; Crossref metadata is versioned with a documented 24-month legacy window. <code>mailto</code> puts you in the polite pool and lets Crossref contact you before any block.</td>
+<td>HTTP 429 under batch load is expected and documented — serialise, back off, check <code>x-rate-limit-*</code> headers. DOIs from DataCite/other agencies need a fallback. Never buy Metadata Plus for this workload.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Fallback resolver, bulk DOI lookup and seeded sampling</td>
+<td>OpenAlex API</td>
+<td>OpenAPI <strong>1.0.0</strong>; free key recommended (30 req/s vs 10 keyless); bulk <code>filter=doi:a OR b OR …</code> up to 100 per call; <code>sample=N&amp;seed=N</code>; <code>/text</code> marked DEPRECATED</td>
+<td>https://developers.openalex.org/api-reference/introduction ; https://help.openalex.org/api/authentication/ ; https://developers.openalex.org/guides/llm-quick-reference</td>
+<td>Open metadata (CC0), free key, and it resolves the DOI that exposed the P19 author error: live probe of <code>10.1016/j.tra.2016.04.012</code> returned Yingling Fan / Andrew Guthrie / David Matthew Levinson. Its seeded <code>sample</code>/<code>seed</code> parameters are a natural implementation of the psychology fleet's random spot-check.</td>
+<td>Bulk lookup amortises a 625-DOI sweep into ~7 requests; <code>select=</code> keeps payloads small. Independent registry = independent verification, which is exactly what the audits demanded.</td>
+<td>New accounts have a first-$1 pacing rule (2026-11-03); per-second budgets changed 2026-06-27 (older "100 req/s" docs are wrong). List/search calls have a small credit cost; check <code>X-RateLimit-*</code> and <code>/rate-limit</code> (free). Do not use <code>/text</code>.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>PMID resolution</td>
+<td>PubMed E-utilities (<code>esummary</code>)</td>
+<td><code>header.version</code> <strong>0.3</strong> from live probe of PMID 11079236 (Green &amp; Brock, JPSP 79(5):701-721); official docs at NCBI Bookshelf NBK25501</td>
+<td>https://www.ncbi.nlm.nih.gov/books/NBK25501/ ; https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&amp;id=11079236&amp;retmode=json</td>
+<td>Covers the citations in the corpus that carry a PMID rather than a DOI (P24 f1), closing a gap a DOI-only checker would silently skip. Open public data, no paid API.</td>
+<td>PMID is a stable identifier with a documented REST interface; JSON output makes it a drop-in third resolver in the same verdict pipeline.</td>
+<td>The NCBI Bookshelf docs page presented a reCAPTCHA to this agent; the live endpoint itself was verified. Supply <code>tool=</code> and <code>email=</code> and stay under documented request rates; keep it as fallback, not primary.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Shell-level assertions for the gate</td>
+<td>Bats (bats-core)</td>
+<td><strong>v1.14.0</strong> stable (2026-07-21), MIT; adds <code>--errexit</code>, CI colour formatter; errors on empty suites by default</td>
+<td>https://github.com/bats-core/bats-core/releases/tag/v1.14.0</td>
+<td>The gate's invariants must themselves be tested: "three-per-file spot-check selects 36 rows", "the bad DOI fails", "a missing confidence label fails". Bats gives evidence-bearing shell tests with JUnit output.</td>
+<td>Plain <code>.bats</code> files with no framework churn; runs locally, in CI and under <code>act</code>. JUnit formatter feeds branch-protection checks.</td>
+<td>v1.14.0 changed <code>run</code> to honour <code>set -e</code> — a deliberate breaking change that can surface hidden errors; review existing tests. It tests shell behaviour, not citation truth.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Fast local pre-commit checks</td>
+<td>lefthook</td>
+<td><strong>v2.2.4</strong> (2026-11-26), MIT</td>
+<td>https://github.com/evilmartians/lefthook/releases/tag/v2.2.4</td>
+<td>A pre-commit hook that checks table structure, placeholder URLs and secret scanning gives designers immediate, calm feedback — before a broken row reaches the shared branch.</td>
+<td>One <code>lefthook.yml</code> is committed and works the same on every machine; no per-developer manual setup, no surveillance telemetry.</td>
+<td>Keep pre-commit cheap (no network DOI sweep — that belongs in CI). v2.2.4 fixed quoting/scope-copy bugs; pin the version. Hooks are bypassable, so CI remains authoritative.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Keeps action and tool pins fresh</td>
+<td>Dependabot (native <code>dependabot.yml</code>)</td>
+<td>Config <strong><code>version: 2</code></strong>; <code>github-actions</code> ecosystem supported; default 3-day cooldown for version updates (not security updates)</td>
+<td>https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference</td>
+<td>An unpinned <code>actions/checkout@v4</code> silently changed behaviour in July 2026 when the fork-check backport landed. Dependabot converts that drift into a reviewable PR, so humans keep control.</td>
+<td>Zero extra runtime, config is a tracked YAML file, native to the platform the repo already uses.</td>
+<td>Dependabot PRs are treated as fork PRs (read-only token, approval needed) — the gate must still run on them. It is a GitHub service: keep the workflow portable so a fork can use Renovate instead.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>Self-hostable dependency and pin automation</td>
+<td>Renovate</td>
+<td><strong>45.4.0</strong> (2026-11-28), licence <strong>AGPL-3.0-only</strong> (verified from official package.json)</td>
+<td>https://github.com/renovatebot/renovate/releases/tag/45.4.0 ; https://raw.githubusercontent.com/renovatebot/renovate/main/package.json</td>
+<td>Genuinely open-source, self-hostable alternative for the "no proprietary lock-in" requirement; can group all action-pin updates into one PR and respect the evidence-gate checks.</td>
+<td>Docker image and config-as-code; a fork can keep its pins current without depending on GitHub's hosted bot.</td>
+<td>AGPL-3.0-only is copyleft — if you modify Renovate and expose it as a network service, source-disclosure obligations apply. High release cadence; pin the image digest. Prefer native Dependabot unless self-hosting is actually needed.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>Release automation with traceable changelog</td>
+<td><code>release-please</code></td>
+<td><strong>v17.11.2</strong> (2026-08-24), Apache-2.0 (LICENSE fetched)</td>
+<td>https://github.com/googleapis/release-please/releases/tag/v17.11.2 ; https://raw.githubusercontent.com/googleapis/release-please/main/LICENSE</td>
+<td>Every release of the doctrine can list which finding rows changed and which evidence artifact was produced — a human-readable chain from claim to certificate.</td>
+<td>Conventional commits + generated CHANGELOG are plain text and Git-native; no proprietary release dashboard.</td>
+<td>Release automation must <strong>not</strong> run until the evidence gate is green; add it as a <code>needs:</code> job and a protected-check requirement. Stable but slow-moving versions — check before pinning.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>Reproducible tool environment</td>
+<td>Nix (package manager)</td>
+<td><strong>2.36.0</strong> stable (official download page, 2026-11); NixOS 26.11; flake-based dev shell available for lychee</td>
+<td>https://nixos.org/download/</td>
+<td>Bit-for-bit reproducible verification environment: in five years, <code>nix develop</code> can reproduce the exact <code>just</code>/<code>lychee</code>/Python used to certify a claim — the strongest form of "standards-based and durable".</td>
+<td>Content-addressed store, pinned flake inputs, no per-machine drift; local-first and open source.</td>
+<td>Steep learning curve and a large binary cache dependency (cache is not fully self-hosted by default). Licence not re-opened this pass — see honesty notes. Adopt after <code>mise</code>, not instead of it, unless the team is already Nix-literate.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>Enforce the gate at merge time</td>
+<td>GitHub branch protection rulesets / required status checks</td>
+<td>GA platform feature; supports required checks, signed commits, linear history, conversation resolution, merge queue, no-admin-bypass</td>
+<td>https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches</td>
+<td>Without enforcement, a green check is decoration. Requiring the <code>evidence-gate</code> job means no claim enters the doctrine unreverified — "never repeat mistakes done badly", made structural.</td>
+<td>Rulesets (not classic branch protection) allow multiple layered rules and are portable as documented configuration; signed commits give provenance.</td>
+<td>Job names must be unique across workflows or checks become ambiguous. Admins bypass by default unless explicitly forbidden; signed-commit requirements can block squash merges with unsigned head commits.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-concrete-job-designs-the-automated-evidence-gate">3. Concrete job designs — the automated evidence gate<a class="headerlink" href="#3-concrete-job-designs-the-automated-evidence-gate" title="Permanent link">&para;</a></h2>
+<p>These designs are written against the <strong>actual file formats in the corpus</strong>, not against an imagined schema. Psychology findings rows have exactly seven columns, with the source in column 4 (<code>Reputable source (author, title, year, journal/publisher + URL or DOI)</code>), as seen in <code>P19-waiting-time-perception.md</code>. Research practice rows have five columns, with <code>Verified GitHub URL</code> in column 3, as seen in <code>research/paths-46-50.md</code>. Do not hard-code column numbers: find columns by header text and fail on header drift.</p>
+<h3 id="31-design-principles-non-negotiable">3.1 Design principles (non-negotiable)<a class="headerlink" href="#31-design-principles-non-negotiable" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Four verdicts, not two.</strong> <code>MATCH</code>, <code>MISMATCH</code>, <code>NOT_FOUND</code>, <code>NO_MACHINE_ID</code>. The last two are <em>quarantine</em>, never pass. "A check that cannot run is not proven yet, never a pass" is the audit's own rule (<code>PSYCHOLOGY-FINAL-REPORT.md</code> §3).</li>
+<li><strong>Metadata comparison, not existence check.</strong> Compare the resolved record's title, authors and year against the <strong>in-file citation string</strong>. The 2026 "Fan &amp; Chen" error was an author-string error on a DOI that resolved perfectly.</li>
+<li><strong>Independent controls.</strong> Every run includes known-bad and known-good controls. A gate whose negative controls do not fail is itself failed.</li>
+<li><strong>Dated evidence, not a dated claim.</strong> Every verdict records <code>checked_at</code>, registry, registry version and the hash of the source cell. The claim's Markdown is untouched by CI unless a human applies the fix.</li>
+<li><strong>Two sampling modes.</strong> A <strong>fixed seed</strong> for reproducible PR regression (the historic 36-finding check), and a <strong>rotating seed</strong> for scheduled drift discovery. Never substitute one for the other.</li>
+</ol>
+<h3 id="32-job-extract-canonical-jsonl-and-drift-detection">3.2 Job <code>extract</code> — canonical JSONL and drift detection<a class="headerlink" href="#32-job-extract-canonical-jsonl-and-drift-detection" title="Permanent link">&para;</a></h3>
+<p><code>scripts/extract_citations.py</code> emits <code>evidence/citations.jsonl</code>, one row per citation-bearing Markdown row:</p>
+<pre><code class="language-json">{&quot;corpus&quot;:&quot;psychology&quot;,&quot;file&quot;:&quot;P19-waiting-time-perception.md&quot;,&quot;finding&quot;:10,&quot;line&quot;:23,
+ &quot;source_cell_sha256&quot;:&quot;…&quot;,&quot;ids&quot;:[{&quot;type&quot;:&quot;doi&quot;,&quot;value&quot;:&quot;10.1016/j.tra.2016.04.012&quot;}],
+ &quot;claimed_authors&quot;:[&quot;Fan, Y.&quot;,&quot;Chen, X.&quot;],&quot;claimed_year&quot;:2016,
+ &quot;claimed_title&quot;:&quot;Waiting time perceptions at transit stops and stations&quot;,
+ &quot;confidence&quot;:&quot;HIGH&quot;,&quot;corrected_row&quot;:true}
+</code></pre>
+<p>Parsing rules derived from real rows:</p>
+<ul>
+<li>DOI regex <code>10\.\d{4,9}/\S+</code> with trailing punctuation stripped; normalise <code>10.1037//</code> → <code>10.1037/</code>.</li>
+<li>PMID from <code>pubmed.ncbi.nlm.nih.gov/(\d+)/</code> or <code>PMID \d+</code>; PII from <code>pii/(S\d+)</code>; GitHub URL from <code>github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+</code>.</li>
+<li>A row with <strong>only</strong> a PII/URL/book citation becomes <code>NO_MACHINE_ID</code> unless a DOI can be found by exact-title search; this is deliberately conservative — the first audit found 8 non-resolving DOIs that were truncated legacy SICI strings, not errors in the file.</li>
+<li>Structural assertions fail the job: contiguous finding numbering <code>1..N</code>, expected 7/5 column headers, no literal <code>https://github.com/owner/repo</code>, no duplicate GitHub URL without an explicit "here the mechanism is …" note, no empty confidence cell, banned strings (<code>ETHICAL WARNING ONLY</code>, <code>BACKGROUND LENS</code>, <code>associated with</code>) still present in the specific rows where the audit required them.</li>
+<li>Drift rule: if <code>source_cell_sha256</code> changed for a finding, the PR must carry an evidence artifact for that finding; otherwise label <code>needs-reverify</code>.</li>
+</ul>
+<h3 id="33-job-resolve-doi-the-doilink-resolver-gate">3.3 Job <code>resolve-doi</code> — the DOI/link resolver gate<a class="headerlink" href="#33-job-resolve-doi-the-doilink-resolver-gate" title="Permanent link">&para;</a></h3>
+<pre><code class="language-yaml">name: evidence-gate
+on:
+  pull_request:
+    paths: ['research/**/*.md','psychology-research/**/*.md','evidence/**','scripts/**','.github/workflows/**']
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency:
+  group: evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python3 scripts/extract_citations.py --out evidence/citations.jsonl --strict
+      - uses: actions/cache@v6.1.0
+        with:
+          path: .cache/resolver
+          key: resolver-extract-${{ hashFiles('evidence/citations.jsonl','scripts/*.py') }}
+      - uses: actions/upload-artifact@v7.0.2
+        with: {name: citations, path: evidence/citations.jsonl}
+
+  resolve-doi:
+    needs: extract
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0,1,2,3,4,5,6,7]}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with: {name: citations, path: evidence}
+      - uses: actions/cache@v6.1.0
+        with:
+          path: .cache/resolver
+          key: resolver-doi-${{ matrix.shard }}-${{ hashFiles('evidence/citations.jsonl','scripts/resolve.py') }}
+          restore-keys: resolver-doi-${{ matrix.shard }}-
+      - name: Resolve and compare (serial, polite pool, max 3 concurrent)
+        env:
+          CROSSREF_MAILTO: ${{ vars.EVIDENCE_CONTACT_EMAIL }}   # no secret: a contact address only
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}             # optional free key
+        run: |
+          python3 scripts/resolve.py \
+            --shard ${{ matrix.shard }} --shards 8 \
+            --input evidence/citations.jsonl \
+            --cache .cache/resolver \
+            --crossref-rps 8 --crossref-concurrency 3 \
+            --openalex-bulk 100 --retry 4 --backoff exponential \
+            --out evidence/verdicts-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: verdicts-${{ matrix.shard }}
+          path: evidence/verdicts-${{ matrix.shard }}.jsonl
+
+  aggregate:
+    needs: [resolve-doi, resolve-links, spotcheck-36]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with: {path: evidence/verdicts}
+      - run: python3 scripts/aggregate.py --controls evidence/negative-controls.json --out evidence/report.md
+      - run: gh pr comment &quot;$PR&quot; --body-file evidence/report.md || true
+        if: github.event_name == 'pull_request'
+        env: {GH_TOKEN: '${{ github.token }}', PR: '${{ github.event.number }}'}
+</code></pre>
+<p>Resolver algorithm (<code>scripts/resolve.py</code>), per citation:</p>
+<ol>
+<li>DOI → Crossref <code>GET https://api.crossref.org/works/{doi}?mailto=…</code>; if 404 or a different agency, try OpenAlex <code>GET https://api.openalex.org/works/https://doi.org/{doi}?select=id,doi,title,authorships,publication_year</code>; for a batch of non-resolving DOIs, use OpenAlex bulk <code>filter=doi:a|b|…</code> (≤100 per call).</li>
+<li>PMID → <code>GET https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&amp;id={pmid}&amp;retmode=json&amp;tool=humanuxui&amp;email=…</code>.</li>
+<li>On HTTP 429/503: read <code>Retry-After</code>, exponential backoff with jitter, max 4 retries; then verdict <code>NOT_FOUND</code> + quarantine. <strong>Never</strong> write a rate-limited response into the cache.</li>
+<li>Compare: normalised title token-set similarity ≥ 0.85; <strong>first-author surname match required</strong> (this is what catches "Fan &amp; Chen"); all parseable author surnames checked when the file lists more than one; year within ±1; journal/venue when parseable. Lowercase, strip accents/punctuation, expand <code>et al.</code> conservatively.</li>
+<li>Verdict: <code>MATCH</code> only if every check that could run passed; <code>MISMATCH</code> on any author/title/year contradiction; <code>NOT_FOUND</code>/<code>NO_MACHINE_ID</code> quarantined into a <code>needs-manual-review</code> issue created with <code>gh issue create --label evidence-gate</code>.</li>
+<li>Cache by <code>sha256(doi|pmid)</code> with <code>{checked_at, registry, registry_version, result}</code>; weekly scheduled run forces refresh.</li>
+</ol>
+<h3 id="34-job-spotcheck-36-the-36-finding-random-spot-check">3.4 Job <code>spotcheck-36</code> — the 36-finding random spot-check<a class="headerlink" href="#34-job-spotcheck-36-the-36-finding-random-spot-check" title="Permanent link">&para;</a></h3>
+<p>This directly automates the re-certification step that caught the P19 author error: <strong>3 findings × 12 corrected files = 36</strong>.</p>
+<pre><code class="language-yaml">  spotcheck-36:
+    needs: extract
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with: {name: citations, path: evidence}
+      - name: Select 3 non-corrected findings per corrected file
+        run: |
+          python3 scripts/spotcheck.py select \
+            --seed 20261129 --per-file 3 \
+            --files P03,P18,P16,P22,P24,P19,P25,P10,P21,P23,P05,P07 \
+            --exclude-corrected evidence/corrected-rows.json \
+            --out evidence/spotcheck-selection.json
+      - name: Verify selection by independently re-resolving
+        env: {OPENALEX_KEY: '${{ secrets.OPENALEX_KEY }}'}
+        run: |
+          python3 scripts/spotcheck.py verify \
+            --selection evidence/spotcheck-selection.json \
+            --registry openalex,pubmed \
+            --check title,authors,year,confidence,required-labels \
+            --out evidence/spotcheck-verdicts.jsonl
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: spotcheck-36
+          path: |
+            evidence/spotcheck-selection.json
+            evidence/spotcheck-verdicts.jsonl
+</code></pre>
+<p>Selection contract:</p>
+<ul>
+<li><code>random.Random(20261129)</code>, files sorted lexicographically, <code>sample(sorted(eligible_ids), 3)</code> — deterministic across Python versions for a fixed input order; commit the selection JSON so a reviewer can reproduce the exact 36 rows without trusting the script.</li>
+<li><code>exclude-corrected</code> is the mandatory list of rows the mandated fix list touched (P03 f9; P18 f4/f22; P16 f16–18; P22 f28/f33/f34; P24 flagged refs; P19 f16; P25 f12; P10 f4; P21 f17; P23 f7–11; P05 f18; P07 f11). The whole point of a spot-check is to inspect what the fix list <strong>missed</strong> — sampling corrected rows would defeat it.</li>
+<li>Per-row checks: DOI/PMID resolves; title similarity; author surnames; year; a confidence label exists and is caveated; required downgrade labels still present where applicable; banned strings absent (e.g. no <code>Fan &amp; Chen</code> anywhere in P19).</li>
+<li>Pass condition: <code>36 / 36 MATCH</code>, <strong>and</strong> all negative controls behaved as expected, <strong>and</strong> zero quarantined rows silently marked green. A single <code>MISMATCH</code> blocks merge and opens an issue — exactly the behaviour that turned the historic 35/36 into a mandatory one-line fix.</li>
+</ul>
+<p><strong>Negative controls committed as <code>evidence/negative-controls.json</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Expected verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.1037/0022-3514.79.1.146</code> (wrong P03 f9 DOI)</td>
+<td><code>NOT_FOUND</code> / 404</td>
+<td>Historical false citation; proves the checker discriminates</td>
+</tr>
+<tr>
+<td><code>10.1152/physrev.00037.2012</code> with expected author "Ullsperger"</td>
+<td><code>MISMATCH</code></td>
+<td>DOI resolves to the unrelated sepsis review — existence alone is not truth</td>
+</tr>
+<tr>
+<td><code>10.1016/j.tra.2016.04.012</code> with expected author "Fan &amp; Chen"</td>
+<td><code>MISMATCH</code> on author</td>
+<td>Regression test for the exact error the spot-check found</td>
+</tr>
+<tr>
+<td><code>zzzznotarealrepo12345/nonexistent-project-xyz</code></td>
+<td>HTTP 404 in lychee</td>
+<td>Repo-link negative control used in the real re-audit</td>
+</tr>
+<tr>
+<td><code>matomo-org/matomo</code></td>
+<td>HTTP 200 (or documented redirect)</td>
+<td>Positive control for the link checker</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-job-resolve-links-liveness-for-1566-github-urls">3.5 Job <code>resolve-links</code> — liveness for 1,566 GitHub URLs<a class="headerlink" href="#35-job-resolve-links-liveness-for-1566-github-urls" title="Permanent link">&para;</a></h3>
+<p>Monthly, sharded one job per <code>paths-XX-YY.md</code> file (10 shards), plus a PR job limited to changed files. Verified lychee 0.24.2 flags:</p>
+<pre><code class="language-bash">lychee --no-progress --format json --output evidence/links-$FILE.json \
+  --cache --cache-location .cache/lycheecache --max-cache-age 7d \
+  --cache-exclude-status '429,500..502' \
+  --host-concurrency 2 --host-request-interval 500ms --max-concurrency 8 \
+  --max-retries 4 --retry-wait-time 5 --timeout 20 \
+  --method head,get -E --exclude 'doi\.org|academic\.oup\.com' \
+  --files-from evidence/changed-files.txt
+</code></pre>
+<ul>
+<li><code>GITHUB_TOKEN</code> from the job token avoids GitHub rate limits; fork PRs must not receive write-scoped tokens.</li>
+<li>Exit code 2 (link failures) is triaged, not auto-merged: a 403 from a publisher is <code>NOT_FOUND</code>-adjacent and goes to manual review; a genuine 404 on a <code>github.com/owner/repo</code> row is a hard failure.</li>
+<li>Canonical-owner drift (<code>klaro-org/klaro</code> → <code>kiprotect/klaro</code>) is recorded as <code>REDIRECT_OK</code>, and the aggregation step proposes a one-line PR to update the row — automation must not silently rewrite the research text.</li>
+</ul>
+<h3 id="36-scheduling-caches-rate-limits">3.6 Scheduling, caches, rate limits<a class="headerlink" href="#36-scheduling-caches-rate-limits" title="Permanent link">&para;</a></h3>
+<pre><code class="language-yaml">on:
+  schedule:
+    - cron: '17 4 * * 1'    # Mondays 04:17 UTC — deliberately off the hour
+    - cron: '23 5 1 * *'    # 1st of month: full GitHub-link sweep
+  workflow_dispatch:
+</code></pre>
+<ul>
+<li>Scheduled jobs run only on the default branch and may be delayed under load — use <code>workflow_dispatch</code> for an on-demand run and never describe the cron as minute-precise.</li>
+<li>Weekly: full 625-DOI sweep in 8 shards + the 36-finding check with a <strong>rotating seed</strong> derived from the ISO week (<code>seed = int(date.strftime('%G%V'))</code>). Fixed seed on PRs, rotating seed on schedule: regression vs discovery.</li>
+<li>Monthly: all 1,566 repo links in 10 shards; record archived status via the GitHub REST API (<code>archived: true</code> becomes a warning issue, not an automatic deletion).</li>
+<li>Cache key includes the ISO week so a cached verdict can never be older than 7 days; <code>restore-keys</code> lets a changed corpus reuse unchanged per-DOI records.</li>
+<li>Rate limits encoded, not improvised: Crossref ≤8 DOI lookups/s with concurrency 3 and <code>mailto</code> (official polite pool is 10/3); OpenAlex ≤30/s with free key and ≤100 DOIs per bulk call; lychee per-host throttling; retry on 429 only with <code>Retry-After</code>.</li>
+</ul>
+<h3 id="37-output-contract">3.7 Output contract<a class="headerlink" href="#37-output-contract" title="Permanent link">&para;</a></h3>
+<p>Each run publishes <code>evidence/report.md</code> and <code>evidence/report.json</code>:</p>
+<pre><code class="language-json">{&quot;checked_at&quot;:&quot;2026-11-29T…&quot;,&quot;seed&quot;:20261129,
+ &quot;counts&quot;:{&quot;match&quot;:…,&quot;mismatch&quot;:…,&quot;not_found&quot;:…,&quot;no_machine_id&quot;:…},
+ &quot;spotcheck&quot;:{&quot;selected&quot;:36,&quot;clean&quot;:36,&quot;blocked&quot;:0},
+ &quot;controls&quot;:{&quot;all_behaved_as_expected&quot;:true},
+ &quot;registries&quot;:[{&quot;name&quot;:&quot;crossref&quot;,&quot;message-version&quot;:&quot;1.0.0&quot;,&quot;indexed&quot;:&quot;4.11.0&quot;},
+               {&quot;name&quot;:&quot;openalex&quot;,&quot;openapi&quot;:&quot;1.0.0&quot;}],
+ &quot;verdict&quot;:&quot;CERTIFIED|NEEDS WORK|NOT PROVEN&quot;}
+</code></pre>
+<p><code>gh pr comment</code> posts a short summary; <code>gh issue create --label evidence-gate</code> opens one issue per <code>MISMATCH</code>/quarantined row with file, finding number, expected vs resolved metadata and a link to the artifact. The PR itself is never auto-edited.</p>
+<h3 id="38-worked-regression-cases-from-the-real-audits">3.8 Worked regression cases from the real audits<a class="headerlink" href="#38-worked-regression-cases-from-the-real-audits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Historic failure</th>
+<th>Automated detection</th>
+<th>Verified live in this session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P03 f9 wrong DOI <code>.79.1.146</code></td>
+<td>Crossref 404 → <code>NOT_FOUND</code> + control failure</td>
+<td>Correct <code>.81.1.146</code> resolves to Lerner &amp; Keltner, JPSP 81(1), 146–159</td>
+</tr>
+<tr>
+<td>P18 f4 DOI pointing at a sepsis review</td>
+<td><code>MISMATCH</code>: title/author contradiction despite 200</td>
+<td>Registry shows the correct DOI is <code>10.1152/physrev.00041.2012</code> (Ullsperger et al.)</td>
+</tr>
+<tr>
+<td>P19 f10/f11 "Fan &amp; Chen" author error</td>
+<td><code>MISMATCH</code> on author surname in the 36-finding spot-check</td>
+<td>OpenAlex returns Fan / Guthrie / Levinson for <code>10.1016/j.tra.2016.04.012</code></td>
+</tr>
+<tr>
+<td>P24 f1 PMID-only citation</td>
+<td>Third resolver branch, not <code>NO_MACHINE_ID</code></td>
+<td>E-utilities esummary v0.3 returns Green MC / Brock TC, JPSP 79(5), 701-21</td>
+</tr>
+<tr>
+<td>8 truncated SICI DOIs</td>
+<td><code>NO_MACHINE_ID</code> quarantine with title-search fallback, never a silent pass</td>
+<td>Documented as extraction artefacts in <code>auditor-verification.md</code> §2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-do-not-use-retire">4. Do not use / retire<a class="headerlink" href="#4-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>actions/checkout@v3</code> or any floating pin that predates the July 2026 fork-check backport</strong>, and any workflow using <code>pull_request_target</code> with a checkout of unreviewed fork code. GitHub backported the pwn-request refusal to v4–v6 on 2026-07-20; v3 did not receive it. Source: https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/ . Retire; do not opt out with <code>allow-unsafe-pr-checkout</code>.</li>
+<li><strong>Unpinned <code>just.systems/install.sh</code> on CI.</strong> Its own README warns the GitHub API calls are per-IP rate-limited on shared runners; use <code>--tag 1.59.0</code> or a package manager. Source: https://github.com/casey/just .</li>
+<li><strong><code>act</code> &lt; v0.2.97.</strong> v0.2.95/v0.2.96 fixed an <code>.actrc</code> allowlist bypass and a path-traversal-to-host-RCE issue (GHSA-5xfg). Source: https://github.com/nektos/act/releases . Retire older copies.</li>
+<li><strong><code>lychee</code> <code>nightly</code>/<code>master</code> tags as the required gate.</strong> Pre-release builds from <code>master</code>; the tag was refreshed while stable 0.24.2 was May 2026. Use the stable pin. Source: https://github.com/lycheeverse/lychee/releases .</li>
+<li><strong>OpenAlex <code>/text</code> endpoint.</strong> Official quick reference marks it <code>DEPRECATED, do not use</code>. Source: https://developers.openalex.org/guides/llm-quick-reference .</li>
+<li><strong>Crossref Metadata Plus (paid) and proprietary citation indexes (Scopus, Web of Science, closed DOI dashboards).</strong> Crossref states the data is identical in every pool; only service level differs. A paid pool is unnecessary for a weekly 625-DOI sweep and introduces cost/egress risk. Sources: https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/ ; https://community.crossref.org/t/rest-api-pools-which-to-use-and-when/15317/1 .</li>
+<li><strong>A bare <code>curl -I</code> / "HTTP 200 means true" link check.</strong> The real audits needed negative controls, redirect canonicalisation, 403 workarounds and 429 retries; a 200 from a URL pointing at the wrong paper was the exact failure mode (P18 f4). Retire as the authoritative check; keep only as a local smoke test.</li>
+<li><strong><code>make</code>-only or shell-only ad-hoc verification recipes with no recorded verdict.</strong> They cannot produce dated, re-openable evidence and are unportable; keep <code>make</code> if desired for build tasks, not as the evidence gate.</li>
+<li><strong>Auto-merge on green checks without a human reviewer.</strong> The correction fleet's own lesson: "a corrected claim is not corrected until someone re-opens the file and re-resolves the source." Green automation must produce a reviewable artifact, never self-certify. Source: <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code> §3, quality-gate principle.</li>
+<li><strong>Google Lighthouse / axe-core as dark-pattern or real-assistive-technology detectors.</strong> The research corpus explicitly removed them from those tables because they do not detect manipulation and are not real AT. Do not wire them into a "human-first compliance" gate. Source: <code>research/FINAL-REPORT.md</code> §7.2 in this corpus.</li>
+<li><strong>Renovate as the default when self-hosting is not needed.</strong> AGPL-3.0-only is genuinely open source but adds copyleft obligations if modified and exposed as a service; native Dependabot covers a GitHub-only repo with zero infrastructure. Source: https://raw.githubusercontent.com/renovatebot/renovate/main/package.json .</li>
+</ul>
+<hr />
+<h2 id="5-adoption-path">5. Adoption path<a class="headerlink" href="#5-adoption-path" title="Permanent link">&para;</a></h2>
+<p>The project currently has Markdown files and no git, no CI, no README and no LICENSE. Stages are ordered so each one is useful before the next exists.</p>
+<ol>
+<li><strong>Stage 0 — make the corpus machine-addressable (no tooling required).</strong> <code>git init</code>, commit the Markdown tree unchanged. Add <code>evidence/corrected-rows.json</code> listing the 12 corrected files and the specific findings the mandated fixes touched; add <code>evidence/negative-controls.json</code> with the five controls from §3.4. These two files are the seed of the whole gate and are pure data.</li>
+<li><strong>Stage 1 — one command, zero network.</strong> Add <code>justfile</code> with <code>doctor</code>, <code>verify:structure</code> (column headers, contiguous numbering, banned strings, placeholder URLs), <code>verify:local</code> (Bats tests for the parser and negative-control fixtures) and <code>verify:all</code>. Add <code>lefthook.yml</code> running <code>just verify:structure</code> on pre-commit. A contributor gets immediate feedback offline.</li>
+<li><strong>Stage 2 — parser and sidecar.</strong> Implement <code>scripts/extract_citations.py</code>, commit <code>evidence/citations.jsonl</code>, and add a Bats test asserting it extracts 625 unique DOIs and all 1,566 GitHub URLs from the current tree. This makes the certificates countable by machine, not by memory.</li>
+<li><strong>Stage 3 — resolver CI.</strong> Add <code>.github/workflows/evidence-gate.yml</code> with <code>extract</code>, <code>resolve-doi</code> (8 shards), <code>spotcheck-36</code>, <code>resolve-links</code> (changed files only on PRs) and <code>aggregate</code>. Pin actions to the verified versions in §2; add <code>dependabot.yml</code> for <code>github-actions</code>. Start in <strong>report-only</strong> mode (issues opened, checks non-required) for two weeks so false positives from publisher 403s and truncated SICI DOIs can be tuned.</li>
+<li><strong>Stage 4 — enforce.</strong> Convert the reporter to a required check named uniquely (<code>evidence-gate / aggregate</code>), add a branch-protection ruleset on <code>main</code> requiring it, one approval, conversation resolution, linear history and no admin bypass. Require signed commits if contributor onboarding can support it. Gate <code>release-please</code> behind <code>needs: aggregate</code> so no release is cut from an unverified tree.</li>
+<li><strong>Stage 5 — scheduled re-audit.</strong> Enable the weekly and monthly crons with rotating seeds; publish <code>evidence/report.json</code> back into the repo on a schedule so a reader can see the latest verification date next to the 96.4% / 154/154 claims. Add <code>mise.toml</code> (exact tool versions + lockfile) and optionally a Nix flake once the team is comfortable.</li>
+<li><strong>Stage 6 — local-first rehearsal.</strong> Add <code>act</code> to <code>just doctor</code> and document <code>act -j spotcheck-36 -P ubuntu-latest=catthehacker/ubuntu:act-latest</code>. Explicitly document what <code>act</code> cannot reproduce (OIDC, real token, GitHub cache) so a local pass is never mistaken for the required check.</li>
+<li><strong>Stage 7 — close the loop humanely.</strong> Every quarantined row becomes one labelled issue with file + finding + evidence; a human applies the fix in Markdown; the next PR re-runs the gate. No automatic rewriting of research text, no dashboard that hides how a verdict was reached.</li>
+</ol>
+<hr />
+<h2 id="6-what-would-break-this-recommendation">6. What would break this recommendation<a class="headerlink" href="#6-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recommendation</th>
+<th>Assumption</th>
+<th>Watch signal / trigger to re-evaluate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crossref primary (11)</td>
+<td>DOI lookup stays ≤10 req/s polite and free; v1 remains supported</td>
+<td>A new breaking API version, a 403 block despite valid <code>mailto</code>, or rate-limit tightening → switch primary to OpenAlex and keep Crossref as fallback</td>
+</tr>
+<tr>
+<td>OpenAlex fallback + sampling (12)</td>
+<td>Free key budget and seeded sampling stay available</td>
+<td>Credit pricing changes, removal of <code>sample</code>/<code>seed</code>, or a new account-pacing rule that breaks weekly sweeps → pin a paid-free alternative (DataCite API) as third resolver</td>
+</tr>
+<tr>
+<td>PubMed E-utilities (13)</td>
+<td>ESummary JSON remains stable at <code>version 0.3</code></td>
+<td>Schema change or NCBI rate-limit/API-key requirement → adapt the resolver and re-run the P24 regression control</td>
+</tr>
+<tr>
+<td>lychee (9)</td>
+<td>0.24.2 flags and exit codes stay as documented</td>
+<td>Publisher bot blocks spreading beyond OUP, or <code>--cache-exclude-status</code> changing semantics → move to a self-hosted HEAD proxy and manual review</td>
+</tr>
+<tr>
+<td>GitHub Actions + schedule (1)</td>
+<td>Cron on default branch remains reliable enough for weekly drift discovery</td>
+<td>Repeated multi-hour delays or a pricing/minute change → add an external self-hosted cron (e.g. a Nix-hosted timer) that calls <code>workflow_dispatch</code> via <code>gh</code></td>
+</tr>
+<tr>
+<td><code>actions/checkout</code> v7 (2)</td>
+<td>Fork-PR refusal stays the default</td>
+<td>A future major changes token storage or fork semantics again → review release notes before bumping; never re-enable <code>allow-unsafe-pr-checkout</code></td>
+</tr>
+<tr>
+<td>Fixed-seed spot-check (3.4)</td>
+<td>The 12-file correction set and the 36-row design remain the doctrine's reference check</td>
+<td>The corpus is restructured (files renamed, findings renumbered, correction set changed) → regenerate <code>corrected-rows.json</code>, preserve the old seed's selection JSON for continuity</td>
+</tr>
+<tr>
+<td>Author-surname comparison (3.3)</td>
+<td>Registry author fields are sufficiently complete for the corpus</td>
+<td>Widespread missing <code>authorships</code> in OpenAlex/Crossref → add ORCID matching and mark low-coverage rows <code>NO_MACHINE_ID</code> rather than <code>MATCH</code></td>
+</tr>
+<tr>
+<td><code>just</code> / <code>mise</code> / <code>task</code> (5–7)</td>
+<td>One task runner remains authoritative</td>
+<td>If two runners begin to diverge, delete one; if <code>mise</code> calendar churn breaks reproducibility, freeze with Nix</td>
+</tr>
+<tr>
+<td><code>act</code> (8)</td>
+<td>Docker simulation stays close enough for local rehearsal</td>
+<td>Divergence in cache/OIDC behaviour causes developers to trust local passes → demote <code>act</code> to optional and document the gap prominently</td>
+</tr>
+<tr>
+<td>Dependabot vs Renovate (16–17)</td>
+<td>Pin updates remain reviewable</td>
+<td>Dependabot PR volume becomes unmanageable → group updates; AGPL obligations become relevant → choose native Dependabot only</td>
+</tr>
+<tr>
+<td>Branch protection (20)</td>
+<td>Admins do not routinely bypass, job names stay unique</td>
+<td>A required check becomes ambiguous or bypassed → rename jobs uniquely and enable "do not allow bypassing" explicitly</td>
+</tr>
+<tr>
+<td>Whole premise</td>
+<td>Automated metadata comparison is a valid proxy for reading the source</td>
+<td>If registries systematically disagree with primary text (abstract-only verification), the gate must report <code>NOT PROVEN</code> more often — that is a <em>feature</em>, and a signal to re-invest in human re-audit</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-honesty-notes">7. Honesty notes<a class="headerlink" href="#7-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Live verification performed:</strong> GitHub release pages for just, mise, lychee, act, Task, release-please, Renovate, gh, checkout, cache, upload-artifact, download-artifact, bats-core and lefthook; Nix official download page; Crossref API versioning/access docs; OpenAlex developer docs and quick reference; GitHub docs for events and protected branches; Dependabot options reference. Live endpoint probes: Crossref DOI <code>10.1037/0022-3514.81.1.146</code> (<code>message-version 1.0.0</code>, indexed 4.11.0 dated 2026-11-25), OpenAlex DOI <code>10.1016/j.tra.2016.04.012</code> (Fan / Guthrie / Levinson), PubMed esummary for PMID 11079236 (<code>version 0.3</code>, Green MC / Brock TC).</li>
+<li><strong>Not verified this pass:</strong> the Nix licence string (version was verified from nixos.org; licence deliberately omitted rather than guessed); Renovate's <code>LICENSE</code> file path (licence taken from the official <code>package.json</code> field <code>AGPL-3.0-only</code>); the GNU/raw path to GitHub's docs source for the exact <code>schedule</code> delay wording — the rendered docs page was fetched but the <code>schedule</code> section was below the fetch truncation, so the "only default branch, may be delayed" caveat is stated conservatively and should be re-read before any SLA is promised.</li>
+<li><strong>The NCBI Bookshelf E-utilities documentation page</strong> returned a reCAPTCHA interstitial to this agent. The live E-utilities endpoint used in the design was fetched successfully, so the API behaviour is verified; the prose documentation link is official but was not readable by automation.</li>
+<li><strong>Crossref Swagger pages showed two different build numbers</strong> (<code>4.9.1</code>, <code>3.50.1</code>) in search results. These appear to be documentation builds, not API versions. The documented supported API version is <strong>v1</strong>; do not treat the Swagger build numbers as version pins.</li>
+<li><strong>Fast-moving versions:</strong> mise ships calendar releases several times a week and act/Renovate/gh ship weekly or faster. Every version in the table is a snapshot for 2026-11-29, not a promise for December. Dependabot/Renovate are part of the recommendation precisely because these pins age quickly.</li>
+<li><strong>Version conflicts between aggregators and official sources were resolved in favour of official sources:</strong> third-party sites listed gh 2.105.0 and act 0.2.98 while the official release pages showed gh 2.106.0 and act 0.2.99. Where an aggregator disagreed, the table uses the official page.</li>
+<li><strong>No citation truth was re-audited here.</strong> This researcher read the audit reports and research files to design automation; it did not re-open the 627 findings or the 1,566 repos. The 96.4% / 154/154 figures are quoted from the certified reports, not independently re-measured.</li>
+<li><strong>Licence/governance model of GitHub Actions itself is not open source</strong> (the platform is proprietary SaaS; the workflow YAML is a documented open format). This is the one recommendation that sits in tension with "open source at every layer"; it is justified because the repo is already on GitHub, and every artifact it produces is plain text that can be exported to any other CI. If the project later self-hosts (e.g. Forgejo Actions or Woodpecker), keep the <code>just verify</code> recipes as the portable core.</li>
+<li><strong>The 36-finding design assumes the correction rows are known and enumerable.</strong> If a future audit does not publish its corrected-row list, the spot-check cannot exclude corrected rows and loses its purpose — make that list a mandatory deliverable of any future audit gate.</li>
+<li><strong><code>gh</code> security posture matters:</strong> v2.106.0 fixed seven vulnerabilities including terminal escape-sequence handling; a stale <code>gh</code> on a maintainer laptop is part of the trust boundary, not a cosmetic update.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

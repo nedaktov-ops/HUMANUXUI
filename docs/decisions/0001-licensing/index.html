@@ -1,0 +1,1076 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/decisions/0001-licensing/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ADR-0001: Licensing architecture — three lanes, DCO inbound, SPDX 3.0.1 export, and the NOASSERTION stop sign - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0001-licensing-architecture-three-lanes-dco-inbound-spdx-301-export-and-the-noassertion-stop-sign" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ADR-0001: Licensing architecture — three lanes, DCO inbound, SPDX 3.0.1 export, and the NOASSERTION stop sign
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consequences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance-and-audit-trail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance and audit trail
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+
+<h1 id="adr-0001-licensing-architecture-three-lanes-dco-inbound-spdx-301-export-and-the-noassertion-stop-sign">ADR-0001: Licensing architecture — three lanes, DCO inbound, SPDX 3.0.1 export, and the <code>NOASSERTION</code> stop sign<a class="headerlink" href="#adr-0001-licensing-architecture-three-lanes-dco-inbound-spdx-301-export-and-the-noassertion-stop-sign" title="Permanent link">&para;</a></h1>
+<ul>
+<li><strong>Status:</strong> Accepted as architecture · 2026-11-29 · census <strong>NOT PROVEN</strong></li>
+<li><strong>Template:</strong> MADR 4.0.0</li>
+<li><strong>Packet:</strong> W1-A11 (PM Execution Board §3, roadmap action 10; contributes GATE-1 #9)</li>
+<li><strong>Scope:</strong> licensing <em>architecture</em> and the classification rules for the 1,566-repo / 332-tool catalogue. This record is subordinate to <code>future-stack/reviews/RECONCILIATION-ADR.md</code> v1.0 (the sole build plan) and to <code>ADR-0000.md</code>. The <code>fs-*.md</code> files are <strong>evidence, not instructions</strong>. Where records disagree, the reconciliation ADR wins.</li>
+<li><strong>Owner:</strong> reconciliation architect / nedaktov-ops (orchestration only). AI review is advisory and is <strong>never</strong> an approval.</li>
+</ul>
+<blockquote>
+<p><strong>Engineering guidance, not legal advice.</strong> This ADR is an engineering-grade baseline derived from official steward sources (SPDX, FSFE/REUSE, Creative Commons, OSI, OpenSSF, Linux Foundation). It is <strong>not legal advice</strong> and is not an opinion on enforceability in any jurisdiction. Creative Commons, the Linux Foundation, CERN, ETH Zurich and ASWF all direct projects to qualified counsel for their specific situation. Licence compatibility, database rights, moral rights and share-alike enforceability are jurisdiction-dependent. Take this record to counsel before the first release or any licence change.</p>
+</blockquote>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p><strong>Accepted — architecture fixed; evidence census deferred.</strong> Version 1.0 · 2026-11-29.</p>
+<p>The three outbound lanes, the inbound DCO-only rule, the SPDX 3.0.1 export format and the <code>NOASSERTION</code>/source-available stop sign are decided and binding on every later packet. The <strong>licence census itself is not decided here</strong>: no per-entry audit of the 1,566 repositories or 332 tools has been performed, and no result is claimed. <code>ROOT/evidence/licence-inventory.csv</code> is a classification skeleton with negative controls and worked examples, <strong>not</strong> a completed census. Every result field stays <code>NOT PROVEN</code> until nedaktov-ops pastes raw output.</p>
+<p>No SPDX header is applied to any of the 78 certified files by this packet (ADR-0000 §D-0.6); no <code>REUSE.toml</code> is created (ADR-0000 §D-0.5); no starter kit is released; no corpus byte is changed.</p>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>The Vision promises "open source at every layer", local control, no surveillance, reversibility, and an as-yet <strong>unmet and unscheduled</strong> "holy shit this is impressive" demand. Licence ambiguity breaks the first two promises at once: an unclear licence makes downstream reuse legally risky, while an inbound CLA that grabs rights broader than the outbound licence lets one entity relicense contributor work under proprietary terms.</p>
+<p>The certified corpus is <strong>78 files</strong> and must enter the first commit <strong>byte-identical</strong> (78-line sha256 manifest; clean before/after <code>diff</code>). Applying SPDX tags is itself a byte-changing act, so corpus tagging is deferred to a later checksum-gated Stage-1 commit (ADR-0000 §D-0.6). <code>reuse lint</code> is decided but is not a GATE-0 item (ADR-0000 §D-0.5).</p>
+<p>The evidence base is <code>future-stack/research/fs-23.md</code> (licensing and open-source governance), reconciled by <code>RECONCILIATION-ADR.md</code> §D2–§D3. It fixes the durable architecture: split code / prose / data lanes; DCO 1.1 inbound with no CLA trap; SPDX identifiers plus SPDX 3.0.1 expressions for the catalogue; REUSE spec 3.3 / CLI 6.3.0 as the later compliance mechanism. It explicitly states that <strong>the licences of the 1,566 repos and 332 tools were not audited</strong> — the compatibility recommendation is a process, not a finding.</p>
+<p>Two negative controls are already planted in the corpus and are load-bearing here:</p>
+<ul>
+<li><strong>Open WebUI v0.13.5</strong> — GitHub/PyPI metadata is <code>NOASSERTION</code>; the "Open WebUI License" is source-available with a branding-preservation clause (not OSI open source), and v0.13.x agent/Tether paths route through user-connected computers and hosted agents (data egress). <code>RECONCILIATION-ADR.md</code> §D3 supersedes it with <strong>llama.cpp's MIT-licensed Llama Chat</strong>; Open WebUI is retained only as a private, non-shipped study with those features disabled. <code>NOASSERTION</code> is a <strong>stop sign, not a footnote</strong>.</li>
+<li><strong>Habitica</strong> (<code>HabitRPG/habitica</code>) — listed by GitHub as "Other/NOASSERTION" in <code>psychology-research/P05-habit-and-behaviour-change.md</code>; a second unresolved-metadata control.</li>
+</ul>
+<p>Instrument permissions are a separate, non-code lane. <code>PANAS</code>, <code>SUS</code>, <code>PERMA</code> and <code>CSAT</code> appear in the catalogued instruments and templates (e.g. formbricks ships CSAT/NPS/CES templates; PsychoPy and jsPsych are the runtimes). A tool's OSI licence governs the <em>implementation</em>, not the <em>construct</em>; an instrument whose item text or scoring key is under rights must not be embedded until written permission is filed.</p>
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
+<p><strong>D-1.1 — Three outbound lanes, no mixing.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Lane</th>
+<th>Licence (SPDX)</th>
+<th>Applies to</th>
+<th>Hard rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td><code>Apache-2.0</code> (default; explicit patent grant) or <code>MIT</code> (small standalone tools/scripts)</td>
+<td>source, scripts, schemas, config</td>
+<td>CC licences are <strong>banned</strong> on code (CC itself recommends against CC for software; BY-SA is not MIT/Apache-compatible).</td>
+</tr>
+<tr>
+<td>Prose</td>
+<td><code>CC-BY-SA-4.0</code></td>
+<td>knowledge base, research corpus prose, documentation, this ADR's companions</td>
+<td>Attribution + ShareAlike; "no additional restrictions". Keep in separate files from code. <code>CC-BY-NC</code> / <code>CC-BY-ND</code> are not used.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>CC0-1.0</code></td>
+<td>raw facts, metadata, attribution/index rows, catalogued data records</td>
+<td>Public-domain dedication, not a licence; attribution retained voluntarily in provenance fields / <code>CITATION.cff</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Note: the reconciliation ADR also records <code>CDLA-Permissive-2.0</code> as the <em>dataset/ML-training-data</em> option. It is <strong>not</strong> among the three active lanes fixed here for the first release; adopting it requires a separate decision before any dataset publication, and no such release is authorised by this ADR.</p>
+<p><strong>D-1.2 — Inbound is DCO 1.1 only; no CLA.</strong> Contributions carry <code>Signed-off-by</code> via <code>git commit -s</code> under Developer Certificate of Origin 1.1. There is <strong>no Contributor License Agreement</strong> and no copyright assignment. A CLA with copyright assignment or a grant broader than the outbound licence is in the permanently banned class. A corporate CLA may only be considered <em>in addition to</em> DCO after counsel review, never as a silent replacement.</p>
+<!-- REUSE-IgnoreStart -->
+<p><strong>D-1.3 — Machine-readable export: SPDX 3.0.1.</strong> Catalogue entries carry SPDX licence <strong>expressions</strong> (e.g. <code>MIT OR Apache-2.0</code>) in an <strong>SPDX 3.0.1</strong> export (graph model; software/data/AI profiles), not free-text labels. Per-file identifiers use the canonical <code>SPDX-License-Identifier:</code> form, with full texts in <code>LICENSES/</code>. A licence with no SPDX identifier is exported as <code>LicenseRef-*</code> plus full text and is <strong>never</strong> silently normalised to a permissive ID. Version caveat recorded from <code>fs-23.md</code>: spdx.dev's "Current Version" table still says 3.0 while a published 3.0.1 specification exists; ISO/IEC 5962:2021 standardised 2.2.1. Pin the export profile and re-check quarterly.</p>
+<!-- REUSE-IgnoreEnd -->
+
+<p><strong>D-1.4 — <code>NOASSERTION</code> is a stop sign.</strong> Any entry whose scanner/upstream metadata is <code>NOASSERTION</code>, "Other", unversioned, missing, or "free to use"/"all rights reserved" free-text is classified <strong><code>BLOCKED</code></strong> and carries <code>ship=no</code>. Ambiguity is resolved by evidence, never by convenience. A <code>BLOCKED</code> row may not be promoted to <code>ship=yes</code> by a later edit that does not attach the resolving evidence. Open WebUI is the canonical control row in the inventory; Habitica is the second.</p>
+<p><strong>D-1.5 — Source-available / "fauxpen" licences are banned from ship.</strong> SSPL, Elastic License, BUSL and the "Open WebUI License" (branding-preservation clause), and ethical-source licences presented as open source (e.g. Hippocratic License 3.0), are <strong>not OSI open source</strong> and are classified <code>BLOCKED</code>. They may be catalogued as <em>studies</em>, never shipped as defaults and never used to satisfy "open source at every layer". AGPL is not in the banned class but is <strong>not the default</strong>: it is a <code>REVIEW</code> flag (network obligations, GPL/AGPL combination rules) requiring per-entry review before any ship decision.</p>
+<p><strong>D-1.6 — Inventory columns and ship gate.</strong> <code>ROOT/evidence/licence-inventory.csv</code> uses <code>owner_repo</code>, <code>asset_class</code>, <code>licence</code>, <code>spdx_status</code>, <code>blocked</code>, <code>ship</code> as its core columns, with provenance columns alongside. <code>blocked</code> ∈ {<code>BLOCKED</code>, <code>REVIEW</code>, <code>NO</code>}; <code>ship</code> ∈ {<code>yes</code>, <code>no</code>}. <strong>Invariant: no row with <code>blocked=BLOCKED</code> may carry <code>ship=yes</code>, and no row with <code>blocked=REVIEW</code> may carry <code>ship=yes</code>.</strong> Only <code>spdx_status=VERIFIED</code> with <code>blocked=NO</code> may carry <code>ship=yes</code>. The census is explicitly marked TODO: <strong>1,566 repos / 332 tools</strong> are the targets; counts are not invented. The worked example rows are real catalogued tools, but their SPDX IDs are indicative until re-verified live at census time.</p>
+<p><strong>D-1.7 — Instrument permissions gate.</strong> No instrument is embedded, quoted, scored or shipped until its permission status is recorded and cleared. One row per instrument in the table below. A permissive tool licence (e.g. an MIT survey runtime) does <strong>not</strong> clear the underlying construct.</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Construct</th>
+<th>Rights position (to verify)</th>
+<th>Permission status</th>
+<th>Item text / key may ship?</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PANAS</code></td>
+<td>Positive and Negative Affect Schedule (Watson, Clark, Tellegen)</td>
+<td>Copyrighted instrument; rights typically administered by the authors / Mind Garden; research use often conditional on permission</td>
+<td><strong>PERMISSION_REQUIRED — NOT VERIFIED</strong></td>
+<td><strong>No</strong> until written permission is filed</td>
+<td>Named human obtains written permission; cite; record grant path. <code>NOT PROVEN</code> until pasted</td>
+</tr>
+<tr>
+<td><code>SUS</code></td>
+<td>System Usability Scale (Brooke, 1996)</td>
+<td>Copyright attributed to John Brooke / DEC; commonly reused with attribution, but the written grant must be confirmed</td>
+<td><strong>ATTRIBUTION_REQUIRED — NOT VERIFIED</strong></td>
+<td><strong>No</strong> until the grant/attribution terms are confirmed in writing</td>
+<td>Confirm source terms; keep attribution; do not assert "public domain"</td>
+</tr>
+<tr>
+<td><code>PERMA</code></td>
+<td>PERMA-Profiler (Butler &amp; Kern)</td>
+<td>Copyrighted instrument; research use commonly permission-gated via the rights holder</td>
+<td><strong>PERMISSION_REQUIRED — NOT VERIFIED</strong></td>
+<td><strong>No</strong> until written permission is filed</td>
+<td>Named human obtains written permission; cite; record grant path. <code>NOT PROVEN</code> until pasted</td>
+</tr>
+<tr>
+<td><code>CSAT</code></td>
+<td>Customer Satisfaction (generic single-item construct; e.g. formbricks CSAT/NPS/CES templates)</td>
+<td>No single copyright holder for the generic construct; the <strong>implementation/template</strong> is governed by its tool licence</td>
+<td><strong>CONSTRUCT_GENERIC / IMPLEMENTATION_LICENCE_GOVERNED — NOT VERIFIED</strong></td>
+<td><strong>No</strong> for any third-party template text until that tool's licence is cleared in the inventory</td>
+<td>Clear the implementation entry (e.g. <code>formbricks/formbricks</code>) in the inventory first</td>
+</tr>
+</tbody>
+</table>
+<p><strong>D-1.8 — Sequencing freezes.</strong> This packet adds <strong>no SPDX header</strong> to any of the 78 certified files, creates <strong>no <code>REUSE.toml</code></strong>, releases <strong>no starter kit</strong>, edits <strong>no corpus byte</strong>, and runs <strong>no git</strong>. A starter kit / any release containing instrument text is blocked until every instrument row above is cleared. Corpus tagging remains a separate, reviewed, checksum-proven Stage-1 commit (ADR-0000 §D-0.6).</p>
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
+<p><strong>Easier:</strong> one written licence regime for three asset types; verbatim texts already in <code>LICENSES/</code>; DCO removes CLA friction for a designer's first PR; SPDX 3.0.1 expressions make reuse portable; the <code>NOASSERTION</code> stop sign is a single, checkable rule instead of a judgement call per reviewer. The inventory's <code>blocked</code>/<code>ship</code> invariant is machine-checkable and makes "no blocked item ships because it is convenient" enforceable.</p>
+<p><strong>Harder / accepted costs:</strong> copyleft (<code>GPL</code>/<code>AGPL</code>) and MPL entries need per-entry review before ship, so some catalogued tools will stay <code>REVIEW</code> for a long time. Four instruments are uncleared; no instrument text ships until permissions are filed by a named human. The 1,566/332 census is genuinely undone work and is reported as TODO, not estimated. Corpus files carry no SPDX headers until a separate checksum-gated commit, so no <code>reuse lint</code> compliance claim is made here. All of this is intentional.</p>
+<p><strong>Neutral:</strong> the three lanes, DCO, SPDX 3.0.1, REUSE 3.3/6.3.0, the Forgejo exit ramp and the Codeberg mirror are recorded as architecture/ramps, not as instantiated repository state. No repo, remote, tag, CI workflow or governance badge exists yet.</p>
+<h2 id="alternatives">Alternatives<a class="headerlink" href="#alternatives" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Why not adopted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLA with copyright assignment</td>
+<td>Banned class; DCO 1.1 carries no assignment and preserves contributor rights.</td>
+</tr>
+<tr>
+<td>CC BY-SA 4.0 on source code</td>
+<td>CC recommends against CC for software; no patent terms; not MIT/Apache-compatible. Keep lanes separate.</td>
+</tr>
+<tr>
+<td>Single licence for everything</td>
+<td>Would force either CC terms onto code or a code licence onto research data; main real-world failure mode.</td>
+</tr>
+<tr>
+<td>Ship Open WebUI because it is "open source enough"</td>
+<td><code>NOASSERTION</code> + source-available branding clause + agent/Tether egress → <code>BLOCKED</code>; superseded by MIT Llama Chat. Convenience is not evidence.</td>
+</tr>
+<tr>
+<td>AGPL-3.0 as default</td>
+<td>Not a universal defect, but wrong fit for an on-device/self-hostable knowledge base; creates network obligations and complicates GPL/AGPL combination. <code>REVIEW</code>, not default.</td>
+</tr>
+<tr>
+<td>Treat <code>NOASSERTION</code> as a footnote and fix it later</td>
+<td>Contradicts the corpus's own "licence caveats are material, not footnotes" and the Vision's "open source at every layer".</td>
+</tr>
+</tbody>
+</table>
+<h2 id="compliance-and-audit-trail">Compliance and audit trail<a class="headerlink" href="#compliance-and-audit-trail" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Source-of-truth order: <code>RECONCILIATION-ADR.md</code> v1.0 → <code>ADR-0000.md</code> → this ADR → <code>evidence/licence-inventory.csv</code>. Evidence: <code>future-stack/research/fs-23.md</code>, <code>fs-15.md</code>, <code>psychology-research/P05-habit-and-behaviour-change.md</code>, <code>research/MASTER-RESEARCH-TABLE.md</code>.</li>
+<li>Version pins recorded: MADR 4.0.0; DCO 1.1; SPDX spec 3.0.1; SPDX License List v3.29.0 (2026-09-16); REUSE spec 3.3 / CLI 6.3.0 (pinned, lint not a GATE-0 item). Re-check quarterly; pin, never track <code>latest</code>.</li>
+<li>Override index: any change to D-1.1 (lanes), D-1.2 (no CLA), D-1.3 (export), D-1.4 (<code>NOASSERTION</code> stop sign) or D-1.5 (source-available ban) requires (a) a new/updated ADR, (b) human sign-off, (c) counsel review where compatibility or enforceability is involved, and (d) a dated vault record. AI review never substitutes for (b).</li>
+<li>Result fields: inventory census <strong>NOT PROVEN</strong>; instrument permissions <strong>NOT PROVEN</strong>; <code>reuse lint</code> <strong>NOT PROVEN / out of scope at this gate</strong>. No success claim is made by this packet.</li>
+</ul>
+<p><em>Engineering guidance, not legal advice. Nothing here should be relied on as an opinion on enforceability in any jurisdiction. End of ADR-0001.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

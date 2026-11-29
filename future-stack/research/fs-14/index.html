@@ -1,0 +1,1297 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-14/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-14 — Agent interoperability for an open knowledge base - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-14-agent-interoperability-for-an-open-knowledge-base" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-14 — Agent interoperability for an open knowledge base
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-14-agent-interoperability-for-an-open-knowledge-base">FS-14 — Agent interoperability for an open knowledge base<a class="headerlink" href="#fs-14-agent-interoperability-for-an-open-knowledge-base" title="Permanent link">&para;</a></h1>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>This research covers the decision territory of <strong>how a human-first knowledge base can be read, queried and acted upon by AI agents on a human's behalf, using open protocols rather than proprietary integrations</strong>. HUMANUXUI currently owns two certified research corpora (50 paths / 150 practices / 1,566 repos; 25 domains / 627 findings / 332 tools) as Markdown, with no repository, code or API yet. The interoperability layer is what turns those files from a static archive into a living resource that designers <em>and</em> their agents can use — while preserving the vision's founding constant: <strong>design for humans first; modern technology serves that goal, never the reverse</strong>.</p>
+<p>That is the "best of both worlds" test applied here. Every recommendation below is judged on two questions: (1) can an agent reliably discover, read and cite the corpus without a vendor account, SDK or closed index? and (2) does the human remain the decision-maker, with a readable interface, explicit consent and a portable export? Protocols that would disintermediate the human UI, harvest credentials, or make the corpus dependent on one company's catalogue are flagged or rejected. Versions and governance were verified against official sources on <strong>29 November 2026</strong>.</p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Agent-facing query surface (core)</td>
+<td>Model Context Protocol (MCP) server built with an official SDK</td>
+<td><strong><code>2026-07-28</code></strong> revision — current published spec. Stateless: per-request version/capability metadata in <code>_meta</code>, mandatory <code>server/discover</code>, no handshake. Donated to the Agentic AI Foundation (Linux Foundation) 2025-12-09. Stable.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28</td>
+<td>An agent can query the 50 paths and 627 findings on demand, with consent, instead of the corpus being absorbed into a training or surveillance pipeline. This is AI tooling in service of human design work.</td>
+<td>Vendor-neutral foundation governance; open SEP process; official SDKs in all major languages; documented backward-compatibility ("legacy"/"modern"/"dual-era") so adoption is not a hard cutover.</td>
+<td>Fast revision cadence (2025-11-25 → 2026-07-28 in eight months). Stateless era is incompatible with older clients; dual-era support costs work. Pin a version in config.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Addressable context: MCP Resources</td>
+<td><code>resources/list</code>, <code>resources/templates/list</code>, <code>resources/read</code> with RFC 3986 URIs, RFC 6570 templates, <code>ttlMs</code>/<code>cacheScope</code>, audience/priority annotations</td>
+<td><strong><code>2026-07-28</code></strong> server Resources spec; stable.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/server/resources</td>
+<td>Give every path and every finding a stable URI. Hosts can expose a <em>human-selected</em> resource picker, so the human chooses what context the AI sees — the opposite of silent scraping.</td>
+<td>URI identity and templates are portable beyond MCP; caching hints let clients work offline; <code>https://</code> resources can be fetched directly by the client.</td>
+<td>Servers MUST validate all URIs and sanitise paths (traversal risk); MUST NOT return empty <code>contents</code> for a missing resource (now error <code>-32602</code>); annotations are hints, not access control.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Read-only agent queries: MCP Tools</td>
+<td>Small set of typed read tools, e.g. <code>search_findings</code>, <code>get_path</code>, <code>get_finding_by_id</code>; <code>inputSchema</code>/<code>outputSchema</code> in JSON Schema 2020-12</td>
+<td><strong><code>2026-07-28</code></strong> server Tools spec; <code>resultType</code>, <code>structuredContent</code>, <code>resource_link</code>, deterministic <code>tools/list</code> order. Stable.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/server/tools</td>
+<td>Structured, evidence-linked answers that a designer can verify. The spec itself warns there SHOULD always be a human in the loop able to deny tool invocations — that is the vision's constraint encoded in the protocol.</td>
+<td>Typed contracts reduce agent hallucination; deterministic ordering improves caching and prompt-cache hits; resource links point back to source Markdown.</td>
+<td>Tool budget: too many tools degrade agent accuracy (also a WebMCP best practice). Tool annotations MUST be treated as untrusted. Keep tools read-only at first; validate inputs, rate-limit, return actionable <code>isError</code> results.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Human-selected workflows: MCP Prompts</td>
+<td><code>prompts/list</code> + <code>prompts/get</code>, e.g. <code>design_brief_for_problem</code>, <code>compare_practices</code>, <code>audit_path_against_findings</code></td>
+<td><strong><code>2026-07-28</code></strong> server Prompts spec; prompts are explicitly <strong>user-controlled</strong>. Stable.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/server/prompts</td>
+<td>The human explicitly invokes the workflow; the AI does the synthesis. This is the clearest instance of "AI tools serving human design" — the agent never decides on its own that a workflow should run.</td>
+<td>User-controlled by protocol design (triggered by slash commands or UI), portable prompt format with typed arguments and embedded resource links.</td>
+<td>Prompt content is server-authored; validate arguments to prevent injection; do not auto-fire prompts on connection.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Local-first transport</td>
+<td><strong>stdio</strong> as primary; optional <strong>Streamable HTTP</strong> for self-hosted remote access</td>
+<td><strong><code>2026-07-28</code></strong>: sessions and <code>Mcp-Session-Id</code> removed; GET event stream and SSE resumability removed; version in <code>_meta</code> / <code>MCP-Protocol-Version</code> header. stdio + Streamable HTTP are the two current transports.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio</td>
+<td>stdio means the corpus stays on the designer's machine and no data leaves unless the human chooses to share it — directly serving local control and anti-surveillance.</td>
+<td>Stateless design is simpler to host and to audit; the spec documents dual-era probing for legacy clients, so the choice is reversible.</td>
+<td>Legacy (2025-11-25 and earlier) clients need a fallback; never expose an unauthenticated remote HTTP endpoint publicly (row 6).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Consent, identity and credentials</td>
+<td>MCP authorization: OAuth 2.1, Authorization Server Discovery (RFC 9728), Client ID Metadata Documents, URL-mode elicitation</td>
+<td><strong><code>2026-07-28</code></strong> authorization spec + SEP-985 (RFC 9207 <code>iss</code> validation). DCR (RFC 7591) deprecated in favour of Client ID Metadata Documents.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</td>
+<td>The core security principles — user consent/control, data privacy, tool safety, LLM sampling controls — match the vision's "no surveillance, local control, reversibility". Local stdio server needs no OAuth at all; credentials never have to be pasted into a chat.</td>
+<td>Aligns with IETF OAuth standards rather than a vendor token format; URL-mode elicitation keeps API keys out of the MCP client.</td>
+<td>Complexity only if remote access is added; clients MUST validate <code>iss</code>; DCR is on a deprecation clock (earliest removal ≥ 2027-07-28). Do not build credential collection into tools.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Discovery / catalogue metadata</td>
+<td>Official MCP Registry + <code>server.json</code> metadata</td>
+<td><strong>Preview</strong> since 2025-09-08; API <strong>v0.1 freeze</strong> (2025-10-24); registry service v1.8.9 (2026-11-10). No GA date.</td>
+<td>https://modelcontextprotocol.io/registry/about</td>
+<td>Lets an open-source knowledge-base server be found by agents without a proprietary marketplace; metadata points back to a public repo, preserving data egress.</td>
+<td>Open API spec, permissive licence, sub-registries explicitly supported; namespace verification via DNS/GitHub.</td>
+<td>Preview: breaking changes/data resets possible; public servers only; "deleted" entries are hidden, never permanently removed. Keep llms.txt (row 9) as an independent discovery path.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Optional interactive review UI</td>
+<td>MCP Apps extension (sandboxed <code>ui://</code> resources)</td>
+<td>Spec <strong>2026-01-26</strong>, marked <strong>Stable</strong> — first official MCP extension. Built from MCP-UI + OpenAI Apps SDK; host support varies.</td>
+<td>https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps</td>
+<td>A designer can filter, compare and annotate 627 findings in a rich inline view while the model sees the decisions — a "wow" interaction that still keeps the human in control.</td>
+<td>Official opt-in extension, multi-host (Claude, ChatGPT, VS Code, Goose, etc.); sandboxed iframes and loggable JSON-RPC.</td>
+<td>Young spec; vendor-co-originated and ChatGPT adds <code>window.openai</code> aliases — use the standard fields only. Running third-party UI in the host is a trust boundary; always keep plain-text tool results as a fallback.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Agent discovery entry point</td>
+<td><code>/llms.txt</code> (root + <code>/research/llms.txt</code> for the corpus)</td>
+<td><strong>v2.1</strong>, modified <strong>2026-11-28</strong>. Informal proposal authored by Jeremy Howard (Answer.AI); <strong>not adopted by any standards body</strong>.</td>
+<td>https://llmstxt.org/</td>
+<td>A small, human-readable map that lets an agent find the curated path into 50 paths / 627 findings instead of crawling everything. Both humans and agents can read the same file.</td>
+<td>Plain Markdown with a precise, parser-friendly structure; root-or-subpath scoping works on GitHub Pages; generated automatically by many doc platforms; Lighthouse audits for it.</td>
+<td>Single-author/vendor-controlled specification, open for community input but no conformance regime; changed substantially in 2026 (v2, v2.1). Not an access-control mechanism.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Content negotiation / Markdown twins</td>
+<td><code>rel="alternate" type="text/markdown"</code> and <code>rel="describedby"</code> as HTML <code>&lt;link&gt;</code> or HTTP <code>Link:</code> headers; <code>page.md</code> or <code>page.html.md</code></td>
+<td>llms.txt <strong>v2/v2.1</strong> link-relation convention; stable within the proposal as of 2026-11.</td>
+<td>https://llmstxt.org/changes.html</td>
+<td>The literal "best of both worlds": humans keep the designed HTML page, agents get clean Markdown at the same URL, with no second proprietary endpoint to maintain.</td>
+<td>Uses standard HTTP link relations; can be added in server/CDN config without touching pages; works for non-HTML resources via headers.</td>
+<td>Adoption evidence is mostly documentation sites; must keep twins in sync via CI; never let the Markdown twin replace the human interface — it is a parallel representation.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Structured Markdown baseline</td>
+<td>CommonMark for all corpus files; GFM as an optional, tested superset</td>
+<td>CommonMark <strong>0.31.2</strong> (2024-01-28), CC BY-SA 4.0, IANA-registered variant (RFC 7764). GFM <strong>0.29-gfm</strong> (2019) is a frozen superset.</td>
+<td>https://spec.commonmark.org/0.31.2/</td>
+<td>Portable plain text that renders identically in GitHub, editors, agents and exports — no lock-in to a proprietary wiki or note format. Human-readable by design.</td>
+<td>Spec + 500+ conformance examples + reference parsers in many languages; a versioned, slowly changing target.</td>
+<td>Not an ISO/IETF standard; YAML frontmatter is <strong>not</strong> standardised. GFM's published spec is old; avoid extension-only syntax in <code>.md</code> twins. Pin the spec version in CI.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Semantic metadata / linked data</td>
+<td>JSON-LD 1.1 for provenance and relationships between paths, practices, findings and sources</td>
+<td><strong>JSON-LD 1.1 = W3C Recommendation, 16 July 2020</strong> (current stable). JSON-LD 1.2 WP expected Q4 2027; CBOR-LD 1.0 and YAML-LD 1.0 are Draft Standards (Nov / Oct 2026).</td>
+<td>https://www.w3.org/TR/json-ld11/</td>
+<td>Machine-readable relationships and provenance (what evidence supports which finding) without a proprietary graph database. Agents can traverse the corpus; humans can still read the Markdown.</td>
+<td>W3C Recommendation with patent-policy review; smooth upgrade path from plain JSON; portable to any RDF store later.</td>
+<td>Keep to a 1.1-compatible profile — 1.2 and the binary/YAML serialisations are in flux. Do not depend on experimental drafts for production.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Shared vocabulary for the corpus</td>
+<td>schema.org types/properties in JSON-LD (<code>Dataset</code>, <code>CreativeWork</code>, <code>DefinedTerm</code>, <code>hasPart</code>, <code>isPartOf</code>, <code>citation</code>, <code>license</code>, <code>sdPublisher</code>)</td>
+<td><strong>v30.1</strong>, stable release <strong>2026-09-16</strong> (frozen data per release). Community process via GitHub + W3C Community Group; founded by Google, Microsoft, Yahoo, Yandex.</td>
+<td>https://schema.org/version/latest</td>
+<td>A common vocabulary means other tools and agents understand the same corpus the same way — interoperability without inventing a private ontology.</td>
+<td>Versioned, frozen releases downloadable as JSON-LD/Turtle/N-Triples/CSV; open community evolution and equivalence mappings to GS1/Dublin Core.</td>
+<td>Vendor-founded and vendor-influenced (though open process). Pin to 30.1; avoid "pending" terms; keep a local extension namespace for HUMANUXUI-specific concepts.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Open HTTP API contract</td>
+<td><strong>SUPERSEDED — see RECONCILIATION-ADR.md</strong> OpenAPI Specification <strong>3.1.2</strong> as the day-one contract; <strong>3.2.1 retained only as a watch item</strong>; the whole decision is <strong>deferred</strong> because no HTTP API exists at Stage 0.</td>
+<td><strong>OAS 3.1.2</strong>, 19 September 2025 (stable; tooling maturity wins on day one). Watch item: <strong>OAS 3.2.1</strong>, 10 September 2026 (editorial patch over 3.2.0). OpenAPI Initiative / <strong>Linux Foundation</strong>, Apache-2.0. <strong>No HTTP API will exist at Stage 0</strong> — publish nothing until a named external consumer appears (ADR C-11).</td>
+<td>https://spec.openapis.org/oas/v3.1.2.html · https://spec.openapis.org/oas/v3.2.1.html</td>
+<td>If and when an HTTP surface is justified, a public contract lets any agent, script or human tool consume the corpus without an SDK or AI-vendor connector. Deferring it keeps Stage 0 to plain Git-tracked files, per the vision's local-first, reversible stance.</td>
+<td>Foundation governance; JSON Schema 2020-12 dialects; CommonMark descriptions; portable <code>$ref</code> documents. 3.1.2 has the broader day-one tooling support; upgrading a patch/minor contract is a contained migration.</td>
+<td><strong>Named trigger for 3.2.1:</strong> a named external consumer actually requires a 3.2.x-only feature; until then stay on 3.1.2. Watch that tooling support for 3.2.x has matured. Do not build an API merely because a spec exists; read the spec's Security Considerations (external refs, markdown/HTML sanitisation).</td>
+<td>HIGH (spec verification; adoption deferred)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Data-model validation</td>
+<td>JSON Schema 2020-12 for path/finding records and MCP tool schemas</td>
+<td><strong>2020-12</strong> is the latest <em>released</em> draft. IETF JSON Schema WG is drafting <code>draft-ietf-jsonschema-json-schema-04</code> (14 Oct 2026), intended Proposed Standard, milestone May 2027; the draft states it is "not ready for implementors to adopt".</td>
+<td>https://json-schema.org/specification-links</td>
+<td>Validates that all 50 paths and 627 findings keep a consistent shape, so agents receive trustworthy, well-typed data instead of guessing. 2020-12 is also MCP's default tool-schema dialect.</td>
+<td>IETF standardisation is now in progress; 2020-12 is widely deployed and referenced by OAS 3.2.x and MCP 2026-07-28.</td>
+<td>"Draft" in the name is a legacy artefact, not immaturity of 2020-12. Do not adopt the IETF WG draft yet. Avoid over-strict schemas that stall agents — validate in code and return actionable errors.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Contributor/agent instructions file</td>
+<td><code>AGENTS.md</code> at repo root (plus nested files per subproject)</td>
+<td>No version number; plain Markdown, <strong>no required fields</strong>. Stewarded by the <strong>Agentic AI Foundation / Linux Foundation</strong>; used by 60k+ open-source projects.</td>
+<td>https://agents.md/</td>
+<td>A predictable place where humans tell agents how to work with the corpus — build, verify, citation rules, "do not invent evidence". It complements, rather than replaces, the human README.</td>
+<td>Foundation-stewarded, agent-neutral (Codex, Jules, Aider, goose, opencode, Zed, etc.); nested-file precedence lets subprojects opt in.</td>
+<td>No formal spec, version or conformance suite; originated at OpenAI Codex. Nearest-file precedence can surprise contributors; keep the human README canonical for humans.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>In-page agent tools (watch / progressive enhancement only)</td>
+<td>WebMCP Imperative API (<code>document.modelContext.registerTool()</code>); Declarative form annotations as a watch item</td>
+<td><strong>Proposed web standard</strong>, Chrome origin trial from Chrome <strong>149</strong>; Chrome docs updated 2026-10-07. GitHub spec is experimental (🧪). <strong>Discrepancy</strong>: Chrome documents a Declarative API; the webmachinelearning README says it is "not part of the specification at this time".</td>
+<td>https://developer.chrome.com/docs/ai/webmcp</td>
+<td>Explicit non-goal: "Replacement of human interfaces — the human web interface remains primary." In-page tools let an agent act while the human watches the same UI, and help accessibility technology via capable intermediaries. This is the ideal long-term shape of the vision's "best of both worlds".</td>
+<td>Open discussion in <code>webmachinelearning/webmcp</code>, W3C CG technical notes and an <code>@w3c/webmcp-polyfill</code>; browser-mediated permissions (<code>tools</code> policy, <code>exposedTo</code>, <code>fromOrigins</code>).</td>
+<td><strong>Vendor-controlled rollout today</strong>: Chrome-origin trial, subject to change, no cross-browser commitment. Spec/declarative disagreement unresolved. Tool-budget limits and headless limitations. Do not make it the primary interface; treat as progressive enhancement.</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Agent-to-agent interoperability (defer)</td>
+<td>A2A Agent Cards (<code>/.well-known/agent-card.json</code>) — <strong>watch item, not for day one</strong></td>
+<td><strong>v1.0.1</strong> stable bug-fix (2026-05-28; v1.0.0 shipped 2026-03-12); <strong>v1.1.0 RC</strong> tagged 2026-10-29. Apache-2.0; joined AAIF as hosted project in Aug 2026.</td>
+<td>https://a2a-protocol.org/latest/specification</td>
+<td>Signed Agent Cards could one day let another agent discover what the knowledge base offers without a human brokering the introduction — useful only if the project grows into multi-agent workflows.</td>
+<td>Neutral AAIF governance; version negotiation and signed cards; complement to MCP (agent↔agent vs agent↔tool), not a competitor.</td>
+<td>Official spec page still says "Latest Released Version 1.0.0" while the FAQ/community docs say 1.0.1 — flag. Unnecessary complexity for a read-only corpus; defer until a real multi-agent need exists.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Crawler boundaries / consent signal</td>
+<td><code>robots.txt</code> per RFC 9309, with explicit user-agent groups</td>
+<td><strong>RFC 9309</strong>, IETF <strong>Proposed Standard</strong>, September 2022.</td>
+<td>https://www.rfc-editor.org/rfc/rfc9309</td>
+<td>A standard, human-controlled way to say which automated clients may visit which parts of the corpus — part of refusing surveillance by default, while still allowing on-demand agent access.</td>
+<td>IETF standards track; protocol-agnostic (any URI scheme); complements <code>llms.txt</code> (which is about use, not permission).</td>
+<td>RFC states plainly: "These rules are not a form of access authorization." Compliance is voluntary. Real enforcement needs authentication at the server. Do not present robots.txt as a privacy guarantee.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoided choice</th>
+<th>Reason</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendor-proprietary tool formats as the <em>primary</em> integration (OpenAI function-calling only, Anthropic tool-use only, Gemini extensions only)</td>
+<td>Lock-in to one host; contradicts open-source-at-every-layer. Use MCP and keep any vendor format as a thin adapter.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28</td>
+</tr>
+<tr>
+<td><code>window.openai.*</code> / ChatGPT Apps SDK extensions as the base UI contract</td>
+<td>Vendor-controlled aliases; use the MCP Apps standard fields (<code>_meta.ui.resourceUri</code>, <code>ui/*</code> bridge) and layer aliases only where coverage requires it.</td>
+<td>https://developers.openai.com/apps-sdk/build/chatgpt-ui</td>
+</tr>
+<tr>
+<td>MCP <code>2025-11-25</code>-era session mechanics: <code>Mcp-Session-Id</code>, standalone GET SSE stream, <code>Last-Event-ID</code> resumability, <code>initialize</code> handshake for new servers</td>
+<td>Removed in <code>2026-07-28</code>; new implementations should be stateless and use per-request <code>_meta</code> + <code>server/discover</code>. Keep dual-era support only as a compatibility bridge.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/changelog</td>
+</tr>
+<tr>
+<td>HTTP+SSE transport (2024-11-05), Roots, Sampling, Logging, <code>includeContext: "thisServer"/"allServers"</code>, OAuth RFC 7591 DCR</td>
+<td>Explicitly <strong>Deprecated</strong> in <code>2026-07-28</code>; earliest removal for Roots/Sampling/Logging/DCR is the first revision on or after 2027-07-28. Sampling in particular would let servers drive LLM loops silently — antithetical to human-first.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/deprecated</td>
+</tr>
+<tr>
+<td><code>llms_full.txt</code>, <code>llms_txt2ctx</code> context expansion and the mechanical <code>Optional:</code> section from llms.txt <strong>v1</strong></td>
+<td>Removed as of v2/v2.1; the proposal now expects agents to view/search llms.txt and follow links to Markdown. Do not build tooling around retired v1 semantics.</td>
+<td>https://llmstxt.org/changes.html</td>
+</tr>
+<tr>
+<td>JSON-LD 1.0 (2014) and JSON-LD 1.2 / CBOR-LD / YAML-LD drafts as production targets</td>
+<td>1.0 was superseded by the 1.1 Recommendation; 1.2 and the new serialisations are still in the W3C pipeline (1.2 expected Q4 2027).</td>
+<td>https://www.w3.org/groups/wg/json-ld/publications</td>
+</tr>
+<tr>
+<td>JSON Schema IETF WG draft (<code>draft-ietf-jsonschema-json-schema-04</code>) in production</td>
+<td>The draft itself says it is "not ready for implementors to adopt in place of widely implemented versions"; use released 2020-12 and watch the May 2027 milestone.</td>
+<td>https://datatracker.ietf.org/doc/html/draft-ietf-jsonschema-json-schema</td>
+</tr>
+<tr>
+<td>robots.txt treated as access control, or as a substitute for authentication</td>
+<td>RFC 9309 explicitly says the rules are not a form of access authorization. Pair with real server-side controls.</td>
+<td>https://www.rfc-editor.org/rfc/rfc9309</td>
+</tr>
+<tr>
+<td>WebMCP, MCP Apps or A2A as the day-one interface for the corpus</td>
+<td>Chrome-only origin trial with an unresolved declarative-API discrepancy; sandboxed third-party UI; A2A solves a multi-agent problem this project does not yet have. Progressive enhancement / watch only.</td>
+<td>https://github.com/webmachinelearning/webmcp · https://modelcontextprotocol.io/extensions/apps/overview · https://a2a-protocol.org/latest/specification</td>
+</tr>
+<tr>
+<td>A closed vector database or paid hosted index as the only way to query the findings</td>
+<td>Data-egress and lock-in risk; a plain-text corpus plus an open API/MCP server keeps the data portable and auditable by humans.</td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/server/resources</td>
+</tr>
+<tr>
+<td>Proprietary Markdown dialects, extension-only GFM syntax, or undocumented YAML frontmatter as the canonical format</td>
+<td>Breaks portability and the <code>.md</code> twin promise; CommonMark 0.31.2 is the deterministic baseline and frontmatter is not standardised.</td>
+<td>https://spec.commonmark.org/0.31.2/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p>The project starts with only Markdown research files and no git. Staged, with a verification gate at each step:</p>
+<ol>
+<li><strong>Stage 0 — foundation (no code yet).</strong> <code>git init</code>; add <code>LICENSE</code>, <code>README.md</code> (human-facing) and <code>AGENTS.md</code> (agent-facing, stating "never invent evidence; cite the source file"). Assign stable identifiers/slugs to each of the 50 paths and 627 findings. Add <code>robots.txt</code> with explicit user-agent groups. Declare in the README that the server will emit no telemetry and require no account.</li>
+<li><strong>Stage 1 — portable text and discovery.</strong> Normalise all corpus files to CommonMark 0.31.2 and run its conformance examples in CI. Generate <code>.md</code> twins of every HTML page. Write <code>/llms.txt</code> and <code>/research/llms.txt</code> to <strong>v2.1</strong> (H1, blockquote, <code>Base URL:</code>, relative links, H2 file lists) and add <code>rel="alternate" type="text/markdown"</code> / <code>rel="describedby"</code> via <code>Link:</code> headers. <strong>Gate:</strong> an agent given only llms.txt can locate a named finding, and a human can read the same page in HTML.</li>
+<li><strong>Stage 2 — contracts and semantics.</strong> Define JSON Schema 2020-12 records for paths/findings; validate all 50 + 627. Add JSON-LD 1.1 blocks using schema.org 30.1 types with provenance and <code>license</code>. <strong>Do not publish an HTTP API at Stage 0 or Stage 2</strong> (r14 superseded, ADR C-11): the OpenAPI decision is deferred until a named external consumer appears; that consumer gets <strong>OAS 3.1.2</strong> as the day-one contract, with <strong>3.2.1</strong> adopted only on the named trigger of a required 3.2.x-only feature. <strong>Gate:</strong> every finding validates and resolves to a source file; no orphan records.</li>
+<li><strong>Stage 3 — local-first MCP server.</strong> Use an official SDK, target <code>2026-07-28</code>, stdio transport. Implement <code>server/discover</code>; Resources for every path/finding (custom URI scheme or <code>file://</code>), Tools <code>search_findings</code> / <code>get_path</code> / <code>get_finding_by_id</code> with typed schemas and resource links, and 2–3 user-selected Prompts. No Roots, Sampling, Logging, tasks or write tools. Test with the MCP Inspector. <strong>Gate:</strong> a fresh agent can answer a design question with citations; a human can deny any tool call; no network egress when running locally.</li>
+<li><strong>Stage 4 — optional publication.</strong> Publish <code>server.json</code> to the MCP Registry (accept preview instability). Add MCP Apps only where an interactive comparison genuinely improves human decision-making, with text fallback. Track WebMCP as a watch item; do not implement A2A.</li>
+<li><strong>Stage 5 — ongoing verification.</strong> Re-run the full agent loop (description → tool selection → params → result → action) after every spec revision. Re-check the versions in this table quarterly and whenever an official deprecation registry changes.</li>
+</ol>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Watch signal</th>
+<th>Effect / fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP <code>2026-07-28</code> stays the current revision and the stateless direction holds</td>
+<td>Official spec index date changing; new SEPs reaching Final; the <a href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated" rel="external">deprecated-features registry</a> advancing removals (first eligible ≥ 2027-07-28)</td>
+<td>Re-pin the server version; keep the dual-era compatibility path; isolate protocol details behind one adapter module.</td>
+</tr>
+<tr>
+<td>AAIF/Linux Foundation governance stays neutral and the SEP process stays open</td>
+<td>AAIF board/member changes; changes to SEP-932/2085 governance or licensing</td>
+<td>Re-assess "vendor-neutral" claims; forkability of the spec and SDKs is the escape hatch.</td>
+</tr>
+<tr>
+<td>llms.txt remains a lightweight informal convention rather than a vendor-controlled or standards-body format</td>
+<td><a href="https://llmstxt.org/changes.html" rel="external">Changes page</a> after v2.1; W3C/IETF registration; Lighthouse audit changes</td>
+<td>It is a small file — cheap to adapt. Never make it the sole discovery mechanism (keep the MCP Registry and plain sitemap).</td>
+</tr>
+<tr>
+<td>WebMCP becomes a real cross-browser standard — or dies</td>
+<td>W3C TR publication; Chrome Status feature state; <code>webmachinelearning/webmcp</code> declarative-API status; polyfill maintenance</td>
+<td>If it ships broadly, promote from watch item to primary in-page layer; if it stalls, drop the polyfill and keep MCP.</td>
+</tr>
+<tr>
+<td>JSON Schema and JSON-LD release their pending versions without breaking changes</td>
+<td>IETF <code>draft-ietf-jsonschema-json-schema</code> toward the May 2027 milestone; W3C JSON-LD 1.2 progress (CR Q3 2027, Rec Q4 2027)</td>
+<td>Migrate schemas on a planned date; keep a 1.1-compatible JSON-LD profile so no consumer breaks.</td>
+</tr>
+<tr>
+<td>A named external consumer requires an OAS 3.2.x-only feature (ADR C-11 trigger)</td>
+<td>A specific consumer and feature named in an ADR; tooling maturity for 3.2.x; spec.openapis.org latest version</td>
+<td>Move from the 3.1.2 day-one contract to 3.2.1 without changing the underlying API. Until then the decision stays deferred — no HTTP API at Stage 0.</td>
+</tr>
+<tr>
+<td>A real multi-agent need appears (agents delegating to other agents)</td>
+<td>A second autonomous agent in the product, or external agents requesting delegation</td>
+<td>Revisit A2A v1.1 stable + signed Agent Cards; until then it is complexity without benefit.</td>
+</tr>
+<tr>
+<td>Robots/AI-crawler norms or regulation change</td>
+<td>IETF/registry updates; new AI-crawler legislation</td>
+<td>robots.txt is only a signal; real enforcement must remain server-side authentication.</td>
+</tr>
+<tr>
+<td>The corpus stays read-only and non-personal</td>
+<td>Any write tool, user accounts, or personal data in findings</td>
+<td>Re-open rows 3, 6 and 8: write actions need confirmation flows, and personal data changes what may be published at all.</td>
+</tr>
+<tr>
+<td>The "50 paths / 627 findings" figures in the brief remain accurate</td>
+<td>Re-count from the source reports</td>
+<td>Interoperability layers are count-agnostic, but llms.txt summaries and schema fixtures must be regenerated.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>All versions and statuses above were checked live on <strong>29 November 2026</strong> against official project sites, standards bodies and IETF/W3C publications. No paywalled source was used. URLs in the table are the pages actually consulted.</li>
+<li><strong>Important correction for the fleet:</strong> the current MCP specification is <strong><code>2026-07-28</code></strong>, not <code>2025-11-25</code>. The November 2025 revision is still published for legacy clients but has been substantially superseded (stateless design, removal of sessions, deprecated Roots/Sampling/Logging/DCR). Any researcher still quoting 2025-11-25 as "latest" is stale.</li>
+<li><strong>WebMCP discrepancy not fully resolved.</strong> Chrome's developer documentation (updated 2026-10-07) describes a Declarative API based on annotated <code>&lt;form&gt;</code> elements in origin trial; the authoritative <code>webmachinelearning/webmcp</code> README says the declarative API is only "future exploration" and "not part of the specification at this time". I have treated the GitHub spec as authoritative and flag Chrome's version as an implementation preview. Confidence for that row is LOW accordingly.</li>
+<li><strong>llms.txt is not a standard.</strong> It is an informal proposal authored by Jeremy Howard (Answer.AI). v2.1 was modified <strong>28 November 2026</strong> — one day before this research — so it is unusually fresh and may change again. Adoption is broad (thousands of sites, Lighthouse audits) but there is no conformance programme and no standards-body endorsement.</li>
+<li><strong>A2A version conflict:</strong> the official specification landing page still labels <code>1.0.0</code> the "Latest Released Version", while the project FAQ and community docs describe <code>1.0.1</code> (2026-05-28) as the stable bug-fix release and a <code>1.1.0</code> RC from October 2026. I report both and mark the row MEDIUM.</li>
+<li><strong>JSON Schema naming:</strong> "2020-12 draft" is the current released specification despite the word <em>draft</em>; the term is a legacy artefact of earlier IETF publication. The new IETF WG draft is explicitly not for implementers yet.</li>
+<li><strong>CommonMark</strong> is a community specification (CC BY-SA 4.0), not an ISO/IETF standard. YAML frontmatter — which nearly every static site uses — has no standard and is not covered by CommonMark. GFM's published spec snapshot dates to 2019.</li>
+<li><strong>schema.org</strong> is community-governed but was founded by Google, Microsoft, Yahoo and Yandex; vendor influence is real even though the process is open. Pin a numbered release.</li>
+<li><strong>MCP Registry</strong> remains in preview and explicitly warns of breaking changes and data resets; deleted metadata is hidden, not removed. Do not treat it as a permanent archive.</li>
+<li>I did <strong>not</strong> independently recount the 50 paths / 627 findings — those figures come from <code>00-spec.md</code>. I did not verify implementation-library versions (SDK releases, CLI tools) because those are a separate decision area; they should be pinned at implementation time.</li>
+<li><strong>Reconciliation pass (2026-11-29):</strong> r14 is superseded by <code>RECONCILIATION-ADR.md</code> §D2/C-11 — OAS <strong>3.1.2</strong> is the day-one contract, <strong>3.2.1</strong> a trigger-gated watch item, and the whole choice deferred because no HTTP API exists at Stage 0. The MCP <code>2026-07-28</code> finding and llms.txt's informal-proposal status are unaffected and unchanged.</li>
+<li>No recommendation here depends on a paid-only runtime, a closed data silo, or a hosted AI service. The only vendor-controlled elements are explicitly marked: llms.txt (single author/company), Chrome's WebMCP rollout, ChatGPT's MCP Apps aliases, and schema.org's founding companies.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1268 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-23/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>F23 — Licensing and open-source governance - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#f23-licensing-and-open-source-governance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              F23 — Licensing and open-source governance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="f23-licensing-and-open-source-governance">F23 — Licensing and open-source governance<a class="headerlink" href="#f23-licensing-and-open-source-governance" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F23, open-source governance specialist (HUMANUXUI future-stack fleet)
+<strong>Verification date:</strong> 29 November 2026
+<strong>Status of this document:</strong> research recommendation, not legal advice. See "Honesty notes".</p>
+<h2 id="1-scope">1. Scope<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p>This file decides the <em>legal and governance architecture</em> for HUMANUXUI: how a project that today consists only of two certified Markdown research corpora (50 paths / 150 practices / 1,566 verified open-source repo entries; 25 domains / 627 findings / 332 tools) becomes an unambiguously open-source repository without licence traps for itself, its contributors, or the people whose work it catalogues. Territory covered: SPDX identifiers and the REUSE specification; the split licence choice between knowledge base, code and data (CC BY-SA vs MIT/Apache-2.0 vs AGPL; CC0 / CDLA / ODbL); inbound contribution mechanics (DCO 1.1 vs CLA, including copyright-assignment traps); codes of conduct (Contributor Covenant); OpenSSF governance/security guidance (OSPS Baseline, Scorecard, Best Practices Badge); licence compatibility when cataloguing 1,566 third-party repositories; and attribution/provenance for research data (FAIR, CITATION.cff).</p>
+<p>This matters because the vision promises "open source at every layer" and "local control, no surveillance". Licence ambiguity breaks both promises at once: an unclear licence makes downstream reuse legally risky (closing the knowledge base), while a CLA that grabs broader rights than the outbound licence lets a single entity relicense contributor work under proprietary terms. The governance choices here are the durable container for the "designed for humans first" constant: they determine whether the work can survive the initiator, be forked, be self-hosted, and be cited.</p>
+<p><strong>Legal-advice boundary (read before using this file):</strong> Everything below is <em>guidance derived from official sources</em> (SPDX, FSFE, Creative Commons, OpenSSF, Linux Foundation, GNU, Open Knowledge Foundation, DPGA, OSI). It is not legal advice. Creative Commons states explicitly that it "is not a law firm and does not provide legal advice"; the Linux Foundation, CERN, ETH Zurich and the Academy Software Foundation all direct projects to legal counsel for their specific situation. Licence compatibility and enforceability of share-alike and database rights are jurisdiction-dependent. Treat this as an engineering-grade baseline to take to counsel before the first release or any licence change.</p>
+<h2 id="2-recommendations">2. Recommendations<a class="headerlink" href="#2-recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Machine-readable licence identification</td>
+<td>SPDX License List + <code>SPDX-License-Identifier:</code> headers in every file</td>
+<td><strong>v3.29.0, released 2026-09-16</strong>; quarterly cadence; short identifiers are stable and canonical</td>
+<td>https://spdx.org/licenses/ ; https://github.com/spdx/license-list-XML/releases/tag/v3.29.0</td>
+<td>Makes "open source at every layer" verifiable file by file; no proprietary silo and no guesswork for downstream designers reusing a practice entry</td>
+<td>Long-term stable IDs; Linux Foundation stewardship; 740 identifiers, 32 deprecated, 86 exceptions (third-party count, see honesty notes)</td>
+<td>Deprecated identifiers remain valid but must not be newly used; a licence not on the list needs <code>LicenseRef-</code> plus full text</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Licence expressions / SBOM for the catalogue</td>
+<td>SPDX specification 3.0.1 (graph model, JSON-LD, licensing + dataset + AI profiles)</td>
+<td><strong>SPDX 3.0.1</strong> published spec; spdx.dev lists 3.0 as "Current Version"; ISO/IEC 5962:2021 standardised 2.2.1</td>
+<td>https://spdx.github.io/spdx-spec/v3.0.1/ ; https://spdx.dev/use/specifications/</td>
+<td>Lets the 1,566 repo entries carry exact licence expressions (<code>MIT OR Apache-2.0</code>, <code>CC-BY-SA-4.0</code>) instead of free-text labels; portable, standards-based egress</td>
+<td>ISO-standard lineage; profile model covers software, data and AI; avoids a home-grown schema that would lock the catalogue in</td>
+<td>spdx.dev "Current Version" table still says 3.0 while 3.0.1 spec exists; 3.1 reported as RC by a third party only (unverified)</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Per-file copyright/licence declaration</td>
+<td>REUSE specification</td>
+<td><strong>v3.3, dated 2024-11-14</strong>; stable; implements RFC 2119; current</td>
+<td>https://reuse.software/spec-3.3/ ; https://reuse.software/specifications/</td>
+<td>"Comprehensive, unambiguous, human- and machine-readable information for each individual file" is exactly the anti-ambiguity guarantee a human-first open project needs</td>
+<td>Information travels with the file when copied, so attribution survives forks and offline/local reuse</td>
+<td>Requires discipline on every file; uncommentable binary/data files need <code>REUSE.toml</code> annotations</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>REUSE compliance tooling</td>
+<td><code>reuse</code> CLI (<code>reuse lint</code>, <code>reuse download</code>, <code>reuse spdx</code>, <code>reuse annotate</code>)</td>
+<td><strong>v6.3.0, released 2026-10-30</strong>; production/stable; Python 3.10+; spec 3.3</td>
+<td>https://pypi.org/project/reuse/ ; https://github.com/fsfe/reuse-tool/blob/main/CHANGELOG.md</td>
+<td>Turns governance into a cheap local check; no hosted service or account required, consistent with local-first</td>
+<td>FSFE-sponsored, source on Codeberg; one command produces a bill of materials</td>
+<td>Python tooling; v6.3.0 was a fix release for a broken download URL — pin a version rather than tracking <code>latest</code> blindly</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Continuous licence compliance signal</td>
+<td>REUSE pre-commit hook + REUSE API badge</td>
+<td>Current service; no numeric version published for the API; Docker image <code>fsfe/reuse</code> for CI</td>
+<td>https://reuse.software/dev/</td>
+<td>A visible badge and a commit-blocking check make openness self-enforcing instead of a promise in a README</td>
+<td>Badge is live and machine-readable (JSON); works with any CI, no vendor lock-in</td>
+<td>Hosted API is an external dependency — keep <code>reuse lint</code> as the authoritative local check so badge downtime cannot block work</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Asset-type licence architecture (three lanes)</td>
+<td>Code <code>Apache-2.0</code> / documentation and knowledge base <code>CC-BY-SA-4.0</code> (or <code>CC BY-4.0</code> where downstream adaptation must be frictionless) / data <code>CC0-1.0</code> or <code>CDLA-Permissive-2.0</code>; SPDX headers in source files</td>
+<td>Model is current: ASWF guidelines and the OpenSSF charter both use Apache-2.0/MIT code + data licence + CC BY 4.0 docs + DCO</td>
+<td>https://tac.aswf.io/process/contribution_guidelines.html ; https://cdn.platform.linuxfoundation.org/agreements/openssf.pdf</td>
+<td>Separating code, prose and data prevents a copyleft prose licence from contaminating reusable code, and prevents a code licence from silently governing research data</td>
+<td>Mirrors what two Linux Foundation foundations actually do; easy to explain to contributors and designers</td>
+<td>Requires a clear <code>LICENSES/</code> layout and a written policy; mixing lanes accidentally is the main real-world failure mode</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Default code licence</td>
+<td><code>Apache-2.0</code> (SPDX identifier <code>Apache-2.0</code>), OSI-approved, explicit patent grant</td>
+<td>Current, stable; SPDX-listed; Apache-2.0 is the default for Linux Foundation / OpenSSF / ASWF code</td>
+<td>https://tac.aswf.io/process/contribution_guidelines.html ; https://spdx.org/licenses/</td>
+<td>Patent grant protects contributors and users; permissive terms let designers adopt tooling commercially without surveillance-related field-of-use restrictions</td>
+<td>Broadest downstream combinability among copyleft-free options; standard in foundation governance</td>
+<td>Permissive licence permits proprietary downstream forks — if HUMANUXUI later wants to force share-alike on tools, this choice must be revisited <em>before</em> first release</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Small standalone tools / scripts licence</td>
+<td><code>MIT</code> (SPDX identifier <code>MIT</code>), OSI-approved</td>
+<td>Current, stable; SPDX-listed; MIT is an allowed OpenSSF code licence</td>
+<td>https://cdn.platform.linuxfoundation.org/agreements/openssf.pdf ; https://spdx.org/licenses/</td>
+<td>Minimal header burden for tiny scripts and examples; keeps the contribution barrier low for non-lawyer designers</td>
+<td>Maximal durability — MIT text has been stable for decades and is understood everywhere</td>
+<td>No patent grant; do not use MIT for anything where a patent pledge matters — use Apache-2.0 there</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Knowledge base / research corpus prose</td>
+<td><code>CC BY-SA 4.0</code> (SPDX <code>CC-BY-SA-4.0</code>)</td>
+<td><strong>v4.0, published November 2013</strong>, still the latest CC suite; stable; includes sui generis database rights</td>
+<td>https://creativecommons.org/licenses/by-sa/4.0/ ; https://creativecommons.org/faq/</td>
+<td>Attribution + ShareAlike keeps the accumulated UX/UI knowledge in the commons; "No additional restrictions" blocks wrapping the corpus in restrictive ToS or DRM, which matches anti-surveillance/local control</td>
+<td>4.0 is drafted for international validity and is the version Creative Commons recommends over all earlier ones</td>
+<td>CC explicitly recommends <em>against</em> CC licences for software; BY-SA 4.0 is only one-way compatible with GPLv3 and is <strong>not</strong> MIT/Apache-2.0 compatible — keep prose and code in separate files</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Metadata, raw facts and third-party attribution records</td>
+<td><code>CC0-1.0</code> public domain dedication (not a licence)</td>
+<td><strong>v1.0, current</strong>; Open Definition conformant; CC0 is GPL-compatible</td>
+<td>https://opendefinition.org/licenses ; https://creativecommons.org/faq/</td>
+<td>Maximises harvesting and citation of metadata by aggregators; no attribution chain that could break when cataloguing 1,566 repos; matches Horizon Europe / Open Research Europe metadata policy</td>
+<td>Public domain dedication cannot be revoked once granted; ideal for durable, portable indexes</td>
+<td>CC0 is a waiver, not a licence, so no dual-licensing mechanism applies; in jurisdictions without moral-rights waiver it may not cover every right</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Dataset / ML-training data licence</td>
+<td><code>CDLA-Permissive-2.0</code> (Community Data License Agreement)</td>
+<td><strong>v2.0, released June 2021</strong>, current; stewarded by the Linux Foundation CDLA workgroup</td>
+<td>https://cdla.dev/ ; https://cdla.dev/permissive-2-0/</td>
+<td>Written for data rather than software; explicitly makes results of computational/AI use free of obligation, so design research data can feed tools without a relicensing trap</td>
+<td>LF stewardship and a 2.0 rewrite designed to be short and comprehensible; previous 1.0 data can be shared under later versions</td>
+<td>Removes attribution requirement from the licence itself — keep attribution in <code>CITATION.cff</code> and provenance fields voluntarily; not OSI/FSF software-approved</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Curated structured database (only if the corpus is published as a database)</td>
+<td><code>ODbL-1.0</code> + <code>DbCL-1.0</code> for contents, or CC0 where share-alike is not wanted</td>
+<td><strong>ODbL v1.0, current</strong>; Open Definition "recommended conformant" for data</td>
+<td>https://opendatacommons.org/licenses/odbl/1-0/ ; https://opendefinition.org/licenses</td>
+<td>Handles database rights that CC licences handle only partially in 4.0; attribution + share-alike keeps a derived catalogue open</td>
+<td>Separate "database" and "contents" licensing is exactly what a 1,566-entry catalogue needs</td>
+<td>Share-alike enforceability varies by jurisdiction (EU database right vs US); CC itself recommends CC0 for data—use ODbL only when reciprocal sharing is actually wanted</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Licence-compatibility gate for the 1,566-repo catalogue</td>
+<td>GNU compatibility list + CC "Compatible Licenses" list + SPDX expressions, with a review flag for <code>LicenseRef-</code></td>
+<td>Both lists current; CC BY-SA 4.0 ↔ GPLv3 compatibility is one-way; GPL and AGPL are separate, explicitly cross-permitted only for combination</td>
+<td>https://www.gnu.org/licenses/license-compatibility.html ; https://creativecommons.org/compatible-licenses</td>
+<td>Prevents the catalogue from implying that a CC BY-SA entry can be relicensed MIT/Apache, or that GPL and AGPL code can be freely converted; protects contributor and upstream rights</td>
+<td>Rules are published by the licence stewards themselves, not by a blog; can be encoded as CI checks</td>
+<td>This research did <strong>not</strong> audit the licences of the 1,566 repos; compatibility must be evaluated per entry; legal nuance is jurisdiction-specific</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Inbound contributions (default)</td>
+<td>Developer Certificate of Origin 1.1, <code>git commit -s</code>, enforced on PRs</td>
+<td><strong>Version 1.1</strong>, unchanged since 2004/2006; LF canonical text; recommended by CERN, OpenStack/OpenInfra and LF guidance</td>
+<td>https://developercertificate.org/ ; https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html</td>
+<td>Lightweight, one-way affirmation: "inbound == outbound"; no contract, no copyright transfer, no friction for a designer's first PR</td>
+<td>No signature service or hosted vendor required; DCO 1.1 clause (d) gives GDPR-aware notice that records are kept publicly</td>
+<td>DCO is <em>not</em> a licence and <em>not</em> a contract; it gives no patent grant and does not by itself solve employer-owned-code questions</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Explicit no-CLA-trap policy</td>
+<td>Reject CLAs with copyright assignment or grants broader than the outbound licence; document DCO-only inbound policy</td>
+<td>Current LF guidance; OpenStack and OpenInfra both moved CLA → DCO in 2025; ETH Zurich advises DCO/no CLA for research OSS</td>
+<td>https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-cla.html ; https://transfer.ethz.ch/researchers/oss/cla.html</td>
+<td>Directly protects contributors from "licence ambiguity and CLA traps": a CLA can demand rights beyond the project licence and let a single entity relicense contributions commercially</td>
+<td>Avoids dependence on a CLA management vendor and the workflow risk LF calls "misplaced trust in a CLA tool that doesn't implement an appropriate workflow"</td>
+<td>A CLA can be legitimate if counsel wants dual-licensing or copyright consolidation — the risk is <em>unreviewed</em> CLA signing, not CLAs in the abstract</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Community health / code of conduct</td>
+<td>Contributor Covenant</td>
+<td><strong>v3.0</strong> is the website's "Latest Version" and is CC BY-SA 4.0; <strong>v2.1</strong> remains the newest tagged GitHub release and has ~26 translations vs ~9 for 3.0 (Sept 2026 figure)</td>
+<td>https://www.contributor-covenant.org/version/3/0/ ; https://github.com/EthicalSource/contributor_covenant/releases</td>
+<td>Stewarded by the Organization for Ethical Source; its "ethical stack" framing matches the vision's human-first, dignity and safety emphasis better than a generic template</td>
+<td>Widely recognised signal; interactive builder; 40+ translations across versions; clear enforcement ladder</td>
+<td>Version discrepancy between website and GitHub releases (see honesty notes); 3.0 has fewer translations; the Covenant text itself is CC BY-SA 4.0 and must be attributed</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Governance/security baseline</td>
+<td>OpenSSF OSPS Baseline, Level 1 as the initial target</td>
+<td><strong>v2026.08.28, current</strong> (prior: 2026.02.19, 2025.10.10, 2025.02.25); 41 requirements over 3 maturity levels; includes a Legal control category</td>
+<td>https://baseline.openssf.org/ ; https://baseline.openssf.org/versions/2026-08-28</td>
+<td>Includes "Legal" and "Governance" controls and maps to the Scorecard <code>License</code> check — it operationalises "open source at every layer" as auditable hygiene</td>
+<td>Foundation-backed (OpenSSF/LF, with CNCF, FINOS, OpenJS); explicit version pinning; mappings to CRA, NIST SSDF, ISO-18974</td>
+<td>Version churn is fast (4 versions in ~18 months); pin a version and re-baseline deliberately</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Automated governance/licence checks</td>
+<td>OpenSSF Scorecard (GitHub Action + CLI)</td>
+<td><strong>v5.7.0</strong>, latest release page (release dated 19 Nov on GitHub; page retrieved 2026-11-29)</td>
+<td>https://github.com/ossf/scorecard/releases/latest ; https://github.com/ossf/scorecard</td>
+<td>The <code>License</code> check and structured results give objective evidence that the repo is open; v5.7.0 adds experimental OSPS Baseline conformance mode</td>
+<td>OpenSSF-maintained; SLSA3 provenance on releases; results can be published as a badge without a proprietary dashboard</td>
+<td>Scorecard explicitly says it is opinionated heuristics with false positives/negatives and is <em>not</em> a definitive requirement; v5.7.0's conformance mode is experimental and covers only two controls so far</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Verifiable project badges</td>
+<td>OpenSSF Best Practices Badge + Baseline badge</td>
+<td>Badge criteria v2024 (per OSPS crosswalk); baseline badge support announced 2026-02-25; self-certified, free</td>
+<td>https://openssf.org/best-practices-badge/ ; https://openssf.org/blog/2026/02/25/getting-an-openssf-baseline-badge-with-the-best-practices-badge-system</td>
+<td>Free, foundation-backed, self-certifying — no paywall or vendor lock-in, and it tells designers the project follows open practices</td>
+<td>Badge data has JSON API and integrations; new criteria first appear as "future" so badges are not lost on updates</td>
+<td>Self-certification is not independent audit; badge app is a hosted service</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Research-data attribution and provenance</td>
+<td><code>CITATION.cff</code> v1.2.0 + FAIR R1.1/R1.2 fields</td>
+<td><strong>CFF 1.2.0</strong> current; supported natively by GitHub, Zenodo and Zotero; FAIR principles current</td>
+<td>https://citation-file-format.github.io/ ; https://open-research-europe.ec.europa.eu/for-authors/data-guidelines</td>
+<td>Gives the two research corpora a canonical citation mechanism without a closed citation service; preserves provenance for 1,566 repo entries and 627 findings</td>
+<td>Plain text in the repo, human- and machine-readable; converters to BibTeX/RIS/CodeMeta; no lock-in</td>
+<td>CFF records citation metadata, not a licence grant — pair it with the licence/provenance fields above</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>21</td>
+<td>External alignment (watch/adoption target)</td>
+<td>UN Digital Public Goods Standard (9 indicators)</td>
+<td>Current 9-indicator standard; <strong>no numeric version stated on the official page</strong>; site active 2026</td>
+<td>https://digitalpublicgoods.net/standard/</td>
+<td>Indicators include Open Licensing, Clear Ownership, Platform Independence, Mechanism for Extracting Data, Privacy &amp; Applicable Laws and Protection from Harassment — a near-direct match for HUMANUXUI's open/local-first/human-first stance</td>
+<td>Provides a globally recognised, CC BY-SA 4.0 external yardstick; registry listing is optional and non-exclusive</td>
+<td>Nomination is a review process with external criteria; absence of a numeric version makes strict pinning impossible</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-do-not-use-retire">3. Do not use / retire<a class="headerlink" href="#3-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Any CLA with copyright assignment or a licence grant broader than the outbound licence.</strong> LF guidance: there is no standard CLA text, each can impose different commitments, and common CLAs grant rights "more expansive than the project's open source license"; complications include contributor friction, mistrust and workflow risk. CERN notes a CLA can include copyright transfer and that the choice affects future relicensing; ETH Zurich warns some CLAs grant patent rights or broad relicensing permissions "which may be excessive or misaligned with a contributor's expectations". OpenStack (2025-05-20) and OpenInfra (from 2025-07-01) both <em>replaced</em> CLAs with DCO. Sources: https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-cla.html , https://ospo.docs.cern.ch/recommendations/CLAs-and-DCOs , https://transfer.ethz.ch/researchers/oss/cla.html , https://governance.openstack.org/tc/resolutions/20250520-replace-the-cla-with-dco-for-all-contributions.html , https://openinfra.org/dco . <strong>Retire:</strong> the assumption that "a CLA is needed to be legally safe" — it is not required for open-source projects (ASWF guidance).</li>
+<li><strong>CC BY-SA 4.0 on source code.</strong> CC's own FAQ: "We recommend against using Creative Commons licenses for software" — no source-code distribution terms, no patent terms, and incompatibility with major software licences; only BY-SA 4.0 → GPLv3 is one-way compatible. Keep CC licences on prose/docs/art. Source: https://creativecommons.org/faq/ and https://creativecommons.org/compatible-licenses .</li>
+<li><strong>AGPL-3.0 as the default licence for a local-first knowledge base.</strong> FSF recommends AGPL for software "commonly run over a network"; AGPL and GPL are different copyleft licences and are not inter-relicensable. HUMANUXUI's vision is on-device/self-hostable and primarily a knowledge base, so AGPL would impose network obligations where the project has no network-service model and would complicate GPL/AGPL code combination in the catalogue. This is a <em>context-specific</em> "do not default to", not a claim that AGPL is defective. Source: https://www.gnu.org/licenses/license-list.en.html and https://www.gnu.org/licenses/license-compatibility.html .</li>
+<li><strong>SSPL, Elastic License, BUSL and other "source-available" licences.</strong> OSI's board: the SSPL is not an open-source licence, was withdrawn from OSI review, and "fauxpen" licences remove OSD rights such as field-of-endeavour freedom; contributors' work under Apache can end up embedded in a proprietary product after relicensing. Source: https://opensource.org/blog/the-sspl-is-not-an-open-source-license .</li>
+<li><strong>Hippocratic License 3.0 / "ethical source" licences presented as open source.</strong> HL3's own FAQ says it does not conform to the Open Source Definition, and the Organization for Ethical Source says ethical-source licences "may not conform to the OSI's specific licensing criteria". The vision's anti-surveillance stance makes these attractive, but using one would forfeit the "open source at every layer" promise and most downstream tooling. Treat as a deliberate, counsel-reviewed business/legal decision, never as a drop-in open-source licence. Sources: https://firstdonoharm.dev/faq , https://ethicalsource.dev/faq/ , https://book.the-turing-way.org/reproducible-research/licensing/licensing-ethical-source/ .</li>
+<li><strong>CC BY-NC / CC BY-ND for the knowledge base.</strong> NC and ND are absent from the Open Definition's recommended conformant licences; ND blocks the remix/adaptation the vision explicitly wants, and NC creates ambiguity about commercial designers using the material. Source: https://opendefinition.org/licenses .</li>
+<li><strong>Unversioned, ambiguous or missing licence metadata</strong> ("All rights reserved", "free to use", a README statement with no SPDX ID, licence files without the full text). REUSE exists precisely to eliminate this; a REUSE-compliant project makes compliance work tractable. Sources: https://reuse.software/spec-3.3/ and https://reuse.software/ .</li>
+<li><strong>Contributor Covenant 2.1 presented as "the current version".</strong> The official site links "Latest Version" to 3.0. Keep 2.1 only as a translation-availability fallback, with attribution to the correct version. Source: https://www.contributor-covenant.org/faq .</li>
+</ul>
+<h2 id="4-adoption-path">4. Adoption path<a class="headerlink" href="#4-adoption-path" title="Permanent link">&para;</a></h2>
+<p>Staged, assuming the starting state is Markdown files with no git, no LICENSE, no CI:</p>
+<ol>
+<li><strong>Stage 0 — decision record before code (day 1).</strong> Write <code>DECISIONS/0001-licensing.md</code>: initiator signs off in writing on the three-lane policy (code Apache-2.0 / prose CC-BY-SA-4.0 / data CC0-1.0 + CDLA-Permissive-2.0), DCO-only inbound, and "no CLA without counsel". Record that this is guidance, not legal advice. Create <code>NOTICE</code>/<code>ATTRIBUTION.md</code> skeleton for the two research corpora.</li>
+<li><strong>Stage 1 — repository and licence corpus (day 1–2).</strong> <code>git init</code>; create <code>LICENSES/</code> with canonical full texts <code>Apache-2.0.txt</code>, <code>MIT.txt</code>, <code>CC-BY-SA-4.0.txt</code>, <code>CC0-1.0.txt</code>, <code>CDLA-Permissive-2.0.txt</code> (use <code>reuse download</code>); add a root <code>README.md</code> licensing section naming each lane; add SPDX headers (<code>SPDX-FileCopyrightText:</code>, <code>SPDX-License-Identifier:</code>) to every Markdown file using HTML comments, and <code>REUSE.toml</code> annotations for uncommentable files.</li>
+<li><strong>Stage 2 — make compliance automatic (day 2).</strong> <code>pip install reuse==6.3.0</code>; run <code>reuse lint</code> until clean; add the pre-commit hook and a CI job using <code>fsfe/reuse</code>; register with the REUSE API for the live badge; pin the tool version.</li>
+<li><strong>Stage 3 — contribution and community governance (week 1).</strong> Add <code>CONTRIBUTING.md</code> requiring <code>git commit -s</code> (DCO 1.1, canonical text linked verbatim); add a DCO check; add <code>CODE_OF_CONDUCT.md</code> from Contributor Covenant 3.0 (or 2.1 if translations are essential) with a real reporting contact; add <code>SECURITY.md</code> and <code>GOVERNANCE.md</code> covering maintainers and decision-making (OSPS Baseline Governance/Legal controls).</li>
+<li><strong>Stage 4 — catalogue integration (weeks 1–3).</strong> For each of the 1,566 entries store: upstream SPDX expression, upstream URL and revision, the licence verifier source, and <code>LicenseRef-</code> plus full text where no SPDX ID exists; add a compatibility gate that flags BY-SA/MIT/Apache and GPL/AGPL combinations for review rather than silently mixing; add <code>CITATION.cff</code> 1.2.0 for the corpus and a FAIR-style provenance field set (R1.1 licence, R1.2 provenance).</li>
+<li><strong>Stage 5 — evidence (weeks 3–4).</strong> Enable OpenSSF Scorecard (v5.7.0) action with published results; self-certify OSPS Baseline Level 1 against v2026.08.28; start the OpenSSF Best Practices Badge; optionally assess against the 9 DPG indicators.</li>
+<li><strong>Stage 6 — ongoing (quarterly/annual).</strong> Quarterly: compare SPDX License List version, <code>reuse</code> release and OSPS Baseline version; annual: re-check Contributor Covenant version/translations, DCO/CLA landscape, CC licence suite, and take counsel review before any licence change. Log decisions in <code>DECISIONS/</code> so the audit trail is durable.</li>
+</ol>
+<h2 id="5-what-would-break-this-recommendation">5. What would break this recommendation<a class="headerlink" href="#5-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption behind the recommendation</th>
+<th>Watch signal</th>
+<th>If triggered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The initiator keeps the project fully open source and permissive to downstream designers</td>
+<td>Any "source-available", commercial-only or dual-licence clause in vision/decision docs</td>
+<td>Re-run the whole governance model; DCO/CC/Apache choices may need replacement; do not claim "open source" if OSD-conformant licences are dropped</td>
+</tr>
+<tr>
+<td>Prose can stay separate from code so CC BY-SA never touches MIT/Apache files</td>
+<td>A PR that embeds BY-SA prose into a code file, or a build that generates code from the corpus</td>
+<td>Split the file or switch that asset to CC0/CC BY-4.0; run the compatibility gate</td>
+</tr>
+<tr>
+<td>CC BY-SA 4.0 remains the recommended, compatible CC version</td>
+<td>New CC suite version (CC has not versioned since 2013 but says it may) or a change to the Compatible Licenses page</td>
+<td>Review CC FAQ + compatible-licences list before changing; never retroactively relicense contributors' work</td>
+</tr>
+<tr>
+<td>SPDX 3.x / REUSE 3.3 toolchains remain stable and tool-supported</td>
+<td>SPDX 3.1 final release; REUSE spec 4.0; <code>reuse</code> major version that changes header syntax</td>
+<td>Pin versions; run a migration branch; keep <code>reuse lint</code> as the acceptance test</td>
+</tr>
+<tr>
+<td>Contributor Covenant 3.0 is a safe default</td>
+<td>GitHub releases still showing 2.1 as latest, translation coverage gap, or a stewardship change at OES</td>
+<td>Decide explicitly between 3.0 (website latest) and 2.1 (more translations), and record why</td>
+</tr>
+<tr>
+<td>DCO suffices for inbound provenance</td>
+<td>First corporate-contributor PR, or an employer asserting ownership of employee contributions</td>
+<td>Counsel review; consider a corporate CLA <em>in addition to</em> DCO, never replacing DCO silently</td>
+</tr>
+<tr>
+<td>HUMANUXUI has no hosted network service holding user data</td>
+<td>First deployed web service with accounts/telemetry</td>
+<td>Recalculate AGPL and privacy/GDPR obligations; the "do not default to AGPL" reasoning no longer applies unchanged</td>
+</tr>
+<tr>
+<td>The 1,566 repo licences can be represented with SPDX expressions</td>
+<td>High count of <code>LicenseRef-</code> unknown/custom licences, or upstream relicensing (as with SSPL)</td>
+<td>Escalate to per-entry legal review; do not infer compatibility from a repo's "open source" label</td>
+</tr>
+<tr>
+<td>Scorecard/OSPS/Badge criteria are advisory, not contractual</td>
+<td>A downstream consumer requires a specific Baseline version or Scorecard threshold</td>
+<td>Pin and publish the exact version used; note Scorecard's own "not definitive" caveat</td>
+</tr>
+<tr>
+<td>Open Definition / DPG criteria keep matching the vision</td>
+<td>DPG Standard gains a numeric version or changes its privacy indicators</td>
+<td>Re-assess alignment; DPG recognition is optional and non-exclusive</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-honesty-notes">6. Honesty notes<a class="headerlink" href="#6-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Not legal advice.</strong> CC explicitly disclaims legal advice; LF, CERN, ETH Zurich and ASWF all recommend counsel for specific situations. I am not a lawyer. Nothing here should be relied on as an opinion on enforceability in any jurisdiction.</li>
+<li><strong>Version verification</strong> was performed live on 29 November 2026 against official pages. Fast-moving items will drift: SPDX License List (quarterly), <code>reuse</code> CLI, OSPS Baseline, and Scorecard. Every version in the table is dated so a later reader can detect staleness.</li>
+<li><strong>SPDX spec ambiguity:</strong> spdx.dev's "Current Version" table says <strong>3.0</strong>, while a published <strong>3.0.1</strong> specification page exists (<code>spdx.github.io/spdx-spec/v3.0.1</code>, copyright 2010–2024). ISO/IEC 5962:2021 standardised <strong>2.2.1</strong>. A third-party source (socket.dev) reports 3.1 as a release candidate since January 2026 and counts 740 identifiers / 32 deprecated / 86 exceptions — I could not confirm the RC or the counts on an official SPDX page, so they are reported here as third-party, not verified fact.</li>
+<li><strong>Contributor Covenant discrepancy:</strong> the official website links "Latest Version" to <strong>3.0</strong> (CC BY-SA 4.0, collaboratively authored) and its FAQ says v3.0+ were written by a volunteer group; the official GitHub <code>EthicalSource/contributor_covenant</code> Releases page still marks <strong>2.1</strong> as "Latest" tagged release. I could not verify a publication date for 3.0 from an official source. Confidence is MEDIUM for this row specifically.</li>
+<li><strong>Scorecard release date:</strong> the GitHub release page shows v5.7.0 released "19 Nov 03:18" without an explicit year in the rendered text; page copyright is 2026 and it was retrieved 2026-11-29. Version v5.7.0 is verified; the exact year of the date is inferred.</li>
+<li><strong>DPG Standard</strong> has no numeric version on its official page; only the 9 indicators and CC BY-SA 4.0 licensing of the standard itself are verified.</li>
+<li><strong>I did not audit the licences of the 1,566 repositories</strong> from <code>research/FINAL-REPORT.md</code> (nor the 332 tools in the psychology report). The compatibility recommendation is a process, not a finding about that corpus. The corpus figures are taken from <code>00-spec.md</code>, not independently verified here.</li>
+<li><strong>Jurisdiction matters:</strong> database rights (ODbL/CC 4.0), moral rights, and the enforceability of share-alike differ between the EU and, for example, the US; ODC's own FAQ says database rights are not harmonised internationally. AI-training exceptions and CC's AI FAQ are evolving. Ask counsel before relying on any single jurisdiction's outcome.</li>
+<li><strong>AGPL caveat restated:</strong> FSF recommends AGPL for network-run software and GPL/AGPL can be combined in one program under section 13, but cannot be inter-relicensed. My "do not default to AGPL" is about fit with a local-first knowledge base, not a universal judgement.</li>
+<li><strong>Unverified external claim:</strong> the "9 languages vs 26" Contributor Covenant translation comparison comes from a third-party article (openresource.dev, dated September 2026) quoting the project; treat as indicative, not authoritative.</li>
+<li><strong>No paywalls or proprietary accounts</strong> were encountered in any recommended source; all source URLs above were reachable and read directly during this research.</li>
+</ul>
+<p>Reconciled by RECONCILIATION-ADR.md §D2; this file is evidence, not a build plan.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

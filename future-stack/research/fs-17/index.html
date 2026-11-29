@@ -1,0 +1,1276 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-17/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-17 — Accessibility Tooling and the Docs Site as Exemplar - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-17-accessibility-tooling-and-the-docs-site-as-exemplar" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-17 — Accessibility Tooling and the Docs Site as Exemplar
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-making-the-humanuxui-docs-site-itself-exemplary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Making the HUMANUXUI docs site itself exemplary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adoption-path-from-markdown-only-no-git-to-a-proven-accessibility-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adoption path (from Markdown-only, no git, to a proven accessibility gate)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-would-break-this-recommendation-assumptions-watch-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What would break this recommendation (assumptions + watch signals)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-17-accessibility-tooling-and-the-docs-site-as-exemplar">FS-17 — Accessibility Tooling and the Docs Site as Exemplar<a class="headerlink" href="#fs-17-accessibility-tooling-and-the-docs-site-as-exemplar" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F17 (HUMANUXUI future-stack fleet) — accessibility gatekeeper role
+<strong>Date of verification:</strong> 29 November 2026 (all versions/status below checked live on this date)
+<strong>Standard baseline:</strong> WCAG 2.2 Level AA (W3C Recommendation), WAI-ARIA 1.2 (W3C Recommendation)</p>
+<hr />
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides the <strong>accessibility tooling and conformance layer</strong> of the future HUMANUXUI stack: automated engines (axe-core, pa11y-ci, Lighthouse CI), authoring-time linting, unit/E2E integrations, perceptual-contrast tooling (APCA), reduced-motion and forced-colors test hooks, real screen-reader automation (Guidepup driving NVDA/Orca/VoiceOver), keyboard-only and zoom testing, and the standing of WCAG 2.2 versus WCAG 3.0. It also specifies how the <strong>HUMANUXUI docs site itself</strong> becomes the reference implementation rather than a brochure that merely describes accessibility.</p>
+<p>This matters because the Vision demands outcomes "designed for humans first," with anti-surveillance, local control, open source at every layer, and evidence over recycled dogma. Accessibility is the sharpest test of that claim: a stack that produces beautiful, calm, on-device experiences but excludes screen-reader, keyboard-only, low-vision, or vestibular-sensitive users has failed the founding constant. The central commitment of this researcher is therefore: <strong>automated checkers are a smoke test, never proof of access.</strong> Axe-core's own documentation states it finds on average <strong>57% of WCAG issues automatically</strong> and returns <code>incomplete</code> results requiring manual review; Lighthouse's official documentation states that <strong>manual audits and low-impact/best-practices audits do not affect the accessibility score at all</strong>. Any HUMANUXUI "100/100" claim made without real assistive-technology (AT) evidence is compliance theater and must be rejected.</p>
+<hr />
+<h2 id="2-recommendations">2. Recommendations<a class="headerlink" href="#2-recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Automated engine (the <strong>baseline</strong>, not the goal)</td>
+<td><strong>axe-core</strong></td>
+<td><strong>4.14.1</strong> — stable, published 2026-11-16 (<code>Latest</code> tag). MPL-2.0. Governance: Deque Systems (vendor-backed, but genuinely open and widely forked). Rules cover WCAG 2.0/2.1/2.2 A/AA/AAA + best practice; v4.14.0 added EN 301 549 v4 tags.</td>
+<td>https://www.npmjs.com/package/axe-core ; https://github.com/dequelabs/axe-core/releases</td>
+<td>Fast, local, zero-egress, embeddable in any test environment; MPL-2.0 keeps it open while allowing commercial use. Catches the mechanical 57% so human attention goes to the human 43%.</td>
+<td>Deque ships minor releases every 3–5 months with security support for minor lines up to 18 months old — a maintained, predictable cadence rather than a trend-chasing package.</td>
+<td>Detects ~57% of WCAG issues only; <code>incomplete</code> results need human judgement. Issue counts change between releases (4.14.0 and 4.14.1 both changed results), so CI baselines must be reviewed, not blindly accepted. Colour-contrast rule does not work in JSDOM. MPL is file-level copyleft, not MIT.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>E2E browser integration</td>
+<td><strong>@axe-core/playwright</strong></td>
+<td><strong>4.14.1</strong> — stable, published ~2026-11-25. MPL-2.0. Deque. Deliberately does <strong>not</strong> follow SemVer: major.minor track axe-core.</td>
+<td>https://www.npmjs.com/package/@axe-core/playwright</td>
+<td>Chainable API auto-injects into all frames; keeps testing local and reproducible with no hosted service. Pairs naturally with role-based Playwright locators that mirror how users perceive a page.</td>
+<td>Integration version is pinned to the engine version by design, so upgrades are legible. Works in Chromium/Firefox/WebKit via Playwright.</td>
+<td>No SemVer on patch — read the changelog. Cross-origin frame testing has a "legacy mode" fallback with reduced coverage. Still only automated checks.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Component unit tests</td>
+<td><strong>jest-axe</strong></td>
+<td><strong>11.0.0</strong> — stable, published 2026-07-26. MIT. Community-maintained (Nick Colley). Depends on axe-core 4.12.1, supports Jest 30, Node ≥18.</td>
+<td>https://registry.npmjs.org/jest-axe/latest ; https://github.com/NickColley/jest-axe/releases</td>
+<td>Puts an accessibility assertion at the smallest unit, so exclusion is caught before a component reaches the docs site. MIT and community-governed — no vendor dependency.</td>
+<td>Published with npm provenance/attestations (SLSA predicate), a real supply-chain signal for a project that cares about trust.</td>
+<td>Version lags axe-core (4.12.1 vs 4.14.1) — know which rules you are actually running. jsdom cannot evaluate colour contrast. Not a substitute for rendered-page testing.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Authoring-time linting</td>
+<td><strong>eslint-plugin-jsx-a11y</strong></td>
+<td><strong>6.10.2</strong> — current latest, MIT. Community (jsx-eslint). Peer range ESLint 3–9; supports Flat Config since 6.9.0. Registry metadata shows last publish ~2024-10 — <strong>stale but still current</strong>.</td>
+<td>https://registry.npmjs.org/eslint-plugin-jsx-a11y/latest ; https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/releases</td>
+<td>Catches <code>&lt;div role="button"&gt;</code>-style ARIA misuse and missing labels while the developer is still in the editor — the cheapest possible exclusion to prevent. Static, offline, no data leaves the machine.</td>
+<td>ESLint 9 / Flat Config support keeps it usable in a modern stack; broad peer range means it will not force a formatter/runtime war.</td>
+<td>Slow cadence (last release ~2024) is a genuine maintenance risk. AST-only: it cannot see focus order, live-region announcements, or computed contrast. Do not let its green light stand in for runtime testing.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Multi-page CI runner (crawl the docs site)</td>
+<td><strong>pa11y-ci</strong></td>
+<td><strong>5.0.0</strong> — stable, released 2026-10-05 (<code>Latest</code> major). <strong>LGPL-3.0-only</strong>. Community (Team Pa11y). Node 22.13+ or 24+; depends on pa11y 10.0.0 + puppeteer 25.9.0.</td>
+<td>https://registry.npmjs.org/pa11y-ci/latest ; https://github.com/pa11y/pa11y-ci</td>
+<td>Purpose-built to walk a list of URLs — exactly the docs-site use case. Self-hosted, no SaaS, no results egress. LGPL-3.0 is a real copyleft licence; check if your downstream distribution obligations are acceptable.</td>
+<td>Official support table marks v5 as the current major with Node 22.13+/24/26 — an explicit, published lifecycle rather than surprise abandonment.</td>
+<td>Node ≥22.13 requirement forces a modern runtime. Default runner can be HTMLCS or axe — pick axe and say so, or you get two engines with different verdicts. Crawling SPAs needs sitemap discipline. Only automated checks.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CI regression gate (with a hard label)</td>
+<td><strong>Lighthouse CI — @lhci/cli</strong></td>
+<td><strong>0.16.1</strong> — stable, published ~2026-11-12. Apache-2.0. Google / Chrome team. Official releases show v0.16.0 tagged 2026-11-02.</td>
+<td>https://www.npmjs.com/package/@lhci/cli ; https://github.com/GoogleChrome/lighthouse-ci/releases ; https://developer.chrome.com/docs/lighthouse/accessibility/</td>
+<td>Excellent at "did this commit make the automated subset worse?" — useful as a guardrail. Apache-2.0, self-hostable LHCI server keeps evidence on our own infrastructure.</td>
+<td>Backed by Google with a steady release train; the accessibility score is explicitly weighted by axe user-impact assessments, so it stays aligned with engine #1 rather than becoming a rival standard.</td>
+<td><strong>Critical:</strong> Lighthouse's own docs say manual audits and low-impact/best-practices audits are excluded from the score. A 100 score is not conformance. Self-host the LHCI server or results leave your machine. Engine-version details circulating in third-party posts were not verified here (see Honesty notes).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reduced-motion / forced-colors / contrast / keyboard harness</td>
+<td><strong>Playwright</strong></td>
+<td><strong>1.65.1</strong> — stable, published ~2026-11-14. Apache-2.0. Microsoft. Single API for Chromium 159 / Firefox 159 / WebKit 27.2.</td>
+<td>https://www.npmjs.com/package/playwright ; https://github.com/microsoft/playwright/blob/main/docs/src/emulation.md</td>
+<td><code>page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active', contrast: 'more' })</code> plus real keyboard/focus APIs make vestibular, high-contrast and keyboard-only testing a <strong>repeatable local script</strong>, not a wish. Directly serves "calm, user-controlled" interaction.</td>
+<td>Cross-browser API and a large, maintained ecosystem; media emulation is a stable documented API, not a private hack. Role-based locators (<code>getByRole</code>, <code>getByLabel</code>) encode accessible semantics into the tests themselves.</td>
+<td>Emulation is a proxy, not the OS setting — always pair with at least one real OS-level pass. Playwright MCP's accessibility snapshots can expose page structure to an LLM provider; keep agent runs local if the docs contain anything sensitive.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Real</strong> screen-reader automation</td>
+<td><strong>@guidepup/guidepup</strong></td>
+<td><strong>0.40.0</strong> — published ~2026-10, MIT. Single primary maintainer (cmorten). One API drives NVDA (Windows), Orca (Linux), VoiceOver (macOS); companions: <code>@guidepup/setup</code>, <code>@guidepup/playwright</code>, <code>@guidepup/jest</code>, <code>@guidepup/virtual-screen-reader</code>, <code>ghcr.io/guidepup/guidepup</code>.</td>
+<td>https://www.npmjs.com/package/@guidepup/guidepup</td>
+<td>This is the antidote to compliance theater: assert on what a screen reader actually says and what keys a user actually presses. Framework-agnostic, MIT, no vendor lock-in, runs against locally installed AT.</td>
+<td>Cross-platform abstraction means our test scripts survive a change of OS or CI provider; the virtual-screen-reader companion allows fast unit-level rehearsal before the real AT run.</td>
+<td><strong>Pre-1.0 (0.40.0)</strong> — API may change; single-maintainer bus factor. Real AT needs a GUI session and OS-specific setup; CI support is narrower than for headless browser tests. Spoken-phrase logs are evidence of behaviour, not proof of WCAG conformance.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Manual AT reference — Windows</td>
+<td><strong>NVDA</strong></td>
+<td><strong>2026.3.1</strong> — current stable from the official download page (Windows 10+). Free; <strong>modified GPL-2.0-or-later</strong>. Governance: NV Access, a registered charity, with global community contributors.</td>
+<td>https://www.nvaccess.org/download/ ; https://github.com/nvaccess/nvda</td>
+<td>Free, open, user-owned, no telemetry business model — perfectly aligned with anti-surveillance and human-first. The most widely used free Windows screen reader makes it the realistic reference AT for our users.</td>
+<td>Charity governance plus an active release train (2026.2 → 2026.3 → 2026.3.1) and a published roadmap; versioned, downloadable builds make test evidence reproducible.</td>
+<td>Windows-only. Charity funding is donation/grant dependent. Older OS builds are frozen at old versions — document the matrix instead of assuming one NVDA everywhere. Manual testing is slow and must be scheduled, not hand-waved.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Manual AT reference — Linux</td>
+<td><strong>Orca</strong></td>
+<td><strong>51.2</strong> — stable, tarball dated 2026-11-21 (<code>LATEST-IS-51.2</code> in GNOME's official index). Free software, part of the GNOME Project; AT-SPI based.</td>
+<td>https://download.gnome.org/sources/orca/51/ ; https://orca.gnome.org/</td>
+<td>The open-desktop screen reader: no licence fee, no vendor, no cloud. Speech <strong>and/or</strong> braille with user-customisable configuration puts control in the user's hands — exactly the Vision's "dignity, local control" language.</td>
+<td>GNOME release train (50 → 51 with alpha/beta/rc then stable) gives predictable, archiveable releases; AT-SPI is a durable open standard rather than a proprietary API.</td>
+<td>Exact SPDX licence identifier was not verified this session (GitLab blocked the licence file — see Honesty notes). AT-SPI support varies by toolkit; a GNOME-only result is not a Linux-wide result.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Conformance target (the <strong>only</strong> auditable target today)</td>
+<td><strong>WCAG 2.2 Level AA</strong></td>
+<td><strong>W3C Recommendation</strong>, published October 2023; still the current Recommendation in Nov 2026. W3C explicitly advises using 2.2 to maximise future applicability; 2.2 AA conformance also carries 2.1/2.0 AA.</td>
+<td>https://www.w3.org/TR/WCAG22/</td>
+<td>Stable, consensus-backed, globally referenced, free to implement. A durable floor that does not depend on a vendor's roadmap — the right "standards-based" anchor for a project that wants to outlive trends.</td>
+<td>Backwards-compatible superset of 2.1/2.0, so work is not thrown away. New SC (e.g. 2.5.7 Dragging Movements, 2.5.8 Target Size) map to real human friction and to "magical but usable" interaction design.</td>
+<td>AA is a floor, not the Vision's ceiling — treat AAA and plain-language/cognitive review as aspirational additions. Some SC (captions, audio description, reflow at 400%) cannot be proven by any tool here.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Test-procedure framework</td>
+<td><strong>ACT Rules</strong> (Rules for Accessibility Conformance Testing)</td>
+<td>W3C WAI, living rule set mapped to WCAG 2.2 / ARIA. Rules are <strong>formally approved by the relevant Working Group</strong>; others are <code>proposed</code> or <code>deprecated</code>. <strong>Explicitly informative — not required for conformance.</strong></td>
+<td>https://www.w3.org/WAI/standards-guidelines/act/rules/</td>
+<td>Gives our test scripts a shared, vendor-neutral vocabulary and an implementation status per rule (Automated / Semi-Automatic / Manual / Linter / Not implemented) — precisely the honesty split this research insists on.</td>
+<td>Standards-body governance (ACT Task Force + WGs) rather than a company's rule list; mappings are updated as WCAG evolves.</td>
+<td>Many rules are still <code>proposed</code>, and several SC have <strong>no</strong> ACT rule at all — absence of a rule is not absence of a failure. Being informative means an ACT pass is not a legal conformance claim.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Normative ARIA vocabulary</td>
+<td><strong>WAI-ARIA 1.2</strong></td>
+<td><strong>W3C Recommendation, 6 June 2023</strong> (Recommendation track; errata exist).</td>
+<td>https://www.w3.org/TR/wai-aria-1.2/</td>
+<td>The standard that makes custom widgets interoperable with AT — essential if HUMANUXUI really invents new interaction patterns. §1.4 is explicit: prefer native host-language semantics; ARIA supplements, never replaces them.</td>
+<td>W3C Recommendation with royalty-free commitments and an implementation report — durable and implementable everywhere. axe-core 4.13+ already tracks newer ARIA features such as Element Internals.</td>
+<td>ARIA is a supplement; misuse creates barriers. Implementations lag the spec (AT support tables exist for exactly this reason). Errata mean the published Rec is not the last word.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Widget design patterns (guardrail for "unseen-before" UI)</td>
+<td><strong>ARIA Authoring Practices Guide (APG)</strong></td>
+<td>W3C WAI living guide — <strong>no numeric version</strong>; continuously revised by the APG Task Force. Guidance + functional examples + AT support tables. Not a normative standard.</td>
+<td>https://www.w3.org/WAI/ARIA/apg/ ; https://www.w3.org/WAI/ARIA/apg/about/</td>
+<td>The Vision wants to re-imagine interaction; the APG is the guardrail that lets us be radical <strong>without</strong> reinventing broken keyboard models. Its patterns and examples encode focus management, names, and keyboard contracts.</td>
+<td>Community-governed, GitHub-based contributions, published AT support tables — a living source that tracks real screen-reader behaviour rather than theory.</td>
+<td>Non-normative; patterns can conflict with a genuinely novel interaction model. Examples are demonstrations, not production components. Always verify with real AT, especially for custom widgets outside the catalogue.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Watch only — do not adopt as a target</strong></td>
+<td><strong>WCAG 3.0</strong></td>
+<td><strong>W3C Working Draft on the Recommendation track</strong>, latest draft published <strong>10 September 2026</strong>. Still must pass Candidate Recommendation and Proposed Recommendation. Not a conformance standard.</td>
+<td>https://www.w3.org/TR/wcag-3.0/ ; https://www.w3.org/WAI/news/2026-09-10/wcag3/</td>
+<td>Its outcome-based/rating model and broadened outcome coverage are philosophically close to HUMANUXUI's human-first ambition — worth tracking so we are not caught flat-footed.</td>
+<td>Following the draft (via WAI news) lets us shape future patterns early, while keeping WCAG 2.2 as the auditable floor.</td>
+<td>Draft text may be updated, replaced or obsoleted. The official draft says the contrast algorithm is <strong>"yet to be determined."</strong> No firm Recommendation date; third-party estimates (~2029) are speculation, not W3C commitment. Never claim WCAG 3 conformance.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Watch only / limited experiment</strong></td>
+<td><strong>APCA via <code>apca-w3</code></strong></td>
+<td><strong>apca-w3 0.1.9</strong> — beta library, last published 2022-07-03; base algorithm 0.0.98G-4g (2021). <strong>Limited W3 License</strong> (not a standard OSI licence). Governance: Myndex Research / Inclusive Reading Technologies. Official tool at apcacontrast.com.</td>
+<td>https://www.npmjs.com/package/apca-w3 ; https://github.com/Myndex/SAPC-APCA</td>
+<td>Perceptually uniform contrast is genuinely closer to human reading comfort than WCAG 2's ratio math; useful as a <strong>supplementary design signal</strong> for our own palette, in the spirit of "100x improved."</td>
+<td>Standards-aware: the same algorithm is being evaluated for future standards, so learning it now is cheap insurance. The repo expressly designates <code>apca-w3</code> as the only approved code for development use.</td>
+<td><strong>Not adopted in WCAG 2.2 or in the current WCAG 3 draft</strong> (which says the algorithm is undecided). Its own README says standards incorporating it are "still developmental" and warns of discrepancies with WCAG 2 math. Non-OSI licence and 4-year-old publish date. Do <strong>not</strong> use it to claim AA conformance.</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Docs-site transparency artefact</td>
+<td><strong>W3C Accessibility Statement Generator</strong></td>
+<td>WAI web tool + reusable source; official page last updated 2021-03-11 (no version number). Developed by WAI EOWG, co-funded by the EU.</td>
+<td>https://www.w3.org/WAI/planning/statements/</td>
+<td>Turns our evidence into plain-language information for real users: commitment, standard applied, contact route, known limitations, tested environments. That is dignity and reversibility made visible, and it refuses marketing gloss.</td>
+<td>W3C-maintained, downloadable and reusable source — we can self-host and adapt it; no lock-in.</td>
+<td>Page is stale (2021) and jurisdiction-specific needs are the project's responsibility. An accessibility statement is <strong>not</strong> a technical assessment or declaration of conformity — say so explicitly.</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-making-the-humanuxui-docs-site-itself-exemplary">3. Making the HUMANUXUI docs site itself exemplary<a class="headerlink" href="#3-making-the-humanuxui-docs-site-itself-exemplary" title="Permanent link">&para;</a></h2>
+<p>The docs site is the project's proof or its embarrassment. Tooling alone cannot make it exemplary; the following are the adopted defaults, each traceable to the recommendations above.</p>
+<ol>
+<li><strong>Conformance declaration, in plain words.</strong> State "WCAG 2.2 Level AA target" (rec 11) with a W3C-generated statement (rec 17) linked from the footer <em>and</em> the about page. Name known limitations in ordinary language ("videos have no captions yet"), never as bare SC numbers — WAI's own guidance.</li>
+<li><strong>Semantic-first markup.</strong> Native elements before ARIA (WAI-ARIA 1.2 §1.4, rec 13). APG patterns (rec 14) for the few custom widgets we allow. Landmarks, one <code>h1</code>, logical heading order, skip link, descriptive link text, visible <code>:focus-visible</code> indicator, <code>lang</code> on <code>&lt;html&gt;</code>. These are exactly the checks that appear in the Lighthouse weighting table (rec 6) — but we implement them because users need them, not to move a score.</li>
+<li><strong>No compliance theater in CI.</strong> Label the pipeline honestly: "axe/Playwright/pa11y/LHCI = automated subset." Every dashboard and README must say that <strong>manual AT and user testing are required</strong> before any "accessible" claim. The axe <code>incomplete</code> bucket is surfaced as a work queue, never silently passed.</li>
+<li><strong>Motion and sensory contract.</strong> <code>prefers-reduced-motion: reduce</code> honoured for every entrance/transition; no auto-playing audio or motion; no colour-only meaning; contrast checked against WCAG 2 math for conformance <strong>and</strong> APCA (rec 16) as an advisory signal, with discrepancies documented rather than hidden.</li>
+<li><strong>An AT support matrix, published.</strong> Rows: NVDA 2026.3.1 + current Firefox/Chrome (Windows), Orca 51.2 + GNOME/WebKitGTK (Linux), VoiceOver + Safari (macOS/iOS) via Guidepup (rec 8). Columns: last tested date, tester, scripts exercised, spoken-phrase log link, known gaps. Report the exact browser/AT/OS versions — a vague "screen-reader tested" badge is worthless.</li>
+<li><strong>Keyboard and zoom as first-class journeys.</strong> Every documented flow has a keyboard-only script (Playwright <code>keyboard</code>/focus assertions, rec 7) and a manual pass at 200% and 400% zoom, forced-colors active, and reduced motion. Focus order, dialog focus trap/return, live-region announcements and error recovery are <strong>manual</strong> findings by construction.</li>
+<li><strong>No surveillance in the docs themselves.</strong> No third-party analytics, no external font/telemetry CDN, no hosted form that exports visitor data. Evidence logs are generated locally and committed as text. If LHCI server is used, self-host it. This is the anti-surveillance stance applied to our own front door.</li>
+</ol>
+<hr />
+<h2 id="4-do-not-use-retire">4. Do not use / retire<a class="headerlink" href="#4-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Retired choice / practice</th>
+<th>Why retire it</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>"Zero axe violations / Lighthouse 100 = accessible"</strong></td>
+<td>axe-core finds ~57% of WCAG issues automatically and returns <code>incomplete</code> items; Lighthouse explicitly excludes manual audits from its score. Claiming conformance from these is false and harms users.</td>
+<td>https://www.npmjs.com/package/axe-core ; https://developer.chrome.com/docs/lighthouse/accessibility/</td>
+</tr>
+<tr>
+<td><strong>Automated-only CI gate as the release criterion</strong></td>
+<td>Focus order, reading order, live-region announcements, dialog focus management, cognitive load and error recovery are manual-only by construction. WAI-ARIA 1.2 §1.5.2: "accessibility of interactive content cannot be confirmed by static checks alone."</td>
+<td>https://www.w3.org/TR/wai-aria-1.2/ ; https://www.w3.org/WAI/standards-guidelines/act/rules/</td>
+</tr>
+<tr>
+<td><strong>WCAG 3.0 as an audit/compliance target</strong></td>
+<td>It is a Working Draft on the Recommendation track, not a standard; the official draft leaves the contrast algorithm undecided.</td>
+<td>https://www.w3.org/TR/wcag-3.0/ ; https://www.w3.org/WAI/news/2026-09-10/wcag3/</td>
+</tr>
+<tr>
+<td><strong>APCA as the sole contrast gate or as a WCAG conformance claim</strong></td>
+<td>Not adopted in WCAG 2.2 or the current WCAG 3 draft; use WCAG 2 ratio math for conformance and APCA only as an advisory design signal.</td>
+<td>https://www.npmjs.com/package/apca-w3 ; https://www.w3.org/TR/wcag-3.0/</td>
+</tr>
+<tr>
+<td><strong>ARIA used in place of native HTML</strong> (<code>&lt;div role="button"&gt;</code>, <code>aria-hidden</code> on focusable content, <code>tabindex &gt; 0</code>)</td>
+<td>WAI-ARIA 1.2 §1.4: "It is not appropriate to create objects with style and script when the host language provides a semantic element." These are among the most common real-world barriers and are actively flagged by axe/ACT rules.</td>
+<td>https://www.w3.org/TR/wai-aria-1.2/ ; https://www.w3.org/WAI/standards-guidelines/act/rules/</td>
+</tr>
+<tr>
+<td><strong>pa11y-ci 4.x and Node versions past LTS</strong></td>
+<td>v5 is the current major; the official support table ends support for older lines and requires Node 22.13+/24/26. Running EOL Node for a test runner is avoidable risk.</td>
+<td>https://github.com/pa11y/pa11y-ci ; https://registry.npmjs.org/pa11y-ci/latest</td>
+</tr>
+<tr>
+<td><strong>Closed SaaS scanners / a single proprietary screen reader as the only gate</strong></td>
+<td>Vendor lock-in, results egress, and a test matrix that excludes users of free/open AT. Keep open tooling reproducible locally; include AT users actually use (NVDA/Orca/VoiceOver), not only what a vendor demos.</td>
+<td>https://www.nvaccess.org/download/ ; https://orca.gnome.org/</td>
+</tr>
+<tr>
+<td><strong>Auto-playing motion with no reduced-motion path; colour-only signals</strong></td>
+<td>Fails WCAG 2.2 SC 2.2.2 (Pause, Stop, Hide), 2.3.3 (Animation from Interactions, AAA), 1.4.1 (Use of Color) and violates the Vision's "calm" requirement.</td>
+<td>https://www.w3.org/TR/WCAG22/</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-adoption-path-from-markdown-only-no-git-to-a-proven-accessibility-gate">5. Adoption path (from Markdown-only, no git, to a proven accessibility gate)<a class="headerlink" href="#5-adoption-path-from-markdown-only-no-git-to-a-proven-accessibility-gate" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Stage 0 — Governance before code.</strong> Initialise the git repo, add <code>LICENSE</code>, <code>CODE_OF_CONDUCT.md</code> and a one-page <code>ACCESSIBILITY.md</code>. Write down: target = WCAG 2.2 AA; AT matrix = NVDA 2026.3.1 / Orca 51.2 / VoiceOver; rule = "no 'accessible' claim without automated + manual evidence." Nothing ships without this file.</li>
+<li><strong>Stage 1 — Authoring time (cheap, local).</strong> Add <code>eslint-plugin-jsx-a11y</code> 6.10.2 (rec 4) to the editor and CI. Establish the docs-site shell: semantic HTML, skip link, landmarks, <code>:focus-visible</code>, <code>prefers-reduced-motion</code> block, no auto-play. This is the "docs site as exemplar" baseline (§3 items 2, 4, 7).</li>
+<li><strong>Stage 2 — Automated gate (fast feedback, honestly labelled).</strong> Pin axe-core 4.14.1 via <code>@axe-core/playwright</code> 4.14.1 for rendered-page E2E (recs 1–2); add <code>jest-axe</code> 11.0.0 for component units (rec 3); add <code>pa11y-ci</code> 5.0.0 to crawl the docs URL list with the axe runner explicitly selected (rec 5); add <code>@lhci/cli</code> 0.16.1 with a <strong>self-hosted</strong> server for regression diffs only (rec 6). Surface <code>incomplete</code> results as issues; never auto-pass them.</li>
+<li><strong>Stage 3 — Real AT and sensory hooks (the gate that matters).</strong> Install <code>/@guidepup/setup</code> and <code>@guidepup/guidepup</code> 0.40.0 (rec 8); write spoken-phrase assertions for the top three journeys; run NVDA and Orca on their native OSes (recs 9–10), schedule a monthly manual keyboard/focus/zoom session, and use Playwright 1.65.1 <code>emulateMedia</code> (rec 7) for <code>reduce</code>, <code>forcedColors: 'active'</code> and <code>contrast: 'more'</code> plus a real OS-level check. Keep the AT support matrix (§3 item 5) updated with raw logs.</li>
+<li><strong>Stage 4 — Transparency.</strong> Generate the accessibility statement (rec 17), publish known limitations and a contact route, and attach evidence artefacts (axe JSON, Guidepup logs, manual session notes) to each release. Review ACT rule statuses (rec 12) quarterly; add a rule to the suite only when it is <code>approved</code>.</li>
+<li><strong>Stage 5 — Watch, don't chase.</strong> Track WCAG 3.0 WAI news (rec 15) and APCA (rec 16) quarterly. Do not change the conformance target until WCAG 3 reaches Recommendation. Do not add APCA as a CI failure condition.</li>
+</ul>
+<hr />
+<h2 id="6-what-would-break-this-recommendation-assumptions-watch-signals">6. What would break this recommendation (assumptions + watch signals)<a class="headerlink" href="#6-what-would-break-this-recommendation-assumptions-watch-signals" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Assumption it rests on</th>
+<th>Watch signal that invalidates it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>axe-core as baseline</td>
+<td>Deque keeps MPL-2.0, cadence, and rule quality; ~57% coverage estimate still roughly true.</td>
+<td>Licence change; a release that materially changes issue counts without a migration path; security support window for our pinned minor lapsing (18 months).</td>
+</tr>
+<tr>
+<td>pa11y-ci 5 / LHCI 0.16 as CI gates</td>
+<td>Both projects remain maintained and self-hostable; Node 22.13+/24 available in our runners.</td>
+<td>New major requiring an unsupported runtime; LHCI server discontinued or cloud-only; release cadence stalls for &gt;12 months.</td>
+</tr>
+<tr>
+<td>Guidepup as real-AT layer</td>
+<td>Pre-1.0 API stays usable; NVDA/Orca/VoiceOver commands remain automatable; single maintainer stays active.</td>
+<td>0.x breaking API change; OS/AT update breaks command mapping (watch NVDA <code>20xx.x</code> and Orca <code>5x.x</code> releases); no CI runner with a GUI session; maintainer inactivity.</td>
+</tr>
+<tr>
+<td>WCAG 2.2 AA as the target</td>
+<td>2.2 remains the current W3C Recommendation and is the reference in applicable laws/procurement.</td>
+<td>WCAG 3.0 reaching Candidate/Proposed/Recommendation; EN 301 549 or regional law adopting a different baseline (axe 4.14.0 already added EN 301 549 v4 tags — watch that space).</td>
+</tr>
+<tr>
+<td>ACT Rules as test vocabulary</td>
+<td>Approved/proposed/deprecated statuses remain current and WGs publish mappings for new SC.</td>
+<td>Our relied-upon rule being deprecated; large gaps (many SC currently have no rule) persisting or widening.</td>
+</tr>
+<tr>
+<td>WAI-ARIA 1.2 / APG</td>
+<td>Native semantics + APG patterns remain the safe path for custom widgets.</td>
+<td>ARIA 1.3 or a successor Rec changing role/attribute conformance; AT support tables showing our chosen pattern failing in a major screen reader.</td>
+</tr>
+<tr>
+<td>APCA excluded from the conformance gate</td>
+<td>WCAG 3 draft still says the contrast algorithm is undecided; <code>apca-w3</code> stays beta/non-OSI.</td>
+<td>WCAG 3 adopting a final contrast algorithm — then re-evaluate immediately and possibly add APCA-family checks as a <strong>new</strong> target, not silently retrofit old claims.</td>
+</tr>
+<tr>
+<td>All tooling stays local/self-hosted</td>
+<td>No tool in this stack requires cloud egress to function.</td>
+<td>A dependency adding mandatory telemetry or hosted-only results — reject it or fork under the anti-surveillance rule.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-honesty-notes">7. Honesty notes<a class="headerlink" href="#7-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Verified today (2026-11-29)</strong> from official sources: axe-core 4.14.1 (npm + GitHub releases); @axe-core/playwright 4.14.1 (npm); jest-axe 11.0.0 and eslint-plugin-jsx-a11y 6.10.2 (npm registry <code>latest</code>); pa11y-ci 5.0.0 (npm registry + GitHub); @lhci/cli 0.16.1 (npm); Playwright 1.65.1 (npm); Guidepup 0.40.0 (npm); NVDA 2026.3.1 (nvaccess.org download); Orca 51.2 (GNOME official download index); WCAG 2.2 Recommendation (W3C TR); WCAG 3.0 Working Draft dated 2026-09-10 (W3C TR + WAI news); WAI-ARIA 1.2 Recommendation 2023-06-06 (W3C TR); ACT Rules status (W3C WAI); APCA/apca-w3 0.1.9 beta (npm + Myndex repo); W3C statement generator page (WAI); Lighthouse scoring caveat (Chrome Developers).</li>
+<li><strong>Not verified from an official source:</strong> the frequently repeated claim that LHCI 0.16.x bundles Lighthouse 13.6.0 and requires Node 22.19 appeared only on third-party blogs — treat as unconfirmed. Orca's exact SPDX licence identifier could not be read (GitLab returned HTTP 406 for the licence file); the official site only states "Free Software" and GNOME membership. Do not paste an SPDX id into a NOTICE file without re-checking.</li>
+<li><strong>Secondary source, not asserted as fact:</strong> a widely cited practitioner post claims APCA was "marked for removal" from WCAG 3 in 2023. The <strong>official</strong> draft only says the contrast algorithm is "yet to be determined." This report states the official position and nothing stronger.</li>
+<li><strong>Staleness:</strong> eslint-plugin-jsx-a11y 6.10.2's registry metadata indicates a ~2024 publish; apca-w3's last publish is 2022; the W3C statement page was last updated 2021. These are current-but-old, not abandoned — flagged, not hidden.</li>
+<li><strong>Method limitation — read this twice:</strong> this is a tooling and standards audit from official web sources. <strong>I did not run axe, pa11y, Lighthouse, Playwright, Guidepup, NVDA or Orca here, and I did not test a built product with a screen reader.</strong> No conformance claim is made for any artefact. Real AT testing (recs 8–10) and keyboard/zoom passes remain mandatory before the HUMANUXUI docs site can say "accessible." A green automated run is the beginning of the evidence, never the end.</li>
+<li><strong>Fast-moving:</strong> axe-core published 4.14.1 roughly two weeks before this audit and 4.14.0 five weeks before; the 0.16.x LHCI line is days old. Pin exact versions in <code>package-lock.json</code> and re-verify quarterly rather than relying on this snapshot.</li>
+<li><strong>Licence caution:</strong> MPL-2.0 (axe-core family), LGPL-3.0-only (pa11y-ci), Apache-2.0 (Playwright/LHCI), MIT (Guidepup/jest-axe/eslint-plugin-jsx-a11y), modified GPL-2.0-or-later (NVDA), and a <strong>Limited W3 License</strong> (apca-w3) are not interchangeable. Get a licence matrix reviewed before redistribution; the last one in particular is not an OSI-approved licence.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

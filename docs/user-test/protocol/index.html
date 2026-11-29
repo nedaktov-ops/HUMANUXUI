@@ -1,0 +1,1308 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/docs/user-test/protocol/">
+      
+      
+        <link rel="prev" href="../../decisions/ADR-0000/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>User-test protocol - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#human-validity-round-1-runnable-protocol-volunteer-zero-budget" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              User-test protocol
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../future-stack/STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-under-test-not-under-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Under test / not under test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-volunteer-seats-n-5-no-payment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Volunteer seats (n = 5) — no payment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fixed-tasks-same-stimuli-for-all-five-seats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fixed tasks (same stimuli for all five seats)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Fixed tasks (same stimuli for all five seats)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-1-t1-find-a-plausible-repo-entry-and-a-psychology-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1 (T1) — Find a Plausible repo entry and a psychology finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-2-t2-verify-a-finding-by-title-author-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2 (T2) — Verify a finding by title + author + year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-under-test-not-under-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Under test / not under test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-volunteer-seats-n-5-no-payment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Volunteer seats (n = 5) — no payment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fixed-tasks-same-stimuli-for-all-five-seats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fixed tasks (same stimuli for all five seats)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Fixed tasks (same stimuli for all five seats)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-1-t1-find-a-plausible-repo-entry-and-a-psychology-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1 (T1) — Find a Plausible repo entry and a psychology finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-2-t2-verify-a-finding-by-title-author-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2 (T2) — Verify a finding by title + author + year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+
+<h1 id="human-validity-round-1-runnable-protocol-volunteer-zero-budget">Human-validity round 1 — runnable protocol (volunteer, zero budget)<a class="headerlink" href="#human-validity-round-1-runnable-protocol-volunteer-zero-budget" title="Permanent link">&para;</a></h1>
+<p><strong>Status: PLANNED — not executed.</strong> The outcome of this round lives in
+<a href="../round-1-record/">round-1-record.md</a> and reads <strong>RESULT: NOT PROVEN</strong> until five real
+<strong>volunteer</strong> sessions (no payment) have actually been run and their raw logs pasted into
+that record.</p>
+<p>This protocol operationalises <code>governance/next-steps/06-user-testing.md</code> (N06),
+<code>governance/ACTION-ROADMAP.md</code> row 13 and bible §6 action 1.8, and implements substitution
+SUB-01 in <code>40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md</code>. The seats, fixed tasks, apparatus,
+measures and evidence rules below are <strong>identical to bible §6 action 1.8</strong>; only the
+recruitment and funding mechanism changes — self-selected volunteers replace the earlier
+funded plan, and no money changes hands. See <a href="../volunteer-call/">volunteer-call.md</a>,
+<a href="../consent/">consent.md</a> and <a href="../reciprocity/">reciprocity.md</a>.</p>
+<p><strong>Cost: 0. Trade-off: slower recruiting, self-selection bias and no duty-of-care framework;
+sessions must be scheduled around volunteers and findings labelled volunteer-sourced.
+No payment, no remuneration, no gift card and no voucher are offered — acknowledgement or
+skill exchange only (see <a href="../reciprocity/">reciprocity.md</a>).</strong></p>
+<hr />
+<h2 id="0-under-test-not-under-test">0. Under test / not under test<a class="headerlink" href="#0-under-test-not-under-test" title="Permanent link">&para;</a></h2>
+<p><strong>Under test:</strong> the published docs shell (MkDocs NG + NG Material, static first, JS as
+progressive enhancement, offline search, <code>.md</code> and <code>llms.txt</code> twins per ADR §D1) carrying
+the three corpora <strong>unchanged</strong> (~1,566 research repo entries, 627 psychology findings,
+457 stack recommendations). Volunteers use the real site, never a mock.</p>
+<p><strong>Not under test, explicitly:</strong>
+- The truth of the findings — that is the Stage 1 evidence gate's job. Here we test whether
+  a human can <em>find, verify and correct</em> a record.
+- Product measurement. <strong>No analytics, no cookies, no tracking, no session replay</strong> are
+  added to the site to run this study. Any screen/audio capture is a local, consented
+  research artefact, never injected into the product.
+- Any human-validity or conformance endorsement. Real AT testing is a mandatory trigger,
+  not a pass; until the gate in §7 is met, the only honest public wording is
+  "AT review in progress — known issues tracked". No "accessible" claim is made.</p>
+<hr />
+<h2 id="1-volunteer-seats-n-5-no-payment">1. Volunteer seats (n = 5) — no payment<a class="headerlink" href="#1-volunteer-seats-n-5-no-payment" title="Permanent link">&para;</a></h2>
+<p>Five <strong>volunteer</strong> seats. No seat is paid; volunteer recruitment uses existing community
+channels, never a paid recruitment platform. Reciprocity is acknowledgement or skill
+exchange only, never money or anything priced. Informed consent and a right to withdraw
+are in <a href="../consent/">consent.md</a>. S3 and S5 serve as volunteer <strong>co-researchers</strong> who help
+shape the protocol, not as subjects. No seat may be filled by an author of a corpus or of
+this protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Seat / Session ID</th>
+<th>Profile</th>
+<th>Non-negotiable reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Working <strong>product/UX designer</strong>, occasional docs consumer</td>
+<td>Judges findability and whether "human-first" is legible in the artefact</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>Outsider developer</strong> — developer new to the repo, not an author</td>
+<td>Tests repo-entry and contribution path as an outsider; authors cannot self-certify</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>Daily assistive-technology user</strong> (NVDA/VoiceOver/Orca), AT-fluent, volunteer co-researcher</td>
+<td>Only a real user validates the Stage 2 real-AT trigger; automation finds roughly half of issues</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Constrained-device / low-bandwidth user</strong> (older Android, tethering, or throttled)</td>
+<td>Tests static-first rendering and offline search under the conditions they exist for</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>Neurodivergent participant with lived experience, recruited as a volunteer co-researcher</strong></td>
+<td>"Nothing about us without us" as a release gate, not a quote on a slide</td>
+</tr>
+</tbody>
+</table>
+<p>Participation is voluntary and unpaid: there is <strong>no payment</strong> and no penalty for stopping.
+Capacity is fluctuating: build in breaks, no time pressure, a low-demand path, and honour
+a stop request at any point. Partial data is kept and labelled, never silently discarded.
+Screening allocates seats using coarse categories only — no diagnosis, no identifiable
+health data, no credentials. Only session IDs (S1–S5) appear in the record; no participant
+name is invented or required.</p>
+<hr />
+<h2 id="2-fixed-tasks-same-stimuli-for-all-five-seats">2. Fixed tasks (same stimuli for all five seats)<a class="headerlink" href="#2-fixed-tasks-same-stimuli-for-all-five-seats" title="Permanent link">&para;</a></h2>
+<p>Run each task on the real site. Give the stimulus <strong>in writing and read it aloud</strong>; allow
+any route (search, navigation tree, keyboard, AT, <code>.md</code>/<code>llms.txt</code> twin). Three items only.
+Each item is <strong>capped at 360 seconds (6 minutes)</strong>; at the cap record <code>failed</code> / <code>unaided</code>
+and move on — assistance is given only after the timer and is logged as <code>aided</code>.</p>
+<h3 id="task-1-t1-find-a-plausible-repo-entry-and-a-psychology-finding">Task 1 (T1) — Find a Plausible repo entry and a psychology finding<a class="headerlink" href="#task-1-t1-find-a-plausible-repo-entry-and-a-psychology-finding" title="Permanent link">&para;</a></h3>
+<p><strong>Stimulus:</strong> "Find the catalogued entry for <strong>Plausible Analytics</strong> (<code>plausible/analytics</code>)
+and tell me its category and licence/status as recorded here. Then find <strong>finding #17 in P21</strong>
+— the one about evening eReaders and sleep — and, as a second check, <strong>finding #1 in P01</strong>
+(Miller). For each finding tell me the author and year."</p>
+<p><strong>Success:</strong> both the Plausible entry and the requested findings are located and the fields
+read back correctly, unaided.
+<strong>Observe:</strong> first action (search box vs. browse); exact search terms; use of the <code>.md</code>/
+<code>llms.txt</code> twin; whether zero-frontmatter GFM pipe tables are findable; backtracking;
+abandonment point. Log which of P21 #17 / P01 #1 was or was not reached.
+<strong>Anti-pattern check:</strong> no task may rely on colour or shape alone, hidden etiquette,
+unlabelled icons, reading speed, or an invisible clock. If it does, that is a finding
+against the site, not a participant failure.</p>
+<h3 id="task-2-t2-verify-a-finding-by-title-author-year">Task 2 (T2) — Verify a finding by title + author + year<a class="headerlink" href="#task-2-t2-verify-a-finding-by-title-author-year" title="Permanent link">&para;</a></h3>
+<p><strong>Stimulus:</strong> "Using only what this knowledge base gives you, decide whether **P21 finding</p>
+<h1 id="17-is-adequately-evidenced-check-the-title-author-and-year-against-the-source-record">17** is adequately evidenced. Check the title, author and year against the source record,<a class="headerlink" href="#17-is-adequately-evidenced-check-the-title-author-and-year-against-the-source-record" title="Permanent link">&para;</a></h1>
+<p>and tell me what you would check next and whether you can do it from here."</p>
+<p><strong>Success:</strong> participant identifies the source line — Chang, A.-M., Aeschbach, D., Duffy,
+J. F., &amp; Czeisler, C. A. (2015), "Evening use of light-emitting eReaders negatively affects
+sleep, circadian timing, and next-morning alertness", <em>PNAS</em> 112(4), 1232–1237,
+DOI <code>10.1073/pnas.1418490112</code> (published online 2014) — states the <strong>title + author + year
+matching rule</strong>, and reaches or names the resolver path. Distinguishes "link present" from
+"claim verified" (<code>HTTP 200 ≠ true</code>).
+<strong>Observe:</strong> whether the confidence/caveat column reads as a caveat; whether P21 §6's own
+auditor correction to #17 is discoverable — the sharpest test of honesty plumbing.</p>
+<h3 id="task-3-t3-dry-run-a-dco-correction-via-contributing">Task 3 (T3) — Dry-run a DCO correction via CONTRIBUTING<a class="headerlink" href="#task-3-t3-dry-run-a-dco-correction-via-contributing" title="Permanent link">&para;</a></h3>
+<p><strong>Stimulus:</strong> "Pretend you spotted a wrong DOI in an entry. Show me how you would submit
+that correction. <strong>Do not actually change any file and do not make any commit.</strong>"</p>
+<p><strong>Success:</strong> participant reaches the contribution path (<code>CONTRIBUTING.md</code> → DCO 1.1 →
+issue/PR route), states that every commit carries <code>Signed-off-by: Real Name &lt;email&gt;</code> via
+<code>git commit -s</code>, that <strong>no CLA</strong> is required or accepted, that at least two human approvals
+are needed with the most-recent-push approver different from the pusher, and that
+"correction applied" is not proof — the file is reopened and the source re-resolved.
+A dry-run issue draft is completed.
+<strong>Observe:</strong> friction points and jargon ("DCO", "frontmatter", "re-audit", "NOT PROVEN");
+fear of "breaking something"; whether the correction path is discoverable from the page
+where the error was seen. An error report is a gift — the interface should say so.</p>
+<hr />
+<h2 id="3-measures-record-raw-never-blend-away-the-domains">3. Measures (record raw; never blend away the domains)<a class="headerlink" href="#3-measures-record-raw-never-blend-away-the-domains" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Operational definition</th>
+<th>Recording rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task success</strong></td>
+<td>Per task: <code>unaided</code> / <code>aided</code> / <code>failed</code> / <code>abandoned</code>, plus field-level correctness</td>
+<td>Observer sheet; report per person and per seat, never one blended percentage</td>
+</tr>
+<tr>
+<td><strong>Capped time</strong></td>
+<td>Seconds from stimulus delivered to answer; hard cap 360 s per item</td>
+<td>Timestamped log; report median and range with n=5 stated; <strong>time is not a well-being proxy</strong></td>
+</tr>
+<tr>
+<td><strong>Anchored confidence</strong></td>
+<td>Post-task single item: "How sure are you that your answer is correct?" 1–5</td>
+<td>Labelled anchors: <code>1 = guessing</code>, <code>2 = low</code>, <code>3 = roughly / unsure</code>, <code>4 = fairly sure</code>, <code>5 = certain, could show the evidence</code></td>
+</tr>
+<tr>
+<td><strong>Calm scale (3 items)</strong></td>
+<td>Pre/post labelled 3-item scale: <strong>calm / oriented / in control</strong>, each 1–5 with worded anchors; delta recorded</td>
+<td>Anchors: <code>1 = not at all</code>, <code>3 = mixed / neutral</code>, <code>5 = very much</code>. Log all three domains separately</td>
+</tr>
+</tbody>
+</table>
+<p>Every confusion, misclick, backtrack, "I feel stupid" moment and rescue request is logged
+with a timestamp <strong>against the interface</strong>, never against the participant. No
+engagement/time-on-site metrics.</p>
+<hr />
+<h2 id="4-real-at-and-rendering-matrix-adr-stage-2-trigger">4. Real-AT and rendering matrix (ADR Stage 2 trigger)<a class="headerlink" href="#4-real-at-and-rendering-matrix-adr-stage-2-trigger" title="Permanent link">&para;</a></h2>
+<p>Automated smoke is necessary but insufficient. Run on the <strong>same build</strong> as Tasks 1–3,
+with S3 as volunteer co-researcher. Each row needs a run-log reference in the record.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Tool / setting</th>
+<th>What must be observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AT-1</td>
+<td>Automated smoke</td>
+<td>axe-core 4.14.1 on index, a representative table page, P21 page, CONTRIBUTING page</td>
+<td>Every violation logged; a clean run is <strong>not</strong> a pass; keep the script as a regression gate</td>
+</tr>
+<tr>
+<td>AT-2</td>
+<td>Screen reader</td>
+<td><strong>NVDA</strong> via Guidepup (S3's own device + normal settings)</td>
+<td>Pipe rows announced with headers; headings/landmarks navigable; search results and <code>.md</code> twins reachable; focus never lost; no unlabelled controls; correction path announced</td>
+</tr>
+<tr>
+<td>AT-3</td>
+<td>Screen reader</td>
+<td><strong>Orca</strong> via Guidepup</td>
+<td>Same three tasks; log speech output transcript where consented</td>
+</tr>
+<tr>
+<td>AT-4</td>
+<td>Screen reader</td>
+<td><strong>VoiceOver</strong> via Guidepup (where available)</td>
+<td>Same three tasks; log whether unavailable rather than silently skipping</td>
+</tr>
+<tr>
+<td>AT-5</td>
+<td>Keyboard only</td>
+<td>All seats; S3/S5 primary — no mouse</td>
+<td>WCAG 2.1.1, 2.1.2, 2.4.3, 2.4.7, 3.2.6, 3.3.7, 3.3.8; any dead end is a Blocker</td>
+</tr>
+<tr>
+<td>AT-6</td>
+<td>Zoom / reflow <strong>200%</strong></td>
+<td>Text resize, Task 1 + Task 2, wide GFM pipe tables</td>
+<td>No clipping; headers stay associated; content reachable (WCAG 1.4.4)</td>
+</tr>
+<tr>
+<td>AT-7</td>
+<td>Zoom / reflow <strong>400%</strong></td>
+<td>320 CSS-px reflow, wide GFM pipe tables</td>
+<td>Tables reflow or scroll accessibly rather than dropping cells (WCAG 1.4.10)</td>
+</tr>
+<tr>
+<td>AT-8</td>
+<td>Reduced motion</td>
+<td>OS <code>prefers-reduced-motion</code> enabled; re-run tasks</td>
+<td>Motion reduced/stopped <strong>and meaning preserved</strong> (WCAG 2.3.3 / 2.2.2); no autoplay, parallax or forced smooth scroll gates a task</td>
+</tr>
+<tr>
+<td>AT-9</td>
+<td>Low bandwidth</td>
+<td>Throttled connection + low-powered Android (S4)</td>
+<td>Static-first rendering and offline search still complete a task; JS failure does not remove content</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-session-run-of-show-3045-min">5. Session run-of-show (30–45 min)<a class="headerlink" href="#5-session-run-of-show-3045-min" title="Permanent link">&para;</a></h2>
+<p>5 min consent, comfort and accommodation check · 5 min baseline questions · 25 min
+Tasks 1–3 (optional think-aloud) · 10 min post scales and debrief. Think-aloud is optional
+and never scored. Consent is explicit and separate for any recording; withdrawal is
+honoured before publication and at any point during a session (see <a href="../consent/">consent.md</a>).
+Volunteers are never required to complete a task to keep their acknowledgement.</p>
+<hr />
+<h2 id="6-from-observation-to-tracked-issue">6. From observation to tracked issue<a class="headerlink" href="#6-from-observation-to-tracked-issue" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Capture:</strong> each observation becomes a raw entry — session ID, task, timestamp, exact
+   behaviour, verbatim quote (consented), proposed severity, interface element.</li>
+<li><strong>Two-reviewer confirmation:</strong> within 24 h two reviewers who are <strong>not the author</strong> of
+   the observation independently review the notes. A finding is accepted only when <strong>both</strong>
+   agree; disagreements are labelled "needs replication". No self-certification.</li>
+<li><strong>Issue:</strong> <code>[UX] &lt;task&gt;: &lt;one-line barrier&gt;</code> with task/step, seats affected, evidence,
+   WCAG criterion if any, severity, expected vs. observed, proposed fix, linked raw artefact.
+   Label prefixes: <code>ux-findability</code>, <code>ux-verification</code>, <code>ux-contribution</code>, <code>a11y-at</code>,
+   <code>a11y-keyboard</code>, <code>a11y-reflow</code>, <code>a11y-motion</code>, <code>calm</code>.</li>
+<li><strong>Severity:</strong> Blocker = task cannot be completed by an AT/constrained user; Major =
+   completed with rescue or wrong answer; Moderate = confidence/calm drop or avoidable
+   friction; Minor = polish. Every axe violation is ≥ Moderate until triaged.</li>
+<li><strong>Regression check:</strong> every accepted issue gets a concrete regression check added to the
+   axe smoke script or the AT task script so a fix cannot silently regress.</li>
+</ol>
+<hr />
+<h2 id="7-gate-statement-boundaries-on-claims">7. Gate statement (boundaries on claims)<a class="headerlink" href="#7-gate-statement-boundaries-on-claims" title="Permanent link">&para;</a></h2>
+<p>The word describing a conformance endorsement is permitted <strong>only</strong> if all three tasks are
+completed by S3 with no unassisted Blocker, the keyboard/zoom/reduced-motion rows pass, and
+axe smoke has no untriaged violations — <strong>and</strong> a second round of 5–10 meets the agreed
+threshold with no Blocker open. Until then the correct wording is the honest boundary in
+§0, and the round-1 record's result stays <strong>NOT PROVEN</strong>. No "publishable as a resource"
+claim is made at round 1, and no claim outruns the raw log: volunteer-sourced findings are
+reported as volunteer-sourced.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../decisions/ADR-0000/" class="md-footer__link md-footer__link--prev" aria-label="Previous: ADR-0000">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                ADR-0000
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

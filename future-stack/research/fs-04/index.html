@@ -1,0 +1,1364 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-04/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>F04 — Runtime & Backend Options for HUMANUXUI - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#f04-runtime-backend-options-for-humanuxui" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              F04 — Runtime &amp; Backend Options for HUMANUXUI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watch-items-explicitly-evaluated-but-not-recommended-as-primary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch items explicitly evaluated but not recommended as primary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-minimal-viable-architecture-does-humanuxui-need-a-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Minimal viable architecture — "does HUMANUXUI need a backend?"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="f04-runtime-backend-options-for-humanuxui">F04 — Runtime &amp; Backend Options for HUMANUXUI<a class="headerlink" href="#f04-runtime-backend-options-for-humanuxui" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F04 (HUMANUXUI future-stack fleet — backend/runtime specialist)
+<strong>Date of verification:</strong> 29 November 2026
+<strong>Method:</strong> live <code>websearch</code>/<code>webfetch</code> against official project sites, official release notes, standards-body publications and first-party repositories. No version below is recalled from memory.</p>
+<hr />
+<h2 id="1-scope">1. Scope<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p>This file decides the <strong>execution substrate</strong> of HUMANUXUI: which language runtimes (Node.js, Bun, Deno, edge, Python, Go, Rust), which persistence and sync layers, which HTTP/data contracts, and — most importantly — <strong>whether any backend is needed at all</strong>. It matters because the vision document makes human outcomes (calm, dignity, local control, reversibility, no surveillance) the constant and technology the servant. A runtime choice is not neutral: a CDN-only edge architecture hands user data and availability to a vendor; a server-dependent SPA makes an offline human helpless; an accounts-and-analytics backend turns a design-pattern library into a data-collection business. My standing preference is boring, portable, self-hostable infrastructure, and I treat "no backend needed" as a legitimate and often superior answer. The two certified corpora that are the programme's only current assets are Markdown files; nothing in the vision requires a server yet.</p>
+<p><strong>Bottom line up front:</strong> HUMANUXUI does <strong>not</strong> need a backend to deliver its day-one value. The minimal viable architecture is a static-built, self-hostable site with zero runtime services, user state kept on the user's device, and portable formats in Git. A backend should be <em>earned</em> by a specific requirement, not assumed. See §3.</p>
+<hr />
+<h2 id="2-recommendations">2. Recommendations<a class="headerlink" href="#2-recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Primary architecture: static-first, no runtime backend</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> as the day-one publisher; <strong>Astro 7.4.x is an optional future interactive island layer only</strong>, triggered by a real interactive-UI requirement (C-01). Hugo 0.170.1 is the 10-year escape hatch.</td>
+<td>MkDocs NG <strong>1.11.3</strong> (uploaded 2026-11-26, Production/Stable, BSD-2-Clause); NG Material <strong>9.8.2</strong> (uploaded 2026-11-17, Production/Stable, MIT). Astro <strong>7.4.13</strong> (2026-11-18, stable, MIT) — conditional only, not day one.</td>
+<td>https://pypi.org/project/mkdocs-ng/ ; https://pypi.org/project/mkdocs-ng-material/ ; https://github.com/withastro/astro/releases ; /home/nedaktov/Desktop/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR.md</td>
+<td>The 47-file, zero-frontmatter corpus was measured only by fs-11: MkDocs NG publishes it with no content rewrite, no CDN and no analytics — a direct anti-surveillance win. No Node runtime or framework is needed on day one; Astro is reserved for a genuine interactive-UI requirement.</td>
+<td>Portable Markdown and a <code>mkdocs.yml</code> that the community can fork under BSD-2-Clause; compatibility-first releases and per-page Markdown output keep the corpus agent-readable. Astro and Hugo remain reversible exits if a real UI or publisher failure appears.</td>
+<td>MkDocs NG has a bus factor of 1 maintainer; upstream Material for MkDocs is EOL 2027-05-05. Astro's team joined Cloudflare in Jan 2026 (MEDIUM — confirm licence/deployment terms, C-19). Do not adopt Astro before the trigger.</td>
+<td>HIGH (publisher versions); MEDIUM (Astro governance and conditional role)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Application runtime when a backend is genuinely required</td>
+<td>Node.js LTS</td>
+<td><strong>v26.13.1 "Lithium"</strong>, released 2026-11-11, Active LTS with security fixes to 2029-04-30; OpenJS Foundation, MIT</td>
+<td>https://nodejs.org/en/about/previous-releases ; https://nodejs.org/en/blog/release/v26.13.1</td>
+<td>The boring, portable choice: runs on any laptop, any self-hosted box, any OS; no vendor runtime gate. Keeps the human in control of where the software runs.</td>
+<td>Foundation-governed, predictable LTS cadence. From v27 the cycle becomes annual and every major reaches LTS; v26 is on the old cadence and is supported to 2029.</td>
+<td>Node 22 and 24 are Maintenance LTS; v27 is Alpha only. Linux binaries since v25 link against <code>libatomic</code>, which may need installing separately. Pin the exact LTS patch in CI.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Implementation and contract language</td>
+<td>TypeScript</td>
+<td><strong>7.0</strong>, released 2026-07-08, stable production; native Go port, 8–12x faster builds; Apache-2.0-era Microsoft OSS</td>
+<td>https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ ; https://www.typescriptlang.org/download</td>
+<td>Types are a human-readable, machine-checkable contract for the project's data model — exactly the "standards-based and durable" demand, and a defense against silent schema drift.</td>
+<td>Native compiler with LSP support; strict is now default. 7.1 will add a programmatic API.</td>
+<td><strong>TS 7.0 ships no programmatic API</strong>; tools embedded in other compilers (Astro, Vue, Svelte, Angular) still require TS 6.x. Per C-04: pin <code>typescript@7.0.x</code> for our tool and allow <code>typescript@6.x</code> as a <strong>transitive peer inside Astro/Vite</strong> — a coexistence requirement, not a rollback bridge; drop the exception once embedded tools migrate to the TS 7 API. Several 6.0 deprecations became hard errors (<code>es5</code>, <code>baseUrl</code>, <code>moduleResolution: node</code>).</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Interaction layer that keeps the server small</td>
+<td>htmx 2.x (hypermedia-driven fragments)</td>
+<td><strong>2.0.11</strong> is npm <code>latest</code> (2026-09-22); 4.0.2 exists under <code>next</code> (2026-11-18) since 4.0.0 (2026-08-28); 0BSD / BSD-2-Clause</td>
+<td>https://htmx.org/ ; https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released</td>
+<td>Server-rendered HTML fragments let a small, boring service deliver rich interaction without a large SPA bundle or a JSON API silo — less code, less telemetry, less to break offline.</td>
+<td>Hypermedia/HATEOAS is a durable web architecture; 2.x is explicitly supported indefinitely and 4.0 is a careful fetch-based rewrite aimed at "100-year web services".</td>
+<td>4.x is not npm <code>latest</code> until early 2027 and changes attribute inheritance and events. A hypermedia backend still needs a server; choose it only after §3 Stage 0 is insufficient.</td>
+<td>HIGH (2.x); 4.x MEDIUM</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Default embedded data store (local-first)</td>
+<td>SQLite</td>
+<td><strong>3.54.1</strong>, released 2026-10-16, stable; <strong>public domain</strong></td>
+<td>https://www.sqlite.org/ ; https://sqlite.org/changes.html</td>
+<td>A user-owned, inspectable, single-file database that requires no daemon, no account and no network. It is the most literal technical expression of "local control and reversibility".</td>
+<td>Public-domain licence, ~trillion deployed databases, three geographically dispersed Fossil repositories, ~600 lines of test per line of code. A file format your users can still open in 2046.</td>
+<td>"Latest version only" support model with no LTS. 3.54.0 had a 32-bit heap overflow fixed in 3.54.1; 3.51.3 fixed a WAL-reset corruption bug. Pin and upgrade deliberately.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>On-device relational store in the browser</td>
+<td>SQLite WASM with OPFS VFS (official SQLite build)</td>
+<td>Part of SQLite <strong>3.54.1</strong>; <code>opfs-wl</code> VFS (Web Locks) added in <strong>3.53.1</strong> (2026-05-05); docs current 2026-11</td>
+<td>https://sqlite.org/wasm/doc/trunk/index.md ; https://sqlite.org/changes.html</td>
+<td>Lets a browser keep real SQL data on the user's own disk, offline, with no cloud sync by default. Data egress becomes a conscious act, not an architecture.</td>
+<td>First-party W3C Wasm build maintained by the SQLite project; persistent storage via OPFS, plus npm distribution. Not a proprietary browser API dependency for the data model itself.</td>
+<td>Requires a modern browser; <code>opfs-wl</code> needs <code>Atomics.waitAsync()</code>. Browser storage can still be cleared by the user or OS. No built-in cross-device sync.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Embedded Postgres for local dev, tests and on-device/edge use</td>
+<td>PGlite</td>
+<td><strong>0.6.1</strong> pinned in the lockfile per C-10; <strong>pre-1.0 — treat as alpha for production</strong> (fs-04's conservative "Alpha" label is retained); dual Apache-2.0 and PostgreSQL Licence</td>
+<td>https://pglite.dev/docs/about ; https://www.npmjs.com/package/@electric-sql/pglite ; /home/nedaktov/Desktop/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR.md</td>
+<td>Same database in dev, test and production reduces "works only in one environment" bugs, and can run entirely on-device with IndexedDB persistence. ~40M weekly downloads show real adoption.</td>
+<td>Under 3 MB gzipped, no Linux VM, supports pgvector/PostGIS, runs in browser, Node, Bun and Deno. Single-user mode keeps the surface small.</td>
+<td>Per C-10, describe as <strong>"pre-1.0 — treat as alpha for production"</strong> — do not call a 0.x release "stable"; re-verify the pin at adoption and revisit if upstream publishes 1.0 or retires the package. Single-user mode only. Governed by Electric, which joined Databricks/Neon in Aug 2026 and is winding down Electric Cloud — the code stays Apache-2.0 but the maintainer's direction shifted.</td>
+<td>MEDIUM (alpha)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Optional durable server database (only if §3 Stage 1+ is reached)</td>
+<td>PostgreSQL</td>
+<td><strong>19.0</strong>, GA 2026-11-19, supported to 2031-11-19; PostgreSQL Licence, global community governance</td>
+<td>https://www.postgresql.org/ ; https://www.postgresql.org/support/versioning</td>
+<td>If a shared, durable record is unavoidable, a self-hostable community-governed database with a 5-year support window keeps ownership with the project and its users.</td>
+<td>40+ years of development; logical replication, <code>REPACK (CONCURRENTLY)</code>, <code>pg_plan_advice</code> in v19; no cloud-only features required. Fully portable exports via <code>pg_dump</code>.</td>
+<td>Major upgrades need <code>pg_upgrade</code> or dump/reload. 18.7 fixed 52 security issues and warned that incremental backups taken before the update should not be trusted. Operational burden is real — do not adopt for a documentation site.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Offline-capable concurrent documents / CRDT</td>
+<td>Automerge (JS core, Rust impl)</td>
+<td><strong>@automerge/automerge 3.5.0</strong> (2026-09-16), <strong>automerge (Rust) 0.12.0</strong>; MIT; actively maintained by Ink &amp; Switch</td>
+<td>https://github.com/automerge/automerge/releases ; https://automerge.org/blog/2026-september/</td>
+<td>Network-agnostic: changes can travel by WebSocket, WebRTC, Bluetooth, email attachment or USB stick. Offline editing and automatic merge are human-first by construction; no central server required.</td>
+<td>Rust core compiled to WASM with a compact binary format and explicit history (diff, branch, merge). ~10x memory reduction in Automerge 3. <code>automerge-repo</code> 3.0 alpha is in progress.</td>
+<td>Convergence is not correctness (the core team's own warning); application-level invariants still needed. Rust crate is 0.x with a low-level, thinly documented API. Binary format is not a human-readable export.</td>
+<td>HIGH (JS); MEDIUM (Rust)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Bidirectional local-first sync, if genuinely needed</td>
+<td>PowerSync Service + client SDKs</td>
+<td><strong>powersync-service v1.29.1</strong> (2026-11-18), stable; open-core, service and SDKs Apache-2.0</td>
+<td>https://github.com/powersync-ja/powersync-service/releases ; https://powersync.com/open-source</td>
+<td>Keeps a real SQLite database on the device, streams partial subsets, and leaves writes to <em>your</em> backend so authorisation and business logic stay yours — a good fit for "user-owned data, no black box".</td>
+<td>Explicitly designed as "pluggable middleware" with low lock-in; works with Postgres, MySQL, MongoDB, SQL Server; SDKs for web, RN, Flutter, Kotlin, Swift, .NET and Rust; SQLCipher/FTS5 usable.</td>
+<td><strong>Open-core</strong>: Enterprise features are closed. Needs a backend service to operate, so it violates Stage 0 if adopted early. Architecture is significantly more complex than a static site.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Self-hostable edge: TLS, static files, reverse proxy</td>
+<td>Caddy</td>
+<td><strong>v2.11.9</strong>, released 2026-11-05, stable; Apache-2.0; written in Go</td>
+<td>https://github.com/caddyserver/caddy/releases ; https://caddyserver.com/docs/install</td>
+<td>Automatic HTTPS from one small Caddyfile lets a human host HUMANUXUI on their own machine with no cloud account and no vendor-specific console.</td>
+<td>Single static binary, Docker Official Image, sane TLS defaults (HTTP/2+3), config as code in Git. Community-maintained packages across distros.</td>
+<td>2.11.8/2.11.9 were security-driven releases around FastCGI and <code>{host}</code> paths — keep patched. Do not expose the admin API. Custom builds need <code>xcaddy</code>.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Single-binary self-hosted service (when Go fits better)</td>
+<td>Go</td>
+<td><strong>go1.27.4</strong>, released 2026-11-10, stable; two supported lines (1.27 and 1.26); BSD-3-Clause</td>
+<td>https://go.dev/doc/devel/release ; https://go.dev/doc/go1.27</td>
+<td>A Go service compiles to one static binary with no runtime install, so a volunteer can run the project on almost any machine. Boring, predictable, low-dependency.</td>
+<td>Two major lines supported, six-month majors, generous stdlib (<code>net/http</code>, <code>database/sql</code>, <code>encoding/json</code>), no framework churn. Easy wasip1/WASI targets for plugins.</td>
+<td>Go 1.25 is EOL. 1.27.4 fixed 12 security issues including an HTTP/1 server crash (CVE-2026-97054). Longer compile feedback than JS for small changes.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Performance-critical / portable-compiled components</td>
+<td>Rust</td>
+<td><strong>1.100.1</strong>, released 2026-11-27, stable (1.100.0 on 2026-11-12); MIT/Apache-2.0 dual; Rust Foundation</td>
+<td>https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/ ; https://doc.rust-lang.org/stable/releases.html</td>
+<td>Memory-safe, no GC, runs on embedded devices and in WASM — useful for a plugin model that a human can verify and run locally, not only in a vendor cloud.</td>
+<td>Edition 2024; stable <code>never</code> type, Allocator API and DropGuard in 1.100; <code>wasm32-wasip2</code> is Tier 2, <code>wasm32-wasip3</code> Tier 3/nightly. Foundation governance.</td>
+<td>Only the latest stable gets patches. Steep learning curve and slow onboarding for a volunteer design community — keep Rust to narrow, well-tested components, not the whole site.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Portable sandboxed plugin runtime</td>
+<td>WebAssembly + WASI</td>
+<td><strong>WASI 0.3.2</strong> current stable (0.3.0 ratified 2026-06-11); W3C CG / Bytecode Alliance</td>
+<td>https://wasi.dev/releases ; https://component-model.bytecodealliance.org/</td>
+<td>A third-party "practice plugin" can be run with capability-based access to exactly the files/network it needs, instead of being trusted with the host. Security that protects the human by default.</td>
+<td>Component Model + WIT gives cross-language composition (Rust, Go, JS, Python); native async in 0.3 via <code>future</code>/<code>stream</code>/<code>async func</code>; 0.3.x patch train through 2027. WASI 1.0 is the standardisation goal.</td>
+<td>Most toolchains still target 0.2; Rust 0.3 bindings are nightly/Tier 3, jco's Node shim is experimental. Still 0.x — a WASI 1.0 would be the real stability milestone.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Host runtime for WASI components</td>
+<td>Wasmtime</td>
+<td><strong>51.0.0</strong>, released 2026-11-20, stable; Apache-2.0 with LLVM exception; Bytecode Alliance</td>
+<td>https://github.com/bytecodealliance/wasmtime/releases ; https://wasi.dev/releases/wasi-p3</td>
+<td>Runs untrusted community-contributed components in a sandbox with explicit capabilities; <code>wasmtime serve</code> accepts both 0.3 and 0.2 components.</td>
+<td>First runtime to implement final WASI 0.3.0 (v46+); conformance tested in the shared <code>wasi-testsuite</code>; six-week-ish release train.</td>
+<td>Rapid major-version cadence (v48/49/50/51 in 2026) and several 2026 sandbox escapes/host-memory CVEs in 50.0.x require disciplined patching. Pin and monitor advisories.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Machine-readable HTTP contract (only for the APIs that exist)</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>OpenAPI 3.1.2</strong> as the day-one contract; <strong>3.2.1 is watch only</strong>, deferred until a named external consumer requires 3.2.x features (C-11).</td>
+<td><strong>3.1.2</strong> (patch released 2025-09-19) is the day-one pin with the most mature tooling; <strong>3.2.1</strong> (2026-09-10) is the current spec but is watch/deferred. Apache-2.0; OpenAPI Initiative / Linux Foundation.</td>
+<td>https://spec.openapis.org/oas/v3.1.2.html ; https://spec.openapis.org/oas/latest.html ; /home/nedaktov/Desktop/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR.md</td>
+<td>No HTTP API exists at Stage 0 (C-20 ship gate); 3.1.2 gives the project a versioned, vendor-neutral and fully JSON Schema 2020-12-aligned contract with the widest tool support, so readers and implementers are not blocked by spec churn.</td>
+<td>3.1.x is a durable, foundation-governed standard; the path to 3.2.1 is additive, so a future consumer can upgrade without breaking existing descriptions. Arazzo 1.1.0 adds AsyncAPI workflows later.</td>
+<td>3.2.1 features (streaming media types, QUERY method, Device Authorization flow) are unavailable on day one by decision. Do not wait for "Moonwalk"/v4.0 — it is deliberately open-ended.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Optional data/ETL and research tooling runtime</td>
+<td>Python</td>
+<td><strong>3.15.2</strong>, released 2026-10-25 (bugfix line, supported to 2031-10); <strong>3.14.10</strong> also current; PSF licence</td>
+<td>https://www.python.org/downloads/ ; https://devguide.python.org/versions/</td>
+<td>The two certified research corpora are naturally processed with Python scripts; it keeps the research-to-site pipeline transparent and editable by non-specialists.</td>
+<td>Annual feature releases, 5-year support, PSF governance, Sigstore-verified downloads, huge library ecosystem for Markdown/data transformation.</td>
+<td>3.10 reached EOL 2026-10-01. October 2026 saw expedited security releases for compromised eMudhra/emSign CA keys — upgrade pip/uv/certifi. Not recommended as the web-serving runtime.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Watch item only — Postgres-to-client sync</td>
+<td>Electric (Electric Sync)</td>
+<td>Sync-service <strong>1.8.1</strong> reported by an independent database index (2026-09-07); <strong>official version not verified</strong>; Apache-2.0; team joined Databricks/Neon 2026-08-11</td>
+<td>https://github.com/neondatabase/electric ; https://electric.ax/docs/sync</td>
+<td>A read-path sync engine over plain HTTP with CDN-cacheable "Shapes" is architecturally elegant and standards-friendly.</td>
+<td>Protocol is HTTP/JSON and Apache-2.0; PGlite, TanStack DB and Durable Streams remain open source.</td>
+<td>Electric Cloud is winding down with no published shutdown date; repo moved from <code>electric-sql/electric</code> to <code>neondatabase/electric</code>. Read-path only — no write-back. Version not verified from a first-party release page.</td>
+<td>LOW</td>
+</tr>
+</tbody>
+</table>
+<h3 id="watch-items-explicitly-evaluated-but-not-recommended-as-primary">Watch items explicitly evaluated but not recommended as primary<a class="headerlink" href="#watch-items-explicitly-evaluated-but-not-recommended-as-primary" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Bun — v1.4.5</strong> (2026-11-19, stable, security release), https://bun.sh/blog/release-notes/bun-v1.4.5. It is a genuinely impressive all-in-one toolchain (runtime, package manager, test runner, bundler, formatter, built-in <code>bun:sqlite</code>) with Node 26 compatibility. Two reasons to hold it as a watch item rather than a foundation: it was <strong>rewritten in Rust in 1.4</strong> and is under very rapid change, and in 2026 <strong>Bun joined Anthropic</strong>. A single-company-owned runtime that changed steward should not be the substrate of a project whose first principle is independence. Use it as a local developer tool if the team likes it; do not make it the deployment contract. Confidence HIGH on version, MEDIUM on suitability.</li>
+<li><strong>Deno — v2.9.8</strong> (2026-10-21, stable), https://github.com/denoland/deno/releases/tag/v2.9.8. Deno pioneered secure-by-default permissions and web-standard APIs, which matches the vision. However, <strong>Deno announced it is joining Cloudflare</strong> (2026-10-09), a transition to runtime maintenance with monthly bug-fix/security releases for one year and a <strong>planned end of runtime development by the Deno team</strong>; LTS was discontinued after 2026-04-30. The code remains MIT-licensed and open, but a long-lived HUMANUXUI should not bet its runtime on a project explicitly entering maintenance. See also https://endoflife.date/deno . Confidence HIGH on version and governance signal.</li>
+<li><strong>Edge runtimes (vendor Workers/Functions platforms)</strong> — evaluated and intentionally <em>not</em> recommended as the primary target. They offer excellent globals and instant scale, but they are the opposite of "on-device, self-hostable, user-owned": code, logs and data flows live in a vendor's control plane, egress is priced by the vendor, and local/offline behaviour is an afterthought. If HUMANUXUI later publishes a purely public, personal-data-free read endpoint, an edge deployment is acceptable <em>as an optional mirror</em>, never as the only way to run the project. The standards-based alternative is portable code (Node.js/Go/WASI) plus Caddy.</li>
+</ul>
+<hr />
+<h2 id="3-minimal-viable-architecture-does-humanuxui-need-a-backend">3. Minimal viable architecture — "does HUMANUXUI need a backend?"<a class="headerlink" href="#3-minimal-viable-architecture-does-humanuxui-need-a-backend" title="Permanent link">&para;</a></h2>
+<p><strong>No — not for its founding value.</strong> The project today is two certified Markdown research corpora plus a vision to help designers. Nothing in that description requires a server, an account, a database, telemetry or an API. Adding one would create exactly the surveillance, lock-in and maintenance burden the vision rejects, before any human outcome has been demonstrated.</p>
+<p><strong>Recommended minimal viable architecture (Stage 0):</strong></p>
+<pre><code>Git repository (Markdown corpora + site source)
+        |
+        |  MkDocs NG 1.11.3 + NG Material 9.8.2 static build (Python 3.15.2)
+        |  Astro 7.4.x is NOT day one — optional island site only, on a named trigger
+        v
+site/  =  plain HTML + CSS, no CDN, no analytics, no third-party scripts
+        |
+        +-- served to the public by ANY static host (read-only mirror)
+        +-- served on a human's own machine by Caddy 2.11.9 (one Caddyfile, auto HTTPS)
+        |
+        +-- user state, if any, stays in the browser: localStorage / IndexedDB /
+            SQLite WASM 3.54.1 OPFS  -- no server, no account, no analytics
+</code></pre>
+<p>Properties of Stage 0: no user accounts, no server-side secrets, no database daemon, no third-party scripts, no telemetry, no runtime API contract needed beyond HTML. The site works from a local folder. A reader can copy the whole thing to a USB stick. Reversibility is perfect: delete the <code>site/</code> directory.</p>
+<p><strong>Stage 1 — add a backend only when a trigger fires.</strong> Triggers, and only these:</p>
+<ol>
+<li>Shared state that must survive the loss of one device <em>and</em> be visible to other people.</li>
+<li>A secret that cannot safely live in the browser (payments, email delivery, API credentials).</li>
+<li>Computation too heavy or too privacy-sensitive for the client (and the user has explicitly consented to remote processing).</li>
+<li>Multi-writer concurrency that a CRDT cannot resolve with project rules.</li>
+</ol>
+<p>If one fires, add <strong>one</strong> Node.js 26 LTS + TypeScript service, <strong>one</strong> SQLite 3.54.1 file, an <strong>OpenAPI 3.1.2</strong> document for whatever HTTP endpoints exist (3.2.1 only when a named external consumer needs it — C-11), and put Caddy in front for TLS. One box, one process, one file. No microservices, no Kubernetes, no service mesh.</p>
+<p><strong>Stage 2 — add sync only if trigger 1 actually bites.</strong> Choose Automerge 3.5.0 when data is document-like, offline-first and peer-to-peer; choose PowerSync 1.29.1 when a Postgres-shaped server dataset must be partially replicated with server-owned writes. Never adopt both speculatively.</p>
+<p><strong>Non-negotiable guardrails at every stage:</strong> OpenAPI 3.1.2 (or a plain Markdown contract) for any HTTP surface; 3.2.1 is watch-only; portable exports (Markdown, JSON, SQLite file, <code>pg_dump</code>); no proprietary runtime as the only execution path; no analytics SDK without explicit, informed opt-in.</p>
+<hr />
+<h2 id="4-do-not-use-retire">4. Do not use / retire<a class="headerlink" href="#4-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Why retire it</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deno as a long-lived primary runtime</td>
+<td>Project announced it is joining Cloudflare, moved to maintenance-only with a <strong>planned end of runtime development</strong> by the Deno team; LTS ended 2026-04-30. Open source remains, but the future is explicitly limited.</td>
+<td>https://endoflife.date/deno ; https://deno.com/blog/cloudflare</td>
+</tr>
+<tr>
+<td>Vendor-only edge functions as the sole deployment target</td>
+<td>Data and logs live in a vendor control plane; egress is priced by that vendor; offline/self-hosted operation is impossible. Directly contradicts anti-surveillance and local-control principles.</td>
+<td>Architectural judgement grounded in §2 rows 1, 11, 14</td>
+</tr>
+<tr>
+<td>Node.js 20, 22 (for new builds), 24 as "current"</td>
+<td>Node 20 is EOL (2026-03-24); 22 and 24 are in Maintenance LTS; Node 25 is EOL. New long-lived work should target Active LTS 26.</td>
+<td>https://nodejs.org/en/about/previous-releases</td>
+</tr>
+<tr>
+<td>Python 3.10 and earlier</td>
+<td>EOL 2026-10-01. Python 3.13 is security-only; do not start new tooling there.</td>
+<td>https://www.python.org/downloads/</td>
+</tr>
+<tr>
+<td>PostgreSQL 14 and earlier</td>
+<td>Final release 14.25 shipped 2026-11-12; now EOL.</td>
+<td>https://www.postgresql.org/support/versioning</td>
+</tr>
+<tr>
+<td>Gatsby / legacy static generators</td>
+<td>Development effectively stopped in 2024; Astro is the maintained consensus for content sites and can absorb Gatsby projects.</td>
+<td>https://astro.build/ ; secondary: https://tech-insider.org/astro-tutorial-content-site-13-steps-2026/</td>
+</tr>
+<tr>
+<td>WASI 0.1 / Preview 1 for new plugins</td>
+<td>Legacy POSIX-inspired module API; superseded by the Component Model in 0.2/0.3. Use 0.2 where toolchains require it, migrate to 0.3.</td>
+<td>https://wasi.dev/releases</td>
+</tr>
+<tr>
+<td>OpenAPI 2.0 / Swagger for new contracts</td>
+<td>Superseded by 3.x for a decade; lacking JSON Schema alignment and streaming. Day one use <strong>3.1.2</strong>; 3.2.1 is watch/deferred (C-11).</td>
+<td>https://spec.openapis.org/oas</td>
+</tr>
+<tr>
+<td>Client-side analytics, ad pixels, third-party CDN scripts</td>
+<td>Turn a human-centred design library into a surveillance surface and make the site depend on external hosts. If measurement is ever needed, use self-hosted, aggregate-only, consent-gated counters.</td>
+<td>Vision document §Purpose; https://htmx.org/ (zero-JS hypermedia alternative)</td>
+</tr>
+<tr>
+<td>Microservices, Kubernetes, service mesh for a documentation project</td>
+<td>Operational complexity with zero human outcome; each moving part is another failure mode and another place data can leak.</td>
+<td>Architectural judgement; §3 Stage 0/1</td>
+</tr>
+<tr>
+<td>Electric Cloud (hosted sync) as a dependency</td>
+<td>Winding down after the Databricks/Neon acquisition with no published shutdown date; self-host the Apache-2.0 engine or choose another provider.</td>
+<td>https://github.com/neondatabase/electric ; https://electric.ax/docs/sync</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-adoption-path">5. Adoption path<a class="headerlink" href="#5-adoption-path" title="Permanent link">&para;</a></h2>
+<p>The project currently has Markdown research files and no Git repository, CI, README or LICENSE. Adopt in this order; do not skip Stage 0.</p>
+<p><strong>Step 0 — establish the substrate (no runtime choices yet).</strong>
+<code>git init</code>, add a README that states the vision in one paragraph, add a LICENSE (recommend CC BY-SA for the research corpora and MIT/Apache-2.0 for code), add <code>.gitignore</code>, and commit the two certified Markdown reports unchanged. This is the only irreversible-looking step and it is fully reversible.</p>
+<p><strong>Step 1 — prove the static build (week 1).</strong>
+On Python 3.15.2, install <code>mkdocs-ng==1.11.3</code> and <code>mkdocs-ng-material==9.8.2</code> in a requirements lockfile; add a <code>mkdocs.yml</code> that publishes the Markdown reports as-is (no frontmatter rewrite). Acceptance: <code>mkdocs build</code> succeeds from a clean clone and <code>site/</code> contains readable HTML with zero third-party requests. <strong>Do not install Node or Astro at this step</strong> — Astro 7.4.x is an optional future interactive island site, adopted only on a named interactive-UI requirement (C-01). If an Astro site is later adopted, allow <code>typescript@6.x</code> as a transitive peer inside Astro/Vite alongside <code>typescript@7.0.x</code> (C-04).</p>
+<p><strong>Step 2 — self-host proof (week 1).</strong>
+Place a Caddy 2.11.9 binary or Docker Official Image in front of <code>site/</code>, with a Caddyfile enabling automatic HTTPS and a restrictive CSP. Acceptance: the same <code>site/</code> directory works when copied to a different machine with no network access to any vendor. This is the "no backend" gate.</p>
+<p><strong>Step 3 — contract discipline before code (week 2).</strong>
+Write a short <code>docs/architecture.md</code> recording: no server, no accounts, no analytics, data retained in Git and on device. If any HTTP endpoint is later added, write its OpenAPI 3.1.2 description <em>first</em> and commit it (3.2.1 only on a named external-consumer trigger — C-11). Add a CI job that validates the document (e.g. <code>npx @redocly/cli lint</code>) whenever it changes.</p>
+<p><strong>Step 4 — optional local interaction (only if a real need appears).</strong>
+Add htmx 2.0.11 from a locally hosted copy (not a public CDN) if a small server-rendered interaction is genuinely needed. Add SQLite WASM 3.54.1 with OPFS only when a user must keep structured data on their own device offline. Acceptance: disconnect the network, reload, and confirm the user's data is still there.</p>
+<p><strong>Step 5 — backend only on trigger (deferred indefinitely if possible).</strong>
+If a trigger from §3 fires, record it in an ADR with the exact reason and the data-egress implications. Then add one Node 26 LTS service + SQLite file + Caddy. If shared/Persistent sync is the trigger, evaluate Automerge 3.5.0 vs PowerSync 1.29.1 in a spike with a 2-page limit; prefer Automerge for offline document work and PowerSync for partial server replication. Do not adopt Electric Cloud; if Electric is chosen, self-host the Apache-2.0 service.</p>
+<p><strong>Step 6 — ongoing hygiene.</strong>
+Pin and upgrade deliberately: MkDocs NG and NG Material releases, Python patch releases, Caddy patches, SQLite releases, and (only if later adopted) Node/Astro releases. Subscribe to release feeds for the runtimes actually deployed. Review the "what would break" table each quarter.</p>
+<hr />
+<h2 id="6-what-would-break-this-recommendation">6. What would break this recommendation<a class="headerlink" href="#6-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption behind the recommendation</th>
+<th>Watch signal</th>
+<th>If it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HUMANUXUI's day-one value is publishing research and helping designers, not hosting user accounts or shared data</td>
+<td>An approved spec requests multi-user accounts, cross-device data or server-side secret handling</td>
+<td>Move to §3 Stage 1/2; re-open backend choice with an ADR before writing code</td>
+</tr>
+<tr>
+<td>Static HTML is sufficient for the interaction the vision demands</td>
+<td>The design brief requires personalised, stateful, real-time UI that cannot be expressed as islands</td>
+<td>Re-evaluate Astro on-demand mode or htmx 4; do not default to an SPA</td>
+</tr>
+<tr>
+<td>Node.js remains the boring portable baseline</td>
+<td>Node 26 enters Maintenance LTS (2027-10-20 planned) and v27 becomes annual LTS; or the project needs single-binary distribution</td>
+<td>Consider Go 1.27.x for services, or Node's next Active LTS</td>
+</tr>
+<tr>
+<td>Astro stays vendor-neutral and MIT</td>
+<td>Cloudflare changes Astro's licence, adds cloud-only features to the core path, or degrades non-Cloudflare deployment</td>
+<td>Switch to a plain static generator (Eleventy) or keep pre-built <code>site/</code> and serve with Caddy</td>
+</tr>
+<tr>
+<td>TypeScript tooling catches up</td>
+<td>TS 7.1 ships its programmatic API and embedded-language tools migrate</td>
+<td>Consolidate on TS 7 everywhere; drop the TS 6 side-by-side workaround</td>
+</tr>
+<tr>
+<td>SQLite remains public domain and first-party WASM maintained</td>
+<td>SQLite changes licence/governance, or OPFS support regresses in major browsers</td>
+<td>Fall back to JSON files + IndexedDB; keep the export format portable</td>
+</tr>
+<tr>
+<td>Automerge stays actively maintained and protocol-compatible</td>
+<td>The monthly Automerge updates stop, Keyhive/Subduction stalls, or a breaking binary format change lands</td>
+<td>Freeze the format version or switch to a plain append-only event log with JSON exports</td>
+</tr>
+<tr>
+<td>PowerSync's open-core boundary stays stable</td>
+<td>Enterprise features that the project needs move behind a paywall</td>
+<td>Self-host Electric (Apache-2.0) or implement a simple server-owned write API with SQLite</td>
+</tr>
+<tr>
+<td>Self-hosting remains practical for a volunteer</td>
+<td>Hosting costs, ISP blocking or TLS automation become unmanageable</td>
+<td>Publish a read-only static mirror; never make the mirror the only copy of user data</td>
+</tr>
+<tr>
+<td>WASI reaches a true 1.0 and toolchains converge</td>
+<td>WASI 1.0 is ratified with broad Rust/JS support; or conversely WASI stalls at 0.x indefinitely</td>
+<td>Adopt WASI 1.0 for plugins if stable; if stalled, keep plugins out-of-process behind OpenAPI instead</td>
+</tr>
+<tr>
+<td>No third-party scripts are needed</td>
+<td>A requirement for third-party embeds or analytics appears</td>
+<td>Require explicit opt-in, self-host where possible, and document the surveillance trade-off in an ADR</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-honesty-notes">7. Honesty notes<a class="headerlink" href="#7-honesty-notes" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Electric's version is not verified from a first-party source.</strong> The <code>1.8.1</code> figure comes from an independent database index (whichdb, last verified 2026-10-27), not from an official Electric release page. It is marked LOW confidence and is a watch item only. The governance facts (Databricks/Neon acquisition 2026-08-11, Electric Cloud winding down, repo moved to <code>neondatabase/electric</code>) are corroborated by Electric's own site and multiple independent reports.</li>
+<li><strong>PGlite is pinned at 0.6.1: pre-1.0 — treat as alpha for production</strong> (C-10), despite ~40M weekly downloads. Popularity is not a stability guarantee. Its maintainer's parent organisation changed in 2026.</li>
+<li><strong>TypeScript 7.0 has no programmatic API</strong> and does not yet work inside Astro/Vue/Svelte tooling. The "recommended TypeScript" answer is therefore currently a mixed 6.x/7.x toolchain — a caveat, not a clean single-version story.</li>
+<li><strong>Deno and Bun governance changes are in-flight.</strong> I verified the announcements and version numbers, but the long-term stewardship consequences are predictions, not facts. I have deliberately chosen conservative positions (avoid Deno as a primary runtime; watch Bun) rather than claiming certainty.</li>
+<li><strong>Fast-moving versions:</strong> Node, Bun, Deno, Rust, Go, Python, Astro, Caddy, Wasmtime and SQLite all shipped security or point releases within days of the verification date. Every version in the table is a snapshot as of 2026-11-29 and must be re-verified before adoption.</li>
+<li><strong>No benchmark numbers are claimed</strong> for HUMANUXUI itself. Performance statements in the table (e.g. Astro 7's 15–61% faster builds, TypeScript 7's 8–12x) are the upstream projects' own published figures, not independent measurements on this project's workload.</li>
+<li><strong>Licence identification:</strong> licences were read from official project pages where available (SQLite public domain, Automerge MIT, Caddy Apache-2.0, OpenAPI Apache-2.0, Deno MIT, Bun MIT). Where a project is dual-licensed (PGlite: Apache-2.0 or PostgreSQL Licence; Rust: MIT/Apache-2.0) I have said so rather than choosing one. I did not obtain legal advice.</li>
+<li><strong>Scope boundary:</strong> frontend framework choice, visual design and accessibility belong to other researchers. This file covers them only where they affect runtime or backend decisions (Astro and htmx are included because they determine whether a backend is needed at all).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

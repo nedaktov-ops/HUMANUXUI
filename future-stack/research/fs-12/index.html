@@ -1,0 +1,1561 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-12/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>F12 — Knowledge-base data modelling and pipelines - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#f12-knowledge-base-data-modelling-and-pipelines" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              F12 — Knowledge-base data modelling and pipelines
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-concrete-schema-sketch-finding-and-repo-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Concrete schema sketch (finding and repo entry)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Concrete schema sketch (finding and repo entry)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-architecture-in-one-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Architecture in one pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-finding-canonical-record-json-schema-2020-12-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Finding — canonical record (JSON Schema 2020-12 sketch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-repo-entry-canonical-record-json-schema-2020-12-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Repo entry — canonical record (JSON Schema 2020-12 sketch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-link-tables-relational-and-graph-views-of-the-same-canon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Link tables — relational and graph views of the same canon
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="f12-knowledge-base-data-modelling-and-pipelines">F12 — Knowledge-base data modelling and pipelines<a class="headerlink" href="#f12-knowledge-base-data-modelling-and-pipelines" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F12 — knowledge-data specialist (HUMANUXUI future-stack fleet)
+<strong>Domain:</strong> Knowledge base data modelling and pipelines — YAML/JSON frontmatter, JSON Schema, CSV/Parquet/DuckDB for analysis, stable IDs, graph/relational modelling of findings-to-paths links, ETL from Markdown tables, canonical deduplication, static data generation at build time.
+<strong>Verification date:</strong> 2026-11-29. Every version below was resolved live from an official source (project release feed, PyPI/npm registry, standards body, or specification site); every cited URL returned HTTP 200 on that date.</p>
+<hr />
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides how HUMANUXUI turns two <strong>certified prose corpora</strong> — <code>research/FINAL-REPORT.md</code> (50 paths, 150 practices, 1,566 repo entries) and <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code> (25 domains, 627 findings, 332 tools) — into a <strong>queryable, de-duplicated, versioned canon with stable IDs</strong>. It matters because the final report explicitly names <strong>duplication and inconsistent confidence labels as a structural weakness</strong>, and §11.1 of the psychology report turns that into a hard requirement: "one canonical entry per finding with a stable ID", "one label per consolidated finding", "a machine-readable index (YAML/JSON) generating both the human reference pages and the CI checks — docs-as-code". A canon is not a nicer document; it is the difference between a research pile and a maintainable open-source knowledge base. Without typed records, stable keys and an evidence gate, every downstream consumer re-parses Markdown, invents its own confidence vocabulary and re-introduces the ~15 duplicate findings the fleet already identified. With them, HUMANUXUI gets deterministic builds, reviewable diffs, reproducible evidence checks and a data layer that stays local, portable and user-owned — exactly the human-first, anti-surveillance, standards-based stance the vision demands. The decision territory here is: serialization formats, schema contracts, validation runtimes, analytical query engines, snapshot formats, relational and graph modelling of finding↔path links, deterministic ID and deduplication rules, Markdown-table ETL, and build-time publication.</p>
+<hr />
+<h2 id="2-recommendations-table">2. Recommendations table<a class="headerlink" href="#2-recommendations-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Canonical on-disk format for the derived canon</td>
+<td>JSON (RFC 8259 / ECMA-404 / ISO-IEC 21778) plus JSON Lines (JSONL) as a row stream</td>
+<td>RFC 8259, stable since 2017; JSONL is a stable de-facto line-delimited convention</td>
+<td>https://www.rfc-editor.org/rfc/rfc8259</td>
+<td>Open, human-readable, diffable in Git and fully portable; no proprietary runtime owns the data, so the research corpus stays user-owned and egress-free.</td>
+<td>Standards-backed, language-neutral, supported by every tool in this table; a plain-text canon can be read in 20 years with no migration.</td>
+<td>JSON has no comments and no schema of its own — pair with #3. JSONL is not a formal standard; pin the convention in the repo.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Human-facing frontmatter in the 25+ source Markdown files</td>
+<td>YAML 1.2.2 frontmatter, restricted subset, parsed with a safe loader</td>
+<td>YAML 1.2.2, published 2021-10-01; no normative changes from 1.2 — stable</td>
+<td>https://yaml.org/spec/1.2.2/</td>
+<td>Lets researchers keep the historical corpus editable by humans while the canon is generated from it; preserves "docs-as-code" without forcing authors into a database UI.</td>
+<td>Language-independent data language whose 1.2 JSON schema means YAML records convert losslessly to JSON #1.</td>
+<td>YAML 1.1 implicit typing traps (<code>yes</code>/<code>no</code>, dates); anchors and non-string keys must be banned in the project subset; never use unsafe loaders.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Machine-readable data contract (the central gate)</td>
+<td>JSON Schema, dialect 2020-12, with <code>contract</code>-style required fields and closed enums</td>
+<td>Draft 2020-12 is the <strong>current</strong> published version; next draft is explicitly "work in progress" — stable</td>
+<td>https://json-schema.org/specification</td>
+<td>Makes "a finding without a resolvable DOI/URL cannot be published" an executable rule rather than a reviewer habit; enforces one confidence vocabulary, fixing the stated structural weakness.</td>
+<td>W3C-adjacent community standard with a self-validating meta-schema; pin the <code>$schema</code> URI so a future draft cannot silently reinterpret old records.</td>
+<td><code>$dynamicRef</code> and <code>unevaluatedProperties</code> are subtle; keep schemas small and test them. New draft in progress — version-pin the meta-schema.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Python validation and typed models in the ETL</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — Pydantic v2 is retained as the ETL modeller, but the <strong>MIT licence claim is withdrawn: licence not verified</strong> (O-01/F-01)</td>
+<td>v2.14.4, stable release (2026-11-19); <strong>licence not verified this session</strong> — confirm from the repo before redistribution</td>
+<td>https://github.com/pydantic/pydantic/releases</td>
+<td>One model definition both validates parsed rows and emits JSON Schema #3, so the pipeline and the contract cannot drift apart — a direct defence against silent corruption.</td>
+<td>v2 is the mature line with a stable <code>TypeAdapter</code>/<code>BaseModel</code> API and JSON-Schema generation; widely adopted and usable offline.</td>
+<td>Major-version API break from v1; pin <code>&gt;=2,&lt;3</code> and regenerate schemas in CI so model drift is visible. Licence status is an open check, not a verified fact.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TypeScript/JavaScript validation for the site layer</td>
+<td>Zod</td>
+<td>v4.6.7, stable (2026-10-12); MIT licence</td>
+<td>https://github.com/colinhacks/zod/releases</td>
+<td>Lets the static site validate imported canon JSON at build time, so a broken record fails the build instead of shipping a wrong finding to a reader.</td>
+<td>TS-first schema that infers static types and exports JSON Schema; no runtime service, no telemetry, nothing sent anywhere.</td>
+<td>v4 changed some v3 APIs; relevant only if a future interactive island site is commissioned (C-01) — day one is Python/MkDocs NG, so this is conditional.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td>JSON Schema validation in JS tooling</td>
+<td>Ajv</td>
+<td>v8.20.0, stable (2026-04-24); MIT licence</td>
+<td>https://github.com/ajv-validator/ajv/releases</td>
+<td>Independent, standard-dialect validator: use it to prove the site's copy of the canon satisfies the published 2020-12 schema, not merely the TS type.</td>
+<td>Long-lived reference implementation of the standard; draft-2020-12 support is explicit.</td>
+<td>Slower-moving than Zod; two validators means defining which one is authoritative (answer: schema is).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Analytical query engine over the corpus</td>
+<td>DuckDB</td>
+<td>v2.0.1 bugfix, stable (2026-11-20); MIT licence</td>
+<td>https://github.com/duckdb/duckdb/releases</td>
+<td>In-process SQL over JSON/JSONL/Parquet with no server and no network — a designer can ask "which findings are duplicated across domains?" locally, with zero surveillance or infrastructure.</td>
+<td>Embedded, single-file, MIT; reads open formats directly, so the canon never has to be copied into a vendor warehouse to be analysed.</td>
+<td>v2.0 is a new major; audit breaking changes before pinning. Not a transactional store for the canon itself — use #1/#8.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Immutable columnar snapshots for analysis and diffing</td>
+<td>Apache Parquet, via Apache Arrow</td>
+<td>Apache Arrow 26.0.1, stable (2026-11); Apache-2.0, ASF-governed</td>
+<td>https://github.com/apache/arrow/releases</td>
+<td>Every tagged canon release can be emitted as a compact Parquet snapshot, so counts, confidence distributions and duplicate sets are reproducible and diffable instead of being re-derived from Markdown each time.</td>
+<td>Open columnar standard with no single-vendor lock-in; ASF governance and multi-language readers (DuckDB #7, Polars #9) make it the durable analysis format.</td>
+<td>Binary format is not human-readable — always keep JSON #1 as the canonical source of truth and treat Parquet as a derived artefact.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>9</td>
+<td>In-memory analysis / table shaping</td>
+<td>Polars</td>
+<td>v2.2.0, stable (2026-11-24); MIT licence</td>
+<td>https://github.com/pola-rs/polars/releases</td>
+<td>Fast, predictable table operations for the dedup and label-normalisation passes (627 findings, 1,566 repo rows — small data, but messy), without a JVM or a cluster.</td>
+<td>Rust engine with a stable Python API, MIT, multi-threaded by default; complements DuckDB #7 rather than replacing it.</td>
+<td>v2 is a recent major with API changes; keep transformations short and covered by fixture tests.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Stable identifiers for findings and repo entries</td>
+<td>UUIDv5 name-based IDs (RFC 9562), with UUIDv7 for time-ordered audit events; human IDs (<code>P09-F11</code>) remain primary</td>
+<td>RFC 9562, IETF Proposed Standard, May 2024 — obsoletes RFC 4122; stable</td>
+<td>https://www.rfc-editor.org/rfc/rfc9562</td>
+<td>Deterministic IDs mean a rebuild produces <strong>the same key for the same evidence</strong>, so links from paths, practices and design principles never rot — the precondition for de-duplication.</td>
+<td>Standards-track, no registration authority, reproducible offline; UUIDv7 gives sortable audit events without leaking MAC addresses (unlike v1).</td>
+<td>UUIDv5 uses SHA-1 — fine for non-adversarial name namespaces, not for security tokens; never use random UUIDv4 as a canon key.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Relational integrity and finding↔path↔practice links</td>
+<td>SQLite with foreign keys and a checked-in <code>.sqlite</code> build artefact</td>
+<td>3.54.1, stable (2026-10-16); public domain</td>
+<td>https://www.sqlite.org/releaselog/3_54_1.html</td>
+<td>A file, not a service: referential integrity for many-to-many links (a finding supports several practices; a practice cites several repos) with no server, account or data egress.</td>
+<td>Public-domain, the most-deployed SQL engine, readable by DuckDB #7; the database file is a durable archival format in its own right.</td>
+<td>Binary and diff-unfriendly — regenerate from JSON #1 on every build, never hand-edit; enforce <code>PRAGMA foreign_keys=ON</code>.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Graph modelling of the evidence network</td>
+<td>W3C RDF 1.1 with Turtle serialisation and SPARQL 1.1 queries</td>
+<td>SPARQL 1.1, W3C Recommendation 21 March 2013; stable, endorsed by W3C</td>
+<td>https://www.w3.org/TR/sparql11-query/</td>
+<td>Graph-shaped questions ("show every finding that supports a human-first path and was downgraded after replication failure") are natural graph traversals; RDF uses stable IRIs derived from the IDs in #10.</td>
+<td>W3C standard with 1.1 implemented across engines; a Turtle export is a portable, vendor-neutral view of the same canon, not a second source of truth.</td>
+<td>Heavyweight for a ~2k-row corpus: recommend as an <strong>optional export</strong>, with recursive CTEs in DuckDB/SQLite as the primary implementation.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Embedded property-graph option (watch item)</td>
+<td>Kuzu</td>
+<td>v0.11.3, <strong>pre-1.0 / experimental</strong> (2025-10-10); MIT licence</td>
+<td>https://github.com/kuzudb/kuzu/releases</td>
+<td>If the finding graph later grows into a first-class product surface, Kuzu offers Cypher-style traversal embedded in the same process, still local-first.</td>
+<td>Purely embedded, no server; SQL and graph in one tool could remove the dual store.</td>
+<td>Pre-1.0 API can break; single-maintainer velocity; do <strong>not</strong> make it the canon store today — watch only.</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Deterministic Markdown-table ETL and CLI transforms</td>
+<td>markdown-it-py + jq + yq</td>
+<td>markdown-it-py v4.3.0 (2026-11-10), jq 1.8.2 (2026-06-20), yq v4.54.3 (2026-11-09); all MIT, all stable</td>
+<td>https://github.com/executablebooks/markdown-it-py/releases</td>
+<td>Parses the actual source artefacts — the 7-column finding tables and 5-column repo tables — into typed records, and lets contributors inspect/normalise JSON/YAML from the shell with no GUI or cloud service.</td>
+<td>All three are mature, scriptable, standards-adjacent tools with no network dependency; the ETL can run identically on a laptop and in CI.</td>
+<td>GFM pipe tables need a plugin/config; heading-based row keys (<code>6.1</code>, <code>P09-F11</code>) must be normalised explicitly; never regex-scrape raw Markdown.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Day-one publication of the canon</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> as the day-one publisher, with <strong>JSON Schema validation of Markdown frontmatter</strong> at build time; <strong>Astro 7.4.x is deferred</strong> to an optional interactive-island site, commissioned only by a real interactive-UI requirement (C-01)</td>
+<td>MkDocs NG <strong>1.11.3</strong> (uploaded 2026-11-26; Production/Stable; BSD-2-Clause); NG Material <strong>9.8.2</strong> (uploaded 2026-11-17; Production/Stable; MIT). Astro <strong>7.4.13</strong> stable but conditional only, not day one. Versions per ADR C-01 / fs-11, not re-researched here.</td>
+<td>https://pypi.org/project/mkdocs-ng/ ; https://pypi.org/project/mkdocs-ng-material/ ; /home/nedaktov/Desktop/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR.md</td>
+<td>MkDocs NG publishes the existing 47-file, zero-frontmatter corpus with no content rewrite, no CDN and no analytics — a direct anti-surveillance win. JSON Schema #3 validation of any frontmatter added for the canon makes §11.1's "docs-as-code" executable: one canon, generated pages, no hand-maintained duplicate prose. Astro is held back until an interactive site is actually commissioned.</td>
+<td>Portable Markdown plus a <code>mkdocs.yml</code> forkable under BSD-2-Clause; one validated canon can later feed MkDocs, Astro islands or the Hugo 0.170.1 escape hatch without rewriting content.</td>
+<td>MkDocs NG has a bus factor of 1 maintainer; upstream Material for MkDocs is EOL 2027-05-05. The <code>https://humanuxui.org/...</code> IRIs in §3 are <strong>conditional</strong> on a domain/interactive site being commissioned (A-05), not live sources. Do not adopt Astro before the C-01 trigger; its team joined Cloudflare in Jan 2026 — confirm licence/deployment terms if it is later adopted (C-19).</td>
+<td>HIGH (publisher versions) / MEDIUM (conditional Astro role and IRIs)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Runtime baseline for the pipeline</td>
+<td>Python 3.15.2 (bugfix) and Node.js LTS v26.13.1</td>
+<td>Python 3.15.2 stable bugfix release (2026-10-25), 3.16 is pre-release (planned 2027-10); Node 26.13.1 is active LTS, 27.x is alpha</td>
+<td>https://www.python.org/downloads/</td>
+<td>One pinned, open-source toolchain for both the ETL (Python) and the site (Node) keeps the project reproducible for any contributor on any machine.</td>
+<td>Both are open-source, long-supported releases; pinning exact versions in CI prevents "works on my machine" drift in a project that has no CI yet.</td>
+<td>Python 3.15 is the newest bugfix line and some libraries may lag; verify wheel availability before pinning. Never build on 3.16/Node 27 alpha.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-concrete-schema-sketch-finding-and-repo-entry">3. Concrete schema sketch (finding and repo entry)<a class="headerlink" href="#3-concrete-schema-sketch-finding-and-repo-entry" title="Permanent link">&para;</a></h2>
+<p>This section is the custom deliverable for the canon requirement. It is deliberately concrete so it can be implemented as the first ETL ticket.</p>
+<h3 id="31-architecture-in-one-pass">3.1 Architecture in one pass<a class="headerlink" href="#31-architecture-in-one-pass" title="Permanent link">&para;</a></h3>
+<pre><code>25 domain .md files + 10 paths .md files   (historical corpus — immutable, human-edited)
+                 │  markdown-it-py GFM-table parser (#14), keyed by section heading
+                 ▼
+        raw rows (typed dicts, source_file + line_no recorded)
+                 │  Pydantic v2 validation (#4) against JSON Schema 2020-12 (#3)
+                 ▼
+        normalised rows: closed enums, ISO-8601 dates, NFC text, DOIs lowercased
+                 │  canonicalise → evidence_key = UUIDv5(namespace, DOI|URL) (#10)
+                 ▼
+        dedup: one evidence owner per domain, others become aliases w/ duplicate_of
+                 ▼
+  ┌──────────────┼───────────────┬─────────────────┬──────────────────┐
+  ▼              ▼               ▼                 ▼                  ▼
+findings.jsonl  repos.jsonl   links.jsonl   canon.sqlite (#11)  snapshots/*.parquet (#8)
+  └──────────────┴───────────────┴─────────────────┴──────────────────┘
+                 │  MkDocs NG day-one build (#15) + JSON Schema frontmatter check (#3/#6)
+                 ▼
+       reference pages + CI gates (DOI resolver, schema, diff)
+</code></pre>
+<p>Bronze/silver/gold is the right mental model here, mapped to the project's vocabulary: <strong>archive</strong> = the 25+10 untouched Markdown files (append-only, never transformed in place); <strong>canon</strong> = the derived, de-duplicated, validated JSONL records (silver); <strong>publication</strong> = generated pages andaggregates (gold, read-only, rebuilt from canon only). No consumer reads the archive directly.</p>
+<h3 id="32-finding-canonical-record-json-schema-2020-12-sketch">3.2 Finding — canonical record (JSON Schema 2020-12 sketch)<a class="headerlink" href="#32-finding-canonical-record-json-schema-2020-12-sketch" title="Permanent link">&para;</a></h3>
+<p>All fields of §11.1 are present. Note the deliberate split of <code>confidence</code> (closed three-value enum, per 00-spec) from <code>source_confidence_label</code> (verbatim original string) — <strong>this is how the inconsistent labels are fixed without destroying evidence</strong>: <code>MEDIUM-HIGH</code> from P09 finding 12 becomes <code>MEDIUM</code> plus a preserved label and a note.</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://humanuxui.org/schemas/finding.schema.json&quot;,
+  &quot;title&quot;: &quot;HUMANUXUI canonical finding&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;required&quot;: [
+    &quot;id&quot;, &quot;canon_version&quot;, &quot;domain&quot;, &quot;title&quot;, &quot;claim&quot;,
+    &quot;evidence&quot;, &quot;confidence&quot;, &quot;replication_status&quot;, &quot;verb_tags&quot;,
+    &quot;vision_clauses&quot;, &quot;design_implication&quot;, &quot;audit_verdict&quot;,
+    &quot;last_verified&quot;, &quot;content_hash&quot;, &quot;source_provenance&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[A-Za-z0-9-]+-F[0-9]{2,}$&quot;, &quot;examples&quot;: [&quot;P09-F11&quot;] },
+    &quot;canon_version&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[0-9]+\\.[0-9]+\\.[0-9]+$&quot; },
+    &quot;domain&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;examples&quot;: [&quot;P09-cognitive-load&quot;] },
+
+    &quot;title&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 3 },
+    &quot;claim&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 20 },
+
+    &quot;evidence&quot;: {
+      &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;, &quot;required&quot;: [&quot;kind&quot;, &quot;locator&quot;],
+        &quot;properties&quot;: {
+          &quot;kind&quot;: { &quot;enum&quot;: [&quot;DOI&quot;, &quot;URL&quot;, &quot;ISBN&quot;, &quot;BOOK&quot;] },
+          &quot;locator&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 4 },
+          &quot;resolves&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+          &quot;resolved_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date&quot; }
+        },
+        &quot;additionalProperties&quot;: false
+      }
+    },
+
+    &quot;confidence&quot;: { &quot;enum&quot;: [&quot;HIGH&quot;, &quot;MEDIUM&quot;, &quot;LOW&quot;] },
+    &quot;source_confidence_label&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;examples&quot;: [&quot;MEDIUM-HIGH&quot;] },
+    &quot;confidence_note&quot;: { &quot;type&quot;: &quot;string&quot; },
+
+    &quot;replication_status&quot;: {
+      &quot;enum&quot;: [&quot;META_ANALYSIS&quot;, &quot;REPLICATED&quot;, &quot;SINGLE_STUDY&quot;, &quot;CONTESTED&quot;,
+               &quot;FAILED_REPLICATION&quot;, &quot;ESTABLISHED_MYTH_CORRECTION&quot;, &quot;NOT_APPLICABLE&quot;]
+    },
+    &quot;verb_tags&quot;: {
+      &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1, &quot;uniqueItems&quot;: true,
+      &quot;items&quot;: { &quot;enum&quot;: [&quot;think&quot;, &quot;feel&quot;, &quot;act&quot;, &quot;react&quot;, &quot;interact&quot;, &quot;behave&quot;] }
+    },
+    &quot;vision_clauses&quot;: {
+      &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1, &quot;uniqueItems&quot;: true,
+      &quot;items&quot;: { &quot;enum&quot;: [&quot;human-first&quot;, &quot;anti-surveillance-local-first&quot;,
+                          &quot;open-source&quot;, &quot;challenge-dogma&quot;, &quot;no-recycled-recipes&quot;,
+                          &quot;hundred-x-improvement&quot;, &quot;elegance-and-delight&quot;] }
+    },
+    &quot;design_implication&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 20 },
+
+    &quot;audit_verdict&quot;: {
+      &quot;enum&quot;: [&quot;CONFIRMED&quot;, &quot;PARTIAL&quot;, &quot;DOWNGRADED&quot;, &quot;DEPRECATED&quot;]
+    },
+    &quot;last_verified&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date&quot; },
+
+    &quot;canonical_owner&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;description&quot;: &quot;true if this row owns the consolidated finding&quot; },
+    &quot;duplicate_of&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;], &quot;description&quot;: &quot;canonical id when this row is an alias&quot; },
+    &quot;evidence_key&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+    &quot;supersedes&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; } },
+    &quot;content_hash&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^sha256:[0-9a-f]{64}$&quot; },
+
+    &quot;source_provenance&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;file&quot;, &quot;table_row&quot;, &quot;ingested_at&quot;],
+      &quot;properties&quot;: {
+        &quot;file&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;table_row&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;line_no&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;ingested_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date-time&quot; }
+      },
+      &quot;additionalProperties&quot;: false
+    }
+  }
+}
+</code></pre>
+<p><strong>Worked example — the folklore flag that must never be silently merged away:</strong></p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;P09-F04&quot;,
+  &quot;canon_version&quot;: &quot;1.0.0&quot;,
+  &quot;domain&quot;: &quot;P09-cognitive-load&quot;,
+  &quot;title&quot;: &quot;Chunking — and the 7±2 folklore flag&quot;,
+  &quot;claim&quot;: &quot;Miller's 1956 paper is about recoding into chunks, not a design law that interfaces must contain seven items; Miller called the convergence of sevens a pernicious Pythagorean coincidence.&quot;,
+  &quot;evidence&quot;: [
+    { &quot;kind&quot;: &quot;DOI&quot;, &quot;locator&quot;: &quot;10.1037/h0043158&quot;, &quot;resolves&quot;: true, &quot;resolved_at&quot;: &quot;2026-11-28&quot; },
+    { &quot;kind&quot;: &quot;DOI&quot;, &quot;locator&quot;: &quot;10.1037/a0039035&quot;, &quot;resolves&quot;: true, &quot;resolved_at&quot;: &quot;2026-11-28&quot; }
+  ],
+  &quot;confidence&quot;: &quot;HIGH&quot;,
+  &quot;source_confidence_label&quot;: &quot;HIGH — for the original and the retrospective&quot;,
+  &quot;confidence_note&quot;: &quot;The folklore claim is false; treat any source quoting 'Miller says 7 items on a screen' as unreliable.&quot;,
+  &quot;replication_status&quot;: &quot;ESTABLISHED_MYTH_CORRECTION&quot;,
+  &quot;verb_tags&quot;: [&quot;think&quot;],
+  &quot;vision_clauses&quot;: [&quot;challenge-dogma&quot;, &quot;human-first&quot;],
+  &quot;design_implication&quot;: &quot;Group by meaning, not by item count; never justify a design by 7±2.&quot;,
+  &quot;audit_verdict&quot;: &quot;CONFIRMED&quot;,
+  &quot;last_verified&quot;: &quot;2026-11-28&quot;,
+  &quot;canonical_owner&quot;: true,
+  &quot;duplicate_of&quot;: null,
+  &quot;evidence_key&quot;: &quot;5c1f0e58-8b4f-5f2a-9d6c-2f0a1b3c4d5e&quot;,
+  &quot;supersedes&quot;: [],
+  &quot;content_hash&quot;: &quot;sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824&quot;,
+  &quot;source_provenance&quot;: {
+    &quot;file&quot;: &quot;psychology-research/P09-cognitive-load.md&quot;,
+    &quot;table_row&quot;: 4, &quot;line_no&quot;: 23, &quot;ingested_at&quot;: &quot;2026-11-29T00:00:00Z&quot;
+  }
+}
+</code></pre>
+<h3 id="33-repo-entry-canonical-record-json-schema-2020-12-sketch">3.3 Repo entry — canonical record (JSON Schema 2020-12 sketch)<a class="headerlink" href="#33-repo-entry-canonical-record-json-schema-2020-12-sketch" title="Permanent link">&para;</a></h3>
+<p>The paths tables carry five columns; the canon adds identity, audit state and licensing so the 1,566 entries stop being anonymous table rows.</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://humanuxui.org/schemas/repo-entry.schema.json&quot;,
+  &quot;title&quot;: &quot;HUMANUXUI canonical repository entry&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;required&quot;: [&quot;id&quot;, &quot;canon_version&quot;, &quot;repo&quot;, &quot;canonical_url&quot;, &quot;path&quot;, &quot;practice&quot;,
+               &quot;summary&quot;, &quot;vision_contribution&quot;, &quot;link_status&quot;, &quot;audit_verdict&quot;,
+               &quot;verified_at&quot;, &quot;enabler_only&quot;, &quot;source_provenance&quot;],
+  &quot;properties&quot;: {
+    &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^REPO-[A-Za-z0-9-]+-[0-9]{2}\\.[0-9]+[a-z]?-[0-9]{4}$&quot;, &quot;examples&quot;: [&quot;REPO-R06-06.01-0001&quot;] },
+    &quot;canon_version&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;repo&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;examples&quot;: [&quot;web-vitals&quot;] },
+    &quot;canonical_url&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uri&quot;, &quot;pattern&quot;: &quot;^https://github\\.com/[^/]+/[^/]+/?$&quot; },
+    &quot;path&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 2, &quot;examples&quot;: [&quot;06&quot;] },
+    &quot;practice&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;examples&quot;: [&quot;6.1&quot;] },
+    &quot;summary&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 20 },
+    &quot;vision_contribution&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 20 },
+    &quot;mechanism&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;], &quot;description&quot;: &quot;named feature/API/format; null = honest enabler&quot; },
+    &quot;enabler_only&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+    &quot;link_status&quot;: { &quot;enum&quot;: [&quot;HTTP_200&quot;, &quot;HTTP_404&quot;, &quot;REDIRECT_CANONICALISED&quot;, &quot;UNVERIFIED&quot;] },
+    &quot;audit_verdict&quot;: { &quot;enum&quot;: [&quot;PASS&quot;, &quot;WEAK&quot;, &quot;FAIL&quot;, &quot;QUARANTINED&quot;] },
+    &quot;licence&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;] },
+    &quot;archived&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+    &quot;verified_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date&quot; },
+    &quot;evidence_key&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+    &quot;duplicate_of&quot;: { &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;] },
+    &quot;content_hash&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^sha256:[0-9a-f]{64}$&quot; },
+    &quot;source_provenance&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;file&quot;, &quot;table_row&quot;, &quot;ingested_at&quot;],
+      &quot;properties&quot;: {
+        &quot;file&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;table_row&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;line_no&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;ingested_at&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;date-time&quot; }
+      },
+      &quot;additionalProperties&quot;: false
+    }
+  }
+}
+</code></pre>
+<p><strong>Worked example — a verified entry from path 06, practice 6.1:</strong></p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;REPO-R06-06.01-0001&quot;,
+  &quot;canon_version&quot;: &quot;1.0.0&quot;,
+  &quot;repo&quot;: &quot;web-vitals&quot;,
+  &quot;canonical_url&quot;: &quot;https://github.com/GoogleChrome/web-vitals&quot;,
+  &quot;path&quot;: &quot;06&quot;,
+  &quot;practice&quot;: &quot;6.1&quot;,
+  &quot;summary&quot;: &quot;Small library that measures real Core Web Vitals (LCP, INP, CLS, TTFB, FCP) as users experience them.&quot;,
+  &quot;vision_contribution&quot;: &quot;Turns speed-as-respect into a measurable human outcome per route.&quot;,
+  &quot;mechanism&quot;: &quot;web-vitals JavaScript API / real-user metrics&quot;,
+  &quot;enabler_only&quot;: false,
+  &quot;link_status&quot;: &quot;HTTP_200&quot;,
+  &quot;audit_verdict&quot;: &quot;PASS&quot;,
+  &quot;licence&quot;: &quot;Apache-2.0&quot;,
+  &quot;archived&quot;: false,
+  &quot;verified_at&quot;: &quot;2026-11-28&quot;,
+  &quot;evidence_key&quot;: &quot;7a2b1c34-9d8e-5f60-b1a2-3c4d5e6f7081&quot;,
+  &quot;duplicate_of&quot;: null,
+  &quot;content_hash&quot;: &quot;sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08&quot;,
+  &quot;source_provenance&quot;: {
+    &quot;file&quot;: &quot;research/paths-06-10.md&quot;,
+    &quot;table_row&quot;: 1, &quot;line_no&quot;: 17, &quot;ingested_at&quot;: &quot;2026-11-29T00:00:00Z&quot;
+  }
+}
+</code></pre>
+<h3 id="34-link-tables-relational-and-graph-views-of-the-same-canon">3.4 Link tables — relational and graph views of the same canon<a class="headerlink" href="#34-link-tables-relational-and-graph-views-of-the-same-canon" title="Permanent link">&para;</a></h3>
+<p>Three many-to-many edge tables, regenerated from JSONL into SQLite #11 on every build:</p>
+<pre><code class="language-sql">CREATE TABLE finding_path (
+  finding_id   TEXT NOT NULL REFERENCES findings(id),
+  path_id      TEXT NOT NULL,          -- '06', '09', ...
+  practice_id  TEXT,                   -- '6.1', ...
+  link_kind    TEXT NOT NULL CHECK (link_kind IN ('supports','informs','warns')),
+  PRIMARY KEY (finding_id, path_id, practice_id, link_kind)
+);
+
+CREATE TABLE finding_duplicate (
+  alias_id     TEXT NOT NULL REFERENCES findings(id),
+  canonical_id TEXT NOT NULL REFERENCES findings(id),
+  resolution   TEXT NOT NULL CHECK (resolution IN ('evidence-owner','cross-link','retired')),
+  decided_by   TEXT NOT NULL,
+  decided_at   DATE NOT NULL
+);
+
+CREATE TABLE practice_repo (
+  practice_id  TEXT NOT NULL,
+  repo_id      TEXT NOT NULL REFERENCES repos(id),
+  PRIMARY KEY (practice_id, repo_id)
+);
+</code></pre>
+<p>The same edges become RDF triples #12 with IRIs from the stable IDs:</p>
+<pre><code class="language-turtle">@prefix hux: &lt;https://humanuxui.org/id/&gt; .
+@prefix huxp: &lt;https://humanuxui.org/prop/&gt; .
+hux:P09-F11  huxp:supports  hux:path-06-practice-6.3 ;
+             huxp:auditVerdict &quot;CONFIRMED&quot; ;
+             huxp:canonicalOwner true .
+hux:P09-F22  huxp:supersedes  hux:P01-cognitive-architecture-F07 .
+</code></pre>
+<p><strong>Deduplication algorithm (concrete, reviewable):</strong> (1) compute <code>evidence_key = UUIDv5(namespace, lowercased DOI or canonical URL)</code>; (2) group rows sharing an <code>evidence_key</code> or a normalised claim fingerprint; (3) assign one <code>canonical_owner</code> per domain using the named owners already decided by the psychology report (Fitts/Hick–Hyman → <code>P08</code>, 7±2 → <code>P01-cognitive-architecture</code>, dark patterns → <code>P07</code>); (4) convert every other row to an alias with <code>duplicate_of</code> and <code>resolution</code>, <strong>keeping it in the archive</strong>; (5) require a human approval commit for every alias. Determinism comes from UUIDv5 + sorted emission + <code>content_hash</code>; nothing depends on run order or wall-clock time except the explicitly recorded audit dates.</p>
+<hr />
+<h2 id="4-do-not-use-retire">4. Do not use / retire<a class="headerlink" href="#4-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markdown tables as the <strong>sole</strong> system of record</td>
+<td>No stable keys, no types, no constraint that a resolvable DOI exists; directly contradicts §11.1's canon requirement and re-creates the duplication/confidence inconsistency the final report flagged.</td>
+<td>Local primary source: <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code> §11.1 (read in full this session; no public URL verified — no repo exists yet)</td>
+</tr>
+<tr>
+<td>RFC 4122 as the UUID spec, and UUIDv4/v1 as canon keys</td>
+<td>RFC 4122 is <strong>obsoleted</strong> by RFC 9562; v4 is non-reproducible across rebuilds, v1 leaks MAC addresses — both break stable IDs.</td>
+<td>https://www.rfc-editor.org/rfc/rfc9562</td>
+</tr>
+<tr>
+<td>YAML 1.1 implicit typing / unsafe <code>yaml.load</code></td>
+<td><code>yes</code>/<code>no</code>/<code>on</code> become booleans and bare dates become timestamps; silent type drift is exactly the corruption the canon must prevent. Use 1.2.2, quote strings, safe loader.</td>
+<td>https://yaml.org/spec/1.2.2/</td>
+</tr>
+<tr>
+<td>Proprietary hosted warehouse or closed BI SaaS as the analysis layer</td>
+<td>Requires shipping the corpus to someone else's infrastructure, creates a paid-only runtime and data-egress risk, and conflicts with the vision's anti-surveillance/local-control stance.</td>
+<td>HUMANUXUI Vision §Purpose and vision (local file <code>HUMANUXUI Vision.md</code>); https://json-schema.org/specification (open-format alternative)</td>
+</tr>
+<tr>
+<td>Binary office documents (.xlsx/.docx) as the canonical store</td>
+<td>Opaque diffs, no deterministic text representation, no CI review; a PR cannot show what evidence changed.</td>
+<td>https://www.rfc-editor.org/rfc/rfc8259 (open text format alternative)</td>
+</tr>
+<tr>
+<td>A server graph database as the primary store for a ~2k-row static corpus</td>
+<td>Adds a daemon, backups, auth and network surface for data that fits in a file; Kuzu is a watch item, not a foundation.</td>
+<td>https://github.com/kuzudb/kuzu/releases (pre-1.0 status)</td>
+</tr>
+<tr>
+<td>Re-derived, hand-edited confidence labels in published pages</td>
+<td>Freeze the 627 rows' labels into a second prose copy and the inconsistency is guaranteed to return; confidence must be generated from the validated canon.</td>
+<td>https://json-schema.org/specification</td>
+</tr>
+<tr>
+<td>Astro/Eleventy as the <strong>day-one</strong> publisher, and pre-release runtimes (Eleventy 4.x alpha, Python 3.16, Node 27 alpha)</td>
+<td>C-01 measured the actual zero-frontmatter corpus: MkDocs NG publishes it with no content rewrite; Astro would force a codemod and a Node runtime for no day-one benefit. Pre-release runtimes are not reproducible for contributors. Day one is MkDocs NG 1.11.3 + NG Material 9.8.2 with Python 3.15.2; Astro/Eleventy deferred until a real interactive site is commissioned, Python/Node pinned to stable releases.</td>
+<td>https://www.python.org/downloads/ ; https://nodejs.org/dist/index.json ; https://pypi.org/project/mkdocs-ng/ ; /home/nedaktov/Desktop/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR.md</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-adoption-path">5. Adoption path<a class="headerlink" href="#5-adoption-path" title="Permanent link">&para;</a></h2>
+<p>Staged for the current reality: Markdown research files, <strong>no git, no code, no CI</strong>.</p>
+<ol>
+<li><strong>Stage 0 — make the corpus versionable (day 1).</strong> <code>git init</code>, add a permissive open-source <code>LICENSE</code> (MIT or Apache-2.0), commit the vision and both research trees untouched. Record baseline counts (627 findings, 1,566 repo entries, 25 domains, 50 paths) in a <code>docs/canon-baseline.md</code> so every later build can prove no row was lost.</li>
+<li><strong>Stage 1 — define the contract before code.</strong> Add <code>schemas/finding.schema.json</code> and <code>schemas/repo-entry.schema.json</code> from §3, pin <code>https://json-schema.org/draft/2020-12/schema</code>, and check them into Git. Write a short <code>schemas/VOCABULARY.md</code> ratifying the six verbs, vision clauses, confidence and audit-verdict enums — including the explicit <code>MEDIUM-HIGH → MEDIUM + note</code> normalisation rule.</li>
+<li><strong>Stage 2 — build the Bronze→canon ETL.</strong> Python 3.15.2 + markdown-it-py 4.3.0 + Pydantic 2.14.4: parse GFM tables keyed by heading, emit <code>data/archive/*.jsonl</code> (raw) then <code>data/canon/findings.jsonl</code>, <code>repos.jsonl</code>, <code>links.jsonl</code> (validated). Pin versions in <code>requirements.lock</code>.</li>
+<li><strong>Stage 3 — dedup with a human gate.</strong> Run the §3.4 algorithm; produce <code>data/review/duplicates.csv</code> for the ~15 known duplications; require a reviewed commit assigning <code>canonical_owner</code> and <code>duplicate_of</code> before any alias is published. Never auto-retire a finding.</li>
+<li><strong>Stage 4 — derived stores and checks.</strong> Emit <code>canon.sqlite</code> (foreign keys ON) and <code>snapshots/&lt;version&gt;/*.parquet</code>. Add a DuckDB query pack that asserts: row counts match baseline minus declared aliases; every <code>evidence.locator</code> resolves (cached resolver, consistent with psychology §11.2); no <code>confidence</code> outside the closed enum; no finding without evidence.</li>
+<li><strong>Stage 5 — publication (day one: MkDocs NG, C-01).</strong> Stand up <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> as the publisher: the existing 47-file, zero-frontmatter corpus builds unchanged with <code>mkdocs build --strict</code>, no CDN and no analytics. Validate any Markdown frontmatter introduced for the canon against the JSON Schema of §3 (<code>jsonschema</code>/Ajv, dialect 2020-12) at build time; generate reference pages from the validated canon. <strong>Do not adopt Astro or Eleventy at this stage</strong> — they are deferred until a real interactive site is commissioned (C-01), at which point Astro 7.4.x islands can consume the same validated JSONL. This is the "machine-readable index generating the human pages" of §11.1.</li>
+<li><strong>Stage 6 — CI evidence gate.</strong> A single <code>just verify</code> (or equivalent) runs schema validation, DOI/link resolution with a local cache, and a diff of <code>content_hash</code> values; any edited row triggers re-resolution and a human spot-check. Fail the build on 404, schema breach or unexplained count change.</li>
+<li><strong>Stage 7 — release and versioning.</strong> Tag <code>canon-v1.0.0</code>, publish the certification line with its date ("CERTIFIED <date>; N/N re-verified") and a changelog generated from <code>supersedes</code>/<code>duplicate_of</code>, so a badge never outruns the evidence.</li>
+<li><strong>Stage 8 — steady state.</strong> Quarterly replication/watch review updates <code>audit_verdict</code> and <code>last_verified</code>; a new finding requires a primary source, confidence/caveat, folklore status and a named vision clause before merge (psychology §11.1 item 4).</li>
+</ol>
+<hr />
+<h2 id="6-what-would-break-this-recommendation">6. What would break this recommendation<a class="headerlink" href="#6-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recommendation(s)</th>
+<th>Core assumption</th>
+<th>Invalidation event</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON/YAML as canon (#1, #2)</td>
+<td>Corpus stays text-sized (&lt;100k rows) and diff-based review is desired</td>
+<td>Corpus grows to a scale where Git text diffs and line-based parsing are the bottleneck</td>
+<td>&gt;100 MB JSONL or ETL &gt;10 min on a laptop</td>
+</tr>
+<tr>
+<td>JSON Schema 2020-12 (#3, #4, #6)</td>
+<td>2020-12 remains the current, supported dialect</td>
+<td>A new draft becomes the default in Ajv/Pydantic and old schemas are reinterpreted</td>
+<td><code>json-schema.org</code> announces the in-progress draft as current; validator drops 2020-12 support</td>
+</tr>
+<tr>
+<td>DuckDB 2.x / Polars 2.x (#7, #9)</td>
+<td>v2 APIs are stable enough to pin</td>
+<td>A v3 major introduces breaking SQL/API changes mid-adoption</td>
+<td>Release notes with "breaking changes"; pin and test on upgrade</td>
+</tr>
+<tr>
+<td>UUIDv5/7 IDs (#10)</td>
+<td>Evidence locators (DOIs/URLs) are stable and canonical</td>
+<td>Publishers mass-migrate DOIs or a namespace collision appears</td>
+<td>&gt;0 <code>evidence_key</code> collisions in a clean build; DOI resolver redirects to a new locator</td>
+</tr>
+<tr>
+<td>DuckDB/SQLite for links, RDF as export (#11, #12, #13)</td>
+<td>The finding graph stays small and mostly tree-like</td>
+<td>Graph queries become first-class product surface with deep traversal</td>
+<td>Kuzu/graph engine reaches 1.0 and query counts justify a dedicated store</td>
+</tr>
+<tr>
+<td>MkDocs NG day-one publisher, with Astro 7.4.x islands deferred (#15)</td>
+<td>MkDocs NG publishes the existing corpus unchanged; a Node/JS interactive layer is not needed for day-one value</td>
+<td>A genuine interactive-UI requirement is commissioned (the C-01 trigger) — then Astro becomes an optional island layer over the same canon</td>
+<td>Named interactive feature appears, or a reversibility drill for Astro/Hugo fails; MkDocs NG's 90-day-unmaintained governance threshold is crossed</td>
+</tr>
+<tr>
+<td>Markdown-table ETL (#14)</td>
+<td>Upstream tables keep their 7-column/5-column shape</td>
+<td>Researchers change table headers, split cells or move to another format</td>
+<td>ETL schema-validation failures or dropped rows on ingest</td>
+</tr>
+<tr>
+<td>Python 3.15 / Node 26 LTS (#16)</td>
+<td>Wheels and adapters exist on pinned versions</td>
+<td>A critical dependency has no build for 3.15/Node 26</td>
+<td>CI wheel-resolution failure; fall back to 3.14 (also bugfix-supported)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cross-cutting watch signal:</strong> if a replication failure or auditor verdict changes a finding's <code>audit_verdict</code>, the canon must be able to retire it publicly without deleting the archive row — verify this with a quarterly dry run.</p>
+<hr />
+<h2 id="7-honesty-notes">7. Honesty notes<a class="headerlink" href="#7-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Version verification method.</strong> The GitHub REST API was rate-limited (HTTP 403) during this research. Versions were therefore resolved live from official <strong>GitHub releases Atom feeds</strong>, PyPI JSON, the npm registry <code>latest</code> dist-tags, python.org and nodejs.org, plus the official specification sites. All cited URLs returned HTTP 200 on 2026-11-29. No version was taken from memory.</li>
+<li><strong>DuckDB 2.0.1 and Polars 2.2.0 are recent majors.</strong> I verified the version numbers, not a full breaking-change audit of either release. Pin before adoption and read the release notes.</li>
+<li><strong>Reconciliation (C-01).</strong> Per <code>RECONCILIATION-ADR.md</code>, r4 and r15 carry the exact <code>SUPERSEDED — see RECONCILIATION-ADR.md</code> note. The day-one publisher is <strong>MkDocs NG 1.11.3 + NG Material 9.8.2 with JSON Schema validation of Markdown frontmatter</strong>; Astro 7.4.x/Eleventy build-time publishing is <strong>deferred</strong> until a real interactive site is commissioned. Those publisher versions were verified by fs-11 and are taken from ADR C-01 — they were <strong>not re-researched in this pass</strong>. The §3 JSON Schema sketches and dedup algorithm are unchanged.</li>
+<li><strong>Kuzu is pre-1.0 (v0.11.3)</strong> and its last release in the feed dates to 2025-10-10; treat it strictly as a watch item, not a recommendation to deploy.</li>
+<li><strong>Astro/Eleventy are deferred, not day-one (C-01).</strong> If an interactive site is later commissioned, use stable Astro 7.4.x or Eleventy 3.1.8 — Eleventy 4.0 is alpha and excluded. Likewise Python 3.16 and Node 27 are pre-release/alpha and explicitly excluded.</li>
+<li><strong>JSON Schema's next draft is in progress</strong> (the specification page labels release notes "Work in progress"); 2020-12 is confirmed current as of this date. Pin the dialect URI.</li>
+<li><strong>The six-verb list and the <code>vision_clauses</code> vocabulary in §3.2 are my proposals</strong>, derived from the six verbs named in the psychology spec and the themes of the vision document. They are not yet ratified by the project and should be confirmed in <code>schemas/VOCABULARY.md</code> before the first release.</li>
+<li><strong>The <code>MEDIUM-HIGH → MEDIUM + preserved label</code> normalisation is a proposed rule</strong>, not an existing project decision. It is motivated by the stated "inconsistent confidence labels" weakness; the source column already contains labels such as <code>MEDIUM-HIGH</code> (e.g. P09 finding 12) that the 00-spec three-level enum cannot represent directly.</li>
+<li><strong>The UUIDv5 values in the worked examples are illustrative, not computed from the real DOIs.</strong> The real values must be generated during the ETL build with a repository-defined namespace UUID. <code>content_hash</code> values are similarly placeholders showing the required <code>sha256:</code> form.</li>
+<li><strong>I did not run an ETL proof-of-concept.</strong> The schemas are sketches to be implemented and tested; no rows were parsed, deduplicated or validated in producing this file. Row counts are quoted from <code>FINAL-REPORT.md</code> and <code>PSYCHOLOGY-FINAL-REPORT.md</code> and were not recounted here.</li>
+<li><strong>Licences.</strong> MIT status was confirmed from PyPI classifiers/npm metadata for DuckDB, Polars, markdown-it-py, Zod and Ajv; MkDocs NG is BSD-2-Clause and NG Material MIT per fs-11's verification. <strong>Pydantic's licence was not verified</strong> (O-01/F-01): its original "MIT licence" claim is withdrawn in r4 and must be confirmed from the repo before shipping. Arrow/Parquet is ASF Apache-2.0 and SQLite is public domain by project documentation. No licence claim in this file should be copied into a NOTICE file without a fresh check.</li>
+<li><strong>One retire-source caveat.</strong> This project has no git repository yet, so the psychology report has no public URL; the retire row cites the local file rather than inventing a GitHub link. A <code>github.com/nedaktov/...</code> URL was checked during research and returned 404, so it was removed.</li>
+<li><strong>Proposed IRIs, not claims of live pages.</strong> The <code>https://humanuxui.org/...</code> strings in §3 are proposed <code>$id</code>s and namespace IRIs for the canon; they are identifiers to be registered when the project gets a domain, <strong>not</strong> sources verified this session. The <code>web-vitals</code> URL in the worked example is quoted from <code>research/paths-06-10.md</code> and was re-checked live (HTTP 200, 2026-11-29).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

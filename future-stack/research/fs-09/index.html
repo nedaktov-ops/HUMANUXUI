@@ -1,0 +1,1277 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-09/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Fs 09 - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#f09-security-controls-for-the-humanuxui-repository" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fs 09
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<blockquote>
+<p>Native GitHub controls apply only while the repo stays on GitHub (C-02 ADR).</p>
+</blockquote>
+<h1 id="f09-security-controls-for-the-humanuxui-repository">F09 — Security controls for the HUMANUXUI repository<a class="headerlink" href="#f09-security-controls-for-the-humanuxui-repository" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F09, defensive SecOps (HUMANUXUI future-stack fleet)
+<strong>Verified on:</strong> 29 November 2026 (every version below was read live from the project's official GitHub releases API or official documentation on this date)
+<strong>Automatic security scan:</strong> skipped — this request contains no source code, only a research brief. The controls below are the scan/audit layer to install <em>before</em> the first code lands, not findings against existing code.</p>
+<h2 id="scope-paragraph">Scope paragraph<a class="headerlink" href="#scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides the security-control stack for a repository that, today, contains only Markdown research corpora — 50 paths, 150 practices, 1,566 verified open-source repo entries, 25 psychology domains, 627 findings and 332 tools — with <strong>no git repository, no code, no CI and no user data</strong>. That last fact calibrates everything here. There is no PII, no session, no payment flow and no production runtime to protect, so DLP, token-storage rules, CSP, database encryption and app-layer auth are deliberately out of scope until an app exists. The real attack surface is different: (1) maintainer and AI-agent credentials leaking through commits, issues or generated files; (2) supply-chain compromise through CI dependencies and third-party GitHub Actions — especially agent-authored workflows; (3) licence contamination of a corpus whose entire purpose is to recommend reusable open-source tools; (4) integrity of the research data and links themselves; and (5) responsible disclosure for a public project that intends to lead by example. Because the vision demands "open source at every layer", every recommendation below is open source or a free platform feature of the host; paid alternatives are named only in the retire section with reasons. Where the newest tool is immature, the stable choice is primary and the newer one is flagged as a watch item.</p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Secret scanning — platform baseline</td>
+<td>GitHub native secret scanning (public repositories)</td>
+<td>Platform feature, GA; free and automatic for public repos; scans full Git history on all branches plus issues, PRs, Discussions, wikis and secret gists; periodic rescans when new detector types ship (verified 2026-11-29)</td>
+<td>https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning</td>
+<td>Protects the <em>human</em> behind the maintainer account rather than nonexistent user data; a leaked token is the realistic worst-case harm for a Markdown-only repo. No telemetry or surveillance added.</td>
+<td>Detector catalogue and validity checks are maintained by the platform, so coverage grows without repo changes; generic patterns, custom regex and AI-detected secrets are configurable.</td>
+<td>Free only for public repos; private/internal repos need paid GitHub Secret Protection. Partner secrets are reported to the issuing provider and are not shown in repository alerts. Rotate the credential on alert — history rewriting is usually unnecessary.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Push protection — prevent leaks at commit time</td>
+<td>GitHub push protection</td>
+<td>Platform feature, GA. User-level protection is <strong>enabled by default on github.com</strong> and stops pushes of secrets to public repos; repo-level protection is disabled by default and <strong>requires GitHub Secret Protection</strong>. AI-detected-secret push protection is public preview (verified 2026-11-29)</td>
+<td>https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations</td>
+<td>Prevention fits "design for humans": instant feedback beat a retroactive incident. Blocks agent-driven pushes as well as human ones.</td>
+<td>Supported surfaces include CLI, GitHub UI, file uploads, REST API and — notably for an AI-agent-heavy project — interactions with the GitHub MCP server on public repos. Custom patterns can encode project-specific secret shapes.</td>
+<td>By default anyone with write access can bypass repo-level protection; bypass alerts only exist when repo-level protection is enabled. AI push protection is preview and billed via GHAS AI credits.</td>
+<td>MEDIUM (GA feature, paid/preview tiers for the stronger modes)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Secret scanning — local + CI gate</td>
+<td>gitleaks</td>
+<td>v8.30.1, stable; published 2026-03-21 (verified from official release)</td>
+<td>https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1</td>
+<td>Fast, offline, single-binary scanning of the Markdown corpus and any future code with no data egress — aligned with local-first, anti-surveillance design.</td>
+<td>Self-hostable, no service dependency, broad detector set, pre-commit and CI friendly; version can be pinned and checksum-verified.</td>
+<td>False positives on example tokens in research files require a narrow, reviewed allowlist — never a broad one. Repo governance/licence not asserted here (not separately verified).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Secret scanning — verified deep/history scan</td>
+<td>trufflehog</td>
+<td>v3.100.1, stable; published 2026-11-23; <strong>AGPL-3.0</strong>, vendor-backed (Truffle Security), CLA required for contributions (verified from release + official repo)</td>
+<td>https://github.com/trufflesecurity/trufflehog/releases/tag/v3.100.1</td>
+<td>800+ detector types with live credential verification cuts false positives; can scan issues/PR comments and Git history, which matters when a corpus of links and agent-generated notes is involved. SARIF output feeds GitHub code scanning natively.</td>
+<td>Cosign-signed checksums are published for each release; <code>--sarif</code> integrates with <code>github/codeql-action/upload-sarif</code>; custom regex detectors cover project-specific secrets.</td>
+<td>AGPL-3.0 and CLA are a poor fit if the tool is ever vendored into a distributed artifact — keep it CI-only. Verification makes outbound calls to the secret's issuer; disable verification when scanning untrusted third-party content for privacy reasons. <code>--sarif</code> buffers results in memory.</td>
+<td>HIGH (version) / MEDIUM (governance fit)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dependency vulnerability alerts</td>
+<td>GitHub Dependabot alerts</td>
+<td>Platform feature; free on public repos (alert <em>assignment</em> to people/agents requires a GitHub Code Security/GHAS licence even for public repos); verified 2026-11-29</td>
+<td>https://docs.github.com/en/code-security/dependabot/dependabot-alerts</td>
+<td>Zero-configuration, no proprietary scanner to install; alerts land where contributors already work.</td>
+<td>Uses the GitHub Advisory Database and the dependency graph across supported ecosystems; reachability analysis (public preview for JS/TS) helps prioritise.</td>
+<td>Only advisories reviewed by GitHub trigger alerts; archived repos are not scanned; <strong>Actions alerts are generated only for semver-tagged actions, not SHA-pinned ones</strong> — so this control must be paired with #18/#19, not treated as complete coverage.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Dependency alerts + updates — GitHub-native default</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md · <strong>Dependabot alerts + Dependabot security updates</strong> (primary). Renovate 45.4.0 is a watch item only, for a genuine multi-forge or grouped-update need — never run both bots (ADR C-09).</td>
+<td>Platform feature; free on public repos (alert assignment to people/agents requires a GitHub Code Security/GHAS licence even for public repos); verified 2026-11-29</td>
+<td>https://docs.github.com/en/code-security/dependabot/dependabot-alerts</td>
+<td>Zero-configuration, no bot to host and no AGPL-3.0 obligations; keeps the 20+ tools in this report current through the GitHub-native path the ADR selected, with no new infrastructure.</td>
+<td>Alerts and security updates follow the dependency graph and GitHub Advisory Database; grouped/multi-forge requirements are the only named trigger to revisit Renovate (pin 45.4.0 if that trigger arrives).</td>
+<td>Only advisories reviewed by GitHub trigger alerts; archived repos are not scanned; <strong>Actions alerts fire only for semver-tagged actions, not SHA pins</strong> — pair with #17 zizmor and #18 Scorecard. Do not run Dependabot and Renovate simultaneously.</td>
+<td>HIGH (Dependabot default) / LOW (Renovate watch)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dependency + licence audit (multi-ecosystem)</td>
+<td>OSV-Scanner</td>
+<td>v2.7.1, stable; published 2026-11-09 (verified from official release)</td>
+<td>https://github.com/google/osv-scanner/releases/tag/v2.7.1</td>
+<td>Reads the open OSV database and works offline/self-hosted; reports licence violations as well as vulnerabilities — useful for a corpus that links to thousands of repos.</td>
+<td>Broad ecosystem coverage including lockfiles and GitHub Actions; SLSA provenance asset (<code>multiple.intoto.jsonl</code>) is shipped; a pre-commit hook exists. v2.7.1 restricts <code>--serve</code> to loopback by default.</td>
+<td>Fast release cadence means pin the version. Some extractors are experimental (<code>--x-plugins</code>). Google-backed rather than foundation-governed.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dependency audit — Python</td>
+<td>pip-audit</td>
+<td>v2.10.1, stable; published 2026-06-10; PyPA project (verified from official release)</td>
+<td>https://github.com/pypa/pip-audit/releases/tag/v2.10.1</td>
+<td>Covers the Python side of the research toolchain (Bandit, ScanCode, REUSE) using OSV/PyPI advisory data — community-governed, no paid service.</td>
+<td>Official Python Packaging Authority tool; safe to run locally and in CI; complements OSV-Scanner's broader sweep.</td>
+<td>Python-only; slower release cadence than the JS/Go tools; does not replace SAST.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dependency + config audit — universal</td>
+<td>Trivy</td>
+<td>v0.76.2, stable; published 2026-11-05 (verified from official release)</td>
+<td>https://github.com/aquasecurity/trivy/releases/tag/v0.76.2</td>
+<td>One open-source scanner for vulnerabilities, misconfigurations and secrets in files, manifests and container images — proportionate coverage if HUMANUXUI later ships a demo app or CI image.</td>
+<td>Single binary, local database options, wide ecosystem support; can gate CI on HIGH/CRITICAL while reporting the rest.</td>
+<td>Aqua Security is a commercial vendor behind the OSS project; registry/network calls can be undesirable in an offline-first workflow; scanner output needs deduplication against OSV-Scanner.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SAST — TypeScript + Python, primary</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md · CodeQL via GitHub code scanning (default setup), with <strong>CodeQL CLI v2.x — re-verify and pin the exact version at adoption (snapshots one week apart: 2.27.5 / 2.27.6)</strong></td>
+<td>CodeQL CLI v2.x — re-verify and pin the exact version at adoption (snapshots one week apart: 2.27.5 / 2.27.6); code scanning free on public repos</td>
+<td>https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.27.5/ · https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/configuring-advanced-setup-for-code-scanning</td>
+<td>Free code scanning for public repos, with first-class TypeScript and Python analysis; SARIF findings appear inline on PRs, so agent-authored code gets reviewed by evidence rather than trust.</td>
+<td>GitHub maintains the queries and CLI; semantic analysis finds cross-file issues that CE pattern tools miss; native SARIF ingest also carries the other scanners' output. Open query source means fixes can go upstream.</td>
+<td>The "major tag vs full-SHA pin" exception stays documented: GitHub recommends the action's <code>v4</code> major tag for auto-updates, which conflicts with strict pinning. Pin one exact CLI version at adoption and re-pin deliberately on a new changelog entry; code scanning consumes Actions minutes.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SAST — custom guardrails</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md · Semgrep Community Edition with <strong>local rule files</strong>, <code>--metrics=off</code> / <code>SEMGREP_SEND_METRICS=off</code>, <strong>Semgrep v1.x — re-verify and pin the exact version in the lockfile at adoption (snapshots one week apart: 1.186.0 / 1.187.0)</strong></td>
+<td>Semgrep v1.x — re-verify and pin the exact version in the lockfile at adoption (snapshots one week apart: 1.186.0 / 1.187.0); engine LGPL-2.1, Semgrep-maintained rules under Semgrep Rules License v1.0</td>
+<td>https://github.com/semgrep/semgrep/releases/tag/v1.186.0</td>
+<td>Rules look like the code they match, so the team can encode project-specific human-first rules (e.g. "no external tracking SDK", "no secrets in research Markdown") in an open, reviewable format.</td>
+<td>30+ languages; local rules and local execution mean no metrics and no source upload — "code is never uploaded" fits the anti-surveillance stance; an official MCP server exists for AI coding assistants.</td>
+<td>The vendor states Community Edition analyses only within a single function/file and "will miss many true positives" for SAST/SCA/secrets; the recommended fix is a paid platform, which conflicts with open-source-only. Use it as a guardrail layer behind CodeQL, not as the primary SAST. Registry configs turn on telemetry — keep local configs and <code>--metrics=off</code>. Re-pin deliberately on the next official release.</td>
+<td>HIGH (adopt-time pin policy) / MEDIUM (security coverage)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>SAST — Python helper scripts</td>
+<td>Bandit</td>
+<td>1.9.4, stable; published 2026-02-25; PyCQA community project (verified from official release)</td>
+<td>https://github.com/PyCQA/bandit/releases/tag/1.9.4</td>
+<td>AST-based Python checks for the small scripts a research repo inevitably accumulates; community-governed and free.</td>
+<td>Long-lived, widely understood rule set (<code>B*</code> codes), easy pre-commit and CI integration, complements Ruff.</td>
+<td>Python only; <code>nosec</code> annotations must be reviewed rather than trusted.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Lint + fast security rules — Python</td>
+<td>Ruff</td>
+<td>0.17.6, stable; published 2026-11-19 (verified from official release)</td>
+<td>https://github.com/astral-sh/ruff/releases/tag/0.17.6</td>
+<td>Extremely fast lint/format keeps volunteer contributions consistent and cheap to check; includes security-oriented rule families so basic issues are caught before heavier SAST runs.</td>
+<td>Single Rust binary, pre-commit-friendly, active release cadence.</td>
+<td>Not a full SAST replacement; exact security-rule coverage should be confirmed against the pinned version before it is relied on as a gate.</td>
+<td>MEDIUM (capability claim not exhaustively verified)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Licence/copyright inventory + SBOM</td>
+<td>ScanCode Toolkit</td>
+<td>v32.5.0, stable; published 2026-01-15; <strong>Apache-2.0 overall, CC-BY-4.0 for reference datasets</strong>, AboutCode project with NLnet/EC funding (verified from release + official repo)</td>
+<td>https://github.com/aboutcode-org/scancode-toolkit/releases/tag/v32.5.0</td>
+<td>Directly serves the vision's "open source at every layer": a standards-based inventory of licences and copyrights for the 1,566 linked repos and any vendored snippets, with SPDX/CycloneDX output.</td>
+<td>AboutCode is multi-stakeholder and publicly funded rather than single-vendor; full text comparison rather than probabilistic matching; 30,000+ tests per commit.</td>
+<td>Heavyweight (release archives ~175–235 MB); slower release cadence; secondary licences in dependencies need NOTICE review.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Licence hygiene — every file</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md · REUSE (FSFE) CLI, <strong>pinned to 6.3.0</strong> (not 6.2.0), with REUSE spec 3.3 (ADR C-07)</td>
+<td>v6.3.0, released 2026-10-30; stable; Python 3.10+; spec 3.3; pin it rather than track <code>latest</code></td>
+<td>https://github.com/fsfe/reuse-tool/blob/main/CHANGELOG.md · https://pypi.org/project/reuse/</td>
+<td>Machine-checkable SPDX headers on every file make the research corpus legally reusable by designers — the anti-gatekeeping, human-first outcome the vision asks for.</td>
+<td>Implements the FSFE REUSE spec; understands Markdown frontmatter and modern lockfiles; <code>reuse lint</code> is a cheap local/CI gate with no hosted dependency.</td>
+<td>v6.3.0 was a fix release for a broken download URL — pin it explicitly. Source lives on Codeberg; the hosted REUSE API badge is optional, so keep <code>reuse lint</code> authoritative. Contributor education is the real cost, not the tool.</td>
+<td>HIGH (pinned per ADR)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Licence check — dependencies</td>
+<td>licensee</td>
+<td>v10.1.0, stable; published 2026-08-07; GitHub-maintained (verified from official release)</td>
+<td>https://github.com/licensee/licensee/releases/tag/v10.1.0</td>
+<td>Lightweight complement to ScanCode for checking a dependency's declared licence against an allowlist — quick enough for every PR.</td>
+<td>Recursive detection and <code>pyproject.toml</code> matching landed in v10.x; vendored SPDX data keeps it current.</td>
+<td>Ruby runtime dependency adds a CI toolchain; not a substitute for full text-based scanning.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>CI hardening — workflow static analysis</td>
+<td>zizmor</td>
+<td>v1.33.1, stable; published 2026-11-22; repo now under the <code>zizmorcore</code> organisation (verified from official release)</td>
+<td>https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1</td>
+<td>Finds dangerous GitHub Actions patterns (<code>pull_request_target</code> misuse, untrusted checkouts, token injection, unpinned actions) — the highest-risk surface once AI agents start writing workflows.</td>
+<td>Fast Rust binary, actively developed, designed specifically for Actions threat modelling; pairs with the official Scorecard example workflows, which their maintainers lint with zizmor.</td>
+<td>Young project with evolving rules and some false positives; the repo moved from <code>woodruffw/zizmor</code>, so old references need updating.</td>
+<td>HIGH (version) / MEDIUM (maturity)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Security posture measurement</td>
+<td>OpenSSF Scorecard + scorecard-action</td>
+<td>CLI v5.7.0 and action v2.6.0, both stable; published 2026-11-19 (verified from official releases)</td>
+<td>https://github.com/ossf/scorecard/releases/tag/v5.7.0 · https://github.com/ossf/scorecard-action/releases/tag/v2.6.0</td>
+<td>Gives a public, evidence-based score for branch protection, pinned dependencies and signed releases — useful for a project whose purpose is to show what best practice looks like.</td>
+<td>OpenSSF foundation governance; v2.6.0 ships ready-to-use workflows with <strong>every action pinned to a full commit SHA</strong>; <code>scorecard mcp</code> and OSPS Baseline conformance are new experimental modes to watch.</td>
+<td>Experimental modes may change; scores shift between versions; v5.7.0 lists known GitLab gaps — irrelevant if the project stays on GitHub but worth noting.</td>
+<td>HIGH (core) / MEDIUM (experimental add-ons)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>CI hardening — runner + egress</td>
+<td>step-security/harden-runner</td>
+<td>v2.23.0, stable, immutable release; published 2026-11-18 (verified from official release)</td>
+<td>https://github.com/step-security/harden-runner/releases/tag/v2.23.0</td>
+<td>Adds egress observation/blocking and action-pinning enforcement to CI so a compromised dependency cannot quietly exfiltrate research data or tokens — defensive, not surveillant of users.</td>
+<td>Free Secure Registry community tier for public repos adds a two-day cooldown and blocks known-compromised JS packages; works with standard GitHub-hosted runners.</td>
+<td>The registry is a vendor-hosted SaaS (free tier); network allowlists need maintenance and can break legitimate installs; v2.23.0 specifically fixed credential leakage in signed-S3-URL error logs.</td>
+<td>MEDIUM–HIGH</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Least-privilege tokens</td>
+<td><code>GITHUB_TOKEN</code> job-level <code>permissions</code> + GitHub App / OIDC for elevated needs</td>
+<td>Platform feature; current guidance verified 2026-11-29</td>
+<td>https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication</td>
+<td>An action can reach <code>github.token</code> even when the token is not explicitly passed — setting minimum permissions is the single cheapest control in the whole stack. Short-lived OIDC credentials avoid long-lived secrets.</td>
+<td>GitHub-native, no third-party dependency; GitHub App installation tokens scale beyond <code>GITHUB_TOKEN</code> when needed; works with keyless signing (#23).</td>
+<td>Must be tuned per job, not once globally; forks and untrusted PRs remain a risk; never fall back to <code>permissions: write-all</code> for convenience.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Branch protection / repository integrity</td>
+<td>GitHub rulesets</td>
+<td>Platform feature, GA; up to 75 rulesets per repo; <code>fnmatch</code> branch/tag targeting; signed commits, no force push, required reviews, most-restrictive rule wins; readable by anyone with read access (verified 2026-11-29)</td>
+<td>https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets</td>
+<td>Protects the <em>research corpus itself</em> — links and counts are the product here — and forces review of agent-authored PRs before they alter the evidence base.</td>
+<td>Rulesets layer with branch protection and with each other, can be toggled without deletion, and are auditable by readers without admin rights; org-wide rulesets scale if the project grows.</td>
+<td>Organisation-wide rulesets require GitHub Team/Enterprise; keep bypass lists empty or named explicitly, never "admins only" by default.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Incident readiness — responsible disclosure</td>
+<td>GitHub private vulnerability reporting + <code>SECURITY.md</code></td>
+<td>Platform feature, GA and free for public repos; default limits: 25 reports/24h per reporter globally, 5 per repo per reporter, 10 per repo per day total; temporary private forks supported (verified 2026-11-29)</td>
+<td>https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability</td>
+<td>A public, human-centred project owes responders a private channel and a clear policy — this is the "design for humans" principle applied to security researchers.</td>
+<td>GitHub-native advisories, coordinated disclosure and temporary private forks; separate from <code>SECURITY.md</code>, which carries the maintainer guidance shown on the form.</td>
+<td>Requires someone to actually triage reports; rate limits protect maintainers but can frustrate reporters; do not route non-security issues here.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Release integrity / provenance</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md · Sigstore cosign (keyless) + GitHub immutable releases</td>
+<td><strong>Cosign v3.x — pin whatever you actually install</strong>; do not assert an exact "current" version (ADR C-08: official 3.1.4 / Homebrew 3.1.6 / aggregator 3.1.5 disagree). Immutable releases are a GitHub platform feature: assets/tags cannot be changed after publish</td>
+<td>https://github.com/sigstore/cosign/releases · https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository</td>
+<td>Keyless, OIDC-based signing means no long-lived signing secret to leak; immutable releases stop silent tampering with a published research snapshot. Scorecard v5.7.0 counts both as stronger signed/pinned releases.</td>
+<td>Sigstore is a Linux Foundation project with an open verification model; upstream projects (e.g. TruffleHog) already publish cosign-signed checksums, so the bundle-format verification workflow is battle-tested regardless of the exact 3.x patch.</td>
+<td>Overkill until the first real release — adopt at stage 3, not stage 0. Immutable releases cannot be deleted or moved: create as drafts, attach all assets, then publish. Verification policy needs an OIDC identity check and an exact pin recorded from the installed artifact.</td>
+<td>MEDIUM (adopt at first release)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Long-lived classic personal access tokens, tokens in workflow files, or secrets in research Markdown.</strong> Retire in favour of <code>GITHUB_TOKEN</code> with job-level <code>permissions</code>, GitHub App installation tokens, or OIDC. An action can access <code>github.token</code> even if not passed explicitly, so "we don't pass it" is not a control. Source: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication</li>
+<li><strong>Repo-level push protection depended upon as a free control.</strong> It requires GitHub Secret Protection. For a public OSS repo the free baseline is automatic secret scanning plus user-level push protection; budget for Secret Protection or accept the gap explicitly rather than assuming coverage. Source: https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations</li>
+<li><strong><code>pull_request_target</code> with checkout of PR code, untrusted <code>workflow_run</code> inputs, and floating action refs.</strong> These are the exact patterns zizmor exists to catch. Pin actions to full commit SHAs; where GitHub's own guidance prefers a major tag (CodeQL), document the exception and keep it updated. Sources: https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1 · https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/configuring-advanced-setup-for-code-scanning</li>
+<li><strong>Paid-only security platforms as the default</strong> (Semgrep AppSec Platform Pro rules, GitHub Advanced Security for private repos, closed-source SaaS licence scanners). They conflict with "open source at every layer" and introduce data egress. Use CodeQL + Semgrep CE + OSV-Scanner + ScanCode as the baseline; revisit only if the OSS tools demonstrably cannot cover a new surface. Source: https://github.com/semgrep/semgrep (README states CE is single-function/file and recommends the paid platform for security use)</li>
+<li><strong>AGPL/GPL tools vendored into distributed artifacts.</strong> TruffleHog and Renovate are AGPL-3.0. Running them in CI is fine; copying them into a shipped repo/release would attach copyleft obligations to the project. Sources: https://github.com/trufflesecurity/trufflehog · https://github.com/renovatebot/renovate</li>
+<li><strong>LGTM.com as a SAST reference.</strong> Closed in 2022; OpenSSF Scorecard v5.7.0 removed lingering references to it. Do not reuse recycled guidance. Source: https://github.com/ossf/scorecard/releases/tag/v5.7.0</li>
+<li><strong>Dependabot Actions alerts as proof that actions are safe.</strong> They only fire for semver-tagged actions, not SHA-pinned ones — the very configuration hardening requires. Compensate with zizmor + Scorecard's Pinned-Dependencies check. Source: https://docs.github.com/en/code-security/dependabot/dependabot-alerts</li>
+</ul>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p><strong>Stage 0 — repo birth (no code yet).</strong> Initialise git with <code>main</code> as the default branch. Add <code>LICENSE</code>, <code>README.md</code>, <code>SECURITY.md</code>, <code>.gitignore</code> and an <code>.env.example</code> containing <em>variable names only</em>. Follow the precedent verified in ScanCode Toolkit: Apache-2.0 (or MIT) for code, CC-BY-4.0 for reference datasets — the project's corpus is a reference dataset. Enable native secret scanning, Dependabot alerts and private vulnerability reporting (all free for public repos). Confirm user-level push protection is active on maintainer and agent accounts; decide explicitly whether to fund GitHub Secret Protection for repo-level enforcement.</p>
+<p><strong>Stage 1 — first CI (workflows only).</strong> Default every workflow to <code>permissions: {}</code> and grant per-job minimums. Pin every action to a full commit SHA (with the documented CodeQL major-tag exception) and verify with zizmor + Scorecard. Add <code>step-security/harden-runner</code> behind an egress-observation mode first, then enforce. Run gitleaks on every PR and on full-history sweeps; add trufflehog with <code>--results=verified,unknown</code> and SARIF upload, with verification disabled on untrusted inputs. Configure Renovate (free community tier) with grouped, non-auto-merged PRs. Publish Scorecard results with action v2.6.0's pinned example workflow.</p>
+<p><strong>Stage 2 — when TypeScript/Python code appears.</strong> Start CodeQL with default setup, move to advanced setup for TS + Python. Add Semgrep CE with local rules and <code>--metrics=off</code>; add Bandit and Ruff to pre-commit and CI. Gate PRs on OSV-Scanner, pip-audit and Trivy with HIGH/CRITICAL failing the build and everything else reported. Keep Semgrep as a guardrail layer, not the primary SAST.</p>
+<p><strong>Stage 3 — governance and first release.</strong> Add <code>reuse lint</code> and ScanCode licence inventory to CI; use licensee for dependency allowlists. Create a ruleset on <code>main</code>: required review, no force push, up-to-date branches, signed commits, empty bypass list. At the first actual release, enable immutable releases (draft → attach assets → publish) and sign artifacts with cosign keyless; verify with an OIDC identity check.</p>
+<p><strong>Stage 4 — operate.</strong> Keep a short incident playbook: secret-scan alert → rotate first, investigate second; Dependabot/OSV HIGH/CRITICAL → patch or document an expiry-dated exception; suspected malicious linked repo → quarantine the entry, preserve evidence, publish an advisory only after coordination. Re-verify every version in this table quarterly using this file as the baseline. Run one tabletop exercise a year with a deliberately leaked canary token.</p>
+<p><strong>Calibration guardrail:</strong> do not add DLP, PII logging controls, session/token storage rules or application CSP while the repo holds only research data. Re-open this scope the moment HUMANUXUI collects human-participant data, telemetry or session recordings — at that point the anti-surveillance vision requires <em>more</em> controls, not fewer, and this document must be revisited.</p>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Watch signal</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The repo holds research data and links, not human data</td>
+<td>Any file containing names, emails, IP addresses, survey responses or telemetry; any data-collection endpoint</td>
+<td>Privacy/consent/PII-logging controls become mandatory and this scope is invalid</td>
+</tr>
+<tr>
+<td>The project stays on GitHub.com</td>
+<td>Remote URL changes; migration to GitLab/Codeberg/self-hosted forge</td>
+<td>Native secret scanning, push protection, rulesets, Dependabot and private advisories must be replaced</td>
+</tr>
+<tr>
+<td>Free security features remain free for public repos</td>
+<td>GitHub changelog/pricing changes; alerts suddenly require Code Security/GHAS</td>
+<td>Cost and governance model change; may force OSS-only replacements</td>
+</tr>
+<tr>
+<td>TruffleHog and Renovate stay CI-only</td>
+<td>Either tool is vendored or bundled into a distributed artifact</td>
+<td>AGPL-3.0 obligations attach to the project</td>
+</tr>
+<tr>
+<td>Semgrep CE's single-file limitation remains acceptable</td>
+<td>Recurring findings that CodeQL catches and CE misses</td>
+<td>Need paid Pro (conflicts with vision) or heavier reliance on CodeQL</td>
+</tr>
+<tr>
+<td>SHA pinning stays compatible with the toolchain</td>
+<td>A compromised action tag goes unnoticed by Dependabot</td>
+<td>Dependabot's semver-only Actions alerts are insufficient; zizmor/Scorecard become the primary control</td>
+</tr>
+<tr>
+<td>Versions keep moving at their current pace</td>
+<td>Renovate PRs and release feeds diverge from the versions in this table</td>
+<td>This table goes stale — re-verify before adoption, do not treat it as permanent truth</td>
+</tr>
+<tr>
+<td>AI agents remain the main commit authors</td>
+<td>Agent-authored PRs bypassing review, or agent-created workflows with broad permissions</td>
+<td>Branch rulesets and least-privilege tokens must be enforced for agent identities too</td>
+</tr>
+<tr>
+<td>Linked repos are benign</td>
+<td>A linked repository is reported malicious, or a corpus entry is tampered with</td>
+<td>Link-integrity checking and provenance become part of the product, not just CI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Every version string was verified live on 29 November 2026 against the official GitHub releases API for that project, or against the official GitHub documentation pages linked in the table. Release dates are recorded where the API supplied them. These are point-in-time facts, not guarantees.</li>
+<li>The CodeQL action tags <code>v4.39.5</code> / <code>v3.39.5</code> were observed in the official <code>github/codeql-action</code> releases list; <code>codeql-bundle-v2.27.6</code> came from that repository's latest-release endpoint. I did not separately fetch the <code>v4.39.5</code> release body.</li>
+<li>Licences were explicitly verified for TruffleHog (AGPL-3.0), Renovate (AGPL-3.0), Semgrep (LGPL-2.1) and ScanCode Toolkit (Apache-2.0 overall / CC-BY-4.0 datasets) from their official repository pages. Licences for the other tools are deliberately <strong>not asserted</strong> — check them before any vendoring decision.</li>
+<li>A direct GitHub docs URL for <code>SECURITY.md</code> configuration returned 404 during verification; the private-vulnerability-reporting page linked above explicitly describes <code>SECURITY.md</code> behaviour, so that is the source used.</li>
+<li>Ruff's security rule coverage is described generically; confirm the exact <code>S*</code> rule set against the pinned 0.17.6 installation before using Ruff as a blocking security gate.</li>
+<li>OpenSSF Scorecard's <code>scorecard mcp</code> and OSPS Baseline conformance modes are labelled experimental upstream; the core checks are stable.</li>
+<li>Push protection has a genuine tier split (user-level default vs paid repo-level), and AI-detected-secret push protection is public preview. Both are stated rather than smoothed over.</li>
+<li>No code was supplied with this task, so my mandatory pre-response security scan was skipped. This document specifies controls; it does not claim any of them are currently implemented.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

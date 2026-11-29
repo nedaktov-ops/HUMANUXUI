@@ -1,0 +1,1531 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-20/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-20 — Testing stack for a docs-first evidence project - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-20-testing-stack-for-a-docs-first-evidence-project" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-20 — Testing stack for a docs-first evidence project
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope paragraph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scope paragraph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-evidence-gate-must-actually-protect-test-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the evidence gate must actually protect (test targets)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adoption path">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appendix-a-concrete-evidence-gate-test-designs-code-level-sketches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — concrete evidence-gate test designs (code-level sketches)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-20-testing-stack-for-a-docs-first-evidence-project">FS-20 — Testing stack for a docs-first evidence project<a class="headerlink" href="#fs-20-testing-stack-for-a-docs-first-evidence-project" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Reconciliation banner (ADR-RC-000, A-06 / D1):</strong> Assumes the TypeScript/Node decision in fs-02 is adopted; if docs stay Python-only, the framework-dependent rows (#1, #3, #4, #13, #16, #17, #19) are future/interactive-site only. Per D1 Stage 0, <strong>day-one checks are Markdown/schema/link tests with no framework and no site build</strong>; framework-dependent test tooling is deferred until a site exists. ADR-RC-000 is authoritative where it conflicts with any row below.</p>
+</blockquote>
+<p><strong>Researcher:</strong> F20 (HUMANUXUI future-stack fleet) — testing specialist
+<strong>Verified on:</strong> 2026-11-29 (all versions, release dates and URLs below checked live against official sources: npm registry <code>latest</code>, <code>nodejs.org/dist/index.json</code>, official GitHub releases, and official project docs/sites)
+<strong>Custom recipe:</strong> default to finding what is untested; design tests that protect the project's <em>evidence claims</em>, not just its code.</p>
+<hr />
+<h2 id="scope-paragraph">Scope paragraph<a class="headerlink" href="#scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides the test stack for a project that, today, has <strong>no git, no code, no README, no LICENSE and no CI</strong> — only two certified Markdown research corpora: <code>research/FINAL-REPORT.md</code> (50 paths, 150 practices, 1,566 counted repo entries, 96.4% certified relevance, 70/70 live links + 2/2 fake controls 404) and <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code> (25 domains, 627 findings, 332 tools, 625 unique DOIs, 154/154 re-certified). The decision territory therefore is <strong>not</strong> conventional application testing: the primary risk is <em>evidence rot</em> — counts drifting, links dying, DOIs silently failing to resolve, fabricated or placeholder URLs being counted, quarantined entries being treated as live, and a "verified" badge surviving a change to the underlying data. I cover unit/property/schema/contract testing of Markdown-as-data, link and DOI resolution with negative controls, visual and accessibility regression for a future docs site, shell-level gate enforcement, and how to make the gate itself testable. The test stack must be open source end-to-end, runnable on a laptop with no cloud dependency (anti-surveillance / local-first), standards-based (JSON Schema, CommonMark), and durable enough that a certification made in 2026 can still be re-proved in 2032.</p>
+<h3 id="what-the-evidence-gate-must-actually-protect-test-targets">What the evidence gate must actually protect (test targets)<a class="headerlink" href="#what-the-evidence-gate-must-actually-protect-test-targets" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Claim in the corpora</th>
+<th>Machine-checkable invariant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 paths × 3 practices = 150 practices in 151 tables</td>
+<td>count AST <code>table</code> nodes and practice rows; deep-equal an explicit manifest</td>
+</tr>
+<tr>
+<td>1,566 repo entries, each one verified GitHub URL</td>
+<td>every practice row has exactly one well-formed, canonical GitHub URL</td>
+</tr>
+<tr>
+<td>47 tables &lt;10 entries; 34 "quota intentionally not padded" notes</td>
+<td>count comparisons + required honest-count annotation presence</td>
+</tr>
+<tr>
+<td>96.4% relevance; 0 FAIL in re-audit</td>
+<td>no row carries <code>FAIL</code> status; former-FAIL IDs absent from rebuilt tables</td>
+</tr>
+<tr>
+<td>70/70 real repos HTTP 200; 2/2 fake controls 404</td>
+<td>live link lane with mandatory negative controls; invalid run if controls don't fail</td>
+</tr>
+<tr>
+<td>25 domains, 627 findings, 332 tools, 625 unique DOIs</td>
+<td>per-file counts + DOI uniqueness + every DOI in a verified fixture map</td>
+</tr>
+<tr>
+<td>154/154 re-certified</td>
+<td>certification manifest asserts the audited sample set and its verdict</td>
+</tr>
+<tr>
+<td>2 archived XR entries quarantined; 1 placeholder <code>owner/repo</code> string is an illustration</td>
+<td>status field excludes quarantined rows; placeholder detected but not counted as a repo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Primary unit / data-transform runner</td>
+<td><strong>Vitest</strong> (<code>vitest</code>)</td>
+<td><strong>5.1.2</strong>, stable. 5.0 released 2026-09-03; 5.1 announced 2026-11-02. Requires Node ≥22.12, Vite ≥6.4. MIT; VoidZero-backed + community (790+ core contributors).</td>
+<td>https://vitest.dev/blog/vitest-5 ; https://vitest.dev/guide/</td>
+<td>Deterministic, offline, local-first gate over parsed corpus data; no SaaS, no telemetry requirement; ESM-native so tests can import the same parser the docs site uses.</td>
+<td>Vite-native ecosystem, active major release cadence, built-in browser mode / coverage / snapshots — one runner can grow with the project instead of being replaced.</td>
+<td>Rapid majors (4→5 in 2026); pin exact version + lockfile. Vitest 5 raised Node floor and changed defaults (<code>clearMocks: true</code>, unawaited assertions now fail) — review migration notes.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Zero-dependency standard runner for contracts and gate scripts</td>
+<td><strong>Node.js built-in <code>node:test</code> + <code>node:assert</code></strong> on <strong>Node 26.13.1 LTS "Lithium"</strong></td>
+<td>Node <strong>v26.13.1</strong>, LTS (security release 2026-11-11; LTS since v26.13.0 2026-10-28, support to April 2029). <code>node:test</code> is stable core API. Node is MIT / OpenJS Foundation.</td>
+<td>https://nodejs.org/api/test.html ; https://nodejs.org/en/blog/release/v26.13.1</td>
+<td>The durable floor of the stack: the corpus-contract and link tests can run with <strong>no installed packages at all</strong>, so the evidence gate survives npm churn, supply-chain incidents and offline machines.</td>
+<td>Standard library, foundation governance, 30-month LTS window; Node moves to one release/year + all releases become LTS from 27.x, which simplifies long-range planning.</td>
+<td>Coverage/mock DX is thinner than Vitest. Pin the LTS line; Node 27 is alpha (2026-11-25) — do not adopt in the gate.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>End-to-end tests of the rendered docs site + pixel snapshots</td>
+<td><strong>Playwright Test</strong> (<code>@playwright/test</code>)</td>
+<td><strong>1.65.1</strong>, stable, published 2026-11-13 (Apache-2.0; Microsoft + community). No longer supports Node 20 — use Node 22/24/26.</td>
+<td>https://github.com/microsoft/playwright/releases/tag/v1.65.1 ; https://playwright.dev/docs/intro ; https://playwright.dev/docs/test-snapshots</td>
+<td>Proves the <em>human-facing</em> outcome, not just the data: path→practice→repo navigation, keyboard access, and that the site makes no tracker/analytics requests (anti-surveillance claim made executable).</td>
+<td>Cross-browser (Chromium/Firefox/WebKit), single config matrix, web-first assertions, traces on retry, open-source core; snapshot baselines live in the repo.</td>
+<td>Browser binaries are heavy in CI; pixel snapshots flake without pinned viewport/DPF/font/reduced-motion and masked dynamic text. Pin browser versions via the Playwright release.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Accessibility regression of the human-first UI</td>
+<td><strong>Playwright ARIA snapshots</strong> (<code>toMatchAriaSnapshot</code>, <code>locator.ariaSnapshot()</code>)</td>
+<td>Included in <strong>Playwright 1.65.1</strong> (1.65 changed how unrendered text enters accessible names — review baselines on upgrade).</td>
+<td>https://playwright.dev/docs/aria-snapshots</td>
+<td>"Designed for humans first" needs a non-visual assertion: a committed ARIA tree per key page proves roles/names/labels did not regress when styling changed.</td>
+<td>Text-based snapshots are robust, diffable in PRs and far less brittle than pixels; degrades gracefully across all three engines.</td>
+<td>ARIA snapshots change with Playwright/browser semantics (see 1.65 notable changes) — treat updates as reviewed changes, never bulk-accept. Complements, never replaces, a real accessibility audit.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Shell-level gate (the one command everything runs)</td>
+<td><strong>Bats (bats-core)</strong></td>
+<td><strong>v1.14.0</strong>, stable, published 2026-07-21. MIT (confirmed from <code>LICENSE.md</code> in the repository).</td>
+<td>https://github.com/bats-core/bats-core</td>
+<td>Already used in the sibling project; POSIX-shell tests can prove <code>scripts/verify-project.sh</code> exists, is executable, runs every stage, propagates failure, and fails on a corrupted fixture. No runtime, no cloud.</td>
+<td>Bash is ubiquitous; Bats is TAP-compatible so any CI can read it; a shell gate is the last vendor-neutral layer before CI.</td>
+<td>Shell portability differences (macOS vs GNU tools); keep tests POSIX-where-possible and document the platform.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Runtime validation of parsed front-matter and structured rows</td>
+<td><strong>Zod</strong></td>
+<td><strong>4.6.7</strong>, stable. MIT.</td>
+<td>https://zod.dev/ ; https://zod.dev/basics</td>
+<td>Makes "every practice has one verified GitHub URL", "every finding has a source" and "status ∈ {live, quarantined}" executable at parse time; malformed evidence fails the gate instead of quietly skewing a count.</td>
+<td>Strong TypeScript inference means the same schema types the parser, the tests and the future site; Zod 4 can also export JSON Schema to feed the portable contract in #7.</td>
+<td>v4 API differs from v3 — pin and migrate deliberately; do not rely on coercion to "repair" data (that would hide drift).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Portable, vendor-neutral data contract</td>
+<td><strong>JSON Schema draft 2020-12</strong> + <strong>Ajv</strong></td>
+<td>JSON Schema <strong>2020-12</strong> is the current <em>published</em> draft (2022-06-16; next "v1/2026" still unreleased WIP). <strong>Ajv 8.20.0</strong>, stable. MIT.</td>
+<td>https://json-schema.org/specification ; https://ajv.js.org/json-schema.html</td>
+<td>An open W3C-adjacent standard is the anti-lock-in choice: the corpus contract remains readable and validatable after any single library dies; <code>$schema</code> declares the dialect explicitly.</td>
+<td>Standards body governance, self-describing documents, many independent implementations; enables data egress without rewriting.</td>
+<td>Draft churn (2019→2020 had breaking <code>$dynamicRef</code>/<code>prefixItems</code> changes); pin <code>$schema</code> URI. Ajv <code>format</code> keywords need explicit config; v1/2026 will be additive but is not ready.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Single-source TypeScript types + JSON Schema</td>
+<td><strong>TypeBox</strong> (watch alternative: <strong>Valibot</strong>)</td>
+<td>TypeBox <strong>0.34.52</strong> (stable-ish 0.x, MIT); Valibot <strong>1.5.0</strong> (stable 1.x, MIT).</td>
+<td>https://sinclairzx81.github.io/typebox/ ; https://valibot.dev/</td>
+<td>One declaration yields both static types and a JSON Schema — no drift between "what the code accepts" and "what the contract says", which is exactly the failure mode evidence projects suffer.</td>
+<td>Aligned with JSON Schema rather than a proprietary schema dialect; small dependency surface.</td>
+<td>TypeBox is 0.x / single-maintainer (bus factor); Valibot has a smaller ecosystem than Zod. Treat both as secondary to #6+#7; benchmark before committing.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Property-based testing of corpus invariants</td>
+<td><strong>fast-check</strong></td>
+<td><strong>4.11.0</strong>, stable. MIT. (GitHub <code>releases/latest</code> currently surfaces a <code>codemod/v0.0.1</code> tag for a separate codemod package — the library version is taken from the npm registry.)</td>
+<td>https://fast-check.dev/ ; https://fast-check.dev/docs/introduction/</td>
+<td>Generates adversarial rows/tables/URLs to prove invariants the hand-picked fixtures miss: parse(render(x)) round-trips, counts always equal row counts, IDs stay unique, no percentage leaves 0–100, placeholder URLs are always rejected.</td>
+<td>Mature, actively maintained, integrates with Vitest; shrinking turns a failed invariant into a minimal reproducer — ideal for auditing evidence logic.</td>
+<td>Requires deliberate <code>Arbitrary</code> design; generated failures can be noisy; never let property data be mistaken for real corpus data (namespace it clearly).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Property-based testing for any Python-side audit scripts</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>Hypothesis</strong></td>
+<td><strong>6.170.23</strong>, stable from PyPI.</td>
+<td>https://hypothesis.works/</td>
+<td>If audit/re-audit helpers are written in Python (as the two certification reports suggest), Hypothesis brings the same invariant-testing discipline to that code with example shrinking and database-backed regression.</td>
+<td>Long-lived 6.x line, large academic/industrial user base, framework-agnostic.</td>
+<td>Only relevant if a Python toolchain is actually adopted; adds a second language to CI.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Link + DOI resolution checking (the certification gate)</td>
+<td><strong>Lychee</strong></td>
+<td><strong>v0.24.2</strong>, stable, published 2026-05-01. Dual-licensed <strong>MIT OR Apache-2.0</strong> (confirmed from both LICENSE files). Single Rust binary.</td>
+<td>https://github.com/lycheeverse/lychee</td>
+<td>Checks every Markdown URL and DOI locally with concurrency, accepts an explicit exclusion file, and can run the 2 deliberately fake control URLs that must return 404 — turning the "70/70 + 2/2" claim into a repeatable command.</td>
+<td>Single static binary with no runtime, no service to subscribe to; fits offline/self-hosted CI and avoids uploading the corpus to a third party.</td>
+<td>GitHub/Crossref rate limits produce 403/429 → classify as INCONCLUSIVE, never PASS; cache responses; treat 301→200 as the only redirect success.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Markdown-native link checking</td>
+<td><strong>markdown-link-check</strong></td>
+<td><strong>3.15.0</strong>, stable. ISC.</td>
+<td>https://github.com/tcort/markdown-link-check</td>
+<td>Understands link syntax inside <code>.md</code> files with configurable retry/status whitelists; useful as a second opinion on the corpus and on new docs before a site exists.</td>
+<td>Plain CLI, config in-repo, no account required.</td>
+<td>ISC rather than MIT/Apache; slower than Lychee; use as a complement, not the authority. A whitelist that is too generous will hide dead links — keep it empty by default.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Programmatic link traversal inside tests</td>
+<td><strong>linkinator</strong></td>
+<td><strong>8.1.0</strong>, stable. MIT. Node ≥22.</td>
+<td>https://github.com/JustinBeckwith/linkinator</td>
+<td>Can be imported as a library so a <code>node:test</code> case can crawl a locally rendered copy of the corpus/site, apply custom rewriters (map external → cached fixtures) and assert a link budget, all offline.</td>
+<td>Keeps the link test in the same deterministic lane as the unit tests; no external service.</td>
+<td>Node 22+ floor; dependency tree; must be capped (depth/concurrency) to avoid accidental full-web crawls.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Markdown-as-data parsing (the foundation of all corpus tests)</td>
+<td><strong>unified 11.0.5 + remark 15.0.1 + remark-parse 11.0.0 + remark-gfm 4.0.1 + mdast-util-from-markdown 2.1.0</strong>; front-matter via <strong>gray-matter 4.0.3 + yaml 2.9.1</strong></td>
+<td>All stable; MIT (yaml is ISC). Verified from npm registry <code>latest</code>.</td>
+<td>https://remark.js.org/ ; https://unifiedjs.com/ ; https://github.com/remarkjs/remark-lint</td>
+<td>Turns Markdown into an AST so counts, tables, headings and citations are <strong>queried, not regex-scraped</strong>; front-matter becomes typed data. This is the single most important choice for protecting headline numbers.</td>
+<td>CommonMark/GFM-based, 10+ year old ecosystem, pluggable and portable; an AST snapshot outlives any particular renderer.</td>
+<td>ESM-only and plugin-heavy; AST shape changes across remark majors — pin versions and snapshot a normalized projection, not the raw tree.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Structural linting of Markdown data</td>
+<td><strong>remark-lint 10.0.1</strong> (+ <code>remark-gfm</code>/<code>remark-frontmatter</code> 5.0.0) and <strong>markdownlint 0.42.2</strong></td>
+<td>Both stable; MIT.</td>
+<td>https://github.com/remarkjs/remark-lint ; https://github.com/DavidAnson/markdownlint</td>
+<td>Enforces the <em>shape</em> the contracts assume: one table per practice block, required columns, valid heading levels, no bare <code>http://</code> links, no literal <code>https://github.com/owner/repo</code> counted as real.</td>
+<td>Rules are versioned and config-in-repo; two independent linters catch different classes of drift.</td>
+<td>Rule sets change between versions — pin config and versions; rule churn can create noisy PRs, so introduce via warning-only lane first.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Deterministic network mocks for unit tests</td>
+<td><strong>MSW</strong></td>
+<td><strong>3.0.8</strong>, stable 3.x. MIT. Node ≥22.12.</td>
+<td>https://mswjs.io/ ; https://mswjs.io/docs/</td>
+<td>Stubs <code>doi.org</code> / Crossref / GitHub so the fast gate tests <em>all 625 DOI fixtures</em> offline and deterministically; live resolution moves to a separate nightly lane.</td>
+<td>Intercepts at the network layer, so production code needs no test hooks; widely adopted, open source.</td>
+<td>Node floor; 3.x is a recent major — pin it; keep fixture data reviewed so mocks cannot silently bless a fabricated DOI.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Coverage gate (evidence for the gate)</td>
+<td><strong>@vitest/coverage-v8</strong></td>
+<td><strong>5.1.2</strong>, stable (matches Vitest 5.1.2). MIT.</td>
+<td>https://vitest.dev/guide/coverage</td>
+<td>Per-file thresholds on the <em>parser, schema validator and link classifier</em> (the code the certification depends on) — not a vanity global percentage that excludes them.</td>
+<td>Native V8 coverage, no instrumentation of shipped artifacts; thresholds stored in config.</td>
+<td>Coverage is not correctness; exclude generated snapshots and test fixtures explicitly; do not let <code>thresholds.autoUpdate</code> weaken a gate silently.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Local enforcement of the gate</td>
+<td><strong>lefthook</strong></td>
+<td><strong>2.2.4</strong>, stable. MIT.</td>
+<td>https://github.com/evilmartians/lefthook</td>
+<td>Runs the fast evidence lane pre-commit/pre-push on every contributor's machine with config committed to the repo; no cloud service, no paid plan.</td>
+<td>Language-agnostic, single binary, cross-platform; pairs with the CI job so a skipped local hook cannot become an untested commit.</td>
+<td>Developers can bypass with <code>--no-verify</code> — CI remains authoritative. Hook files must be committed and reviewed like code.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Contract tests if a docs/search HTTP API appears</td>
+<td><strong>Schemathesis</strong></td>
+<td><strong>4.34.4</strong>, stable (PyPI).</td>
+<td>https://schemathesis.readthedocs.io/</td>
+<td>Derives property-based API tests from an OpenAPI schema so a future "browse practices / resolve DOI" service cannot contradict the corpus contract.</td>
+<td>Standards-based (OpenAPI + Hypothesis), open source; tests are generated from the spec, so spec and behaviour cannot drift apart.</td>
+<td>Only adopt if an HTTP API is actually built; adds Python to CI; a stale OpenAPI document yields false confidence.</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why (with verified evidence/source)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>jsverify</code></strong> as the property-testing library</td>
+<td>npm <code>latest</code> is <strong>0.8.4</strong> — effectively unmaintained for years. Use fast-check #9 (4.11.0, actively released). Source: https://registry.npmjs.org/jsverify/latest and https://fast-check.dev/</td>
+</tr>
+<tr>
+<td><strong>Jest as the primary runner / mixing Jest+Mocha+Chai+nyc</strong></td>
+<td>Duplicated config and transpilation layers for a project that will be Vite/ESM-native; Vitest 5.1.2 + <code>node:test</code> cover the same ground with less machinery and a local-first story. Vitest 5's own benchmarks report up to 53% faster vm pools: https://vitest.dev/blog/vitest-5 . Fair caveat: Jest is not closed or surveillant — the objection is duplication and speed, not licence.</td>
+</tr>
+<tr>
+<td><strong>Cypress as the only E2E tool with a paid dashboard workflow</strong></td>
+<td>Open core is MIT, but the value story pushes a closed dashboard; Playwright is Apache-2.0, cross-browser out of the box, and keeps traces/baselines in-repo. Source: https://github.com/microsoft/playwright/releases/tag/v1.65.1</td>
+</tr>
+<tr>
+<td><strong>Regex-only parsing of the corpus for counts</strong></td>
+<td>The reports themselves describe compound practice <code>38.2</code> split into <code>38.2a</code>/<code>38.2b</code> and 151 tables for 150 practices — exactly the shape regex counts miscount. Use mdast #14. Source: https://github.com/DavidAnson/markdownlint/blob/main/doc/md001.md (lint rule philosophy) and https://remark.js.org/</td>
+</tr>
+<tr>
+<td><strong>Live network calls in the per-PR gate</strong></td>
+<td>Unauthenticated GitHub API is rate-limited (observed live during this research: <code>API rate limit exceeded</code>), and DOI/Crossref return transient 403/429. A flaky gate trains people to ignore it. Split deterministic PR lane from nightly live lane (#11, #16).</td>
+</tr>
+<tr>
+<td><strong>Cloud-only link checkers / hosted screenshot-diff services that upload the corpus</strong></td>
+<td>Data egress and an external account conflict with anti-surveillance / local-first; Lychee + committed Playwright baselines keep everything in-repo. Source: https://github.com/lycheeverse/lychee</td>
+</tr>
+<tr>
+<td><strong>Floating <code>latest</code> tags in CI</strong> (<code>@latest</code>, <code>image:latest</code>, unpinned action branches)</td>
+<td>Reproducibility is the point of an evidence gate: a green run must be re-runnable in five years. Pin exact versions + lockfile + action SHAs. Vitest and Playwright both broke Node-version assumptions within 2026: https://vitest.dev/blog/vitest-5 , https://github.com/microsoft/playwright/releases/tag/v1.65.0</td>
+</tr>
+<tr>
+<td><strong>Counting quarantined/archived entries or the placeholder <code>owner/repo</code> illustration as live repos</strong></td>
+<td>The final report explicitly quarantines two archived XR entries and identifies one literal <code>https://github.com/owner/repo</code> as a verification-method illustration, not a repo. Tests must classify, not just count. Source: <code>research/FINAL-REPORT.md</code> §1</td>
+</tr>
+<tr>
+<td><strong><code>test.skip</code>, <code>test.todo</code>, disabled suites, or 100% coverage with the parser excluded</strong> as a way to make the gate green</td>
+<td>This is evidence theatre — the exact behaviour the gate exists to prevent. Meta-test the gate with a corrupted fixture (#5, design A7 below).</td>
+</tr>
+<tr>
+<td><strong>JSON Schema draft 2019-09 or draft-07 as the contract dialect</strong></td>
+<td>Draft 2020-12 is current and 2019→2020 contained breaking changes; pin <code>https://json-schema.org/draft/2020-12/schema</code>. Source: https://json-schema.org/specification</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p><strong>Stage 0 — bootstrap plus the three day-one checks (no framework, no site build).</strong>
+Follow ADR-RC-000 D1 Stage 0 exactly: <code>git init</code> → README → LICENSE(S) → CONTRIBUTING → SECURITY → AGENTS.md → ADR-0000 → commit both corpora <strong>unchanged</strong>. Store CommonMark 0.31.2 + GFM 0.29 pipe tables with <strong>no vendor extensions</strong>, JSON Schema 2020-12 contracts, code Apache-2.0 or MIT / prose CC BY-SA-4.0 / data CC0-1.0 / DCO 1.1. <strong>No framework, no site generator, no backend, no database before this exists.</strong> Add <code>evidence/manifest.json</code> holding the authoritative counts from the two certified reports (§ "What the evidence gate must actually protect"). The day-one checks are exactly three, all runnable without a framework or a rendered site:</p>
+<ol>
+<li><strong>Markdown tests</strong> (#14, #15, #2) — parse the stored Markdown into mdast, assert table/row/heading shape, and recompute the certified counts against the manifest with <code>node:test</code>.</li>
+<li><strong>Schema tests</strong> (#7, #6) — validate front-matter and extracted rows against the JSON Schema 2020-12 contract (Ajv); Zod only when a JS/TS tool is actually adopted.</li>
+<li><strong>Link tests</strong> (#11, #12, #2) — Lychee + markdown-link-check over the stored Markdown, with the two fake control URLs that must return 404. Use cached response fixtures read directly by a <code>node:test</code> resolver for the offline lane; no mocking framework is needed at Stage 0.</li>
+</ol>
+<p><strong>Stage 1 — evidence gate proper (ADR-RC-000 D1 Stage 1, adopt unchanged).</strong>
+One <code>just verify</code> command; resolver chain <strong>Crossref → OpenAlex → Europe PMC/PubMed</strong> comparing <strong>title + author surnames + year</strong> — never "HTTP 200 means true"; mandatory negative controls; <code>NOT_FOUND</code>/<code>NO_MACHINE_ID</code> quarantined; <strong>never fail open</strong>; <strong>≥80%</strong> relevance floor via <code>(PASS + 0.5×WEAK)/total</code>; independent re-auditor who is not the author; ≥3-finding-per-file random spot-check; "correction applied" is never proof. Derived rebuildable canon per the ADR (JSONL + SQLite 3.54.1, stable IDs, Parquet snapshots, Python 3.15.2 + Pydantic 2 + markdown-it-py ETL). Add #9 property-based invariants (and #10 only if Python tooling is used) and wire #5 Bats + #18 lefthook to the one gate command. The live link/DOI lane writes raw timestamped evidence to <code>qa/link-audit.json</code>.</p>
+<p><strong>Stage 2 — framework-dependent tooling only after a site exists (named trigger).</strong>
+Per ADR-RC-000 D1 Stage 2, the trigger for JS/TS tooling is "a real interactive island or shipped CLI"; the publisher (MkDocs NG 1.11.3) is installed at first publish. Only then adopt #1 Vitest (component logic), #3 Playwright (journeys + pixel snapshots), #4 ARIA snapshots, #17 coverage thresholds, #16 MSW fixtures, #13 linkinator, and #19 Schemathesis — the last only if an HTTP API appears. Until that trigger fires, the framework-specific sketches in Appendix A are <strong>designs for later</strong>, not day-one gates; only their Markdown/schema/link portions run in Stage 0.</p>
+<p><strong>Stage 3 — wire and enforce.</strong> One Bats-tested <code>scripts/verify-project.sh</code> runs: Markdown → schema → offline link lane → properties → (nightly only) live lane. Lefthook runs the fast lane locally; CI runs two jobs, <code>evidence-gate</code> (PR, offline) and <code>evidence-gate-live</code> (nightly, cached), both uploading junit/json evidence as artifacts.</p>
+<p><strong>Stage 4 — prove the gate.</strong> Add meta-tests: corrupt a fixture, delete the manifest, break a DOI fixture, and confirm the gate exits non-zero each time. A gate that has never been observed failing is not evidence.</p>
+<h3 id="appendix-a-concrete-evidence-gate-test-designs-code-level-sketches">Appendix A — concrete evidence-gate test designs (code-level sketches)<a class="headerlink" href="#appendix-a-concrete-evidence-gate-test-designs-code-level-sketches" title="Permanent link">&para;</a></h3>
+<p><strong>A1 — Markdown parsed as data, counts recomputed (Vitest + unified/remark + gray-matter).</strong></p>
+<pre><code class="language-ts">// tests/corpus/counts.test.ts
+import { readFileSync, readdirSync } from 'node:fs';
+import matter from 'gray-matter';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
+import { describe, it, expect } from 'vitest';
+import manifest from '../../evidence/manifest.json' assert { type: 'json' };
+
+const md = (file: string) =&gt; unified().use(remarkParse).use(remarkGfm)
+  .parse(readFileSync(file, 'utf8'));
+const tables = (tree: any) =&gt; {
+  const out: any[] = [];
+  const walk = (n: any) =&gt; {
+    if (n.type === 'table') out.push(n);
+    (n.children ?? []).forEach(walk);
+  };
+  walk(tree); return out;
+};
+const dataRows = (t: any) =&gt; t.rows.slice(2); // header + alignment delimiter
+
+describe('certified headline numbers are recomputed, not asserted', () =&gt; {
+  it('paths/practices/tables match the certification manifest', () =&gt; {
+    const files = readdirSync('research').filter(f =&gt; /^paths-\d\d-\d\d\.md$/.test(f));
+    const all = files.flatMap(f =&gt; tables(md('research/' + f)));
+    const rows = all.flatMap(dataRows);
+    expect(all).toHaveLength(manifest.practiceTables);      // 151
+    expect(rows).toHaveLength(manifest.repoEntries);        // 1566
+    expect(new Set(rows.map(r =&gt; r.cells[0])).size).toBe(150);
+  });
+
+  it('quarantined entries and the placeholder illustration are never counted as live', () =&gt; {
+    const rows = /* parsed rows */;
+    expect(rows.some(r =&gt; /github\.com\/owner\/repo/.test(JSON.stringify(r)))).toBe(false);
+    expect(rows.filter(r =&gt; /quarantined/i.test(JSON.stringify(r)))).toHaveLength(0);
+  });
+});
+</code></pre>
+<p><strong>A2 — one contract, two consumers (Zod → JSON Schema → Ajv).</strong></p>
+<pre><code class="language-ts">import { z } from 'zod';
+import Ajv2020 from 'ajv/dist/2020.js';
+const GitHubRepoRow = z.object({
+  practice_id: z.string().regex(/^\d+\.\d+[ab]?$/),
+  url: z.string().url().refine(u =&gt; /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(u)),
+  verified: z.literal(true),
+  status: z.enum(['live']),          // 'quarantined' rows are excluded upstream
+});
+// Zod 4 can export JSON Schema (z.toJSONSchema — confirm exact API in the pinned version);
+// the exported document is validated with Ajv against draft 2020-12:
+const ajv = new Ajv2020({ strict: true, allErrors: true });
+const validate = ajv.compile(z.toJSONSchema(GitHubRepoRow));
+expect(validate(row)).toBe(true);
+expect(() =&gt; GitHubRepoRow.parse(row)).not.toThrow();
+</code></pre>
+<p><strong>A3 — DOI/link resolution with mandatory negative controls.</strong></p>
+<pre><code>PR lane (offline):  MSW handler maps all 625 corpus DOIs -&gt; known resolution targets.
+                    Unit test asserts: set(DOIs in corpus) ⊆ set(fixture DOIs)
+                    (a newly added, unverified DOI fails the gate).
+                    Fake control DOI -&gt; 404; if it returns 200, the lane is invalid.
+
+Nightly lane:       lychee --verbose --no-progress **/*.md
+                    node --test tests/live/links.test.mjs   # concurrency-capped HEAD
+                    status map: 200 or 301-&gt;200 = PASS | 404/410 = FAIL
+                                403/429/timeout = INCONCLUSIVE (never PASS)
+                    assert fake control URLs (2) return 404; abort as INVALID otherwise
+                    write qa/link-audit.json { checked_at, url, status, class }
+</code></pre>
+<p><strong>A4 — property-based invariants (fast-check).</strong></p>
+<pre><code class="language-ts">fc.assert(fc.property(
+  fc.array(fc.record({
+    id: fc.stringMatching(/^\d+\.\d+[ab]?$/),
+    url: fc.webUrl().map(u =&gt; 'https://github.com/a/b'),
+    verified: fc.constant(true),
+  }), { maxLength: 40 }),
+  rows =&gt; {
+    const out = parse(render(rows));              // mdast projection
+    expect(out.ids).toEqual(rows.map(r =&gt; r.id));
+    expect(new Set(out.ids).size).toBe(out.ids.length);      // uniqueness
+    expect(countRepoRows(out)).toBe(rows.length);            // count derivation
+    expect(out.percentages.every(p =&gt; p &gt;= 0 &amp;&amp; p &lt;= 100)).toBe(true);
+    expect(() =&gt; GitHubRepoRow.parse({ ...rows[0], url: 'https://github.com/owner/repo' })).toThrow();
+  }
+), { numRuns: 500 });
+</code></pre>
+<p><strong>A5 — certified-number manifest (deliberately not a passive snapshot).</strong>
+<code>evidence/manifest.json</code> is reviewed and versioned alongside the reports. A test deep-equals recomputed counts against it. Any legitimate corpus change requires an explicit, reviewed manifest edit — a two-file change that makes silent number drift impossible. This is the "lockfile for evidence".</p>
+<p><strong>A6 — visual + ARIA + anti-surveillance regression (Playwright).</strong></p>
+<pre><code class="language-ts">test('paths page keeps its human-first structure', async ({ page }) =&gt; {
+  const trackers: string[] = [];
+  page.on('request', r =&gt; { if (/analytics|pixel|track|doubleclick/i.test(r.url())) trackers.push(r.url()); });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/paths/01-05');
+  expect(trackers).toEqual([]);                                  // anti-surveillance assertion
+  await expect(page).toHaveScreenshot('paths-01-05.png', {
+    maxDiffPixelRatio: 0.005,
+    mask: [page.locator('[data-dynamic=&quot;generated-at&quot;]')],
+  });
+  await expect(page.getByRole('main')).toMatchAriaSnapshot();    // committed in repo
+});
+</code></pre>
+<p>Policy: pixel snapshots Chromium-only with pinned viewport/DPF/fonts; ARIA snapshots across all three engines; baselines committed; <code>--update-snapshots</code> allowed only in a dedicated PR with human review; <strong>no cloud diff service</strong>.</p>
+<p><strong>A7 — the gate itself is tested (Bats).</strong></p>
+<pre><code class="language-bash">@test &quot;verify-project.sh runs all stages and propagates failure&quot; {
+  run scripts/verify-project.sh --fast
+  [ &quot;$status&quot; -eq 0 ]
+  [[ &quot;$output&quot; == *&quot;corpus-contract&quot;* ]]
+  [[ &quot;$output&quot; == *&quot;link-offline&quot;* ]]
+  [[ &quot;$output&quot; == *&quot;properties&quot;* ]]
+}
+@test &quot;gate FAILS on a corrupted fixture (negative control)&quot; {
+  cp evidence/manifest.json &quot;$BATS_TEST_TMPDIR/manifest.bak&quot;
+  sed -i 's/&quot;repoEntries&quot;: 1566/&quot;repoEntries&quot;: 1500/' evidence/manifest.json
+  run scripts/verify-project.sh --fast
+  [ &quot;$status&quot; -ne 0 ]
+  mv &quot;$BATS_TEST_TMPDIR/manifest.bak&quot; evidence/manifest.json
+}
+</code></pre>
+<p><strong>A8 — CI shape.</strong> <code>evidence-gate</code> (every PR, offline, deterministic, coverage thresholds on parser/validator, junit artifact) + <code>evidence-gate-live</code> (nightly, network, cached, separate alerting). Live failures never silently block a PR; a failure to run any check is reported as NOT PROVEN, not PASSED.</p>
+<hr />
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Assumption</th>
+<th>Event that breaks it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Vitest stays Vite-native and fast</td>
+<td>Another breaking major with a hostile migration; Vite/Vitest governance fracture</td>
+<td>Vitest blog release cadence + migration guide (https://vitest.dev/blog)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Node LTS remains the durable floor</td>
+<td>Node 26 security support ends or <code>node:test</code> APIs change</td>
+<td>nodejs.org release schedule; 2029-04 EOL for 26.x</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Playwright remains cross-browser and open</td>
+<td>Drop of a browser engine, browser-only paid features, or ARIA snapshot semantics churn</td>
+<td>Playwright release notes "Notable Changes" (https://github.com/microsoft/playwright/releases)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Bash/Bats available on contributor machines</td>
+<td>Team moves to a platform without Bash</td>
+<td>CI image matrix; Bats release cadence</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Zod schema shape stays stable</td>
+<td>v5 breaking API; coercion changes hide drift</td>
+<td>Zod releases; diff generated JSON Schema in PRs</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2020-12 remains the current published JSON Schema</td>
+<td>v1/2026 published with additive-but-different defaults</td>
+<td>json-schema.org/specification ("The current version is …") + IETF WG charter progress (https://json-schema.org/blog/posts/ietf-cooperation)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TypeBox/Valibot reach 1.x with multiple maintainers</td>
+<td>Maintainer bus factor or abandoned package</td>
+<td>npm publish dates; maintainer count; GB size</td>
+</tr>
+<tr>
+<td>9–10</td>
+<td>Generated properties remain meaningful</td>
+<td>Arbitraries drift to trivial cases; licence unverified at adoption for #10</td>
+<td>fast-check/Hypothesis release notes; shrinking effectiveness in mutation checks</td>
+</tr>
+<tr>
+<td>11–13</td>
+<td>External hosts answer honestly</td>
+<td>GitHub/Crossref rate limits, CAPTCHAs, robots restrictions, DOI registry outage</td>
+<td>Ratio of INCONCLUSIVE classifications in <code>qa/link-audit.json</code>; negative-control failures</td>
+</tr>
+<tr>
+<td>14–15</td>
+<td>mdast AST and lint rules stay predictable</td>
+<td>remark major changes AST shape; lint rules invalidate all baselines</td>
+<td>remark/unified changelogs; normalized-projection snapshots in CI</td>
+</tr>
+<tr>
+<td>16</td>
+<td>MSW fixtures track the real corpus</td>
+<td>A DOI is added to the corpus but not to fixtures (caught by A3 subset test)</td>
+<td>Subset assertion failure — treat as a required update, not a waivable error</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Coverage measures the right files</td>
+<td>Thresholds auto-updated downward; parser excluded</td>
+<td>Config diff review; forbid <code>thresholds.autoUpdate</code> in PR lane</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Lefthook stays free and cross-platform</td>
+<td>Acquisition, paid tier, or broken hook install</td>
+<td>lefthook releases; CI still authoritative if hooks vanish</td>
+</tr>
+<tr>
+<td>19</td>
+<td>An OpenAPI description is maintained</td>
+<td>Spec drifts from implementation; API never built</td>
+<td>Schemathesis failures; drop the tool if no API after Stage 4</td>
+</tr>
+<tr>
+<td><strong>Whole gate</strong></td>
+<td>Evidence claims stay true as data changes</td>
+<td>Any count/link/citation changes without manifest + raw evidence updates</td>
+<td>Manifest diff + link-audit diff + failing negative controls = gate invalid</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Version verification method:</strong> versions came from live reads on 2026-11-29 of the npm registry <code>latest</code> endpoint, <code>https://nodejs.org/dist/index.json</code>, official GitHub releases (Playwright, Bats, Lychee), PyPI JSON (Hypothesis, Schemathesis) and official project docs. No version in the table is from memory. Release dates quoted: Vitest 5.0 2026-09-03 / 5.1 2026-11-02; Node 26.13.1 LTS 2026-11-11; Playwright 1.65.1 2026-11-13; Bats 1.14.0 2026-07-21; Lychee 0.24.2 2026-05-01.</li>
+<li><strong>URL verification:</strong> every "Verified source URL" and every URL cited in this document was fetched live and returned HTTP 200, except the initially attempted <code>https://playwright.dev/docs/test-overview</code> (404) — replaced with the working <code>https://playwright.dev/docs/intro</code>. <code>https://api.crossref.org/works/10.1038/nature12373</code> returned 200; <code>https://doi.org/10.1038/nature12373</code> resolved (200) and <code>https://doi.org/10.1000/this-doi-does-not-exist-xyz</code> returned 404 — a real, observed negative control.</li>
+<li><strong>Licence follow-up:</strong> npm registry licence fields were available for Vitest, Playwright, Zod, Ajv, fast-check, remark/unified family, gray-matter, yaml, TypeBox, Valibot, MSW, lefthook and linkinator. bats-core MIT and Lychee dual MIT/Apache-2.0 were confirmed from raw LICENSE files in their repositories. The GitHub licence API became rate-limited mid-research (<code>API rate limit exceeded</code>); per ADR-RC-000 O-06/F-04 the unsupported Hypothesis licence claim has been <strong>removed</strong> rather than downgraded — verify it at adoption if the tool is ever used. markdown-link-check is ISC per npm registry.</li>
+<li><strong>JSON Schema nuance:</strong> 2020-12 is the current <em>published</em> draft; the next version (<code>v1/2026</code>) is explicitly unreleased work in progress, and an IETF working-group charter is only being proposed. Do not treat the draft number as frozen forever.</li>
+<li><strong>fast-check nuance:</strong> GitHub's "latest release" endpoint returned a <code>codemod/v0.0.1</code> tag belonging to a separate codemod package, not the library. The <strong>4.11.0</strong> figure is from the npm registry <code>latest</code> for <code>fast-check</code> itself.</li>
+<li><strong>Nothing was executed against the corpora.</strong> There is no code, git or CI in the project, so the test designs in Appendix A are <strong>proposals, not passing evidence</strong>. No gate in this report has been run; no screenshot baseline or DOI fixture map exists yet. Counts quoted (1,566 / 627 / 625 / 154/154) are taken from the two final reports at the paths named in <code>00-spec.md</code> and were <strong>not independently recomputed</strong> in this research.</li>
+<li><strong>Conditions that could change the recommendation:</strong> whether a rendered docs site is built at all (#3, #4, #19), whether any Python tooling is adopted (#10, #19), and whether contributors have Bash available (#5). Stage 1–3 recommendations hold regardless.</li>
+<li><strong>Bias warning:</strong> as the testing specialist I default to finding what is untested; any "green" result from these tools would still need an independent human/certification audit, exactly as the two corpora already required.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

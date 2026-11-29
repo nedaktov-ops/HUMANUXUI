@@ -1,0 +1,1237 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-24/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-24 — Privacy-Preserving Measurement & Contributor-Data Compliance - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-24-privacy-preserving-measurement-contributor-data-compliance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-24 — Privacy-Preserving Measurement &amp; Contributor-Data Compliance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-24-privacy-preserving-measurement-contributor-data-compliance">FS-24 — Privacy-Preserving Measurement &amp; Contributor-Data Compliance<a class="headerlink" href="#fs-24-privacy-preserving-measurement-contributor-data-compliance" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F24 (privacy specialist, HUMANUXUI future-stack fleet)
+<strong>Verified as of:</strong> 29 November 2026
+<strong>Contract:</strong> <code>/home/nedaktov/Desktop/HUMANUXUI/future-stack/00-spec.md</code></p>
+<h2 id="scope-paragraph">Scope paragraph<a class="headerlink" href="#scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file covers the decision territory of <strong>how HUMANUXUI measures anything at all</strong> — web/product analytics, consent, aggregate/server-side measurement, human-outcome instruments, and the records that make contributor and visitor data defensible under GDPR/UK GDPR, ePrivacy, CCPA/CPRA and adjacent regimes — plus the DSA question for a documentation/research repository. It matters because a project whose founding vision is explicitly anti-surveillance, local-first and human-first would defeat itself if it shipped the standard adtech measurement stack. My starting position is deliberately the DPO one: <strong>before we talk safeguards — what is the lawful basis, and do we actually need every field?</strong> The cheapest data to protect is the data we never hold. Consequently this research recommends aggregate-by-design tooling, self-hosting, no session replay, no cross-site identifiers, and consent-based opt-in for the only measurement that is genuinely about human outcomes ("calm", task success, dignity). Every version below was checked against an official release page, registry, standards body or project documentation on 29 November 2026; where a claim could not be verified it is marked as such.</p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Primary, default-off web analytics</td>
+<td><strong>Plausible Community Edition</strong> (self-hosted)</td>
+<td><strong>v3.2.2</strong>, stable, published 2026-11-23 (security patch for RCE GHSA-g297-gc38-5wjr). AGPL-3.0-or-later server; MIT-licensed tracker script</td>
+<td>https://github.com/plausible/analytics/releases/tag/v3.2.2 and https://plausible.io/data-policy</td>
+<td>Cookieless, no persistent identifiers, no cross-day/cross-site tracking. Daily ID = <code>hash(daily_salt + domain + IP + user_agent)</code>, salt rotated and deleted every 24h; raw IP/UA not stored. Visitor data stays on infrastructure we control; no consent banner claimed. Measures traffic, not people</td>
+<td>AGPL source is auditable; MIT tracker can be embedded without infecting site code; Docker Compose + ClickHouse gives direct raw-data export; EU-hosted cloud is an optional fallback (Estonian entity, EU-only infrastructure)</td>
+<td>IP is still transiently processed — the "no banner" claim is the vendor's legal assessment, not a guarantee in every jurisdiction. CE ships ~2 releases/year, so security fixes need active watch. Recent RCE in ≤3.2.1 means patch discipline is mandatory. ClickHouse needs SSE 4.2/NEON and ~2 GB RAM</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Product / event analytics (second instance or substitute for 1)</td>
+<td><strong>Umami</strong></td>
+<td><strong>v3.5.0</strong>, stable, published 2026-11-12. MIT license. Node.js 20.19+ / PostgreSQL 12.14+</td>
+<td>https://github.com/umami-software/umami/releases/tag/v3.5.0 and https://docs.umami.is/docs/install</td>
+<td>Explicitly "no cookies, no surveillance"; self-hosted or cloud; gives funnels/retention without persistent identifiers. MIT is the most future-friendly licence in this field — no copyleft obligations on downstream tooling</td>
+<td>Very active release cadence (v3.2.0 → v3.5.0 in 2026), simple Postgres data model, first-party script, Docker/Helm paths. MIT means no vendor lock-in at the code level</td>
+<td>Behavioural depth can drift toward surveillance if teams enable per-user IDs — prohibit that in project policy. Since v3.5.0 the default <code>admin</code>/<code>umami</code> password must be changed at first login; deployment must enforce this. More operational moving parts than a static-site script</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>High-assurance / DPIA-grade analytics with configurable privacy law controls</td>
+<td><strong>Matomo On-Premise</strong></td>
+<td><strong>6.0.0</strong>, stable, published 2026-11-23 (first major since Dec 2023); GPL-3.0-or-later. <strong>6.1.0-b2</strong> is a pre-release (2026-11-25) adding <code>consent_aware_analytics</code> — watch item only, not for production</td>
+<td>https://matomo.org/changelog/matomo-6-0-0/ and https://developer.matomo.org/changelog</td>
+<td>100% data ownership, PrivacyManager, cookieless operation, IP anonymisation, "no need for consent forms" on-premise claim, full data-export API. Strongest fit where a contributor-facing site may need to demonstrate compliance rather than merely assert it</td>
+<td>Mature foundation-style project used on 1.4M+ sites, 6.0.0 modernises to PHP 8.1/MySQL 8, built-in spam/bot filtering, read-only API tokens, and 6.1 adds explicit consent-aware measurement plus a <code>log_visit.consent</code> field</td>
+<td>Heaviest option by far: PHP 8.1+, MySQL 8.0+/MariaDB 10.6+, <code>ALTER TABLE</code> on large visit logs at upgrade. GPL copyleft. 6.1 consent features are pre-release and off by default. "GDPR compliant" is a platform capability, not an automatic property of our configuration</td>
+<td>HIGH for 6.0.0; MEDIUM for 6.1 features</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Minimal-footprint, single-binary analytics</td>
+<td><strong>GoatCounter</strong></td>
+<td><strong>v2.7.0</strong>, stable, published 2025-12-15; <strong>slightly modified EUPL-1.2</strong> (compatible-licences appendix narrowed); integration script <code>count.js</code> under ISC</td>
+<td>https://github.com/arp242/goatcounter/releases/tag/v2.7.0 and https://raw.githubusercontent.com/arp242/goatcounter/main/LICENSE</td>
+<td>No cookies and no persistently stored personal data; "easy web analytics, no tracking of personal data". Single Go binary, tiny JS, SQLite/PostgreSQL — ideal for a docs site that wants numbers, not a data warehouse</td>
+<td>EUPL is an EU-standard reciprocal licence recognised across member states; ISC tracker keeps embedding clean; low resource use aligns with the vision's rejection of wasteful infrastructure</td>
+<td>Release is ~11 months old though commits continued into Sept 2026 — verify maintenance before adopt. Solo-maintainer bus factor. EUPL is weak copyleft with attribution/modification notices; not permissive like MIT</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lightweight self-hosted alternative with DB-level anonymisation</td>
+<td><strong>Ackee</strong></td>
+<td><strong>v3.7.1</strong>, stable, published 2026-10-23 (security base-image update to <code>node:24-alpine</code>). MIT license</td>
+<td>https://github.com/electerious/Ackee/releases/tag/v3.7.1 and https://github.com/electerious/Ackee/blob/master/README.md</td>
+<td>Self-hosted, cookie-free, hashes UA+domain with a daily salt that is never stored, and removes identifying data from earlier records when a visitor returns — directly encodes data minimisation</td>
+<td>MIT, no hosted lock-in, simple Node + MongoDB stack, small readable codebase. No vendor can change the data terms under us</td>
+<td>Essentially single-maintainer project; MongoDB is an extra operational dependency; fewer privacy configuration knobs than Matomo. Confirm the daily-salt behaviour against the pinned version before relying on it in a privacy notice</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td>No-JavaScript / tracking-pixel analytics for text-only or low-bandwidth pages</td>
+<td><strong>Shynet</strong></td>
+<td><strong>v0.14.0</strong>, stable, published 2026-03-15 ("Security and dependency updates", incl. removing wildcard <code>ALLOWED_HOSTS</code> and a stored-XSS fix). Apache-2.0 (verified from LICENSE)</td>
+<td>https://github.com/milesmcc/shynet/releases/tag/v0.14.0 and https://raw.githubusercontent.com/milesmcc/shynet/master/LICENSE</td>
+<td>Works without cookies and without JavaScript via a pixel; self-hosted so data stays ours. Useful for an accessibility-first project where a JS-dependent tracker excludes some readers</td>
+<td>Permissive Apache-2.0; explicit security-fix history shows responsible maintenance; Django stack is well understood and portable</td>
+<td>Still 0.x, ~8 months since the last tagged release. Pixel-based counting is less granular and can be distorted by proxies/caching. Django + Celery + Redis is more infrastructure than the vision's "calm" ideal suggests</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Consent management (primary) — only if third-party scripts ever appear</td>
+<td><strong>CookieConsent by Orest Bida</strong> (<code>vanilla-cookieconsent</code>)</td>
+<td><strong>v3.3.0</strong>, stable, published 2026-11-03. MIT license</td>
+<td>https://github.com/orestbida/cookieconsent/releases/tag/v3.3.0 and https://cookieconsent.orestbida.com/</td>
+<td>Vanilla JS, tiny, GDPR/CCPA-oriented, category-level script blocking before consent. Crucially, it can stay <strong>uninstalled</strong> while the site has no non-essential scripts — the privacy-positive default</td>
+<td>MIT, no hosted dependency, no vendor telemetry, self-hostable assets. Version 3 adds granular per-service control, so the same tool can scale from "no banner" to "strict opt-in" without a migration</td>
+<td>A CMP is not compliance by itself: we must maintain the consent record, script inventory and withdrawal path ourselves. Do not use it to manufacture consent where the correct answer is "no processing"</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Consent management (alternative, per-service blocking)</td>
+<td><strong>Klaro</strong> (<code>klaro</code> npm package, KIProtect)</td>
+<td><strong>v0.7.21</strong>, latest on npm; BSD-3-Clause. No GitHub releases on <code>kiprotect/klaro</code>; treat version as mature-but-slow-moving</td>
+<td>https://registry.npmjs.org/klaro/latest and https://klaro.kiprotect.com/</td>
+<td>Declarative service/purpose configuration, blocks matching scripts until consent, translations, fully self-hosted. BSD-3-Clause is maximally permissive</td>
+<td>Portable config-as-code fits a repo-native, reviewable privacy posture; a vendor-paid hosted edition exists but is not required</td>
+<td>0.x version and no tagged releases; npm metadata appears stale (built with Node 21 era dev deps) — check commit activity before committing. Single-maintainer-ish governance under KIProtect</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Browser-level privacy signal (opt-out, not consent)</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>Global Privacy Control (GPC)</strong> — <code>Sec-GPC: 1</code></td>
+<td>Spec in active standardisation: introduced to W3C Privacy CG in Apr 2020, adopted as an <strong>official W3C Privacy Working Group work item in Nov 2024</strong>, still being standardised as of 2026-11. Supported natively by Brave, DuckDuckGo and Firefox (setting); no final W3C Recommendation version — re-check at adoption</td>
+<td>https://globalprivacycontrol.org/</td>
+<td>Lets a visitor express "do not sell/share" once, in the browser, without us profiling them to learn their preference. This is consent-free-by-design measurement hygiene</td>
+<td>W3C standards track, multi-browser, multi-stakeholder governance (EFF, Mozilla, publishers, academia) — no single vendor can enshittify it</td>
+<td>Not a final W3C Recommendation; legal effect is jurisdiction-specific (CCPA/CPRA requires businesses to honour it; under GDPR it is interpreted as an Art. 7/21-style limitation request, not a substitute for a lawful basis). It governs sale/share/opt-out, <strong>not</strong> whether our own aggregate analytics are lawful</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Consent-based in-product measurement of task success and "calm"</td>
+<td><strong>Formbricks</strong> (self-hosted micro-surveys)</td>
+<td><strong>6.2.3</strong>, stable, published 2026-11-25. Core AGPLv3; <code>packages/js</code>, <code>api</code>, <code>surveys</code>, <code>survey-ui</code>, <code>android</code>, <code>ios</code> are MIT; <code>apps/web/modules/ee</code> is separately licensed</td>
+<td>https://github.com/formbricks/formbricks/releases/tag/6.2.3 and https://raw.githubusercontent.com/formbricks/formbricks/main/LICENSE</td>
+<td>Short, in-context, <strong>opt-in</strong> prompts can ask "did this feel calm?" / "did you complete what you came for?" without recording a single session. Self-hosting means responses never leave our infrastructure</td>
+<td>Active release cadence and modular licensing: the embeddable SDKs are MIT, so a site can integrate without AGPL-ising its own code. Survey definitions are portable JSON</td>
+<td>AGPLv3 applies to the self-hosted core — check obligations if we modify it. The enterprise directory is proprietary; do not build on EE features. Never use it for covert telemetry or dark-pattern prompts; DSA bans deceptive consent design</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Research-grade anonymous surveys for outcome studies</td>
+<td><strong>LimeSurvey</strong> (self-hosted)</td>
+<td><strong>7.12.0+261124</strong>, stable, tagged 2026-11-24 (weekly releases). GPL-2.0-or-later (verified from LICENSE); German company; 60K+ institutions in 160+ countries</td>
+<td>https://github.com/LimeSurvey/LimeSurvey/releases/tag/7.12.0%2B261124 and https://www.limesurvey.org/</td>
+<td>Supports anonymous surveys, privacy controls for respondent data, academic-research workflows and a self-hosted open-source deployment — appropriate when "dignity" needs qualitative, voluntary, IRB-style instruments rather than clickstreams</td>
+<td>GPL-2.0-or-later, long-lived project, 80+ languages, public codebase, choice of hosting region. Exportable responses keep the research corpus portable</td>
+<td>Heavy PHP application; the vendor's "GDPR compliant / ISO 27001 in progress" statements are claims, not certifications. Hosted cloud is a separate commercial offering — specify self-hosted in the architecture decision. Do not collect emails unless there is a documented lawful basis and a retention limit</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Privacy data inventory / Article 30 vocabulary as code</td>
+<td><strong>Fideslang</strong> (ontology + taxonomy only)</td>
+<td><strong>v3.1.4</strong>, stable, published 2026-08-18. CC BY 4.0. Supports GDPR, CCPA, LGPD and ISO 19944-1 concepts</td>
+<td>https://github.com/ethyca/fideslang/releases/tag/3.1.4 and https://github.com/ethyca/fideslang</td>
+<td>Machine-readable data categories, uses, purposes and disclosures let us write the Article 30 register as reviewable YAML in git instead of a vendored SaaS spreadsheet — accountability by design</td>
+<td>Open CC BY 4.0 ontology, still released in 2026, portable taxonomy; <code>data_uses</code> was added in 3.1.4 as the successor to deprecated <code>data_purposes</code></td>
+<td><strong>Parent platform risk:</strong> the <code>ethyca/fides</code> OSS repo was <strong>archived by its owner on 28 Aug 2026</strong> and is read-only; Ethyca's successor Astralis (2.93.x, Oct 2026) is commercial with Enterprise-gated features. Adopt the taxonomy only; do not adopt the archived engine. Watch for taxonomy release decay</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Server-side / aggregate measurement (no client storage)</td>
+<td><strong>Plausible Events API</strong> (<code>POST /api/event</code>), with Umami's send API as equivalent fallback</td>
+<td>Part of Plausible <strong>v3.2.2</strong> / Umami <strong>v3.5.0</strong>; API documented as current on 2026-11-26</td>
+<td>https://plausible.io/docs/events-api</td>
+<td>Sends only an event name, URL and optional non-identifying props — no cookies, no localStorage, no session replay. Ideal for counting "goal completed" or "search returned no results" as a number, never as a person</td>
+<td>Plain HTTP JSON API is vendor-portable and long-lived; the same pattern works against any self-hosted aggregate backend. Keeps measurement server-side where we control minimisation</td>
+<td>The API uses User-Agent and <code>X-Forwarded-For</code> for unique counting; forwarding a proxy/CDN IP gets the event silently dropped (<code>x-plausible-dropped: 1</code>). <strong>Never put free text, emails, names or user IDs in <code>props</code></strong> — the docs' own example uses <code>author=Jane</code>. Server-side events from webhooks/cron arrive with no visitor headers and are misattributed to Direct/None. Raw IP is transiently processed</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Validated lightweight human-outcome instruments</td>
+<td><strong>UMUX-Lite</strong> (2 items) + <strong>SEQ</strong> (single ease question), administered opt-in through tools 10/11</td>
+<td>Published, repeatedly validated instrument (Lewis et al.; MeasuringU article 2017, site refreshed 2026). Not software; no version number</td>
+<td>https://measuringu.com/umux-lite/</td>
+<td>Two questions ("capabilities meet my requirements", "is easy to use") plus one post-task ease question measure perceived usefulness/usability with almost no respondent burden — a direct antidote to surveillance as a proxy for understanding. Correlates r≈.83 with SUS and predicts SUS at ~99% accuracy</td>
+<td>Standardised, short, comparable across releases; the score can be published as an aggregate with sample size, so improvement is demonstrable without identity data</td>
+<td>This is a research instrument from a commercial UX consultancy, not an open standard or OSS. It measures usefulness/usability, <strong>not</strong> "calm" or "dignity" directly — those need additional items and qualitative interviews. Watch self-selection bias: only report alongside response rate and never treat it as population truth</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Article 30 register and decision evidence, held in-repo</td>
+<td><strong>Version-controlled Markdown/YAML register using Fideslang vocabulary</strong> (GDPR Art. 30(1)–(5))</td>
+<td>Legal obligation in force; the &lt;250-employee exemption in Art. 30(5) does <strong>not</strong> apply where processing is non-occasional, risky, or involves Art. 9/10 data</td>
+<td>https://gdpr-info.eu/art-30-gdpr/ (faithful reproduction of the GDPR text; authoritative original at EUR-Lex)</td>
+<td>Turns "we respect privacy" into an auditable artefact: purposes, categories, recipients, transfers, erasure limits, security measures — reviewable in pull requests. No SaaS, no new personal data, no lock-in</td>
+<td>Plain text in git is the most durable format available; it survives tool churn and makes accountability demonstrable rather than asserted</td>
+<td>This is a practice, not a product; its value depends on someone owning updates. The cited site is a reproduction, not the EU official text. This is compliance engineering guidance, <strong>not a legal opinion</strong> — have qualified counsel review the final register</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoided choice</th>
+<th>Reason</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Offen Fair Web Analytics</strong></td>
+<td>Conceptually aligned (user-owned, consent-first, end-to-end encrypted) but <strong>"no longer in active development" as of summer 2024</strong>, maintained only "until further notice"; latest tagged release v1.4.2 is roughly 2.4 years old. A beautiful idea that cannot be defended operationally — do not build on it</td>
+<td>https://offen.dev/blog/reach-maturity and https://github.com/offen/offen</td>
+</tr>
+<tr>
+<td><strong>Ethyca Fides (open-source platform)</strong></td>
+<td>GitHub repo <strong>archived by owner on 28 Aug 2026, read-only</strong>; last OSS release v2.86.2. Successor Astralis (2.93.x, Oct 2026) is commercial with Enterprise-gated assessment/consent features. Lock-in and abandonment risk; keep only the CC BY 4.0 <code>fideslang</code> taxonomy</td>
+<td>https://github.com/ethyca/fides/releases</td>
+</tr>
+<tr>
+<td><strong>Osano <code>cookieconsent</code> (legacy library)</strong></td>
+<td>Notice-banner oriented, little recent development, no category-level script blocking out of the box. An "accept" banner without enforcement is worse than none — it manufactures consent while tracking continues</td>
+<td>https://github.com/osano/cookieconsent and https://termsbox.com/blog/open-source-consent-management-platform</td>
+</tr>
+<tr>
+<td><strong>Google Analytics / GA4 and other third-party adtech analytics</strong></td>
+<td>Cross-site identifiers, persistent cookies/local storage, consent-banner dependency, data egress to a non-EU controller, closed source, and no local data ownership. Directly contradicts the vision's anti-surveillance and open-source requirements</td>
+<td>https://plausible.io/data-policy (contrast) and https://matomo.org/matomo-on-premise/</td>
+</tr>
+<tr>
+<td><strong>Session replay, heatmaps per individual, keypress/scroll recording of identifiable users</strong> (e.g. Hotjar-style / Clarity-style tools)</td>
+<td>Records the person, not the task. Even if aggregated, replay data is high risk under GDPR Art. 35 and typically requires consent; incompatible with "dignity" as a design goal. Version/status not verified because the exclusion is principle-based, not version-based</td>
+<td>https://matomo.org/matomo-on-premise/ (data-ownership contrast) and https://digital-strategy.ec.europa.eu/en/policies/digital-services-act</td>
+</tr>
+<tr>
+<td><strong>Cookie walls, pre-ticked boxes, "Accept all" with hidden reject</strong></td>
+<td>DSA prohibits dark patterns and deceptive consent interfaces; ePrivacy/GDPR require freely given, specific, informed, unambiguous consent. Also poisons any consent-based measurement we later rely on</td>
+<td>https://digital-strategy.ec.europa.eu/en/policies/digital-services-act</td>
+</tr>
+<tr>
+<td><strong>Sending free text, emails, names or user IDs into analytics <code>props</code> / custom dimensions</strong></td>
+<td>Converts an aggregate system into a personal-data store without a lawful basis or notice. The Plausible Events API docs themselves show <code>author=Jane</code> as an example — do not copy it</td>
+<td>https://plausible.io/docs/events-api</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Stage 2+ opt-in decisions — self-hosted analytics require a server and do NOT override fs-04 Stage 0 (no backend at day one).</strong></p>
+</blockquote>
+<p>Concrete staging for a project that today has only Markdown research files, no git repository, no code, no README, no LICENSE and no CI.</p>
+<ol>
+<li><strong>Stage 0 — establish the privacy floor before any code (day 1).</strong> <code>git init</code>; add <code>LICENSE</code>, <code>CODE_OF_CONDUCT.md</code>, <code>PRIVACY.md</code> and <code>SECURITY.md</code>. Publish a one-sentence default: <em>"This site measures pages in aggregate and stores no cookies, no identifiers and no session recordings."</em> Open <code>privacy/processing-register.yml</code> using Fideslang categories (rec. 12) with columns matching GDPR Art. 30(1). Record contributor data explicitly: public commit name/email (legitimate interest — attribution of a public contribution), issue/PR text (contract/community participation), mailing-list email (consent only). Set a retention rule for each.</li>
+<li><strong>Stage 1 — ship with no analytics at all.</strong> The first deploy deliberately has zero trackers. This is the minimization-first gate: if a metric cannot be justified in one sentence with a named decision it informs, it is not implemented. Add a CI check (secret scan + a grep for known tracker domains) that fails if a third-party script appears without a register entry.</li>
+<li><strong>Stage 2 — deploy self-hosted aggregate analytics (rec. 1 primary, rec. 2 or 4 as fallback).</strong> Self-host the tracker script and the instance; no CDN, no third-party asset. Keep the instance in an EU region (or on our own hardware). Configure: no campaign params unless needed, no revenue/e-commerce fields, no user IDs, shortest feasible event retention, bot filtering on. Verify with a clean browser profile that no cookies/localStorage are written.</li>
+<li><strong>Stage 3 — consent only if it becomes necessary.</strong> If someone proposes a third-party script (fonts, video, support widget), first ask whether it can be self-hosted or removed. If not, deploy CookieConsent v3 (rec. 7), configure category-level blocking, log the consent event without identity, and honour GPC (rec. 9) for opt-out signals. Until then, <strong>no banner</strong> — an unnecessary banner is itself a dark pattern.</li>
+<li><strong>Stage 4 — define aggregate outcome events.</strong> Use the Events API (rec. 13) with a closed allowlist of names such as <code>guide_opened</code>, <code>pattern_copied</code>, <code>search_no_results</code>, <code>goal_completed</code>. Ban arbitrary property keys in code review; cap properties to non-identifying enums. Publish only aggregates with a minimum cohort threshold; never expose a per-visitor timeline. This is how "task success" becomes measurable without becoming surveillance.</li>
+<li><strong>Stage 5 — opt-in human-outcome studies.</strong> Deploy Formbricks (rec. 10) or LimeSurvey (rec. 11) self-hosted. Ask UMUX-Lite + SEQ (rec. 14) after a task, plus one voluntary item on calm ("This interaction did not demand more attention than it deserved") and one open-text dignity prompt. Consent is explicit, withdrawal is one click, no incentive that coerces, publish sample size and response rate with the results. Pair with 5–8 qualitative interviews per release; numbers alone cannot tell us whether something felt dignified.</li>
+<li><strong>Stage 6 — DPIA, rights and breach readiness.</strong> Before any high-risk processing (accounts, profiling, automated decisions, special-category data), run a DPIA using the risk-scoring method in the DPO playbook and record it in-repo; consult the supervisory authority if residual risk stays high. Create <code>privacy@</code> intake with a 30-day GDPR / 45-day CCPA response SLA and a search checklist covering analytics, survey tool, backups and processors. Write a breach runbook with the <strong>72-hour notification clock starting at awareness</strong> and the DPA content fields. Run a tabletop exercise once a year.</li>
+<li><strong>Stage 7 — processors and transfers.</strong> List every processor and subprocessor in the register; sign Art. 28 DPAs; for any non-adequate jurisdiction require SCCs plus a transfer impact assessment. Re-review quarterly and whenever a vendor changes region or subprocessors.</li>
+<li><strong>Stage 8 — verification gate.</strong> CI runs: tracker-domain scan, privacy-register schema validation, <code>fideslang</code> taxonomy lint, and a check that any new event name is in the allowlist. A failure blocks merge — privacy controls that are not enforced in CI are only documentation.</li>
+</ol>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Watch signal</th>
+<th>If triggered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cookieless analytics needs no consent banner in our jurisdictions</td>
+<td>EDPB / CJEU / national DPA guidance or national ePrivacy implementations tightening treatment of transient IP processing; changes to Plausible's data policy page</td>
+<td>Switch to Matomo with cookieless mode + documented legitimate-interest assessment, or keep the site unmeasured; do not argue with a regulator using a vendor's marketing claim</td>
+</tr>
+<tr>
+<td>Self-hosted tools can be patched promptly</td>
+<td>Missed security releases (Plausible v3.2.2 RCE fix is the precedent), shrinking release cadence for GoatCounter/Ackee/Shynet, or maintainer departure</td>
+<td>Prefer the managed EU-hosted Plausible cloud (still open-source software, but a processor relationship with a DPA) or consolidate onto the most actively maintained single tool</td>
+</tr>
+<tr>
+<td>OSS licences remain open</td>
+<td>AGPL/GPL/EUPL relicensing, Formbricks expanding its proprietary <code>ee</code> directory into formerly MIT paths, Klaro changing licence</td>
+<td>Re-run the licence review; forks are a last resort and must respect attribution/copyleft obligations</td>
+</tr>
+<tr>
+<td>Fideslang stays maintained after the Fides archive</td>
+<td>No new fideslang releases through 2027; CC BY 4.0 taxonomy frozen</td>
+<td>Replace with a self-maintained plain YAML vocabulary; do not adopt Astralis commercial features</td>
+</tr>
+<tr>
+<td>GPC gains/preserves legal force</td>
+<td>W3C spec stalls or is abandoned; courts or CPPA narrow its effect; browser vendors drop support</td>
+<td>Keep it as a courtesy signal but enforce opt-out through an explicit in-site preference control</td>
+</tr>
+<tr>
+<td>Survey scores validly represent "calm / task success / dignity"</td>
+<td>Falling response rates, large self-selection skew, or new validation literature showing UMUX-Lite does not transfer to calm/dignity</td>
+<td>Stop reporting the number as an outcome; return to qualitative interviews and task-completion logs in consented studies</td>
+</tr>
+<tr>
+<td>The project is not a DSA "online platform"</td>
+<td>We add user accounts, public user-generated content, moderation, ranking/recommenders, or marketplace features; EU user scale approaches the 45M threshold</td>
+<td>Reassess DSA obligations (terms, notice-and-action, appeals, dark-pattern ban, minor protections, transparency reports) with counsel; the host platform (e.g. GitHub) has its own duties regardless</td>
+</tr>
+<tr>
+<td>Contributor data stays limited to public commit metadata</td>
+<td>We add a mailing list, issue forms collecting personal data, a <code>CONTRIBUTORS</code> file with private emails, or analytics tied to accounts</td>
+<td>New purpose = new lawful basis, notice and retention limit; likely consent for mail, likely legitimate interest with balancing test for optional attribution; update Art. 30 register before launch</td>
+</tr>
+<tr>
+<td>No cross-border transfers occur</td>
+<td>We add a US CDN, support SaaS, email provider or AI service that receives visitor/contributor data</td>
+<td>SCCs + transfer impact assessment, or choose an EU/adequate provider; re-check adequacy decisions and their legal challenges</td>
+</tr>
+<tr>
+<td>Measurement remains aggregate</td>
+<td>Someone requests per-user funnels, session replay, or joins survey answers to analytics visits</td>
+<td>Refuse by default; if genuinely necessary, treat as new high-risk processing — DPIA before implementation, explicit consent, and a separate notice</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Verification method.</strong> All versions/statuses were checked on 29 November 2026 against official GitHub release pages, the GitHub releases API, npm registry, project docs and standards/community sites. A web-search quota was exhausted mid-session, so several confirmations were completed by direct fetch of the official URL instead; two searches returned no results and were not used as evidence.</li>
+<li><strong>Could not verify.</strong> The ISO 31700-1 privacy-by-design standard page returned HTTP 403, so it is <strong>not</strong> in the recommendation table. A Matomo cookieless-FAQ URL returned 404 and an Umami "about" doc page returned no content; the Matomo claims therefore rest on the official 6.0.0 changelog and On-Premise page, and Umami's on the official GitHub README and installation docs. No version was invented to fill those gaps.</li>
+<li><strong>Vendor claims are not legal conclusions.</strong> "GDPR/CCPA/PECR compliant" and "no consent banner required" are statements by Plausible, Umami and Matomo. Whether they hold for HUMANUXUI depends on our jurisdiction, our other scripts and our configuration. This file is privacy-engineering guidance, <strong>not a legal opinion</strong>; bind the final policy through qualified privacy counsel.</li>
+<li><strong>Jurisdiction caveats.</strong> GDPR/UK GDPR apply where an EU/UK establishment processes data or where we target/monitor people there; contributor commit metadata is personal data when it identifies a person. ePrivacy and its national implementations govern cookies/local storage independently of GDPR. CCPA/CPRA (and Virginia, Colorado, Connecticut and other US state laws) bring their own notice, opt-out and universal-opt-out duties; GPC is expressly recognised in California. PIPL adds Chinese localization and cross-border constraints if we ever process PRC personal information; LGPD/ANPD and PDPA regimes apply on similar factual triggers. The DSA's core obligations fall on intermediary/hosting and platform services — a plain documentation repo is unlikely to be an "online platform", but its host is, and adding UGC/accounts could change our status. Reassess on any geographic or product expansion.</li>
+<li><strong>Fast-moving versions.</strong> Plausible (3.2.x with security patches), Umami (~monthly), Matomo (6.0 → 6.1 beta), Formbricks (6.2.x) and LimeSurvey (weekly tags) all changed within weeks of this research. Re-verify pinned versions at adoption time and pin exact container digests, not <code>latest</code>.</li>
+<li><strong>Licence nuance.</strong> AGPL-3.0 (Plausible CE, Formbricks core), GPL-2.0+ (LimeSurvey), GPL-3.0+ (Matomo) and EUPL-1.2 (GoatCounter) are copyleft; MIT (Umami, Ackee, Formbricks SDKs, OrestBida CMP, Plausible tracker), BSD-3-Clause (Klaro), Apache-2.0 (Shynet, Fides) and CC BY 4.0 (Fideslang) are permissive. Formbricks' enterprise directory is separately/proprietarily licensed. Do not assume a whole product shares the headline licence.</li>
+<li><strong>Single-source items.</strong> Klaro's version comes only from the npm registry, and the UMUX-Lite instrument from a single (though authoritative and primary-adjacent) consultancy source; both are marked MEDIUM rather than HIGH for that reason.</li>
+<li><strong>No innovation claim made here.</strong> Measuring "calm" and "dignity" is still an open research problem. This stack makes the measurement minimally intrusive; it does not solve the construct-validity problem.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

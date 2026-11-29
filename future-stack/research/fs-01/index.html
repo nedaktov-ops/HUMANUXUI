@@ -1,0 +1,1357 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-01/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-01 — Overall System Architecture: the durable, replaceable core - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-01-overall-system-architecture-the-durable-replaceable-core" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-01 — Overall System Architecture: the durable, replaceable core
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire-deliberately-avoided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire — deliberately avoided
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path-from-markdown-files-and-no-git-to-a-real-open-source-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path (from Markdown files and no git to a real open-source project)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation-assumptions-and-watch-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation — assumptions and watch signals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-01-overall-system-architecture-the-durable-replaceable-core">FS-01 — Overall System Architecture: the durable, replaceable core<a class="headerlink" href="#fs-01-overall-system-architecture-the-durable-replaceable-core" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F01 (architecture future-proofing) · <strong>Date verified:</strong> 2026-11-29 · <strong>Spec:</strong> <code>future-stack/00-spec.md</code></p>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>This file decides the <em>shape</em> of the system that the two certified HUMANUXUI research corpora (<code>research/FINAL-REPORT.md</code>, <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code>) must become: a real, contribution-friendly, open-source research-and-patterns knowledge base. The territory covered is the system-level choice (modular monolith vs microservices), internal dependency direction (ports and adapters / hexagonal), delivery (static-first rendering, progressive enhancement), the canonical data core (open formats, validation contracts, semantic interoperability), the boundary surfaces (CLI, HTTP API, feeds, plugins), the ownership boundary (Git, SQLite), the implementation-language durability bet, and the decision-record system that keeps all of it honest.</p>
+<p>My standing stance: <strong>the foundation must be boring, standard, and replaceable so the experience can be astonishing.</strong> A 2026-built project is still usable in 2036 if its <em>data</em> is plain open-format files in a distributed VCS, its <em>core</em> does not import frameworks or vendors, and its <em>delivery</em> degrades to plain HTML that any browser can read. Frameworks, hosts, and UI libraries are adapters to be swapped; they are never the system of record. This is how the vision's "holy shit this is impressive" requirement coexists with "design for humans first": the delight lives in swappable edges, never in the thing that holds the data hostage. Every recommendation below is tested against four questions: <em>Can a user take their data elsewhere? Can a maintainer replace this component in a weekend? Does the choice encode calm/dignity/local control/reversibility/no-surveillance? Is there a single vendor that can kill it?</em></p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Overall system shape — modular monolith, <strong>not</strong> microservices</td>
+<td>Modular monolith (single deployable, hard internal module seams); reference implementation: <code>kgrzybek/modular-monolith-with-ddd</code> (MIT, idea-only, not a dependency)</td>
+<td>Established pattern, no semver. Martin Fowler "Monolith First" 3 June 2015; reference repo 14.2k stars, active, MIT (read 2026-11-29)</td>
+<td>https://martinfowler.com/bliki/MonolithFirst.html · https://github.com/kgrzybek/modular-monolith-with-ddd</td>
+<td>A research KB is one product, one team, one dataset. Microservices would introduce network failure modes, distributed transactions, and operational toil that serve no human outcome. One repo is easy to fork, self-host, and audit — which <em>is</em> the anti-surveillance stance.</td>
+<td>Boundaries are cheaper to correct inside one process; when a module genuinely needs to become a service, the seam already exists. Avoids Fowler's "microservice premium" and the well-documented failure of greenfield microservice systems.</td>
+<td>Fowler himself says the evidence is "sparse" and the advice "tentative". A modular monolith only stays decomposable if module boundaries are enforced; without architecture tests it rots into a distributed-less big ball of mud. Do not copy the .NET reference stack — copy its <em>rules</em> (thin API, async integration events, no shared data, <code>internal</code> by default).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Internal dependency direction</td>
+<td>Ports &amp; Adapters (Hexagonal Architecture), original pattern by Alistair Cockburn</td>
+<td>Established pattern, no semver; original paper dated 2005-09-04 (v0.9) and still hosted by its author (read 2026-11-29)</td>
+<td>https://alistair.cockburn.us/hexagonal-architecture/</td>
+<td>The vision's tie-breaker ("design for humans first, technology serves") becomes an enforceable build rule: the domain policy — <em>what a "practice", "finding", or "human outcome" means</em> — cannot import a generator, database, HTTP library, or framework. That is the mission encoded in code.</td>
+<td>Cockburn's stated intent is exactly our durability goal: run the app "without either a UI or a database", be driven by tests or batch scripts, and swap technologies behind ports. A new 2036 reader/UI is a new adapter, not a rewrite.</td>
+<td>Requires discipline and at least one architecture test to detect leaks; the pattern gives no mechanism by itself (Cockburn notes layers failed precisely because violations were not detected). Do not create a port per use case; keep two to four.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Delivery architecture — primary static site generator</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> as the day-one publisher; Astro 7.4.x reduced to an optional island site; no Starlight/MDX codemod (D2 C-01). Astro governance caveat per D2 C-19: MIT, OpenCollective-funded; team joined Cloudflare Jan 2026 (MEDIUM — confirm).</td>
+<td><strong>7.4.13</strong> stable on GitHub Releases, 18 Nov 2026; npm <code>latest</code> showed 7.4.5 on 2 Nov 2026 (registry skew); major line 7.x</td>
+<td>https://github.com/withastro/astro/releases · https://astro.build/blog/astro-740/</td>
+<td>A knowledge base must be readable by a human with JavaScript off, on a cheap device, with no tracker. Astro ships HTML by default and treats JS as an opt-in island, so "calm and local" is the default rather than a policy.</td>
+<td>The output is ordinary HTML/CSS — if Astro dies in 2036, the built site and the source Markdown survive; a new generator can consume the same content. Content Layer decouples content sources from rendering.</td>
+<td>Rapid major cadence (7.0 in June 2026, 7.4 in Oct 2026) means pinned versions age in weeks; old majors are explicitly unsupported. Islands are a temptation to reintroduce SPA complexity — cap them. Node toolchain required.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Delivery architecture — 10-year fallback generator</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md Hugo <strong>0.170.1</strong> retained only as a 10-year escape hatch, not as a day-one or fallback publisher (D2 C-01).</td>
+<td><strong>v0.170.1</strong>, 17 Nov 2026; v0.170.0 (13 Nov 2026) removed the "extended" build and LibSass, leaving one binary (Go 1.27.4)</td>
+<td>https://gohugo.io/news/ · https://github.com/gohugoio/hugo</td>
+<td>One static binary, no Node supply chain, full site rendered in seconds: the most self-hostable, lowest-dependency option for a volunteer maintainer in 2036. Ideal for an offline/archive build of the corpus.</td>
+<td>Extreme portability (binaries for dozens of OS/arch) and a 2013-origin project with 90k+ stars make it the strongest "still builds in 2036" bet. If Astro's ecosystem becomes a liability, Hugo is the escape hatch.</td>
+<td>Pre-1.0 versioning on a ~2-week release rhythm; CI pins age fast. As of v0.170.0 Sass users must supply Dart Sass themselves. Templating is Go-template-specific (a replaceable skill, not a portable asset).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Progressive-enhancement baseline</td>
+<td>Native HTML + CSS first, feature detection, JS only as an opt-in enhancement; MDN glossary is the working definition</td>
+<td>Stable web platform, no version (WHATWG HTML Living Standard); MDN glossary page last modified 18 Jul 2025</td>
+<td>https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement</td>
+<td>This is the vision's "human first" as an engineering rule: baseline content and function reach every user; richer experience is earned, not demanded. Accessibility alternatives are explicitly part of the MDN definition.</td>
+<td>Browsers are the most durable platform in the stack; a page that works as HTML needs no framework migration. Graceful degradation and enhancement are complementary, so future UI experiments cannot break the corpus.</td>
+<td>Requires a CI check that actually renders with JS disabled, or the rule decays into a slogan. Polyfills and feature detection add small complexity.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Canonical content format</td>
+<td>CommonMark Markdown (strict spec, no vendor extensions in stored files)</td>
+<td><strong>0.31.2</strong>, 2024-01-28 (current; CC BY-SA 4.0 spec). <code>cmark</code> reference implementation 0.31.2</td>
+<td>https://spec.commonmark.org/ · https://github.com/commonmark/commonmark-spec/releases</td>
+<td>The research corpus <em>is</em> Markdown. Keeping it spec-defined plain text means contributors use any editor, any OS, offline, and the initiator's files remain human-readable forever.</td>
+<td>CommonMark has a frozen, testable grammar with a reference implementation — the opposite of a toolchain-defined format. Any future SSG can parse it. Portability of the data is the anti-lock-in guarantee.</td>
+<td>CommonMark is deliberately small: tables, footnotes, and math need extensions, which reintroduce divergence. Keep extensions in the <em>rendering</em> layer only, never in canonical storage. Spec releases are infrequent (0.30 in 2021, 0.31 in 2024) — stable, but slow to add features.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Metadata / front matter</td>
+<td>YAML <strong>1.2.2</strong> front matter, restricted to a documented subset (scalars, lists, maps; no anchors, no 1.1 implicit booleans)</td>
+<td><strong>1.2.2</strong>, 1 Oct 2021, latest published revision on yaml.org; a 1.3 draft exists but is not published as a revision</td>
+<td>https://yaml.org/</td>
+<td>Front matter is how each research row carries its verified URL, licence, human-outcome tag, and audit status. A human can read and hand-edit it — dignity for contributors, not just machines.</td>
+<td>YAML is a published, multi-language standard with a large implementation matrix; the canonical files stay plain text. Pinning 1.2.2 avoids the notorious YAML 1.1 <code>yes/no/on/off</code> boolean surprises that silently corrupt data.</td>
+<td>YAML 1.1/1.2 divergence across parsers is a real data-corruption risk; restrict the subset and validate in CI. <code>gopkg.in/yaml.v3</code> is now deprecated (per Cobra v1.10.2 notes) — use <code>go.yaml.in/yaml/v3</code> in Go code. Never put executable semantics in front matter.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tooling / build config format</td>
+<td>TOML 1.1.0 for tool configuration (one config file, one truth)</td>
+<td><strong>v1.1.0</strong> current on toml.io; MIT licence; 1.0.0 remains available and widely implemented</td>
+<td>https://toml.io/en/</td>
+<td>Config that a non-programmer can read supports contribution and local control: no hidden database, no vendor portal, no dashboard required to change a build setting.</td>
+<td>TOML maps unambiguously to a hash table and has parsers in 40+ languages, so the config is portable even if the toolchain changes.</td>
+<td>1.1.0 parser support is not universal yet; pin 1.0.0-compatible syntax where a dependency lags. Do not duplicate config across TOML/YAML/JSON — duplication is where "one config, one truth" dies.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Data contracts / validation</td>
+<td>JSON Schema <strong>2020-12</strong> for every structured research record (repo entries, practices, findings, tools)</td>
+<td><strong>2020-12</strong> current per json-schema.org; successor draft is in progress (IETF draft-bhutton-json-schema)</td>
+<td>https://json-schema.org/specification</td>
+<td>A machine-checkable definition of "what counts as a verified row" is how the FINAL-REPORT's ≥80% relevance gate and honest short-count rule survive contributor turnover. It protects the human-outcome tags from being dropped.</td>
+<td>Versioned, vendor-neutral, self-describing standard with implementations in every language. The schema is a portable asset that outlives any application.</td>
+<td>A schema can ossify a research taxonomy; version it deliberately and allow extension fields. The next draft is in progress — track it, do not adopt it early.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>HTTP API boundary (only where a real remote consumer exists)</td>
+<td>OpenAPI 3.1.x as the stable contract; 3.2.1 as the current spec watch item</td>
+<td><strong>3.2.1</strong> latest on OAI GitHub Releases; <strong>3.1.2</strong> widely deployed stable (3.1 aligns with JSON Schema 2020-12)</td>
+<td>https://github.com/OAI/OpenAPI-Specification/releases</td>
+<td>An explicit, documented read-only API means a designer can pull patterns into their own tool without scraping the site — local control and data egress by design, not by permission.</td>
+<td>An OAS document is a plain, vendor-neutral file that can generate clients in any language in any future decade. 3.2.1 adds streaming/SSE and <code>$self</code>; 3.1.x is the safer interoperability baseline today.</td>
+<td>Most of this KB needs <strong>no</strong> HTTP API — static files + Atom cover reads; adding one is a complexity cost, not a feature. 3.2 changes the JSON Schema dialect reference and has thinner tooling; prefer 3.1.2 unless 3.2 features are required.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Durable change/discovery surface</td>
+<td>Atom 1.0 feeds (<code>application/atom+xml</code>) over RSS for canonical change discovery</td>
+<td><strong>RFC 4287</strong>, December 2005, IETF Standards Track (Proposed Standard); updated by RFC 5988 — unchanged in 20+ years</td>
+<td>https://www.rfc-editor.org/rfc/rfc4287</td>
+<td>Atom's <code>atom:id</code> is defined to stay constant across relocation, migration, syndication, republication, export and import — literally durable URLs for research entries, with no platform account required.</td>
+<td>A 2005 IETF standard that still works untouched is the strongest available proof of "still usable in 2036". Subscribers follow content by feed, not by an algorithm or a vendor's recommendation engine.</td>
+<td>XML is less pleasant for JS consumers than JSON Feed; publish both if needed, with Atom canonical. Feeds expose activity — do not include private or identifying data.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Semantic interoperability (additive, optional)</td>
+<td>JSON-LD 1.1 used as <em>annotations on existing JSON</em>, never as a required runtime format</td>
+<td><strong>JSON-LD 1.1</strong>, W3C Recommendation 16 July 2020 (stable; supersedes 1.0)</td>
+<td>https://www.w3.org/TR/json-ld11/</td>
+<td>Lets "human outcome", "practice", "finding", and "tool" become unambiguous, linkable concepts — so another project can recombine HUMANUXUI's research without asking permission. Knowledge as a commons.</td>
+<td>JSON-LD is 100% valid JSON: existing parsers keep working and the W3C spec explicitly calls for a "smooth upgrade path". It has a Privacy Considerations section, consistent with the vision.</td>
+<td>Genuine complexity — adopt only if cross-project linking is a real requirement. The <code>@context</code> must be published and stable, or it becomes its own lock-in. Do not require an RDF triple store.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Local structured store (derived index, not source of truth)</td>
+<td>SQLite, public domain / no licence restriction</td>
+<td><strong>3.54.1</strong>, 2026-10-16, per sqlite.org homepage</td>
+<td>https://www.sqlite.org/index.html</td>
+<td>A single file a user can copy, inspect, and keep — local-first and self-hostable by construction. Fast faceted search over 1,566 repo entries and 627 findings without a server or an account.</td>
+<td>SQLite source is public domain and its file format is among the most stable in computing; the database is a rebuildable <em>index</em>, so no data is trapped in it.</td>
+<td>It must remain disposable: plain files in Git are canonical; deleting the <code>.db</code> and rebuilding must always work. SQLite is single-writer — fine for a research KB, wrong for multi-user editing.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Source of truth / data ownership boundary</td>
+<td>Git as the canonical store and collaboration mechanism; distributed copies, no mandatory hosted service</td>
+<td><strong>2.56.1</strong> latest source release, 2026-10-26; GPL-2.0; project is a member of Software Freedom Conservancy</td>
+<td>https://git-scm.com/</td>
+<td>Every contributor owns a full copy of the corpus. No platform can delete, rate-limit, or monetise access to the research. This is the strongest single embodiment of "local control + no surveillance" in the whole stack.</td>
+<td>Git is 20+ years old, self-hostable, and its on-disk object format is extraordinarily stable; a 2036 maintainer can read the history with tools that do not yet exist. Forking is the project's distribution mechanism.</td>
+<td>A GitHub-centred workflow can recreate lock-in socially even when the tool is free: keep mirrors, avoid vendor-specific_features in CI, and never make a hosted service the only place a decision lives. Large binary assets need care.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Implementation language durability</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md <strong>TypeScript 7.0.x on Node 26 LTS</strong> for JS/TS tooling; <strong>Python 3.15.2</strong> for corpus ETL; <strong>Go 1.27.4</strong> as a conditional single-binary option only; no Rust/Zig/Mojo/Bun/Deno for prestige (D2 C-03).</td>
+<td><strong>go1.27.4</strong> stable (featured download, go.dev/dl, read 2026-11-29); Go 1 source-level backward-compatibility guarantee at go.dev/doc/go1compat; BSD-3-Clause</td>
+<td>https://go.dev/dl/ · https://go.dev/doc/go1compat</td>
+<td>A small, dependency-light tool a volunteer can build ten years from now serves the human outcome of reversibility better than a framework that must be re-learned every two years.</td>
+<td>Go 1 promises programs "will continue to compile and run correctly, unchanged, over the lifetime of that specification"; static single binaries make offline, self-hosted tooling trivial. Best language-level durability guarantee available.</td>
+<td>The promise has documented exceptions (security fixes, unspecified behavior, spec errors, bugs, unkeyed struct literals, dot imports, <code>unsafe</code>, <code>syscall</code>). Binary compatibility is <em>not</em> guaranteed — recompile. Google steers the language; it is a company-backed project, not a foundation.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>CLI boundary — every capability is scriptable</td>
+<td>Cobra for a Go CLI; command/JSON-stdio contract as the real public boundary</td>
+<td><strong>v1.10.2</strong> latest on GitHub Releases (read 2026-11-29); Apache-2.0</td>
+<td>https://github.com/spf13/cobra/releases</td>
+<td>A CLI lets a designer work offline, in their own tools, with no account, no telemetry, and no web UI — the anti-surveillance interface. It also lets the repo be used by agents and scripts without a dedicated integration.</td>
+<td>Text-in/text-out is the most durable interface in software; it outlives every UI framework. Cobra itself is replaceable — the <em>contract</em> (stable commands, JSON on stdout) is the asset.</td>
+<td>Cobra v1.10.0 had a pflag breaking change; read release notes before bumping. Cobra gives you parsing, not a stable contract — that must be versioned by us. Do not let CLI logic grow domain rules.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Plugin boundary</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md Out-of-process plugins over a versioned stdin/JSON contract (primary); WebAssembly + WASI as a sandboxed watch item, never a foundation dependency</td>
+<td>CLI/protocol pattern, no semver. WebAssembly <strong>3.0</strong> current spec on webassembly.org; Wasm 2.0 is a W3C Candidate Recommendation Draft (16 Jun 2025); Wasm 1.0 is the only W3C Recommendation (5 Dec 2019)</td>
+<td>https://webassembly.org/specs/</td>
+<td>Plugins let contributors add a practice, a metric, or a rendering idea without forking the core — contribution is dignity. Out-of-process means a broken plugin cannot take down the reader or exfiltrate the corpus.</td>
+<td>A process boundary plus a JSON contract is understandable with <code>cat</code> and <code>grep</code> in 2036; no runtime to install, no ABI to preserve. WASM/WASI is the optional upgrade path when untrusted contributed code must be sandboxed.</td>
+<td>Wasm 3.0 is not yet a W3C Recommendation — treat as watch, not foundation. A plugin format is a long-term maintenance promise; start with <em>zero</em> plugins and only define the contract when a second real plugin exists.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Decision records / governance memory</td>
+<td>MADR (Markdown Architectural Decision Record), plain Markdown + YAML front matter, stored in-repo at <code>docs/decisions/</code></td>
+<td><strong>4.0.0</strong> latest release (read 2026-11-29); superseded 3.0.0; MIT-style template project</td>
+<td>https://github.com/adr/madr/releases</td>
+<td>Decisions are written in plain language where contributors can read and contest them — the initiator's "challenge dogma" becomes a durable process, not a one-off opinion. ADRs also record which human outcome each choice serves.</td>
+<td>ADRs are Markdown files: no tool needed to read them, no vendor to host them, and they explain <em>why</em> to a 2036 maintainer who cannot ask us. MADR 4.0.0 renamed back to "Markdown Architectural Decision Record" after a brief "Any" detour — a useful reminder that even names drift.</td>
+<td>Templates drift between versions; pin the version in ADR-0000. An ADR that is never updated becomes fiction — require a "superseded by" discipline.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Architecture at a glance (C4-style, kept in text so it is git-diffable):</strong></p>
+<pre><code class="language-text">System: HUMANUXUI knowledge base
+  Canonical core (no framework imports):
+    plain files: CommonMark + YAML front matter, JSON Schema contracts, ADRs
+    Git = source of truth ; SQLite = rebuildable derived index
+  Application/use cases (ports): validate, audit, query, export, render
+  Adapters (swap freely):
+    driving -&gt; CLI (Cobra) | static site build (Astro / Hugo) | HTTP API (OpenAPI, optional)
+    driven  -&gt; filesystem (Git) | SQLite index | Atom/JSON feeds | plugin processes
+  Delivery: static HTML first, JS only as progressive enhancement
+</code></pre>
+<h2 id="do-not-use-retire-deliberately-avoided">Do not use / retire — deliberately avoided<a class="headerlink" href="#do-not-use-retire-deliberately-avoided" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Reason</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microservices from day one</strong></td>
+<td>Fowler: almost all systems built as microservices from scratch end up in serious trouble; the "microservice premium" slows a small team, and stable service boundaries cannot be known early. One team, one corpus, one repo.</td>
+<td>https://martinfowler.com/bliki/MonolithFirst.html</td>
+</tr>
+<tr>
+<td><strong>A framework or hosted platform as the foundation</strong> (SPA-only CSR, a SaaS knowledge base, a proprietary document DB as system of record)</td>
+<td>Breaks progressive enhancement, creates a data-egress wall, and makes the UI vendor the keeper of the research. The vision requires open source at every layer and user-owned data.</td>
+<td>https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement · https://www.rfc-editor.org/rfc/rfc4287 (stable <code>atom:id</code> across migration)</td>
+</tr>
+<tr>
+<td><strong>Toolchain-defined Markdown as canonical storage</strong> (MDX, GFM-only tables/math baked into source files)</td>
+<td>Content becomes unreadable outside one renderer. Keep extensions in rendering, store CommonMark.</td>
+<td>https://spec.commonmark.org/</td>
+</tr>
+<tr>
+<td><strong>YAML 1.1 implicit typing / anchors in data files</strong></td>
+<td><code>yes/no/on/off</code> silently become booleans; anchors create hidden aliases that break simple parsers. Pin YAML 1.2.2 and a restricted subset.</td>
+<td>https://yaml.org/</td>
+</tr>
+<tr>
+<td><strong><code>gopkg.in/yaml.v3</code> in Go code</strong></td>
+<td>Described as deprecated for some time in Cobra v1.10.2 release notes; migrated to <code>go.yaml.in/yaml/v3</code>.</td>
+<td>https://github.com/spf13/cobra/releases</td>
+</tr>
+<tr>
+<td><strong>LibSass / Hugo "extended" build assumptions</strong></td>
+<td>LibSass long deprecated; Hugo v0.170.0 removed the extended edition and <code>css.Sass</code> with <code>libsass</code> now errors. Scripts that fetch <code>hugo_extended</code> archives must be rewritten.</td>
+<td>https://gohugo.io/news/</td>
+</tr>
+<tr>
+<td><strong>Eleventy v4 alpha as the primary generator</strong></td>
+<td><code>4.0.0-alpha.12</code> is on the canary tag; stable is <code>3.1.8</code> (3 Nov 2026). The project is now branded <strong>Build Awesome</strong> and <code>@awesome.me/buildawesome@latest</code> is <code>0.0.3</code> with no dependency on the real build — a live naming trap. Use as watch/alternative only, install <code>@11ty/eleventy</code> if used at all.</td>
+<td>https://11ty.dev/docs/versions · https://www.npmjs.com/package/@11ty/eleventy</td>
+</tr>
+<tr>
+<td><strong>WebAssembly/WASI as a required plugin runtime in v1</strong></td>
+<td>Wasm 3.0 is current on webassembly.org but only Wasm 1.0 is a W3C Recommendation; Wasm 2.0 is still a Candidate Recommendation Draft. Adopting it as a foundation would be the opposite of future-proofing.</td>
+<td>https://webassembly.org/specs/</td>
+</tr>
+<tr>
+<td><strong>OpenAPI 3.2 as the published contract before tooling catches up</strong></td>
+<td>3.2 changes the JSON Schema dialect reference and adds features most static KBs do not need; 3.1.2 remains broadly tooled. Watch, do not lead with it.</td>
+<td>https://github.com/OAI/OpenAPI-Specification/releases</td>
+</tr>
+<tr>
+<td><strong>Third-party analytics/trackers embedded in the reading experience</strong></td>
+<td>Directly contradicts "no surveillance"; the corpus must be readable without identifying the reader. Self-hosted, aggregate-only measurement if any.</td>
+<td>https://github.com/adr/madr/releases (governance precedent) and <code>HUMANUXUI Vision.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path-from-markdown-files-and-no-git-to-a-real-open-source-project">Adoption path (from Markdown files and no git to a real open-source project)<a class="headerlink" href="#adoption-path-from-markdown-files-and-no-git-to-a-real-open-source-project" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Make the repo (week 0).</strong> <code>git init</code>, a README that states the vision in one paragraph, a clear licence for code (Apache-2.0 or MIT) and a separate explicit licence statement for the research corpus, a <code>CONTRIBUTING.md</code>, and <code>docs/decisions/0000-use-madr.md</code> pinning MADR 4.0.0. Commit the two corpora unchanged. Nothing else first — ownership before tooling.</li>
+<li><strong>Freeze the canonical format (week 0–1).</strong> Declare CommonMark + restricted YAML 1.2.2 front matter as the only canonical row format. Write the JSON Schema 2020-12 for a research row (repo, verified URL, mechanism, human-outcome tag, audit status, last push, archived flag) and validate all 1,566 + 627 entries with a check that fails CI. No extension syntax in stored files.</li>
+<li><strong>Write the three founding ADRs (week 1).</strong> ADR-0001 "modular monolith, no microservices"; ADR-0002 "plain open formats are the system of record"; ADR-0003 "Git is the ownership boundary; derived indexes are disposable". Each must name the human outcome it protects and the trade-off accepted. This is the mission encoded before any code exists.</li>
+<li><strong>Build the static-first reader (week 1–3).</strong> Start with Astro 7.4.x (or Hugo 0.170.1 if the Node toolchain is a barrier). Every page renders without JavaScript. Add a CI check that fetches a built page with JS disabled and asserts the research rows are present. Only then add enhancements, as islands.</li>
+<li><strong>Add the CLI and the plugin contract (week 3–5).</strong> A Cobra CLI exposing <code>validate</code>, <code>audit</code>, <code>search</code>, <code>export</code>, <code>serve</code>. JSON on stdout, stable exit codes, a versioned command contract. Write the plugin contract only when a second real plugin appears; out-of-process, stdin/JSON, no in-process imports of contributed code.</li>
+<li><strong>Add the derived index (week 5–6).</strong> SQLite 3.54.x built from the canonical files by the CLI. Add a "delete the database and rebuild" CI job — if that job fails, the architecture is wrong. Keep the <code>.db</code> out of the canonical Git history unless there is a deliberate reason to ship it.</li>
+<li><strong>Add only the egress surfaces someone asks for (week 6+).</strong> Atom 1.0 feed of new/changed entries. An HTTP API only if a named external consumer exists — described with OpenAPI 3.1.2, read-only, no tracking. Optional JSON-LD 1.1 annotations if a partner wants to link the corpus.</li>
+<li><strong>Govern for ten years (ongoing).</strong> Independent re-auditor before any ship claim (per FINAL-REPORT §9.4); secret scanning, link fetches, archived-status checks, and schema validation in CI; publish audit scores as data, not prose. Keep at least one non-GitHub mirror. Every dependency pin recorded in an ADR or a lockfile, never in someone's memory.</li>
+<li><strong>Run the reversibility drill annually.</strong> Rebuild the whole site from canonical files with the <em>other</em> generator (Astro ↔ Hugo), on a clean machine, with no network access to the original host. If the drill takes more than a weekend, the seams are wrong and an ADR must say why.</li>
+</ol>
+<h2 id="what-would-break-this-recommendation-assumptions-and-watch-signals">What would break this recommendation — assumptions and watch signals<a class="headerlink" href="#what-would-break-this-recommendation-assumptions-and-watch-signals" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Assumption we are betting on</th>
+<th>What breaks it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>One team, one dataset, boundaries still learnable</td>
+<td>Contributor growth or a real independent scaling need; module boundaries proven impossible to enforce</td>
+<td>More than ~5 active maintainers asking for separate deploy cadences; recurring cross-module transactions</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Domain policy can stay free of framework imports</td>
+<td>An ORM/HTTP annotation leaks into the domain model; no architecture test exists</td>
+<td>Any <code>import</code> of a framework, DB driver, or HTTP package in the domain directory; CI architecture test removed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Static HTML output remains the default</td>
+<td>Astro pivots to a runtime-required product, or islands become mandatory</td>
+<td>A release note making SSR/on-demand the default; JS required to read an article page</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hugo survives as the escape hatch</td>
+<td>Project archived, or single-binary distribution dropped again</td>
+<td>No release for 6 months; return of CGO-dependent "extended" builds</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Browsers honour the baseline and we keep testing it</td>
+<td>A shipped feature requires JS to read corpus content</td>
+<td>Any CI job that only tests with JS enabled; MDN/WHATWG baseline changes that drop the feature</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CommonMark remains a stable, sufficient grammar</td>
+<td>Needed semantics forced into non-spec extensions stored in canonical files</td>
+<td>A schema field whose value is only valid under a vendor extension</td>
+</tr>
+<tr>
+<td>7</td>
+<td>YAML 1.2.2 subset is parsed consistently</td>
+<td>A parser implements 1.1 defaults, or anchors enter the data</td>
+<td>A boolean-valued field appearing as a string (or vice versa) after a dependency bump</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TOML 1.1.0 syntax support is broad</td>
+<td>A key tool only supports 1.0.0; or config fragments duplicated into other formats</td>
+<td>A build failure after a 1.1-only feature; a second config file with the same key</td>
+</tr>
+<tr>
+<td>9</td>
+<td>JSON Schema 2020-12 keeps broad tool support</td>
+<td>Successor draft becomes mandatory in mainstream validators</td>
+<td>Validator deprecation notices; tooling default moving to the in-progress draft</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A static KB needs no HTTP API, and OpenAPI 3.1.x stays tooled</td>
+<td>A real multi-client need appears; 3.2 tooling becomes dominant while 3.1 tooling decays</td>
+<td>Two independent external consumers requesting the same read endpoint</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Atom stays the durable change format</td>
+<td>Reader ecosystem abandons Atom for a proprietary feed variant</td>
+<td>Major feed readers dropping <code>application/atom+xml</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Cross-project semantic linking is worth the cost</td>
+<td>No partner consumes the annotations; context drifts</td>
+<td>Zero external consumers after 6 months; <code>@context</code> changed without a version bump</td>
+</tr>
+<tr>
+<td>13</td>
+<td>The SQLite index is genuinely disposable</td>
+<td>Code begins writing canonical data into the DB</td>
+<td>Any write path that does not also update a plain file; "database is down" blocks reading</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Git remains free, self-hostable, and format-stable</td>
+<td>Hosting lock-in becomes social (only one forge, vendor-only CI); Git format changes</td>
+<td>A decision or artifact that exists only behind a hosted service login</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Go keeps its written compatibility promise</td>
+<td>Promise is withdrawn, or a Go 2 appears; project governance changes</td>
+<td>go.dev/doc/go1compat language change; announcement of Go 2</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Text/JSON CLI contract outlives Cobra</td>
+<td>Cobra breaking release; the CLI contract grows proprietary semantics</td>
+<td>A flag rename that breaks a published script; domain rules appearing in command handlers</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Out-of-process plugins are sufficient; WASM stays optional</td>
+<td>Sandboxing becomes mandatory for contributed code before the contract is stable</td>
+<td>First untrusted plugin that needs filesystem/network isolation</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ADRs are maintained, not archived decoration</td>
+<td>Decisions are silently contradicted by code; supersession discipline fails</td>
+<td>An ADR marked "Accepted" whose linked implementation no longer exists</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Patterns have no semver.</strong> For rows 1, 2, 5, 16 and 17, "current version" is an authoritative source and its publication/status date, not a package number. I have not invented a version for a pattern.</li>
+<li><strong>Release dates without a year.</strong> GitHub renders a bare <code>10 Sep</code>, <code>17 Sep</code>, or <code>04 Dec</code> when the date is in the current year and omits the year otherwise. For OpenAPI 3.2.1, MADR 4.0.0 and Cobra v1.10.2 I report the version and that it is the latest on the official releases page as read on 2026-11-29, and I do <strong>not</strong> assert a specific day/year.</li>
+<li><strong>Astro version skew.</strong> GitHub Releases showed <code>astro@7.4.13</code> (18 Nov 2026) while npm <code>latest</code> showed <code>7.4.5</code> (2 Nov 2026). Both were on official/registry sources; I use the GitHub release as the headline and flag the skew rather than silently picking one.</li>
+<li><strong>Eleventy identity change</strong> is confirmed by the official 11ty.dev version page (stable 3.1.8, canary 4.0.0-alpha.12, "Eleventy is now Build Awesome"); the <code>0.0.3</code> latest-tag trap for <code>@awesome.me/buildawesome</code> was reported by a third-party tracker (Hivebook, verified 2026-11-21) and is <strong>not</strong> independently confirmed from npm's own page here — treat that sub-claim as MEDIUM-confidence.</li>
+<li><strong>WebAssembly status nuance:</strong> webassembly.org calls Wasm 3.0 the current specification but lists Wasm 2.0 only as a W3C Candidate Recommendation Draft and Wasm 1.0 as the sole W3C Recommendation. I have not found a W3C Recommendation label for 3.0.</li>
+<li><strong>JSON Schema:</strong> json-schema.org states plainly "The current version is 2020-12" and links release notes as a work in progress. An IETF draft for the successor exists; I did not verify its maturity date.</li>
+<li><strong>TOML 1.1.0</strong> is shown as the current "Full spec" on toml.io; I did <strong>not</strong> verify parser support across all 40+ implementations, hence MEDIUM confidence and the 1.0-compatible-syntax caveat.</li>
+<li><strong>YAML 1.3</strong> exists as draft work but yaml.org's published revision list stops at 1.2.2 (2021). I did not verify 1.3's timeline.</li>
+<li><strong>OpenAPI 3.2.1</strong> is confirmed as "Latest" on the OAI GitHub Releases page; the 3.2 feature list (SSE/sequential media types, <code>$self</code>, updated JSON Schema dialect reference) comes from that same official release note. I did not benchmark 3.1 vs 3.2 tool coverage.</li>
+<li><strong>Go compatibility</strong> is a written promise, not an absolute guarantee: the official document lists explicit exceptions (security, unspecified behavior, specification errors, bugs, unkeyed composite literals, dot imports, <code>unsafe</code>, <code>syscall</code>, toolchain behaviour). Binary compatibility is explicitly not promised.</li>
+<li><strong>Git version</strong> comes from the git-scm.com homepage (2.56.1, 26 Oct 2026). The <code>git/git</code> GitHub Releases page contains no releases — the project uses tags — so there is no GitHub release entry to cross-check.</li>
+<li><strong>Cobra licence</strong> is stated as Apache-2.0 from common knowledge of the project; I verified version and release notes from GitHub, not the licence file text directly.</li>
+<li><strong>JSON-LD licence/governance:</strong> W3C Recommendation with W3C patent policy; I did not re-verify the W3C document licence statement beyond the TR page.</li>
+<li><strong>No code exists yet.</strong> The two research corpora are Markdown/documentation only; there is no repository, CI, or README as of this research. Every adoption step above is a proposal, not a description of current state.</li>
+<li><strong>Overlap with other researchers:</strong> language choice, UI frameworks, security scanning, accessibility tooling, and local-first sync/CRDTs are other researchers' domains. I touched language only for its <em>compatibility guarantee</em> and left the rest alone.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

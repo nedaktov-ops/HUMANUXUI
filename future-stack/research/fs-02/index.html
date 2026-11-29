@@ -1,0 +1,1287 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-02/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-02 — Programming Language Choice for HUMANUXUI - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-02-programming-language-choice-for-humanuxui" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-02 — Programming Language Choice for HUMANUXUI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-two-questions-kept-separate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The two questions kept separate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-02-programming-language-choice-for-humanuxui">FS-02 — Programming Language Choice for HUMANUXUI<a class="headerlink" href="#fs-02-programming-language-choice-for-humanuxui" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F02 (language-selection evaluator, HUMANUXUI future-stack fleet)
+<strong>Verification date:</strong> 29 November 2026. All versions below were fetched from official project sites, registries, standards bodies or first-party release notes on that date.
+<strong>Role note:</strong> This evaluator compares languages on evidence, not fashion. It explicitly separates <em>"best recent language"</em> from <em>"best foundation for THIS project"</em>, and treats hype-driven rewrites as a cost, not a benefit.</p>
+<hr />
+<h2 id="1-scope">1. Scope<a class="headerlink" href="#1-scope" title="Permanent link">&para;</a></h2>
+<p>This report decides the <strong>implementation language basis</strong> for HUMANUXUI: TypeScript, JavaScript, Rust, Go, Zig, Python, the notable 2026 contenders (Gleam, Mojo), and WebAssembly/WASI as a <em>portability target</em> rather than a source language. It also covers the adjacent decisions that determine whether a language choice is actually safe here: the language specification baseline, the runtime, the dependency/provenance regime, and the escape hatches.</p>
+<p>This matters disproportionately for HUMANUXUI. The repository today contains <strong>two certified research corpora in Markdown and no code, no git history, no README, no licence and no CI</strong> (per <code>00-spec.md</code>). The first software will therefore be <em>docs-plus-tools</em>: validators, link/citation checkers, generators, and a public web surface that makes 50 paths / 150 practices / 1,566 repo entries and 627 psychology findings usable by designers. That is I/O-bound, text-shaped, and contributor-facing work. It is <strong>not</strong> a game engine, an inference server or a database. Choosing a language for this project means choosing what a designer-contributor can open, read, change and verify in a ten-minute first contribution — while keeping the data portable and the toolchain open source at every layer.</p>
+<h3 id="11-the-two-questions-kept-separate">1.1 The two questions kept separate<a class="headerlink" href="#11-the-two-questions-kept-separate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer (2026-11 evidence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Best <em>recent</em> language / most newsworthy 2026 release</strong></td>
+<td>TypeScript 7 (native Go port, ~10× compiler, GA 8 Jul 2026), Mojo 1.0 (11 Aug 2026), WebAssembly 3.0 spec (25 Nov 2026), WASI 0.3 (ratified 11 Jun 2026), Rust 1.100 (never type, 12 Nov 2026), Go 1.27 (generic methods, 19 Aug 2026). "Newest" is a crowded field — which is exactly why novelty is a bad selection criterion.</td>
+</tr>
+<tr>
+<td><strong>Best foundation for THIS project</strong></td>
+<td><strong>TypeScript 7.0.2, on ECMAScript 2026, running on Node.js 26 LTS.</strong> Reasons: the existing corpus is text; the audience already lives in browser/JS tooling; type checking is the cheapest correctness win for volunteer contributors; the substrate is an open standard with an escape hatch to plain JS; the toolchain is mature, open-source and foundation-governed.</td>
+</tr>
+<tr>
+<td><strong>Anti-hype rule adopted</strong></td>
+<td>No migration to Rust, Zig, Mojo or Go for prestige. Systems languages enter only behind a measured profiler result, as an isolated module with a stable boundary. A rewrite justified by "it's the newest language" is rejected by construction.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One-line verdict:</strong> adopt TypeScript as the primary language, keep JavaScript/ECMAScript as the durable substrate, treat WASM/WASI as a future portability target, and keep Rust, Go and Gleam as <em>watch-list</em> options with explicit trigger conditions.</p>
+<hr />
+<h2 id="2-recommendations">2. Recommendations<a class="headerlink" href="#2-recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Primary implementation language</strong></td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>TypeScript — pin <code>typescript@7.0.x</code></strong> for our tools (ADR D1/C-03); <strong><code>typescript@6.x</code> is allowed only as a transitive peer inside embedded Astro/Vite tools until those tools migrate to the TS 7 API</strong> — coexistence, not a rollback bridge (C-04). Corpus ETL is <strong>Python 3.15.2</strong>, not a second shipped language (C-03).</td>
+<td><strong>7.0.2 stable</strong>, <code>latest</code> tag on npm; Apache-2.0; native compiler port written in Go, GA 8 Jul 2026 (TS 6.0 was the last JS-codebase release, Mar 2026)</td>
+<td>https://registry.npmjs.org/typescript/latest ; https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/</td>
+<td>Types make a large, contributor-edited tool corpus safe to change; the language sits directly on the web platform designers already use; no proprietary runtime or data silo.</td>
+<td>ECMA-standard substrate underneath; type annotations are erasable, so a vendor exit means stripping types, not rewriting the product. Compiler is now ~10× faster, lowering CI cost.</td>
+<td>Vendor-stewarded (Microsoft) despite Apache-2.0 licence. TS 7.0.2 pulls <strong>21 platform-specific native binary packages</strong> as optional dependencies — a new supply-chain surface that must be locked and verified. TS 7.1 is beta only (Oct 2026), not for production pins. TS 6.x coexistence is a current embedded-tool constraint; drop the exception when those tools migrate.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Language specification baseline</strong></td>
+<td><strong>ECMAScript 2026 / ECMA-262, 17th edition</strong></td>
+<td>Final standard, approved 30 Jun 2026 (June 2026 edition); Temporal shipped; decorators did not advance to full standard in this edition</td>
+<td>https://ecma-international.org/publications-and-standards/standards/ecma-262 ; https://tc39.es/ecma262/2026</td>
+<td>Standards-based and durable (spec requirement); open, royalty-free, no single vendor owns the language. Directly supports "open source at every layer" and "challenge dogma".</td>
+<td>Annual, backwards-compatible evolution through TC39; code written to the standard outlives any one runtime or compiler vendor.</td>
+<td>Browser/runtime feature support lags the spec; "latest ES" is not the same as "available everywhere" — pin a baseline and test it. Some 2026-era features (e.g. decorators status) are in flux.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Primary runtime</strong></td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>Node.js 26.13.1 "Lithium" LTS, pinned exactly</strong> as the JS/TS runtime in the reconciled stack (ADR D1/C-03); <strong>Dependabot is the GitHub-native default</strong> for dependency updates, with Renovate 45.4.0 only for multi-forge/grouped updates — never both bots (C-09).</td>
+<td><strong>v26.13.1 "Lithium" (LTS)</strong>, 11 Nov 2026 security release (ADR-pinned); v27.0.0-alpha exists and is not for use</td>
+<td>https://nodejs.org/en/blog/release/v26.13.1 ; https://nodejs.org/en/about/previous-releases</td>
+<td>Open-source, OpenJS-Foundation-governed, ubiquitous on CI and contributors' machines; runs the same language as the browser surface, so one mental model covers docs tools and site code.</td>
+<td>Long-term support cadence, huge ecosystem, MIT-licensed, no paid runtime. Local-first tools run entirely on the contributor's machine — no telemetry dependency.</td>
+<td>npm's dependency graph is the largest supply-chain attack surface in software; must be paired with recommendations 12–13. Node 22 is still LTS but is the older line; do not start new work there. Deno and Bun are not runtime alternatives at foundation level.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Secondary runtime (optional, not a dependency)</strong></td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>Deno, watch only — explicitly not a sole runtime</strong> (ADR C-18). Only the common Node/npm/TypeScript core is portable; no Deno-specific API may enter the project.</td>
+<td><strong>2.9.8</strong> (21 Oct 2026); 2.9 line current; Deno 2.9 introduced <code>deno desktop</code>; Cloudflare transition with <strong>explicitly limited long-term maintenance</strong> — no precise end-date promise is asserted</td>
+<td>https://deno.com ; https://github.com/denoland/deno/issues/37030</td>
+<td>Secure-by-default permissions and built-in tooling are philosophically aligned with local-first, minimal-surprise software; useful for standalone scripts.</td>
+<td>TypeScript/JS code is portable between Node and Deno, so adopting it later costs little.</td>
+<td><strong>Governance risk:</strong> Deno Company is in a Cloudflare transition with limited long-term maintenance; the former "until October 2027" claim is withdrawn (C-18). Never the sole runtime; Node 26.13.1 LTS remains the pin.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Performance escape hatch — watch-list only</strong></td>
+<td><strong>Rust</strong></td>
+<td><strong>1.100.0 stable</strong>, 12 Nov 2026; adds never type, Allocator API, <code>DropGuard</code>; Rust Foundation; MIT/Apache-2.0</td>
+<td>https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/</td>
+<td>Memory-safe, no runtime surprises, excellent CLI tooling; relevant only if a measured local tool becomes CPU-bound. Also the implementation language of the new TypeScript compiler and (since 1.4) of Bun — evidence that native performance need not dictate the <em>project's</em> source language.</td>
+<td>Foundation governance; stable 6-week releases; strong WASM target story for a future sandboxed plugin.</td>
+<td>Steep learning curve for designers-contributors; longer compile times; adds a second language and toolchain. <strong>Do not adopt without profiler evidence.</strong></td>
+<td>HIGH (for version/status), MEDIUM (for fit)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Systems-language watch — stable, boring alternative</strong></td>
+<td><strong>Go</strong></td>
+<td><strong>1.27.4</strong> (2 Nov 2026); Go 1.27 GA 19 Aug 2026 (generic methods, <code>encoding/json/v2</code>, <code>uuid</code>); BSD-3-Clause, Google-stewarded open project</td>
+<td>https://go.dev/VERSION?m=text ; https://go.dev/blog/go1.27</td>
+<td>Fast builds, simple deployment, single-binary CLI tools — useful if HUMANUXUI later ships a self-hostable validator service. Notably <strong>TypeScript 7's own native compiler is written in Go</strong>, proving Go can be an implementation detail beneath a TS-facing project.</td>
+<td>Very strong backwards-compatibility promise; open source; low operational complexity; good WASM target.</td>
+<td>Google stewardship is a (mild) single-vendor consideration; language philosophy (generics only recently) differs from TS; not a contributor-friendly first language for designers.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Experimental systems watch — NOT a foundation</strong></td>
+<td><strong>Zig</strong></td>
+<td><strong>0.17.1 stable</strong> (2 Nov 2026); master is 0.18.0-dev (28 Nov 2026); MIT; Zig Software Foundation</td>
+<td>https://ziglang.org/download/</td>
+<td>Attractive for tiny, dependency-free binaries and C interop; worth reading as a design influence.</td>
+<td>Explicit cross-compilation model; no hidden runtime.</td>
+<td><strong>Pre-1.0 with frequent breaking changes</strong> — the spec explicitly says to prefer stable over immature. Evidence of churn: Bun shipped v1.3.14 as "last version written in Zig" and rewrote itself in Rust for 1.4. Contributor learning curve is the steepest here.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Type-safe functional watch (friendliest alternative)</strong></td>
+<td><strong>Gleam</strong></td>
+<td><strong>v1.19.2</strong> (12 Oct 2026); v1.0 stable since 4 Mar 2024; Apache-2.0; community project, targets BEAM and JavaScript</td>
+<td>https://github.com/gleam-lang/gleam/releases ; https://gleam.run/news/gleam-doesnt-compile-to-erlang-source-anymore</td>
+<td>Explicitly designed to be <em>friendly</em>, with compiler, build tool, formatter, LSP and package manager built in — a genuinely designer-approachable typed language. JS target means it could coexist with a TS web surface.</td>
+<td>Semantic-versioned stability promise since v1; small language surface; multiple runtimes (BEAM + JS) reduce lock-in.</td>
+<td>Tiny ecosystem relative to TS; requires learning BEAM concepts for server use; v1.19 changed its Erlang codegen format — active evolution. Not a reason to replace TS.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Hype contender — watch and explicitly declined</strong></td>
+<td><strong>Mojo</strong></td>
+<td><strong>1.0 GA 11 Aug 2026</strong>; Modular Inc. is now <strong>a Qualcomm company</strong>; standard library open-sourced, but the blog states the compiler/toolchain would be open-sourced "in 2026" (not verified as complete)</td>
+<td>https://www.modular.com/blog/modular-26-5-mojo-1-0-is-here</td>
+<td>High-performance CPU/GPU language with Python-like syntax; intellectually interesting.</td>
+<td>Multiple accelerators, Python interop.</td>
+<td><strong>Fails the project's own gates today:</strong> vendor-controlled, full toolchain not yet verified open source, positioned for AI inference infrastructure — a poor fit for an anti-surveillance, human-first docs project. Vendor itself warns breaking changes may continue in 1.x. <strong>Do not use as a foundation; review only after compiler/toolchain openness is verified.</strong></td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Portability target — core format</strong></td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>WebAssembly core spec release 3.0 — watch/target only; rejected as a foundation</strong> (ADR §D4). Do not describe 3.0 as a W3C Recommendation.</td>
+<td><strong>Spec release 3.0, dated 25 Nov 2026</strong> (four days before verification); formal W3C Recommendation status <strong>unconfirmed</strong> — "spec release" wording only (O-08/F-05); editor Andreas Rossberg</td>
+<td>https://webassembly.github.io/spec/core/ ; https://www.w3.org/TR/wasm-core-2</td>
+<td>Open standard, sandboxed by construction, portable across browser and local runtimes — a strong future shape for "user-owned, local-first" plugins without granting them OS access.</td>
+<td>Vendor-neutral spec with multiple independent implementations; a durable compilation target independent of source language.</td>
+<td>3.0 is <strong>brand new</strong>; formal W3C Recommendation status of the 3.0 snapshot could not be confirmed (see honesty notes). Browser/runtime support will lag. ADR rejects WASM 3.0/WASI 0.3 as foundation; keep as a target, not a rewrite trigger.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Portability target — system interface</strong></td>
+<td><strong>WASI</strong></td>
+<td><strong>0.3.2</strong> (13 Oct 2026); WASI 0.3.0 ratified 11 Jun 2026 with native Component Model async; WASI 0.2 line still widely supported but superseded</td>
+<td>https://github.com/WebAssembly/WASI/releases</td>
+<td>Capability-based I/O matches the vision's "no surveillance, local control" stance: a plugin gets only the capabilities explicitly granted.</td>
+<td>Component Model + WIT give language-neutral interfaces; releases planned on a two-month train through 2027.</td>
+<td>Rapid churn between 0.2 and 0.3 (async models, worlds, error codes all changed); toolchain/runtime support varies. Target 0.3 only when the chosen runtime supports it; never build the primary toolchain on WASI in 2026.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Supply-chain baseline for the primary language</strong></td>
+<td><strong>npm trusted publishing + provenance (Sigstore / in-toto / SLSA)</strong></td>
+<td>Trusted publishing GA Jul 2025; provenance generated by default for trusted-published packages; CircleCI added as trusted publisher Apr 2026; npm CLI ≥ 9.5</td>
+<td>https://docs.npmjs.com/generating-provenance-statements</td>
+<td>Open, verifiable link from package to source and build — directly serves "evidence over assertion" and protects a community project from dependency surprises.</td>
+<td>Sigstore public-good transparency log; no paid service required for public repos.</td>
+<td>Requires cloud-hosted CI runners with OIDC; provenance proves <em>where</em> a package was built, not that its code is benign; transitive dependencies without provenance still need review.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Supply-chain policy framework</strong></td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>SLSA v1.2 (not v1.0), target Build L2 with the achieved level stated honestly — demoted to watch</strong> (C-05); day-one floor is npm trusted publishing + provenance (r12). <strong>Dependabot default, no dual bots</strong> — Renovate 45.4.0 only for multi-forge/grouped updates, never both (C-09).</td>
+<td>SLSA <strong>v1.2</strong> specs; Build L2 target; "provenance" status Approved; vendor-neutral, part of OpenSSF</td>
+<td>https://slsa.dev/ ; https://slsa.dev/provenance</td>
+<td>A shared, open language for build integrity that a volunteer project can adopt incrementally (start at level 1, generate provenance).</td>
+<td>Foundation-backed, vendor-neutral; build on GitHub Actions can reach L2/L3.</td>
+<td>The earlier v1.0 claim is superseded (C-05); a target spec cited as v1.0/v1.1 is a watch signal. Levels 2–3 require hardened hosted build platforms. Treat as a ladder, not a day-one mandate.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Supporting language for research-data tooling</strong></td>
+<td><strong>Python</strong></td>
+<td><strong>3.15.2</strong> (25 Oct 2026, expedited security release); 3.15.0 final Oct 2026; PSF-governed</td>
+<td>https://python.org/doc/versions ; https://docs.python.org/3/whatsnew/3.15.html</td>
+<td>The two certified corpora are text/data; Python is the lowest-friction language for one-off corpus analysis, validation and statistics scripts before they become maintained tools.</td>
+<td>PSF stewardship, open licence, huge stable standard library; existing research tooling etc.</td>
+<td>Slow to become a typed, long-lived public API; do not let ad-hoc scripts become the project's product surface. Use for analysis, not for the shipped tool.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Runtime watch (declined for foundation)</strong></td>
+<td><strong>Bun</strong></td>
+<td><strong>v1.4.5</strong> (security release, Nov 2026); 1.4 rewrote the runtime from Zig to Rust; <strong>Bun has been acquired by Anthropic</strong> (first-party blog)</td>
+<td>https://bun.com/blog ; https://bun.com/blog/bun-in-rust.md</td>
+<td>Fast install/test runner and built-in Markdown support could help a docs pipeline.</td>
+<td>Node-compatible APIs mean low switching cost if it proves stable.</td>
+<td>Two governance red flags for this vision: corporate acquisition by an AI company, and a wholesale implementation-language rewrite in 2026. Rapid API churn. <strong>Watch only; never the sole runtime.</strong></td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation count: 15.</strong> Primary language: <strong>TypeScript 7.0.2</strong>. Watch-list: Go 1.27.4, Rust 1.100.0, Gleam 1.19.2; distant/experimental watch: Zig 0.17.1, Mojo 1.0; declined runtimes: Deno, Bun. Portability targets: WASM 3.0 + WASI 0.3.2.</p>
+<hr />
+<h2 id="3-do-not-use-retire">3. Do not use / retire<a class="headerlink" href="#3-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why (verified)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mojo as the project language</strong></td>
+<td>1.0 is real (11 Aug 2026) but the compiler/toolchain was pledged for open sourcing in 2026, not verified complete; vendor-owned (Modular, now a Qualcomm company); vendor explicitly allows breaking changes in 1.x; optimised for AI-inference infrastructure, which conflicts with the project's human-first, anti-surveillance emphasis. This is the clearest hype trap of 2026.</td>
+<td>https://www.modular.com/blog/modular-26-5-mojo-1-0-is-here</td>
+</tr>
+<tr>
+<td><strong>Zig as the project language</strong></td>
+<td>Still pre-1.0 (0.17.1 stable, 0.18-dev); frequent breaking changes; steepest contributor curve. Bun's own Zig→Rust rewrite (v1.4) is first-party evidence that even committed users abandon it for stability.</td>
+<td>https://ziglang.org/download/ ; https://bun.com/blog/bun-in-rust.md</td>
+</tr>
+<tr>
+<td><strong>TypeScript 7.1 beta / nightly</strong></td>
+<td>Announced 20 Oct 2026; beta by definition. Pin the <code>7.0.x</code> stable line for a public project.</td>
+<td>https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/</td>
+</tr>
+<tr>
+<td><strong>TypeScript 6.x as the target line</strong></td>
+<td>6.0 (Mar 2026) is explicitly "the last release based on the current JavaScript codebase"; it is a migration bridge, not a destination. Keep only as a documented rollback pin.</td>
+<td>https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/</td>
+</tr>
+<tr>
+<td><strong>Node 27 alpha / any alpha runtime</strong></td>
+<td>v27.0.0-alpha.0.2.0 exists (26 Nov 2026); never ship contributors an alpha runtime.</td>
+<td>https://github.com/nodejs/node/releases</td>
+</tr>
+<tr>
+<td><strong>WASI 0.1 / Preview 1</strong></td>
+<td>Superseded; WASI 0.2 rebased onto the Component Model and is itself superseded by ratified 0.3. Avoid all Preview-1 tutorials and templates.</td>
+<td>https://github.com/WebAssembly/WASI/releases ; https://component-model.bytecodealliance.org/reference/faq.html</td>
+</tr>
+<tr>
+<td><strong>Deno or Bun as the only runtime</strong></td>
+<td>Deno's first-party issue describes a Cloudflare transition with explicitly limited long-term maintenance (no precise end date asserted); Bun was acquired by Anthropic and rewrote its core in Rust. Both are open source but single-vendor-governed; the vision asks for low dependence on a single vendor.</td>
+<td>https://github.com/denoland/deno/issues/37030 ; https://bun.com/blog</td>
+</tr>
+<tr>
+<td><strong>Closed/paid-only registries, proprietary "AI-native" IDE lock-in, telemetry-by-default tooling</strong></td>
+<td>Conflicts with "open source at every layer" and "no surveillance"; also creates data-egress risk for a project whose whole subject is human-friendly interaction. Use OSS tooling with verifiable provenance instead.</td>
+<td>Vision §Purpose; https://docs.npmjs.com/generating-provenance-statements</td>
+</tr>
+<tr>
+<td><strong>A language rewrite justified by novelty</strong></td>
+<td>No measured bottleneck exists in a project that currently has no code. Rewriting before the first contribution would burn the contributor onboarding budget with zero evidence.</td>
+<td><code>00-spec.md</code> §"Challenge dogma"; this report §1.1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-adoption-path">4. Adoption path<a class="headerlink" href="#4-adoption-path" title="Permanent link">&para;</a></h2>
+<p>Staged for the actual starting state: Markdown research corpora, no git, no CI.</p>
+<p><strong>Stage 0 — Freeze the decision, not the code (week 1).</strong>
+Record this report and the vision as the language decision record. Agree the rule: no source file until the project's own plan gate is satisfied. Keep the two corpora as the canonical data; no conversion to a proprietary format.</p>
+<p><strong>Stage 1 — Repo hygiene (week 1–2).</strong>
+<code>git init</code>; add <code>LICENSE</code> (MIT or Apache-2.0), <code>README.md</code>, <code>CONTRIBUTING.md</code>, code of conduct. Add <code>.nvmrc</code> pinning <strong>Node 26.13.1 LTS</strong> and document <code>corepack enable</code> for immutable installs. Add <code>package.json</code> with <code>"type": "module"</code>, an <code>engines</code> field, and a <strong>pinned TypeScript 7.0.x</strong> devDependency — never <code>latest</code>. Pin the lockfile and commit it.</p>
+<p><strong>Stage 2 — The smallest useful TS tool (week 2–4).</strong>
+One CLI whose entire job is to validate and cross-link the existing Markdown corpora: check that every cited path, repo entry and finding ID resolves. Keep all data in Markdown/JSON; the tool reads, never owns, the data. Keep the TS surface under a few files so a designer can read all of it in an afternoon. Add a <code>strict</code> tsconfig — this is the main reason to choose TS over bare JS.</p>
+<p><strong>Stage 3 — CI and provenance from the first release (week 4).</strong>
+GitHub Actions runs <code>tsc --noEmit</code>, the validator and tests on Node 26 LTS. Enable npm trusted publishing so provenance attestations are generated by default; require <code>npm audit signatures</code> in the release job; publish an SBOM. Adopt SLSA level 1 immediately and level 2/3 only when the build platform supports it. Add Dependabot plus a policy that new direct dependencies need a short justification.</p>
+<p><strong>Stage 4 — Contributor on-ramp (weeks 4–8).</strong>
+Write a "first PR in 20 minutes" guide with TS snippets for the validator; add issue templates for new practices and findings. Track one adoption metric: median time from first contribution to merge, by contributor background. If designers cannot clear it, the language choice has failed regardless of benchmarks.</p>
+<p><strong>Stage 5 — Optional runtime/format experiments (only after stage 3 is green).</strong>
+Evaluate Deno 2.9.x in a side branch for standalone scripts; keep Node as the CI default. Prototype one pure validation function compiled to WASM with WASI 0.2 (broadest runtime support), then compare against WASI 0.3.2 when toolchains mature. No production dependency on either until a written ADR records the measured benefit.</p>
+<p><strong>Stage 6 — Performance escape hatch, evidence-gated.</strong>
+If — and only if — profiling shows a specific local operation exceeding an agreed threshold (e.g. &gt;2 s on a mid-range laptop for a routine contributor command), extract that operation behind a stable interface and implement it in Rust 1.100.x or Go 1.27.x. Keep the TS API unchanged. Revisit annually; delete the native module if it stops being justified.</p>
+<hr />
+<h2 id="5-what-would-break-this-recommendation">5. What would break this recommendation<a class="headerlink" href="#5-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption behind the choice</th>
+<th>Watch signal</th>
+<th>If triggered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript 7's native rewrite is stable enough for a public project</td>
+<td>TS 7.1 RC/GA regression reports; editor/tooling incompatibility; npm <code>latest</code> moving off 7.0.x unexpectedly</td>
+<td>Pin TS 6.0.x temporarily (it is the declared bridge release) or drop to plain JS with JSDoc types; the code's ECMA substrate survives either move.</td>
+</tr>
+<tr>
+<td>Microsoft keeps TS Apache-2.0 and ECMA-aligned</td>
+<td>Change to <code>license</code> in <code>registry.npmjs.org/typescript/latest</code>; TC39/ECMA process changes</td>
+<td>Re-evaluate the whole recommendation; Gleam 1.19 (Apache-2.0, JS target) becomes the typed fallback.</td>
+</tr>
+<tr>
+<td>Node remains OpenJS-governed and LTS-predictable</td>
+<td>LTS schedule change; security releases missed; v27 promoted early</td>
+<td>Fall back to Deno <strong>only if</strong> its 2027 maintenance question is resolved; otherwise stay on the last Node LTS.</td>
+</tr>
+<tr>
+<td>npm/Sigstore provenance remains trustworthy</td>
+<td>npm or Sigstore advisory; provenance default reversed; widespread transitive-package compromise</td>
+<td>Enforce vendored lockfile + signature verification in CI; consider fewer direct dependencies and a registry with verifiable attestations.</td>
+</tr>
+<tr>
+<td>WASM/WASI converges rather than fragments</td>
+<td>WASI two-month release train continues to break interfaces; Component Model support stalls in browsers</td>
+<td>Keep WASM as a pure compilation target with a thin ABI; do not port tool logic into WASI plugins.</td>
+</tr>
+<tr>
+<td>HUMANUXUI stays a docs-plus-tools project</td>
+<td>Profiler shows routine contributor commands &gt;2 s; or the roadmap adds local model inference / real-time 3D</td>
+<td>Introduce Rust or Go behind a measured, narrow interface; revisit if a second such case appears.</td>
+</tr>
+<tr>
+<td>Designer-contributors accept TypeScript</td>
+<td>First-PR median time rises; contributor survey shows TS as a barrier</td>
+<td>Invest in templates and pair-review before changing language; if still failing, Gleam's "learn in an afternoon" claim deserves a real pilot.</td>
+</tr>
+<tr>
+<td>The vision stays anti-surveillance / local-first</td>
+<td>Project begins shipping telemetry, cloud-only services or paid-only tooling</td>
+<td>Re-open the whole stack decision; Deno/Bun/Mojo governance assumptions would need fresh review.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-honesty-notes">6. Honesty notes<a class="headerlink" href="#6-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>WebAssembly 3.0 formal status:</strong> the dated spec release (25 Nov 2026) was verified directly at <code>webassembly.github.io/spec/core</code>, and the W3C TR page (<code>w3.org/TR/wasm-core-2</code>) describes release 3.0. A direct <code>wasm-core-3</code> TR fetch returned 404 and the large TR page could not be fetched in full, so <strong>I could not independently confirm that the 3.0 snapshot is a formal W3C Recommendation versus a spec release/working draft</strong>. Confidence for that specific status claim is LOW; the existence and date of the 3.0 spec release are HIGH.</li>
+<li><strong>TypeScript publication timing:</strong> a search snippet described npm's <code>typescript</code> package as "last published 5 months ago", which does not sit cleanly with the 8 Jul 2026 GA blog post and the 20 Oct 2026 beta. I treated the npm registry <code>latest</code> metadata (<code>7.0.2</code>) and the official TypeScript blog as authoritative and ignored the snippet. The exact publication date of 7.0.2 was not verified.</li>
+<li><strong>Mojo openness:</strong> Modular's blog states a commitment to open-source the compiler and toolchain "in 2026". I did <strong>not</strong> verify that this happened; until verified, Mojo fails the "open source at every layer" gate.</li>
+<li><strong>Deno governance:</strong> the "Cloudflare transition with explicitly limited long-term maintenance" statement comes from a first-party GitHub issue discussing the Cloudflare transition, not from a signed contract or formal policy page. No precise end date is asserted. Single source; marked MEDIUM.</li>
+<li><strong>Bun governance:</strong> the Anthropic acquisition is from Bun's own blog index; no deal terms or long-term maintenance commitment were verified.</li>
+<li><strong>Gleam licence:</strong> confirmed Apache-2.0 from the upstream repository metadata; its long-term stewardship is a community/core-maintainer model with corporate sponsors, not a foundation — a structural difference from Rust/Python/Node worth remembering.</li>
+<li><strong>Versions are a snapshot.</strong> Node 27 alpha, TypeScript 7.1 beta, Zig 0.18-dev and WASI's two-month train mean several numbers in the table will be stale within weeks. Re-verify before any pin is committed; do not treat this report as a lockfile.</li>
+<li><strong>No performance benchmark was run by this evaluator.</strong> Statements about "where performance matters" are based on the work shape (Markdown validation, text generation), not on measured timings of HUMANUXUI code, because no code exists yet. The Rust/Go escape hatch is explicitly evidence-gated for that reason.</li>
+<li><strong>Scope boundary:</strong> build tooling, hosting, UI framework and data formats are other researchers' territory. This report only decides language/runtime/portability/provenance, and does not imply a verdict on those areas.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

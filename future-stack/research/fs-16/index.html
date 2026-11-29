@@ -1,0 +1,1607 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-16/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-16 — Agent Discovery and Ethical Crawler Access - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-16-agent-discovery-and-ethical-crawler-access" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-16 — Agent Discovery and Ethical Crawler Access
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Scope paragraph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-standards-vs-proposals-ledger-critical-verified-2026-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Standards vs proposals ledger (CRITICAL — verified 2026-11)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ethical-line-discoverable-harvestable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ethical line: discoverable ≠ harvestable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adoption-path-from-markdown-research-files-no-git-no-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adoption path (from Markdown research files, no git, no code)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Adoption path (from Markdown research files, no git, no code)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#measurable-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurable checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-16-agent-discovery-and-ethical-crawler-access">FS-16 — Agent Discovery and Ethical Crawler Access<a class="headerlink" href="#fs-16-agent-discovery-and-ethical-crawler-access" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher F16 (HUMANUXUI future-stack fleet) — agent-discovery specialist</strong>
+<strong>Verified as of 29 November 2026. All URLs below were fetched live; no URL or version was invented.</strong></p>
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This report covers the decision territory of <strong>making a future HUMANUXUI web property findable, understandable and usable by AI crawlers, citation engines and browsing agents — without turning a human-first design project into a content-extraction endpoint.</strong> It covers: robots.txt as the access-control and preference layer; the taxonomy of AI crawlers (training vs search/retrieval vs user-triggered fetchers); machine-readable discovery files (llms.txt and its companion conventions); token-budgeted structured Markdown; sitemaps and feeds; structured data for citation; repository-level agent instructions; and the emerging structured-action surfaces (MCP, WebMCP). It also draws the ethical boundary: which signals are a courtesy index for agents, which are a rights reservation, and which cross the line into harvesting infrastructure that HUMANUXUI's founding vision rejects.</p>
+<p>Why this matters to HUMANUXUI's future: the vision states that the internet is being optimized "for AI to collect and use data" and that the project must instead help designers produce outcomes "designed for humans." A site that is invisible to citation engines loses its ability to spread human-first ideas; a site that is over-optimized for machine extraction reproduces the exact failure the vision condemns. The foundation layer must therefore be <strong>discoverable, parseable and legible — but not an API for bulk extraction.</strong> The whole stack below is deliberately ordered so that standards come before conventions, conventions before proposals, and proposals stay as watch items rather than production dependencies.</p>
+<h3 id="11-standards-vs-proposals-ledger-critical-verified-2026-11">1.1 Standards vs proposals ledger (CRITICAL — verified 2026-11)<a class="headerlink" href="#11-standards-vs-proposals-ledger-critical-verified-2026-11" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Thing people call a "standard"</th>
+<th>Actual status on 29 Nov 2026</th>
+<th>Primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>robots.txt / Robots Exclusion Protocol</td>
+<td><strong>Actual IETF standard-track RFC</strong> — RFC 9309, <em>Proposed Standard</em>, Sept 2022</td>
+<td>https://www.rfc-editor.org/rfc/rfc9309</td>
+</tr>
+<tr>
+<td>HTTP <code>Link:</code> header / link relations</td>
+<td><strong>Actual IETF standard-track RFC</strong> — RFC 8288, <em>Proposed Standard</em>, Oct 2017</td>
+<td>https://www.rfc-editor.org/rfc/rfc8288</td>
+</tr>
+<tr>
+<td>Well-known URI prefix <code>/.well-known/</code></td>
+<td><strong>Actual IETF standard-track RFC</strong> — RFC 8615, <em>Proposed Standard</em>, May 2019 (IANA registration required)</td>
+<td>https://www.rfc-editor.org/rfc/rfc8615</td>
+</tr>
+<tr>
+<td>Atom 1.0 feed format</td>
+<td><strong>Actual IETF standard-track RFC</strong> — RFC 4287, <em>Proposed Standard</em>, Dec 2005</td>
+<td>https://www.rfc-editor.org/rfc/rfc4287</td>
+</tr>
+<tr>
+<td>HTTP Message Signatures</td>
+<td><strong>Actual IETF standard-track RFC</strong> — RFC 9421, <em>Proposed Standard</em>, Feb 2024</td>
+<td>https://www.rfc-editor.org/rfc/rfc9421</td>
+</tr>
+<tr>
+<td>JSON-LD 1.1</td>
+<td><strong>Actual W3C Recommendation</strong>, 16 July 2020</td>
+<td>https://www.w3.org/TR/json-ld11/</td>
+</tr>
+<tr>
+<td>Sitemap XML protocol 0.9</td>
+<td><strong>De-facto industry convention</strong>, sitemaps.org, last updated 21 Nov 2016 — <em>not</em> IETF/W3C</td>
+<td>https://www.sitemaps.org/protocol.html</td>
+</tr>
+<tr>
+<td>Schema.org vocabulary</td>
+<td><strong>Open community vocabulary</strong>, v30.1 dated 2026-09-16, founded by Google/Microsoft/Yahoo/Yandex — <em>not</em> a W3C Recommendation</td>
+<td>https://schema.org/</td>
+</tr>
+<tr>
+<td>CommonMark</td>
+<td><strong>De-facto community specification</strong>, v0.31.2 (2024-01-28), CC BY-SA — <em>not</em> a formal standard</td>
+<td>https://spec.commonmark.org/</td>
+</tr>
+<tr>
+<td>RSS 2.0</td>
+<td><strong>Community specification</strong>, v2.0.11 published 30 Mar 2009 by the RSS Advisory Board, declared "frozen" — <em>not</em> IETF/W3C</td>
+<td>https://www.rssboard.org/rss-specification</td>
+</tr>
+<tr>
+<td><strong>llms.txt</strong></td>
+<td><strong>PROPOSAL / widely adopted convention, NOT a standard.</strong> Author Jeremy Howard, published 3 Sept 2024, current <strong>v2.1 modified 28 Nov 2026</strong>; the site's own words are "a proposal to standardise" and an "informal overview" open for community input</td>
+<td>https://llmstxt.org/</td>
+</tr>
+<tr>
+<td>llms-full.txt</td>
+<td><strong>Unofficial companion convention.</strong> It is not defined in the v2.1 proposal text fetched on 29 Nov 2026; treat as unspecified, not as a standard</td>
+<td>https://llmstxt.org/</td>
+</tr>
+<tr>
+<td>IETF AI Preferences: attachment</td>
+<td><strong>Internet-Draft only</strong> — <code>draft-ietf-aipref-attach-05</code>, WG document, intended RFC status Proposed Standard, IESG state "I-D Exists", last updated 18 Aug 2026, expires 20 Feb 2027. NOT an RFC</td>
+<td>https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/</td>
+</tr>
+<tr>
+<td>IETF AI Preferences: vocabulary</td>
+<td><strong>Internet-Draft only</strong> — <code>draft-ietf-aipref-vocab-08</code>, last updated 13 Sept 2026</td>
+<td>https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/</td>
+</tr>
+<tr>
+<td><code>__usage_ai-training</code> policy token</td>
+<td><strong>Individual Internet-Draft only</strong> — <code>draft-kelley-aipref-training-preference-signal-01</code>, 16 Nov 2026, author Kevin Kelley (Anthropic); Datatracker states: "This I-D is not endorsed by the IETF and has no formal standing in the IETF standards process." Anthropic began honouring it 30 Oct 2026</td>
+<td>https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/</td>
+</tr>
+<tr>
+<td>Content Signals Policy (<code>search</code>, <code>ai-input</code>, <code>ai-train</code>, <code>use</code>)</td>
+<td><strong>Vendor-backed convention</strong>, Cloudflare-managed robots.txt; explicitly framed as an express reservation of rights under EU Directive 2019/790 Art. 4. NOT an IETF/W3C standard</td>
+<td>https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/</td>
+</tr>
+<tr>
+<td>WebMCP</td>
+<td><strong>PROPOSED web standard, explicitly NOT on the W3C Standards Track.</strong> Chrome early preview 10 Feb 2026, developer docs 18 May 2026 (last updated 7 Oct 2026), origin trial from Chrome 149</td>
+<td>https://developer.chrome.com/docs/ai/webmcp</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td><strong>Open protocol / de-facto industry standard under neutral foundation governance</strong>, not an IETF or W3C standard. Current authoritative spec revision <strong>2026-07-28</strong>; donated to the Linux Foundation's Agentic AI Foundation 9 Dec 2025</td>
+<td>https://modelcontextprotocol.io/specification</td>
+</tr>
+<tr>
+<td>AGENTS.md</td>
+<td><strong>Open community format for <em>coding agents</em></strong>, 60k+ repos, stewarded by the Agentic AI Foundation under the Linux Foundation. No required fields. <em>Not</em> a public crawler-discovery file</td>
+<td>https://agents.md/ ; https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-ethical-line-discoverable-harvestable">The ethical line: discoverable ≠ harvestable<a class="headerlink" href="#the-ethical-line-discoverable-harvestable" title="Permanent link">&para;</a></h2>
+<p>These are design constraints for the stack above, not optional polish:</p>
+<ol>
+<li><strong>Markdown is an alternate representation of human-visible content, never a machine-only payload.</strong> Everything in <code>/llms.txt</code> and every <code>.md</code> endpoint must correspond to something a human can read and link to. No hidden "agent summary" that rewrites the human position.</li>
+<li><strong>Citation is allowed; bulk training is a decision, not a default.</strong> Allow search/retrieval crawlers by default (recommendations 2–6). Present the training choice to the initiator explicitly; if the human-first stance is ratified, express it with recommendation 7 plus the vendor tokens, and say so in the human-readable policy page.</li>
+<li><strong>No extraction UX.</strong> Do not build agent-only pagination, agent-only search APIs, structured "buy/booking" flows whose primary beneficiary is a machine, or rate-limit tiers that favour bots over people.</li>
+<li><strong>Minimum necessary identity.</strong> Prefer aggregate crawl statistics over per-agent behavioural tracking. Web Bot Auth is for verifying a claimed crawler identity, not for building dossiers on agents' end users.</li>
+<li><strong>Reject adversarial anti-bot theatre.</strong> Cloudflare's "AI Labyrinth" honeypots deliberately waste unauthorized crawlers' resources; that is exactly the manipulative, adversarial posture the vision rejects. Use transparent policy plus enforcement, not traps.</li>
+<li><strong>Attribution survives.</strong> Require author/date/licence in structured data and in Markdown headers so any citation carries the human authors with it.</li>
+<li><strong>Reversibility.</strong> Every access decision must be a config line that can be reverted in one commit; no CDN-only, unexportable policy as the single source of truth.</li>
+</ol>
+<h2 id="2-recommendations">2. Recommendations<a class="headerlink" href="#2-recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>robots.txt foundation</td>
+<td>RFC 9309 Robots Exclusion Protocol with named <code>User-agent</code> groups, <code>Allow</code>/<code>Disallow</code>, longest-prefix matching, <code>Sitemap:</code> line</td>
+<td>RFC 9309, IETF Proposed Standard, Sept 2022 (encoding UTF-8, file limit 500 KiB)</td>
+<td>https://www.rfc-editor.org/rfc/rfc9309</td>
+<td>A durable, neutral, non-commercial permission channel — the opposite of a proprietary extraction API. Answers "may I read?" without creating an interaction surface</td>
+<td>Standards-based; parsers are stable and vendor-agnostic; new preference signals extend rather than replace it</td>
+<td>robots.txt is a <em>request</em>, not enforcement; crawlers may ignore it; Googlebot-Image-style inheritance is implementation-specific</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OpenAI crawler split</td>
+<td>Allow <code>OAI-SearchBot</code> for ChatGPT search answers; treat <code>GPTBot</code> as a documented training decision; never point a search opt-out at <code>ChatGPT-User</code> and expect it to work</td>
+<td>OAI-SearchBot/1.4 and GPTBot/1.4 UA examples, version "may change"; docs list published IP JSON endpoints; settings independent; ~24 h propagation</td>
+<td>https://developers.openai.com/api/docs/bots</td>
+<td>Allows human-first work to be <em>cited</em> while letting the initiator decide about model training — separates visibility from exploitation</td>
+<td>Vendor documents independent tokens, so a future training-policy change needs one line, not a redesign</td>
+<td><code>ChatGPT-User</code> is user-initiated and "robots.txt rules may not apply"; <code>OAI-AdsBot</code> is ad-specific and unrelated</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Anthropic crawler split</td>
+<td>Allow <code>Claude-SearchBot</code> for search visibility; treat <code>ClaudeBot</code> as training decision; <code>Claude-User</code> separately; optionally add the new general training-preference token</td>
+<td>Three independent bots documented; <code>Crawl-delay</code> explicitly called a non-standard extension; general "no AI training" signal honoured since 30 Oct 2026, with explicit named <code>ClaudeBot</code> rules taking precedence</td>
+<td>https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler</td>
+<td>Anthropic's documented principle of non-intrusive crawling aligns with calm, low-impact design; granular tokens let HUMANUXUI say "cite me, do not train on me"</td>
+<td>Named rules stay authoritative while the general aipref signal matures; two-layer policy is forward-compatible</td>
+<td>IP blocking alone is documented as unreliable for opt-out; apply per subdomain; signal interpretation "may change" as standards evolve</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Perplexity crawler split</td>
+<td>Allow <code>PerplexityBot</code> (search + citation, explicitly <em>not</em> foundation-model training); decide separately on user-driven <code>Perplexity-User</code></td>
+<td>PerplexityBot/1.0 UA example; published IP ranges endpoints; up to 24 h to reflect robots.txt changes; WAF guidance provided</td>
+<td>https://docs.perplexity.ai/docs/resources/perplexity-crawlers</td>
+<td>Direct citation traffic source for design-practice research; the vendor explicitly separates search from training</td>
+<td>IP-and-UA allow rules can be generated from the vendor's JSON endpoint, so allow-lists stay current</td>
+<td><code>Perplexity-User</code> "generally ignores robots.txt rules" because the fetch is user-requested; enforce at the edge if that matters</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Apple crawler split</td>
+<td>Allow <code>Applebot</code> for Spotlight/Siri/Safari discovery; use <code>Applebot-Extended</code> only as the training opt-out token; use <code>nosnippet</code> / <code>X-Robots-Tag: applebot: nosnippet</code> for broad AI answers</td>
+<td>Applebot and Applebot-Extended docs published 4 Sept 2026; Applebot-Extended <strong>does not crawl pages</strong> — it only governs use of Applebot-crawled data; <code>isAccessibleForFree: false</code> recognised for paywalls</td>
+<td>https://support.apple.com/en-us/119829 ; https://support.apple.com/en-us/120320</td>
+<td>"Discoverable but not harvested" is literally Apple's model: content stays in search while training and AI-answer reuse can be switched off independently</td>
+<td>Two orthogonal controls (robots token + snippet meta tag) give a durable template as other vendors converge</td>
+<td>Applebot does <strong>not</strong> follow <code>Crawl-delay</code>; it may follow Googlebot rules if no Applebot group exists; blocked JS/CSS can break rendering — degrade gracefully</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Google / AI Overviews split</td>
+<td>Keep <code>Googlebot</code> allowed; use <code>nosnippet</code>, <code>data-nosnippet</code>, <code>max-snippet</code>, <code>noindex</code> for preview control; use <code>Google-Extended</code> only for Gemini training/grounding</td>
+<td>Google Search Central states <strong>no additional technical requirement, no new machine-readable files, no special schema</strong> for AI Overviews/AI Mode; Google-Extended is separate from Search</td>
+<td>https://developers.google.com/search/docs/appearance/ai-features</td>
+<td>Strongest available evidence against "AI SEO" dogma — supports the vision's challenge-to-dogma requirement with an official source</td>
+<td>Prevents a whole category of speculative files from entering the stack</td>
+<td>Google-Extended does not control AI Overviews/AI Mode; those are Search; recrawl can take days to months</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cross-vendor AI-training preference (near-term)</td>
+<td>Publish a <code>__usage_ai-training</code> robots.txt group, e.g. <code>Disallow: /</code> with <code>Allow: /press-kit/</code>, alongside — not instead of — vendor tokens</td>
+<td><code>draft-kelley-aipref-training-preference-signal-01</code>, individual I-D, 16 Nov 2026, expires 20 May 2027; <strong>no formal IETF standing</strong>; Anthropic honours it from 30 Oct 2026</td>
+<td>https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/</td>
+<td>A single path-specific, machine-readable statement of a human-first licensing posture, rather than ten vendor-specific incantations</td>
+<td>Uses only RFC 9309 grammar; unrecognised parsers ignore the group harmlessly; designed to track IETF vocabulary</td>
+<td>Wildcard <code>User-Agent: *</code> MUST NOT be read as matching the policy token; private agreements may override; individual draft may change or die</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cross-vendor AI-training preference (watch item)</td>
+<td>Track <code>Content-Usage:</code> in robots.txt and the <code>Content-Usage</code> HTTP header as the eventual replacement for per-vendor tokens</td>
+<td><code>draft-ietf-aipref-attach-05</code>, active WG Internet-Draft, intended RFC status Proposed Standard, IESG state "I-D Exists", 18 Aug 2026, expires 20 Feb 2027; WG milestone was Aug 2026 and is overdue</td>
+<td>https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/</td>
+<td>If it ships, one line expresses "crawl yes, train no" at per-path granularity — exactly the human-first rights posture</td>
+<td>Standards-track intent plus Google and Mozilla authors and broad vendor participation in the WG make it the most likely convergence point</td>
+<td>It is <strong>not an RFC</strong>; syntax and semantics may still change; do not deploy as a production-only control</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Rights-reservation signal (vendor convention)</td>
+<td>Where a CDN supports it, publish a Content Signals Policy line such as <code>Content-signal: search=yes, ai-train=no, use=reference</code></td>
+<td>Cloudflare-managed robots.txt convention, docs dated 2 Nov 2026; Cloudflare is "testing" the fourth <code>use=</code> field; explicitly frames restrictions as EU DSM 2019/790 Art. 4 reservations</td>
+<td>https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/</td>
+<td>Makes the ethical line explicit and legally framed: allow indexing and linking, refuse training and full reproduction</td>
+<td>Separates <em>search</em>, <em>ai-input</em> and <em>ai-train</em> — a vocabulary likely to survive even if this particular syntax does</td>
+<td>Vendor-specific; Google Search Console may report "Syntax not understood" with no observed SEO impact; <code>use=</code> is experimental</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Site discovery file</td>
+<td>Publish <code>/llms.txt</code> following <strong>v2.1</strong> of the proposal: H1 title, blockquote summary, optional <code>Base URL:</code> line, H3+ preamble, H2 file-list sections with one-line link descriptions</td>
+<td>llms.txt <strong>v2.1</strong>, modified 28 Nov 2026 (v2 was Aug 2026); "thousands of sites" and major doc platforms generate it; still explicitly a <strong>proposal</strong>, not a standard</td>
+<td>https://llmstxt.org/ ; https://llmstxt.org/changes.html</td>
+<td>A curated human-written map of the project — an index, not a scraped dump. Keeps the human narrative ("designed for humans first") as the entry point for agents</td>
+<td>Most widely adopted discovery convention; versioned spec; root-or-subpath scoping works for GitHub Pages project sites</td>
+<td>No vendor documents it as a citation requirement; Google explicitly says it is not needed for AI Overviews; the spec changed twice in 2026 — re-check quarterly</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Machine-readable content representations</td>
+<td>Serve a <code>.md</code> version of each key page at the same path and advertise it with <code>rel="alternate"; type="text/markdown"</code> and <code>rel="describedby"</code>, via HTML <code>&lt;link&gt;</code> or HTTP <code>Link:</code> header</td>
+<td>Link relations mechanism: RFC 8288, IETF Proposed Standard (Oct 2017); the specific use of these two relations is part of the llms.txt <strong>v2 proposal</strong> (Aug 2026), not a standard</td>
+<td>https://llmstxt.org/ ; https://www.rfc-editor.org/rfc/rfc8288</td>
+<td>Markdown remains readable by humans and is a clean alternate representation of human-visible content — no hidden machine-only content, no extraction API</td>
+<td>Uses a real IETF mechanism for discovery; works without modifying page bodies via CDN headers; both <code>.md</code> appended and extension-replaced forms are accepted</td>
+<td>Relation <em>name</em> <code>describedby</code> is not defined by RFC 8288 itself; treat the combination as a convention; keep content identical to visible page</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Markdown dialect</td>
+<td>Author all Markdown surfaces in CommonMark</td>
+<td>CommonMark <strong>0.31.2</strong>, published 28 Jan 2024, CC BY-SA, de-facto community spec — not IETF/W3C</td>
+<td>https://spec.commonmark.org/</td>
+<td>Deterministic parsing means the same words an agent reads are the words a human editor wrote; no renderer-specific dialect surprises</td>
+<td>Stable, dated, testable spec with a formal test suite; avoids vendor-Markdown lock-in</td>
+<td>GFM extensions (tables, task lists) are outside CommonMark; pin the parser version in CI</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Token budgeting</td>
+<td>Measure every Markdown surface with <code>tiktoken</code> and enforce content-type budgets in CI</td>
+<td>tiktoken <strong>0.14.0</strong>, released 17 Aug 2026, MIT, Python &gt;= 3.9; encodings <code>o200k_base</code>, <code>cl100k_base</code></td>
+<td>https://pypi.org/project/tiktoken/ ; https://github.com/openai/tiktoken</td>
+<td>Forces brevity and clarity — an agent gets the whole idea in context, and a human gets a concise document instead of a 38K-token wall</td>
+<td>Budgets are project policy (see §5), not vendor limits; re-measure when the tool updates</td>
+<td>Budget numbers are engineering judgement, not published vendor requirements; a count from one tokenizer is only a proxy for other models</td>
+<td>HIGH (tool) / MEDIUM (budgets)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>URL discovery for humans and machines</td>
+<td>Publish <code>/sitemap.xml</code> (Sitemap protocol 0.9) and reference it with a <code>Sitemap:</code> line in robots.txt</td>
+<td>Sitemap protocol 0.9, sitemaps.org, last updated 21 Nov 2016; max 50,000 URLs and 50 MB per file; index files supported — de-facto convention, <strong>not</strong> IETF/W3C</td>
+<td>https://www.sitemaps.org/protocol.html</td>
+<td>Complete, boring, universally understood discovery for every human page; complements rather than replaces the curated llms.txt</td>
+<td>Stable since 2016; supported by all major search engines; schema is downloadable and CI-validatable</td>
+<td>Cross-host/cross-protocol restrictions; <code>changefreq</code> and <code>priority</code> are hints; do not list machine-only Markdown duplicates</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Change feeds</td>
+<td>Publish an Atom 1.0 feed as the standards-based primary feed; RSS 2.0 only for legacy reach</td>
+<td>Atom 1.0 = RFC 4287, IETF Proposed Standard, Dec 2005. RSS 2.0 = v2.0.11, RSS Advisory Board, 30 Mar 2009, declared frozen — community spec, not IETF/W3C</td>
+<td>https://www.rfc-editor.org/rfc/rfc4287 ; https://www.rssboard.org/rss-specification</td>
+<td>Lets humans and agents follow research updates without being crawled repeatedly — calmer infrastructure, fewer requests</td>
+<td>Atom has permanent <code>atom:id</code>, proper date constructs and signed/encrypted content provisions; RSS is frozen and safe to maintain alongside</td>
+<td>Atom is technically a <em>Proposed</em> Standard; RSS namespace extensions are not portable; keep feed entries short and human-readable</td>
+<td>HIGH (Atom) / MEDIUM (RSS)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Citation-ready structured data</td>
+<td>JSON-LD 1.1 with Schema.org types on human-visible pages; match markup to visible text; no "AI-only" schema</td>
+<td>JSON-LD 1.1 = W3C Recommendation, 16 July 2020. Schema.org = community vocabulary v30.1, 16 Sept 2026; usable with JSON-LD, RDFa, Microdata</td>
+<td>https://www.w3.org/TR/json-ld11/ ; https://schema.org/ ; https://developers.google.com/search/docs/appearance/ai-features</td>
+<td>Precise attribution of authors, dates and licences supports citation of human-first design work; it describes what is already visible, nothing hidden</td>
+<td>W3C Recommendation plus a vendor-neutral vocabulary; portable exports are consistent with the vision's standards requirement</td>
+<td>Google states no special schema is needed for AI Overviews/AI Mode; structured data must match visible content; Schema.org is not a formal W3C standard</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Repository agent instructions</td>
+<td>Add <code>AGENTS.md</code> at repo root (and nested files for subpackages) with build/test/docs commands and the "humans first" invariant</td>
+<td>Open format, 60k+ repos, stewarded by the Agentic AI Foundation under the Linux Foundation since 9 Dec 2025; <strong>no required fields</strong>; nearest file wins</td>
+<td>https://agents.md/ ; https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation</td>
+<td>Ensures coding agents that contribute to HUMANUXUI preserve the founding vision instead of optimising for extraction</td>
+<td>Vendor-neutral, foundation-governed, plain Markdown; works across Codex, Jules, Cursor, goose, opencode and others</td>
+<td>This is for <strong>coding agents on the repository</strong>, not a public crawler file; do not conflate it with llms.txt</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Structured action surfaces for browsing agents (watch, not ship)</td>
+<td>Track MCP 2026-07-28 for optional tool surfaces; experiment with WebMCP declarative tools only in a sandbox/origin trial</td>
+<td>MCP spec revision <strong>2026-07-28</strong>, open protocol under AAIF; WebMCP is a <strong>proposal</strong>, Chrome origin trial from Chrome 149, docs updated 7 Oct 2026, explicitly "subject to change" and not on W3C Standards Track</td>
+<td>https://modelcontextprotocol.io/specification ; https://developer.chrome.com/docs/ai/webmcp</td>
+<td>WebMCP tools execute visibly in the page with confirmation for sensitive actions, preserving brand and human-centred design — a good fit <em>if</em> it matures</td>
+<td>Progressive enhancement; declarative API annotates ordinary HTML forms; tools use JSON Schemas rather than opaque endpoints</td>
+<td>WebMCP is experimental, Chrome-led, client-side, and "clients and browsers must visit a site directly to know if it has callable tools"; do not depend on it for the day-one job</td>
+<td>LOW (WebMCP) / MEDIUM (MCP)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Verification and enforcement</td>
+<td>Use Google's open-source robots parser for CI checks; verify crawler identity with published IP ranges and Web Bot Auth; use edge behaviour policies only where the initiator has chosen to enforce</td>
+<td><code>google/robotstxt</code> C++14 library, Apache-2.0, includes a binary with exit 0=ALLOWED / 1=DISALLOWED. RFC 9421 HTTP Message Signatures, IETF Proposed Standard, Feb 2024. Web Bot Auth integration relies on <strong>IETF drafts</strong>, not RFCs. Cloudflare AI Crawler/Agent policies docs dated 2 Nov 2026</td>
+<td>https://github.com/google/robotstxt ; https://www.rfc-editor.org/rfc/rfc9421 ; https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/ ; https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/</td>
+<td>Turns "is this really a crawler we allowed?" from an assumption into evidence, protecting humans from both spoofed bots and over-blocking</td>
+<td>Standards-based signature primitive; vendor IP lists are machine-readable; robots parser mirrors Googlebot's production parsing</td>
+<td>robots.txt remains voluntary at the edge; Web Bot Auth drafts may change; CDN policies introduce vendor lock-in and egress considerations</td>
+<td>HIGH (parser/RFC) / MEDIUM (WBA, CDN)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-do-not-use-retire">3. Do not use / retire<a class="headerlink" href="#3-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calling llms.txt (or llms-full.txt) a "standard", or adding it to boost Google AI Overviews</td>
+<td>It is explicitly a proposal; Google says no new machine-readable files, AI text files or special schema are needed to appear in AI features</td>
+<td>https://llmstxt.org/ ; https://developers.google.com/search/docs/appearance/ai-features</td>
+</tr>
+<tr>
+<td>Treating WebMCP as a shipped W3C standard or a day-one dependency</td>
+<td>Chrome calls it a "proposed web standard"; it is in origin trial, "subject to change", and not on the W3C Standards Track</td>
+<td>https://developer.chrome.com/docs/ai/webmcp</td>
+</tr>
+<tr>
+<td>Citing the IETF aipref drafts as RFCs</td>
+<td>Both are Internet-Drafts with "I-D Exists" state; the individual training-signal draft has "no formal standing in the IETF standards process"</td>
+<td>https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/ ; https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/</td>
+</tr>
+<tr>
+<td>Using <code>User-Agent: *</code> to express an AI-training preference</td>
+<td>The policy-token draft states wildcard groups MUST NOT be interpreted as matching the policy token; vendor crawlers use independent groups</td>
+<td>https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/</td>
+</tr>
+<tr>
+<td>Assuming user-triggered fetchers honour robots.txt</td>
+<td>OpenAI says robots.txt rules "may not apply" to <code>ChatGPT-User</code>; Perplexity says <code>Perplexity-User</code> "generally ignores robots.txt rules"</td>
+<td>https://developers.openai.com/api/docs/bots ; https://docs.perplexity.ai/docs/resources/perplexity-crawlers</td>
+</tr>
+<tr>
+<td>Treating robots.txt as enforcement</td>
+<td>Cloudflare states directives are voluntary and crawlers can ignore them; Anthropic warns IP blocking may not persistently guarantee an opt-out</td>
+<td>https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/ ; https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler</td>
+</tr>
+<tr>
+<td>Blanket-blocking all AI crawlers to "protect" content</td>
+<td>Conflates training with search/citation; vendors document independent tokens. It removes the citation channel while often failing to stop training reuse through other paths</td>
+<td>https://developers.openai.com/api/docs/bots ; https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/</td>
+</tr>
+<tr>
+<td>Blocking CSS/JS from crawlers that render pages</td>
+<td>Applebot states blocked resources may prevent correct rendering; it recommends graceful degradation</td>
+<td>https://support.apple.com/en-us/119829</td>
+</tr>
+<tr>
+<td>Publishing one giant <code>llms-full.txt</code> / concatenating the whole corpus</td>
+<td>Context windows are finite; the v2.1 proposal explicitly wants the file to "stay small enough to fit in context" with detail behind links</td>
+<td>https://llmstxt.org/</td>
+</tr>
+<tr>
+<td>Dumping all research Markdown into sitemap.xml</td>
+<td>Sitemaps list human-readable indexable URLs; llms.txt links to LLM-friendly versions and may include useful external URLs. Different jobs</td>
+<td>https://www.sitemaps.org/protocol.html ; https://llmstxt.org/</td>
+</tr>
+<tr>
+<td>Trusting a claimed User-Agent string as identity</td>
+<td>Vendors publish IP ranges and Web Bot Auth exists precisely because UA strings are spoofable</td>
+<td>https://openai.com/gptbot.json ; https://www.perplexity.ai/perplexitybot.json ; https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/</td>
+</tr>
+<tr>
+<td>Cloudflare AI Labyrinth / honeypot traps</td>
+<td>Deliberately wastes other systems' resources; antagonistic rather than calm and transparent, contrary to the founding vision</td>
+<td>https://developers.cloudflare.com/bots/llms.txt (AI Labyrinth entry)</td>
+</tr>
+<tr>
+<td>Treating <code>AGENTS.md</code> as a public discovery file for crawlers</td>
+<td>It is a format for coding agents operating on a repository, with "no required fields"; it does not replace llms.txt or robots.txt</td>
+<td>https://agents.md/</td>
+</tr>
+<tr>
+<td>RSS 2.0 as the only feed when a formal spec matters</td>
+<td>It is a community spec declared frozen at 2.0.11; prefer Atom 1.0 (RFC 4287)</td>
+<td>https://www.rssboard.org/rss-specification ; https://www.rfc-editor.org/rfc/rfc4287</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-adoption-path-from-markdown-research-files-no-git-no-code">4. Adoption path (from Markdown research files, no git, no code)<a class="headerlink" href="#4-adoption-path-from-markdown-research-files-no-git-no-code" title="Permanent link">&para;</a></h2>
+<p><strong>Stage 0 — establish the repo (Day 0).</strong> <code>git init</code>; add <code>LICENSE</code>, human-first <code>README.md</code>, <code>AGENTS.md</code> (rec. 17) and a <code>docs/agent-policy.md</code> that states the initiator's training decision. Record the decision verbatim; do not let an agent invent it.</p>
+<p><strong>Stage 1 — access layer (Day 1–2).</strong> Publish <code>robots.txt</code> using RFC 9309 groups: allow <code>Googlebot</code>, <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Applebot</code>; add the chosen training posture for <code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>Applebot-Extended</code>, <code>CCBot</code>; add the <code>__usage_ai-training</code> group as a supplementary signal. Add the <code>Sitemap:</code> line. Verify with §6 check 1.</p>
+<p><strong>Stage 2 — complete human discovery (Day 2–4).</strong> Generate <code>sitemap.xml</code> (0.9) from the Markdown corpus; add an Atom 1.0 feed for research changes; validate against the published schema.</p>
+<p><strong>Stage 3 — curated agent discovery (Day 4–7).</strong> Write <code>/llms.txt</code> by hand at v2.1: H1, blockquote with the human-first sentence, <code>Base URL:</code>, H2 sections for Vision, Research, Practices, How-to. Add <code>.md</code> alternates for the top 10–20 pages and advertise them with <code>Link:</code> headers (RFC 8288). Keep the file under the token budget in §6.</p>
+<p><strong>Stage 4 — token budgets and parsability (Day 7–14).</strong> Adopt CommonMark 0.31.2; pin a parser; add the tiktoken 0.14.0 CI check; split any over-budget research note into a summary plus linked detail pages. Target budgets: <code>llms.txt</code> ≤ 2,000 tokens; index/landing ≤ 8,000; how-to guide ≤ 12,000; research note ≤ 6,000 tokens (<code>o200k_base</code>). These are project policy, not vendor limits.</p>
+<p><strong>Stage 5 — citation readiness (Day 14–21).</strong> Add JSON-LD 1.1 with Schema.org <code>Article</code>/<code>TechArticle</code>, <code>author</code>, <code>datePublished</code>, <code>license</code> on each key page; ensure markup mirrors visible text; add <code>isAccessibleForFree</code> only where truthful.</p>
+<p><strong>Stage 6 — measurement and maintenance (ongoing).</strong> Run the full §6 check set in CI and a weekly crawl-log job; re-read the four fast-moving specs (llms.txt, aipref drafts, WebMCP, vendor crawler docs) quarterly; treat any change as a versioned commit with a changelog entry.</p>
+<p><strong>Stage 7 — watch items only, no production dependency.</strong> Prototype WebMCP declarative tools in a sandbox for one human-first interaction (e.g. "find a practice by human outcome"); monitor MCP revision changes; adopt only when the spec leaves origin-trial/proposal status.</p>
+<h3 id="measurable-checks">Measurable checks<a class="headerlink" href="#measurable-checks" title="Permanent link">&para;</a></h3>
+<p>Run all of these from CI on every content change; report pass/fail with raw output, never "looks fine".</p>
+<p><strong>Check 1 — robots.txt exists, parses, and expresses the intended policy</strong></p>
+<pre><code class="language-sh">curl -fsS -D /tmp/robots.headers -o /tmp/robots.txt https://&lt;host&gt;/robots.txt
+test &quot;$(awk 'NR==1{print $2}' /tmp/robots.headers | tr -d '\r')&quot; = &quot;200&quot;
+grep -Eq '^User-agent: (Googlebot|OAI-SearchBot|PerplexityBot|Claude-SearchBot|Applebot)' /tmp/robots.txt
+grep -Eq '^Sitemap: https://' /tmp/robots.txt
+# Google's parser: exit 0 = ALLOWED, 1 = DISALLOWED
+bazel run robots_main -- /tmp/robots.txt OAI-SearchBot https://&lt;host&gt;/docs/index
+bazel run robots_main -- /tmp/robots.txt GPTBot         https://&lt;host&gt;/research/
+</code></pre>
+<p>Target: allowed retrieval agents exit 0; training agents exit 1 <strong>only if</strong> the initiator ratified that policy.</p>
+<p><strong>Check 2 — llms.txt structural conformance and link health</strong></p>
+<pre><code class="language-sh">curl -fsSI https://&lt;host&gt;/llms.txt | grep -iE '^HTTP/|^content-type:'
+curl -fsS https://&lt;host&gt;/llms.txt &gt; /tmp/llms.txt
+grep -qE '^# .+' /tmp/llms.txt
+grep -qE '^&gt; .+' /tmp/llms.txt
+grep -qE '^Base URL: https://' /tmp/llms.txt
+grep -cE '^## .+' /tmp/llms.txt
+# every Markdown link target returns 200
+grep -oE '\]\([^)]+\)' /tmp/llms.txt | sed -E 's/^\]\(//;s/\)$//' \
+  | while read -r u; do curl -s -o /dev/null -w '%{http_code} '&quot;$u&quot;'\n' &quot;$u&quot;; done
+</code></pre>
+<p>Target: HTTP 200; at least one H1, one blockquote, one <code>Base URL:</code> line, ≥3 H2 sections; zero non-200 link targets.</p>
+<p><strong>Check 3 — Markdown alternates are advertised</strong></p>
+<pre><code class="language-sh">curl -fsSI https://&lt;host&gt;/docs/vision | grep -i '^link:'
+# expected: rel=&quot;alternate&quot;; type=&quot;text/markdown&quot; and rel=&quot;describedby&quot;
+curl -fsS https://&lt;host&gt;/docs/vision.md | head -20
+</code></pre>
+<p>Target: both link relations present for 100% of the top 20 pages; <code>.md</code> body renders as CommonMark and carries the same author/date/licence header as the HTML page.</p>
+<p><strong>Check 4 — token budgets</strong></p>
+<pre><code class="language-python">import pathlib, tiktoken  # 0.14.0
+enc = tiktoken.get_encoding(&quot;o200k_base&quot;)
+budgets = {&quot;llms.txt&quot;: 2000, &quot;index.md&quot;: 8000, &quot;docs/*.md&quot;: 12000, &quot;research/*.md&quot;: 6000}
+for pattern, limit in budgets.items():
+    for path in pathlib.Path(&quot;.&quot;).glob(pattern):
+        n = len(enc.encode(path.read_text(encoding=&quot;utf-8&quot;)))
+        status = &quot;PASS&quot; if n &lt;= limit else &quot;FAIL&quot;
+        print(f&quot;{status} {path}: {n}/{limit}&quot;)
+        assert n &lt;= limit, f&quot;{path} over budget&quot;
+</code></pre>
+<p>Target: 100% PASS; report the largest page in the log every run.</p>
+<p><strong>Check 5 — sitemap and feed validity</strong></p>
+<pre><code class="language-sh">xmllint --noout --schema https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd sitemap.xml
+test &quot;$(grep -c '&lt;url&gt;' sitemap.xml)&quot; -le 50000
+test &quot;$(stat -c%s sitemap.xml)&quot; -le 52428800
+xmllint --noout feed.atom   # RFC 4287 namespace http://www.w3.org/2005/Atom
+</code></pre>
+<p>Target: schema valid; each <code>&lt;loc&gt;</code> resolves 200; every human page in the corpus appears exactly once; no <code>.md</code> alternates listed.</p>
+<p><strong>Check 6 — structured data matches visible text</strong></p>
+<pre><code class="language-sh">python3 -c 'import json,re,sys; h=open(&quot;docs/vision.html&quot;).read(); s=re.search(r&quot;&lt;script type=\&quot;application/ld\\+json\&quot;&gt;(.*?)&lt;/script&gt;&quot;,h,re.S).group(1); d=json.loads(s); print(d[&quot;@context&quot;], d[&quot;@type&quot;], d.get(&quot;author&quot;)); assert d[&quot;headline&quot;] in h'
+</code></pre>
+<p>Target: valid JSON-LD 1.1; <code>@type</code>, <code>author</code>, <code>datePublished</code>, <code>license</code> present; headline/title visible in the HTML body; zero AI-only fields.</p>
+<p><strong>Check 7 — real crawler access from logs (weekly)</strong></p>
+<pre><code class="language-sh">zgrep -hE 'GPTBot|OAI-SearchBot|PerplexityBot|ClaudeBot|Claude-SearchBot|Applebot|Googlebot' access.log*.gz \
+  | awk '{print $7, $9}' | sort | uniq -c | sort -rn
+</code></pre>
+<p>Target: allowed agents return a nonzero share of 200 responses; any allowed agent returning 403/404 triggers investigation of WAF/Bot Fight Mode rules. Verify claimed IPs against the vendors' published JSON endpoints before adding any allow rule.</p>
+<p><strong>Check 8 — foundation scorecard (publish with each audit)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Check</th>
+<th>Pass condition</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td>RFC 9309 robots.txt with named AI groups</td>
+<td>Check 1 green</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>llms.txt v2.1 structural check</td>
+<td>Check 2 green</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>sitemap.xml + Atom feed</td>
+<td>Check 5 green</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Parsability</td>
+<td><code>.md</code> alternates advertised</td>
+<td>Check 3 green</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Parsability</td>
+<td>token budgets</td>
+<td>Check 4 green</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Parsability</td>
+<td>CommonMark parser pinned</td>
+<td>CI prints pinned version</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Citation</td>
+<td>JSON-LD + Schema.org on key pages</td>
+<td>Check 6 green</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Agency</td>
+<td>AGENTS.md present with vision invariant</td>
+<td>File exists and is linked from README</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ethics</td>
+<td>human-visible content parity</td>
+<td>Manual spot-check of 5 pages recorded with evidence</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>16</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Target before any downstream AEO/agentic work: <strong>≥12/16 (75%)</strong>, with all three Discovery checks green. A failing Discovery layer blocks the audit — foundations first.</p>
+<h2 id="5-what-would-break-this-recommendation">5. What would break this recommendation<a class="headerlink" href="#5-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Event that breaks it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>llms.txt is a useful convention but not a ranking factor</td>
+<td>A major engine documents it as a requirement, or the proposal is abandoned / absorbed into a standards body</td>
+<td>llmstxt.org version changes; a vendor's official crawler docs or Google Search Central note changes; IANA/IETF/W3C registry entry appears</td>
+</tr>
+<tr>
+<td>Vendor tokens must be managed individually</td>
+<td>IETF aipref <code>Content-Usage</code> or the training-preference token reaches RFC status and vendors honour it</td>
+<td>Datatracker IESG state moves from "I-D Exists" to "RFC Published"; vendor help-centre text changes; Anthropic updates its "How Anthropic honors website preferences" section</td>
+</tr>
+<tr>
+<td>Search/retrieval crawlers can be allowed while training is refused</td>
+<td>Vendors merge purposes into mixed-purpose crawlers and stop honouring the distinction</td>
+<td>Cloudflare notes mixed-purpose exclusions; vendor bot docs merge <code>SearchBot</code> and training crawler descriptions</td>
+</tr>
+<tr>
+<td>User-triggered fetchers are outside robots.txt control</td>
+<td>Vendors begin applying robots.txt to user-driven fetches, or regulators require it</td>
+<td>OpenAI/Perplexity/Anthropic bot-doc wording changes</td>
+</tr>
+<tr>
+<td>WebMCP stays experimental</td>
+<td>It ships in stable Chrome plus another engine and enters a W3C standards track</td>
+<td>chromestatus.com feature 5117755740913664; W3C Web Machine Learning CG → WG transition</td>
+</tr>
+<tr>
+<td>MCP stays foundation-governed and open</td>
+<td>Governance changes or the spec fragments into incompatible vendor forks</td>
+<td>AAIF announcements; schema revision path on modelcontextprotocol.io</td>
+</tr>
+<tr>
+<td>robots.txt is sufficient as a statement of preference</td>
+<td>A binding TDM/rights regime replaces voluntary signals</td>
+<td>EU/EU-directive guidance; Cloudflare Content Signals "use=" experiment becoming mandatory; IETF aipref legal framing changes</td>
+</tr>
+<tr>
+<td>Token-proxy budgets are useful</td>
+<td>Model tokenizers diverge so far that a tiktoken count no longer predicts truncation</td>
+<td>New dominant encoding in tiktoken releases; observed lossy ingestion in real citation tests</td>
+</tr>
+<tr>
+<td>Markdown alternates are acceptable to humans</td>
+<td>Human readers treat <code>.md</code> as the primary site and the designed UI becomes decorative</td>
+<td>Usability testing of the built site — a HUMANUXUI-specific risk, not a vendor one</td>
+</tr>
+<tr>
+<td>CDN enforcement does not lock the project in</td>
+<td>HUMANUXUI adopts a CDN-only policy with no exportable config</td>
+<td>Any access rule that exists only in a dashboard; audit before adoption</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-honesty-notes">6. Honesty notes<a class="headerlink" href="#6-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Today is 29 Nov 2026. llms.txt v2.1 was modified <strong>28 Nov 2026</strong>, one day before this audit — this specification is demonstrably fast-moving and must be re-read, not remembered.</li>
+<li>No HUMANUXUI code, git repository or site exists yet. Every check in §7 is a proposed CI check, <strong>not a test that was run</strong>; there is no observed crawl traffic, no measured token counts for real pages, and no evidence that any AI system ingests HUMANUXUI content. Nothing here is a success claim.</li>
+<li>All versions and statuses above were fetched from live official pages on 29 Nov 2026. Where a source described a version as "may change" (OpenAI/Perplexity user-agent strings), that caveat is preserved.</li>
+<li>Google Search Central explicitly states that no new machine-readable files are needed for AI Overviews/AI Mode. I found <strong>no official vendor documentation stating that publishing llms.txt causes citation</strong>. Adoption of llms.txt is real (vendors and docs platforms publish their own files), but its effect on citation is unverified. Confidence for its <em>effect</em> is therefore MEDIUM at best.</li>
+<li>llms-full.txt is not defined in the v2.1 proposal text I fetched. I did not find a normative source for its format; it is reported here only as an unofficial companion convention (confidence LOW).</li>
+<li>Repeated web searches for Cloudflare marketing blog posts returned no results and two guessed blog URLs returned 404. All Cloudflare claims in this report come instead from <code>developers.cloudflare.com</code> pages fetched successfully, each with a visible <code>dateModified</code>.</li>
+<li><code>contentsignals.org</code> returned only the title "Content Signals" (apparently JavaScript-rendered); the technical claims come from Cloudflare's documentation, not from that site's body text.</li>
+<li>The token budgets (2,000 / 8,000 / 12,000 / 6,000) are my engineering judgement about context-window ergonomics, not published limits from any model vendor. They should be recalibrated against real ingestion observations.</li>
+<li>Web Bot Auth relies on IETF <strong>drafts</strong> for directory and architecture; only the underlying HTTP Message Signatures primitive is an RFC. Do not describe Web Bot Auth itself as standardised.</li>
+<li>MCP is widely described as an "industry standard" and is now foundation-governed, but it is neither an IETF RFC nor a W3C Recommendation; this report uses the precise phrase "open protocol / de-facto industry standard".</li>
+<li>The recommended default posture — allow retrieval/search crawlers, refuse training unless the initiator ratifies otherwise — is a <strong>proposed stance derived from the founding vision</strong>, not the initiator's recorded decision. It must be confirmed and written into <code>docs/agent-policy.md</code> before implementation.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

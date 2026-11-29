@@ -1,0 +1,1325 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-19/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-19 — Performance and Sustainability Tooling - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-19-performance-and-sustainability-tooling" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-19 — Performance and Sustainability Tooling
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Recommendations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rum-tools-that-collect-user-data-explicit-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RUM tools that collect user data — explicit flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adoption-path-from-markdown-only-research-no-git-no-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adoption path (from Markdown-only research, no git, no code)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-19-performance-and-sustainability-tooling">FS-19 — Performance and Sustainability Tooling<a class="headerlink" href="#fs-19-performance-and-sustainability-tooling" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F19 (HUMANUXUI future-stack fleet) · <strong>Verified:</strong> 29 November 2026 · <strong>Domain:</strong> performance measurement, CI performance gates, privacy-preserving RUM, image/font optimisation, static-site advantage, carbon/energy estimation.</p>
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides how HUMANUXUI measures and <em>enforces</em> speed and energy use. For this project, speed is not a vanity score: a slow or battery-hungry page is a small act of disrespect for a human's time and device. The vision demands "design for humans first", anti-surveillance, local control and open source at every layer — so the measurement stack must (a) use open standards and open-licensed tools, (b) make budgets <em>enforceable in CI</em> rather than aspirational in a document, and (c) avoid turning visitors into a tracking dataset. The territory covers: the Core Web Vitals metric set (with INP as the responsiveness metric), lab auditing (Lighthouse / Lighthouse CI), bundle budgets (size-limit, and why bundlesize is retired), real-user measurement that does not collect personal data (web-vitals + first-party beacon, CrUX, RUM Archive), build-time image and font optimisation, the performance case for static rendering, and carbon/energy estimation (Sustainable Web Design Model, CO2.js, SCI, Impact Framework, carbon.txt). Every tool below was checked against an official site, repository, npm/PyPI registry or standards-body page on 29 November 2026.</p>
+<h2 id="2-recommendations">2. Recommendations<a class="headerlink" href="#2-recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Primary metric set: Core Web Vitals with INP</td>
+<td>LCP (≤2.5 s), INP (≤200 ms), CLS (≤0.1); TTFB (≤800 ms) and FCP as diagnostics</td>
+<td>Stable: INP replaced FID as a Core Web Vital on 12 Mar 2024; web.dev INP page and CWV guidance current (verified 2026-11). Experimental soft-navigation variants added to CrUX from Sep/Oct 2026 (Chrome 151) — not stable scores</td>
+<td>https://web.dev/articles/inp · https://web.dev/blog/inp-cwv-launch · https://developer.chrome.com/docs/crux/release-notes</td>
+<td>Measures what a human actually feels — responsiveness, loading, visual stability — not server vanity metrics; gives an objective, shared language for "respect the user's time"</td>
+<td>W3C/Web Platform metrics maintained by Chrome with public spec and long deprecation cycles; thresholds encoded in the <code>web-vitals</code> library itself</td>
+<td>Google-defined thresholds can change; lab tools are proxies, not field truth. Soft-nav variants are explicitly experimental — do not gate CI on them yet</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Privacy-preserving field benchmark (aggregate RUM)</td>
+<td>Chrome UX Report (CrUX) — public aggregate dataset via BigQuery / CrUX API / CrUX Vis</td>
+<td>Stable, monthly dataset; docs release notes show Sep 2026 soft-nav experimental variants; verified 2026-11</td>
+<td>https://developer.chrome.com/docs/crux · https://developer.chrome.com/docs/crux/release-notes</td>
+<td>Gives real-world field data without HUMANUXUI collecting anything from its own visitors — "connect, not collect" applied to performance</td>
+<td>Backed by a public, documented dataset and API; long-running since 2020</td>
+<td>Only covers eligible, sufficiently trafficked origins and opted-in Chrome users; not a substitute for measuring your own site. <strong>Google collects from Chrome users</strong> — but the published data is aggregated, no personal data</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>First-party field measurement (RUM instrumentation)</td>
+<td><code>web-vitals</code> (GoogleChrome/web-vitals), standard build; attribution build only when debugging</td>
+<td>v6.2.3 (published 5 Oct 2026), Apache-2.0; ~3 KB brotli (standard), +~1.5 KB attribution; soft-nav support in v6; verified 2026-11</td>
+<td>https://github.com/GoogleChrome/web-vitals · https://registry.npmjs.org/web-vitals/latest · https://raw.githubusercontent.com/GoogleChrome/web-vitals/main/README.md</td>
+<td>Tiny, dependency-free, deferred-by-design library; its own README recommends <code>navigator.sendBeacon()</code> to <strong>your own</strong> <code>/analytics</code> endpoint — no vendor, no cookies, no user IDs required</td>
+<td>Matches Chrome's own metric definitions; actively released (6.0.0 → 6.2.3 in Jul–Oct 2026); <code>id</code>/<code>delta</code> allow aggregation without storing session identity</td>
+<td>The README also documents GA4/GTM integrations — <strong>do not use those</strong> if you want anti-surveillance. Attribution data can contain element selectors; strip or hash before storing. CDN examples in the README still say <code>@5</code> while npm latest is <code>6.2.3</code> (docs lag)</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Anonymised public RUM dataset for comparison/research</td>
+<td>RUM Archive</td>
+<td>Live and maintained; data contributed by Akamai mPulse and Cloudflare RUM, sponsored by Akamai and Cloudflare; site content Apache-2.0; verified 2026-11</td>
+<td>https://rumarchive.com/ · https://rumarchive.com/docs/methodology</td>
+<td>Free, publicly queryable, <strong>sampled and anonymised</strong> page loads — research-grade field data with no signup and no tracking of HUMANUXUI users</td>
+<td>Open dataset + documented methodology + contribution path; useful for studying third-party cost and Baseline adoption</td>
+<td><strong>The contributing vendors do collect RUM from their own customers' users</strong> — the archive itself is anonymised, but this is not a "nobody collects anything" tool. Coverage and vendor mix can skew results; not a CI gate</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lab auditing engine</td>
+<td>Lighthouse (CLI / Node module)</td>
+<td>v13.6.0, Apache-2.0, Node ≥22.19; published via npm with SLSA provenance; verified 2026-11</td>
+<td>https://registry.npmjs.org/lighthouse/latest · https://github.com/GoogleChrome/lighthouse</td>
+<td>Open-source, runs locally with no account or data upload; gives reproducible audit evidence before shipping</td>
+<td>Google-maintained, version-matched to Lighthouse CI, long release history; metrics align with CWV</td>
+<td>Lab throttling is a model, not real network/device; results vary by host. npm metadata shows a <code>@sentry/node</code> dependency in the CLI's error reporting — tooling-level telemetry, not app RUM; disable/verify before strict privacy claims</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CI performance gate (lab)</td>
+<td>Lighthouse CI (<code>@lhci/cli</code>) with <code>assert</code> + <strong>self-hosted</strong> LHCI server</td>
+<td>v0.16.1, Apache-2.0, Node ≥22.19; depends on lighthouse 13.6.0; official docs use <code>@lhci/cli@0.16.x</code>; verified 2026-11</td>
+<td>https://github.com/GoogleChrome/lighthouse-ci · https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/docs/getting-started.md</td>
+<td>Turns budgets into build failures — "enforceable, not aspirational". Self-hosted server keeps reports on our infrastructure</td>
+<td>Official tool, open source, explicit assertion config (<code>lighthouse:recommended</code> preset), <code>staticDistDir</code> works for a plain static site with no build step</td>
+<td>Default <code>temporary-public-storage</code> upload makes reports <strong>public</strong> — avoid. Server has no auth by default; README warns to configure security. GitHub App/PAT tokens must be secret. High learning curve — Lighthouse team recommends ramping up gradually</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>JS bundle performance budget</td>
+<td>size-limit (+ <code>@size-limit/file</code>, <code>@size-limit/preset-app</code>, <code>--why</code>)</td>
+<td>v14.3.0, MIT; last publish 22 Oct 2026; 2.1M weekly downloads; verified 2026-11</td>
+<td>https://npmjs.com/package/size-limit · https://raw.githubusercontent.com/ai/size-limit/main/README.md</td>
+<td>Fails CI when a PR adds costly JS; can budget <strong>execution time</strong> on a low-end device, not just bytes — directly respects the human's device and energy</td>
+<td>Supports esbuild/rolldown/webpack plugins, tree-shaking-aware checks, GitHub Action PR comments; actively maintained (14.0 → 14.3 in Sep–Oct 2026)</td>
+<td>Time-based checks need headless Chrome and are host-dependent (docs say unstable). Discourages measuring CSS with webpack plugin (<code>webpack: false</code> needed). Budget must be re-baselined honestly, not set to current bloat +25% forever</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bundle diagnosis (not a gate)</td>
+<td>rollup-plugin-visualizer</td>
+<td>v7.3.0, MIT; verified 2026-11</td>
+<td>https://registry.npmjs.org/rollup-plugin-visualizer/latest</td>
+<td>Shows <em>why</em> a bundle is big so the budget can be met by removing weight, not by hiding it</td>
+<td>Framework-agnostic Rollup/Vite plugin; static HTML report, no data egress</td>
+<td>Diagnostic only — never treat a report as a pass. Version moves with bundler ecosystem</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Build-time image optimisation</td>
+<td>sharp (libvips-backed)</td>
+<td>v0.35.6, Apache-2.0, Node ≥20.9, libvips ≥8.18.8; verified 2026-11</td>
+<td>https://registry.npmjs.org/sharp/latest · https://sharp.pixelplumbing.com</td>
+<td>Generates right-sized AVIF/WebP/WebP assets at build time: fewer bytes transferred, less device CPU and battery, better LCP and carbon estimate</td>
+<td>Mature, native library with broad platform binaries and provenance; format support (AVIF/WebP) built in</td>
+<td>Native binary install can be fragile on unusual platforms. Must set explicit <code>width</code>/<code>height</code>/<code>aspect-ratio</code> in markup or CLS regresses. Do not add an image CDN that exfiltrates visitor IPs</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Self-hosted font optimisation</td>
+<td>fonttools (<code>pyftsubset</code>) + CSS <code>@font-face</code> with <code>font-display: swap</code> and metric overrides (<code>size-adjust</code>, <code>ascent-override</code>)</td>
+<td>fonttools 4.69.1, MIT, Python ≥3.11; MDN <code>font-display</code> is Baseline "Widely available", page last modified 10 Sep 2026; verified 2026-11</td>
+<td>https://pypi.org/pypi/fonttools/ · https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display</td>
+<td>Subset to the glyphs actually used, self-host WOFF2, avoid a third-party font CDN that tracks visitors — privacy plus smaller, swap-friendly text</td>
+<td>Open-source tooling + W3C CSS Fonts Level 4 descriptors; no vendor lock-in; subsets are reproducible in CI</td>
+<td>Subsetting must be rerun when copy changes or glyphs go missing. Over-aggressive metric overrides cause visual drift. Test fallback metrics across platforms</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Rendering architecture: static-first baseline</td>
+<td>Static rendering / build-time prerendering (static HTML files on CDN), minimal client JS</td>
+<td>Guidance stable; web.dev "Rendering on the Web" last updated 5 Jan 2026 — static rendering gives fast FCP, consistently fast TTFB, lower TBT/INP when JS is limited; verified 2026-11</td>
+<td>https://web.dev/articles/rendering-on-the-web</td>
+<td>Fastest, lowest-energy default: no per-request render cost, cacheable HTML, works with JS disabled — progressive enhancement over "one app for the price of two"</td>
+<td>Durable web platform behaviour (HTML, CDN caching); every major framework can emit static output, so the choice is portable</td>
+<td>Must generate a file per URL — poor fit for highly personalised or huge/unpredictable URL spaces. A static generator choice is cross-cutting; keep it swappable</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Page carbon estimation (open methodology)</td>
+<td>Sustainable Web Design Model (SWDM) v4</td>
+<td>v4 published for community feedback in 2024, now in use; Website Carbon says "now using V4"; CO2.js implemented v4 from 0.16 (1 Jul 2024); verified 2026-11</td>
+<td>https://www.thegreenwebfoundation.org/news/understanding-the-latest-sustainable-web-design-model-update/ · https://www.websitecarbon.com/</td>
+<td>Open, multi-organisation methodology: operational/embodied split per segment plus a Green Hosting Factor — transparency instead of a mysterious score</td>
+<td>Versioned, peer-reviewed methodology with published data sources; v4 estimates are ~⅔ lower than v3, so re-baseline rather than compare across versions</td>
+<td>Transfer is a proxy for energy; estimates are not measurements. v3→v4 numbers are not comparable — record the model version with every number</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Carbon estimation library (CI/reporting)</td>
+<td>CO2.js (<code>@tgwf/co2</code>)</td>
+<td>v0.19.0, Apache-2.0, Node ≥14; published 29 Jun 2026; v0.19 adds carbon.txt lookup via GWF API (free API key); verified 2026-11</td>
+<td>https://registry.npmjs.org/@tgwf/co2/latest · https://www.thegreenwebfoundation.org/news/release-guide-co2-js-v0-19/ · https://github.com/thegreenwebfoundation/co2.js</td>
+<td>Open-source, runs locally, built on SWDM v4 and the 1 byte model with Ember grid-intensity data — fits local-first and auditability</td>
+<td>Linux Foundation/JDF-associated Green Web Foundation governance; modular exports (<code>/data</code>, <code>/hosting</code>, <code>/carbon-txt</code>)</td>
+<td>Carbon.txt lookups egress a domain to the GWF API and require a key — optional, keep it out of the default build. Grid data is regional average, not real-time marginal carbon</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Carbon accounting standard + engine</td>
+<td>SCI (Software Carbon Intensity) specification with Impact Framework (<code>@grnsft/if</code>)</td>
+<td>SCI is described by GSF as an "ISO-recognized standard"; the published spec uses ISO/IEC front matter. Impact Framework v1.1.1, MIT, npm <code>stability: stable</code>; verified 2026-11</td>
+<td>https://if.greensoftware.foundation/pipelines/sci/ · https://github.com/Green-Software-Foundation/iso_update_review/blob/main/Software_Carbon_Intensity_Specification.md · https://registry.npmjs.org/@grnsft/if/latest</td>
+<td>SCI is a <em>rate</em> per functional unit (per user/visit), so efficiency gains are measurable without offsets; excludes offsets by design — honest accounting</td>
+<td>Foundation-backed (GSF, a Linux Foundation JDF project), open spec developed via public GitHub consensus; IF provides an open plugin pipeline</td>
+<td>The exact ISO catalogue number was <strong>not verified</strong> — claim only "ISO-recognised" per GSF. The published IF example excludes end-user device/embodied carbon. Needs telemetry (CPU, grid intensity, users) we do not yet have</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Machine-readable sustainability disclosure</td>
+<td>carbon.txt</td>
+<td>v0.6 (12 Oct 2026, with certification schemes, measurement data, disclosure descriptions); open-source syntax, validator and plugin architecture; verified 2026-11</td>
+<td>https://carbontxt.org/ · https://www.thegreenwebfoundation.org/news/carbon-txt-v0-6-certification-schemes-measurement-data-and-more/</td>
+<td>"Connect not collect": publish our own sustainability data at a well-known URL rather than harvesting anyone's — perfectly aligned with anti-surveillance and open data</td>
+<td>Extensible open syntax, GWF-backed, adopted by multiple public organisations; versioned and schema-driven</td>
+<td>v0.6 is still a 0.x spec — schema may change. Publishing disclosure is a governance/legal decision, not just a technical one</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Public awareness / baseline estimator (no install)</td>
+<td>Website Carbon Calculator</td>
+<td>Live, using SWDM v4; global average quoted ~0.36 g CO2e/page view; free web tool by Wholegrain Digital; verified 2026-11</td>
+<td>https://www.websitecarbon.com/ · https://www.websitecarbon.com/how-does-it-work/</td>
+<td>A zero-install sanity check and a badge that invites conversation about low-carbon design; no visitor tracking performed by us</td>
+<td>Backed by the open SWDM; useful as an external cross-check of our own CO2.js numbers</td>
+<td>Hosted third-party service: submitting a URL is a network action; treat results as estimates and never as a CI gate. Run CO2.js locally for reproducible numbers</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Privacy-friendly aggregate traffic analytics (optional)</td>
+<td>Plausible Community Edition (self-hosted), MIT JavaScript tracker</td>
+<td>v3.2.2 (released 23 Nov 2026), AGPL-3.0 server / MIT tracker; no cookies, no IP or personal data stored; verified 2026-11</td>
+<td>https://github.com/plausible/analytics · https://github.com/plausible/analytics/releases · https://plausible.io/data-policy</td>
+<td>If any analytics are needed, "measure traffic, not individuals" matches the vision; self-hosting keeps data under our control, script is tiny</td>
+<td>Independent, subscriber-funded (no ad-tech data model), open source, EU-based cloud option; CE has CSV/API export</td>
+<td><strong>Not a CWV/INP RUM tool</strong> — still needs <code>web-vitals</code> for field performance. AGPL obligations on modified server code; self-host means patching. Two 2026 security releases (May and Nov) make upgrade discipline mandatory — deploy ≥v3.2.2</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rum-tools-that-collect-user-data-explicit-flags">RUM tools that collect user data — explicit flags<a class="headerlink" href="#rum-tools-that-collect-user-data-explicit-flags" title="Permanent link">&para;</a></h3>
+<p>Per the brief, these are <strong>flagged</strong> rather than recommended. They are not "privacy-preserving RUM" and would conflict with the vision unless separately justified with consent and a documented data map.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Status verified 2026-11</th>
+<th>Data-collection flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel Speed Insights</td>
+<td>Available on all plans; docs last updated 1 Sep 2026; full Core Web Vitals, breakdowns and Drains require paid "Speed Insights Plus"</td>
+<td><strong>Collects user data:</strong> official docs state "Vercel tracks Speed Insights events on all deployed production, preview, and custom environments" — per-visitor performance telemetry stored on Vercel infrastructure, with no opt-out from collection per environment. Convenient, but it is a third-party data silo and a paid upgrade path; not our primary RUM. Source: https://vercel.com/docs/speed-insights</td>
+</tr>
+<tr>
+<td>Google Analytics 4 (with <code>web-vitals</code> GA4 recipe)</td>
+<td><code>web-vitals</code> README documents <code>gtag('event', ...)</code> delivery to GA4</td>
+<td><strong>Collects user data</strong> and is precisely the ad-tech/surveillance model the vision rejects. Do not use as the RUM sink; the library's GA4 example is documented capability, not a recommendation for this project</td>
+</tr>
+<tr>
+<td>Sentry / Datadog RUM (SaaS)</td>
+<td>Commercial RUM products; Datadog advertises RUM on "100% of your traffic"</td>
+<td><strong>Collects user data</strong> at session level and locks data into a vendor. Self-hosted Sentry exists but is heavy; prefer the first-party beacon</td>
+</tr>
+<tr>
+<td>Lighthouse CI <code>temporary-public-storage</code></td>
+<td>Official docs: reports go to temporary <strong>public</strong> storage, accessible to anyone with the URL</td>
+<td>Not visitor data, but it is <strong>report egress</strong> to a public URL. Use the self-hosted LHCI server or assertions-only with no upload</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-do-not-use-retire">3. Do not use / retire<a class="headerlink" href="#3-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>First Input Delay (FID)</strong> — deprecated as a Core Web Vital; replaced by INP on 12 March 2024. Chrome is deprecating support and tools show a deprecation notice. Building new gates around FID would measure the wrong thing. Source: https://web.dev/blog/inp-cwv-launch</li>
+<li><strong><code>bundlesize</code></strong> — npm latest <code>0.18.2</code>, last published <strong>15 Mar 2024</strong> (≈2 years 9 months stale at verification date); repo not formally archived but its README still advertises Travis CI, CircleCI, Wercker and Drone plus a GitHub-token-based status API. Use <code>size-limit</code> 14.3.0 instead. Source: https://registry.npmjs.org/bundlesize · https://github.com/siddharthkp/bundlesize</li>
+<li><strong>Lighthouse CI <code>temporary-public-storage</code></strong> — public report URLs by default; use the open-source self-hosted LHCI server (with auth configured) or assertions with no upload. Source: https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/docs/getting-started.md</li>
+<li><strong>Third-party font CDNs / Google Fonts as an automatic default</strong> — external request, potential visitor tracking and render-blocking/FOUT cost. Self-host subsets with fonttools and <code>font-display: swap</code>; MDN marks <code>font-display</code> Baseline widely available. Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display</li>
+<li><strong>Unmeasured "fast enough" claims / aspirational budgets</strong> — explicitly rejected: the project has no code or CI yet, so every performance number must come from a command that can be re-run. A budget that is not a failing build is a wish.</li>
+<li><strong>Carbon offset narratives used to claim a lower SCI</strong> — the SCI specification explicitly excludes offsets/avoidance from score reduction. Source: https://github.com/Green-Software-Foundation/iso_update_review/blob/main/Software_Carbon_Intensity_Specification.md</li>
+<li><strong>SCI for Web as a production gate</strong> — Green Web Foundation has been developing it through 2026 ("defining a new standard for carbon measurement in web applications", Jul/Oct 2026); it is <strong>in development</strong>, not a stable standard. Watch item only. Source: https://www.thegreenwebfoundation.org/news/a-july-sci-for-web-update-defining-a-new-standard-for-carbon-measurement-in-web-applications/</li>
+<li><strong>Any RUM vendor that requires session-level visitor data by default</strong> (see flag table above).</li>
+</ul>
+<h2 id="4-adoption-path-from-markdown-only-research-no-git-no-code">4. Adoption path (from Markdown-only research, no git, no code)<a class="headerlink" href="#4-adoption-path-from-markdown-only-research-no-git-no-code" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Stage 0 — make the repository real (prerequisite for every gate).</strong> <code>git init</code>, choose and add <code>LICENSE</code>, write a <code>README.md</code>, add a minimal <code>package.json</code> with a pinned Node version and a <code>CI=true</code> test script. All verification below must be runnable by one command; anything that cannot run is "not proven yet", never a pass. Nothing in this domain can be enforced without git + CI.</li>
+<li><strong>Stage 1 — write the budget before the code.</strong> Add <code>docs/perf-budget.md</code>: LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1, TTFB ≤800 ms; initial JS ≤150 KB brotli (starting value to be replaced with a measured baseline); page estimate target e.g. ≤0.5 g CO2e/page view using SWDM v4. Install <code>size-limit</code> 14.3.0 + <code>@size-limit/file</code> and add a <code>size</code> script that <strong>fails</strong> the test script. Use <code>--why</code> only for diagnosis.</li>
+<li><strong>Stage 2 — build the static-first baseline.</strong> Ship prerendered HTML, no framework hydration on content pages, no third-party scripts by default. Generate images with <code>sharp</code> 0.35.6 into AVIF/WebP at build time with explicit dimensions; subset fonts with <code>fonttools</code> 4.69.1 into self-hosted WOFF2, <code>font-display: swap</code>, metric overrides. Run Lighthouse 13.6.0 locally on the built output and record the JSON evidence.</li>
+<li><strong>Stage 3 — CI lab gate.</strong> Add <code>@lhci/cli</code> 0.16.1 with <code>staticDistDir</code> and <code>assert.preset: 'lighthouse:recommended'</code>, <strong>no</strong> <code>temporary-public-storage</code>. Start with assertions disabled/relaxed, burn down failures, then tighten. If report history is needed, deploy the open-source LHCI server on our own infrastructure with auth — not a public URL.</li>
+<li><strong>Stage 4 — privacy-preserving field data.</strong> Defer <code>web-vitals</code> 6.2.3 after user-impacting code; batch metrics with <code>navigator.sendBeacon()</code> to a first-party endpoint; store only aggregate distributions (p75), route, metric name and coarse device class — no user IDs, no IP persistence, no attribution selectors by default. Use CrUX and RUM Archive as external benchmarks; add a documented notice in the privacy policy that only aggregate performance counters are processed.</li>
+<li><strong>Stage 5 — sustainability accounting.</strong> Use CO2.js 0.19.0 locally with SWDM v4 to produce a per-page estimate; record the model version alongside the number. Publish a <code>carbon.txt</code> v0.6 file at the well-known path when the organisation is ready. Only after hosting telemetry exists (CPU, grid intensity, users per timestep), wire SCI via Impact Framework 1.1.1; keep it as a reported metric, not a build gate, until the data is real.</li>
+<li><strong>Stage 6 — make it durable.</strong> A quarterly "versions and thresholds" review that re-runs every gate and updates the table above; CI fails on budget regressions; every success claim in docs links to command output. Keep Vercel Speed Insights and GA4 out of the default configuration; if someone adds them, require a documented data map and consent analysis first.</li>
+</ol>
+<h2 id="5-what-would-break-this-recommendation">5. What would break this recommendation<a class="headerlink" href="#5-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Assumption</th>
+<th>Break event</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CWV thresholds and INP definition stay stable</td>
+<td>Google changes thresholds or adds a fourth CWV</td>
+<td>web.dev/blog CWV announcements; Chrome release notes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CrUX remains a free, aggregate, public dataset</td>
+<td>API paywall, coverage criteria change, or aggregation weakened</td>
+<td>CrUX release-notes page; BigQuery dataset announcement notices</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>web-vitals</code> stays tiny, dependency-free and Apache-2.0</td>
+<td>Bundle grows materially or licence changes</td>
+<td>npm dist tarball size; repo LICENSE and release notes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RUM Archive stays anonymised and free</td>
+<td>Contributors withdraw or dataset becomes gated</td>
+<td>rumarchive.com homepage/datasets; contributor list</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lighthouse remains open source and locally runnable</td>
+<td>Metrics diverge from CWV, or CLI telemetry becomes mandatory</td>
+<td>Lighthouse releases; npm dependency list</td>
+</tr>
+<tr>
+<td>6</td>
+<td>LHCI assertions can run without uploading reports</td>
+<td>Upload becomes mandatory or self-host server abandoned</td>
+<td>lighthouse-ci docs/getting-started; server repo activity</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>size-limit</code> keeps failing CI on cost regressions</td>
+<td>Project abandoned or bundler support drops our stack</td>
+<td>npm publish date; preset compatibility with our bundler</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Visualizer supports our bundler</td>
+<td>Plugin stops tracking Rollup/Vite</td>
+<td>npm releases; issue tracker</td>
+</tr>
+<tr>
+<td>9</td>
+<td>AVIF/WebP remain the best-supported modern formats</td>
+<td>New format (e.g. JPEG XL) becomes Baseline and preferable</td>
+<td>MDN/Baseline status; sharp release notes</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>font-display: swap</code> and metrics descriptors remain widely supported</td>
+<td>Baseline status regresses or variable-font workflow changes</td>
+<td>MDN Baseline badge; CSS Fonts WG drafts</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Static rendering fits the product's URL/personalisation needs</td>
+<td>HUMANUXUI needs per-user live data on most routes</td>
+<td>Growing number of routes requiring SSR/personalisation</td>
+</tr>
+<tr>
+<td>12</td>
+<td>SWDM v4 remains the current model</td>
+<td>v5 published with non-comparable numbers</td>
+<td>GWF/Wholegrain model update posts</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CO2.js stays open and locally usable</td>
+<td>Carbon lookups become API-key-only for core estimates</td>
+<td>CO2.js release notes and API docs</td>
+</tr>
+<tr>
+<td>14</td>
+<td>SCI is genuinely ISO-recognised and IF remains open</td>
+<td>ISO catalogue confirms a different status, or spec is withdrawn</td>
+<td>ISO catalogue entry; GSF standards repo; IF npm stability field</td>
+</tr>
+<tr>
+<td>15</td>
+<td>carbon.txt stays open and machine-readable</td>
+<td>v1 breaks syntax or GWF ends stewardship</td>
+<td>carbontxt.org syntax/releases; GWF news</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Website Carbon Calculator stays free and SWDM-aligned</td>
+<td>Service becomes paid-only or drops v4</td>
+<td>Website Carbon homepage/methodology page</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Plausible CE stays privacy-first and patched</td>
+<td>AGPL terms or security posture change; no timely patches</td>
+<td>GitHub releases/security advisories; data-policy page</td>
+</tr>
+<tr>
+<td>Flag row</td>
+<td>Vercel Speed Insights remains a third-party collector</td>
+<td>It becomes self-hostable/aggregation-only, or collection becomes opt-in per environment</td>
+<td>Vercel Speed Insights docs and privacy policy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-honesty-notes">6. Honesty notes<a class="headerlink" href="#6-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>ISO status of SCI:</strong> Green Software Foundation and its Impact Framework docs call SCI "ISO-recognised", and the published specification carries ISO/IEC-style front matter, but I could <strong>not</strong> verify an ISO catalogue number or publication date from iso.org (searches returned no results). I therefore mark SCI confidence MEDIUM and use only the GSF wording, not "ISO 21068" or any invented number.</li>
+<li><strong>npm <code>@lhci/cli</code> root package.json</strong> on the <code>main</code> branch shows a <code>0.1.0</code> placeholder; the published registry package is <strong>0.16.1</strong> and the official docs install <code>0.16.x</code>. Version above is the published one.</li>
+<li><strong><code>web-vitals</code> docs lag the package:</strong> README CDN examples still reference <code>@5</code>, while npm <code>latest</code> is <code>6.2.3</code> (5 Oct 2026). Use the npm version and self-host the built files (the README itself recommends self-hosting over third-party CDNs for security, reliability and performance).</li>
+<li><strong><code>bundlesize</code> is stale, not formally archived:</strong> GitHub shows no archived banner; the retirement call is based on the 15 Mar 2024 npm publish date and obsolete CI guidance.</li>
+<li><strong>RUM Archive provenance:</strong> data comes from Akamai mPulse and Cloudflare RUM. The archive is anonymised and aggregated, but those vendors collect from their own customers' users — it is not a "no data collected anywhere" option.</li>
+<li><strong>Vercel Speed Insights</strong> docs were last updated 1 Sep 2026; full CWV breakdowns, country views and Drains require the paid "Speed Insights Plus" tier. It collects events on all deployed environments — flagged, not recommended as the primary RUM.</li>
+<li><strong>Plausible version v3.2.2</strong> was released 23 Nov 2026 specifically to fix a remote-code-execution vulnerability; v3.2.1 fixed another RCE. Self-hosting is only safe with a patch cadence. Its Community Edition is a long-term release published roughly twice a year, so cloud-only features are absent.</li>
+<li><strong>All carbon figures are estimates</strong>, not measurements; SWDM v4 changed estimates by roughly two-thirds versus v3, so historic numbers cannot be compared without re-baselining.</li>
+<li><strong>No paywalls were hit</strong> for the recommended open tools. Paid paths (Vercel Speed Insights Plus, Plausible Cloud) both have open/self-hosted alternatives. Some websearches returned no results; versions were then taken directly from official npm/PyPI registries, GitHub release pages and project documentation via webfetch.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

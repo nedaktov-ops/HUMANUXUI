@@ -1,0 +1,1242 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-06/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-06 — Hosting & Deployment for the HUMANUXUI Open-Source Knowledge Base - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-06-hosting-deployment-for-the-humanuxui-open-source-knowledge-base" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-06 — Hosting &amp; Deployment for the HUMANUXUI Open-Source Knowledge Base
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-06-hosting-deployment-for-the-humanuxui-open-source-knowledge-base">FS-06 — Hosting &amp; Deployment for the HUMANUXUI Open-Source Knowledge Base<a class="headerlink" href="#fs-06-hosting-deployment-for-the-humanuxui-open-source-knowledge-base" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Stage 2+ opt-in only — these do not override fs-04/fs-13 Stage 0 no-backend ship gate. (C-20, A-07)</p>
+</blockquote>
+<p><strong>Researcher:</strong> F06, HUMANUXUI future-stack fleet (deployment specialist)
+<strong>Verified as of:</strong> 29 November 2026
+<strong>Custom recipe:</strong> optimise for durability, portability and zero lock-in; treat "can be hosted anywhere, including a Raspberry Pi" as a feature, not a compromise.</p>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>This file decides <strong>where and how the HUMANUXUI knowledge base is published</strong>, not what it says or how it is built. It covers primary hosting, build/deploy pipelines, preview deployments, custom domains and TLS, self-hosted and container serving, durable/content-addressed publishing, and exit strategy. It matters because the vision describes an open-source GitHub repository whose value is its content: if that content lives behind a proprietary runtime, a non-commercial-only free tier, or a vendor that trains models on user content, the project would contradict its own founding constant ("design for humans first", anti-surveillance, local control, reversibility). The winning property here is not visual polish or edge features — it is that the <strong>canonical artifact is a directory of plain static files that can be rebuilt from git and served by a €50 single-board computer</strong>. Every platform below is judged on whether it preserves that property.</p>
+<p><strong>Headline recommendation — primary + portable fallback: SUPERSEDED — see RECONCILIATION-ADR.md</strong>
+- <strong>Primary:</strong> <strong>GitHub is the primary public forge</strong> (Vision line 14) with GitHub Actions as the enforcement substrate and GitHub Pages as the public publisher, custom domain and enforced HTTPS. The <strong>day-one publisher is MkDocs NG 1.11.3 + NG Material 9.8.2</strong> (ADR C-01), installed at first publish: it publishes the 47-file, zero-frontmatter corpus with no content rewrite and no Node runtime.
+- <strong>Escape hatch, not day one:</strong> Hugo 0.170.1 remains the <strong>10-year single-binary escape hatch</strong> (C-01/C-19), adopted only on a real interactive-UI requirement or a reversibility drill — never as the day-one publisher.
+- <strong>Portable fallback (the Pi option):</strong> the <em>same</em> static output served by Caddy on any machine (including a Raspberry Pi), optionally wrapped in a rootless Podman OCI container. <strong>Codeberg is a git-level <code>git push --mirror</code> mirror only</strong> (C-02), with Forgejo self-host as the exit ramp — not the canonical forge and not a second publishing path. "Canonical" is recorded socially in ADR-0001 with fs-07's governance warning attached.
+- <strong>Durability layer:</strong> periodic content-addressed archive to IPFS (self-pinned) and, for milestone releases only, Arweave — explicitly as an archival copy, never as the only live host.
+- <strong>Explicitly avoid:</strong> Vercel Hobby (see "Do not use / retire"), and any host that requires a proprietary runtime to read the project's own content.</p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Primary static hosting</td>
+<td>GitHub Pages (custom domain, HTTPS enforced)</td>
+<td>GA; soft 100 GB/month bandwidth, 1 GB published-site max, 10-minute deploy timeout, soft 10 builds/hour, 1 user/org site per account</td>
+<td>https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits</td>
+<td>Free, no ads, no tracking injected by the platform; matches the vision's "open source GitHub repo"; content stays readable as plain files.</td>
+<td>No proprietary runtime; the published bytes are portable to any static server. GitHub is the one vendor the initiator explicitly named.</td>
+<td>Officially "not intended for or allowed" for commercial/SaaS use — fine for a knowledge base, but it is still one vendor's terms. Soft limits, 429 rate limiting, and 1 GB cap. Pages sites are public even if the repo is private.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Build / deploy pipeline</td>
+<td>GitHub Actions with <code>actions/upload-pages-artifact</code> + <code>actions/deploy-pages</code>, source = "GitHub Actions"</td>
+<td>GA; custom Actions workflow is exempt from the soft 10-builds/hour Pages limit; PR builds skip the deploy step</td>
+<td>https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</td>
+<td>Deterministic, reviewable, in-repo deployment: the deploy recipe is itself open-source text, so the community can audit and fork it.</td>
+<td>Decouples build from host: the produced artifact can be handed unchanged to Caddy, Codeberg, Netlify or Cloudflare.</td>
+<td>Tied to GitHub Actions' runner images and minute policies; pin action versions by SHA and keep a local build command so CI is never the only way to build.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Day-one publisher / deployment-agnostic build output</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> is the day-one publisher (C-01); Hugo 0.170.1 is retained only as the 10-year single-binary escape hatch, not the day-one choice</td>
+<td>MkDocs NG 1.11.3 + NG Material 9.8.2 (adopted from RECONCILIATION-ADR.md §D1/C-01; not re-verified in this pass). Hugo 0.170.1 stable, published 2026-11-17, <code>linux-arm</code>/<code>linux-arm64</code> builds</td>
+<td>RECONCILIATION-ADR.md §D1/C-01 (decision source); https://github.com/gohugoio/hugo/releases/tag/v0.170.1 (escape-hatch version only)</td>
+<td>MkDocs NG publishes the 47-file, zero-frontmatter corpus with no content rewrite and no Node runtime; static HTML/CSS/JS stays fast, calm, offline-capable and Pi-friendly. Hugo remains as the reversibility exit.</td>
+<td>Output stays static and host-independent; the publisher can be swapped for Hugo (or an Astro island site) without touching the stored Markdown, which is the core portability invariant.</td>
+<td>MkDocs NG has a bus factor of 1 and maintainer-stated (not contractual) support — accepted in the ADR, with Hugo kept as the tested escape hatch. Avoid frontmatter/shortcodes that make a future switch costly.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Portable self-hosted serving (Pi fallback)</td>
+<td>Caddy (<code>caddy file-server --domain …</code> or a Caddyfile)</td>
+<td>v2.11.9 stable, released 2026-11-05; ARM/ARM64 builds listed on the official download page</td>
+<td>https://github.com/caddyserver/caddy/releases/tag/v2.11.9 and https://caddyserver.com/download</td>
+<td>Automatic HTTPS by default means a human-first site can be self-hosted securely without a reverse-engineering exercise; a Raspberry Pi becomes a first-class host.</td>
+<td>Plain static files + a tiny config; no vendor API, no per-seat fee, no data egress to a third party. Caddy is an open-source Go community project.</td>
+<td>Self-hosting means you own uptime, patches and backups. Caddy is a registered trademark of ZeroSSL GmbH — watch licensing/commercial direction even though the project is open source.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Container packaging (portable, rootless)</td>
+<td>Podman / OCI image + systemd quadlet</td>
+<td>v6.2.1 latest release (podman.io/downloads); v6.1.0 shipped 2026-08; rootless and daemonless since earlier majors</td>
+<td>https://podman.io/ and https://blog.podman.io/2026/08/podman-6-1-0-volume-renaming-machine-restarts-and-a-long-list-of-bug-fixes/</td>
+<td>"Open source first and won't lock you in" — a rootless, daemonless runtime matches local-control and least-privilege principles; runs on Pi ARM64.</td>
+<td>OCI images are an open standard: the same image runs on Podman, Docker, Kubernetes or a bare host. No vendor daemon holding root.</td>
+<td>Containerising a static site adds build complexity with little benefit unless you actually need repeatable deployment on many machines. Keep a non-container path (row 4) as the escape hatch.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Free/libre forge mirror</td>
+<td>Codeberg Pages (git-pages + Forgejo Actions / webhook, custom domains supported)</td>
+<td>Live and actively migrated from Pages v2 to git-pages since 2025-12; docs current in 2026; free/libre software</td>
+<td>https://docs.codeberg.org/codeberg-pages/</td>
+<td>Non-profit, community-led, serves free/open-source projects — the strongest values-alignment of any hosted option; git-pages itself is FLOSS and self-hostable.</td>
+<td>The same <code>public/</code> directory publishes here; a second independent host means no single-vendor dependency. You can run your own git-pages instance later.</td>
+<td>Smaller operation than GitHub: the legacy v2 server was disabled for new users over abuse; newer service docs are still "work in progress". Availability and performance are not enterprise-grade.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Second forge fallback</td>
+<td>GitLab Pages (CI-driven, custom domains, automatic TLS)</td>
+<td>GitLab.com: 1 GB max site size, up to 150 custom domains per Pages site; GA</td>
+<td>https://docs.gitlab.com/user/project/pages/ and https://docs.gitlab.com/administration/instance_limits/</td>
+<td>GitLab is open core with a self-managed option, so the whole pipeline can move off Big Tech if the community wants sovereignty.</td>
+<td><code>.gitlab-ci.yml</code> producing static output is a portable CI contract; self-managed GitLab + Pages removes vendor dependence entirely.</td>
+<td>GitLab.com free-tier terms/quotas change; rate limits apply; the 1 GB cap matches GitHub's. Self-managed operation is a real sysadmin cost.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Optional global edge / PR preview host</td>
+<td>Cloudflare Pages (Git integration or Direct Upload of prebuilt assets)</td>
+<td>Free: 500 builds/month, 1 concurrent build, 100 custom domains/project, 20,000 files, 25 MiB/file, 100 projects/account, 30-day deployment retention; docs updated 2026-11-28</td>
+<td>https://developers.cloudflare.com/pages/platform/limits/</td>
+<td>Fast global delivery and free preview URLs; Direct Upload accepts our prebuilt <code>public/</code> with no platform-specific build step.</td>
+<td>Static output stays portable; Cloudflare is an additive delivery layer, never the source of truth.</td>
+<td>Cloudflare's own docs now say <strong>start new projects on Workers, not Pages</strong> (row 9); 100-project cap "not routinely increased"; preview URLs rot after 30 days; free-tier request/CPU quotas apply to Functions.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Modern edge watch item</td>
+<td>Cloudflare Workers Static Assets</td>
+<td>GA; Workers docs show <code>assets.directory</code> config and tiered caching; Cloudflare explicitly recommends it for new static sites (docs dated 2026-11-28)</td>
+<td>https://developers.cloudflare.com/workers/static-assets/ and https://developers.cloudflare.com/pages/</td>
+<td>If global edge serving is ever needed, this is the current path — but only as a mirror, because it adds a Wrangler/worker config layer.</td>
+<td>Static assets are still files; no framework lock-in required. Watch item, not primary.</td>
+<td>More platform concepts (versions, manifests, version skew between HTML and assets); tied to Cloudflare account limits and Wrangler tooling. Do not adopt until there is a concrete need.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Pull-request preview deployments</td>
+<td>Netlify Deploy Previews (free plan: "unlimited deploy previews")</td>
+<td>Free $0 plan, 300 credits/month; 15 credits per production deploy, 20 credits per GB bandwidth, 2 credits per 10k web requests; old "100 GB / 300 build minutes" tier retired</td>
+<td>https://www.netlify.com/pricing/</td>
+<td>Reviewers can see a rendered change before merge without exposing a staging server — useful for a community review culture.</td>
+<td>Previews consume the same static output; if Netlify's terms sour, the previews simply disappear and the canonical site is unaffected.</td>
+<td><strong>Pricing-model change</strong>: credit metering with a hard monthly cap can pause delivery; production deploys and bandwidth drain credits. Free plan is single-member, and site behaviour is platform-specific. Never make Netlify canonical.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Self-hosted TLS on a custom domain</td>
+<td>Let's Encrypt / ACME (automated via Caddy)</td>
+<td>GA; free, automated, open CA run by non-profit ISRG; ACME is a published open standard</td>
+<td>https://letsencrypt.org/about/</td>
+<td>Free, transparent, open certificates let a home server offer HTTPS with no corporate gatekeeper — privacy-respecting by design.</td>
+<td>Open protocol + multiple ACME client implementations means no CA- or vendor-specific config is required.</td>
+<td>Requires a publicly resolvable domain and port 80/443 validation; rate limits and CA policy changes can bite; self-hosted cert renewal must be monitored.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Exit strategy / portability contract</td>
+<td>"Static output + git + checksums" as an explicit project invariant</td>
+<td>N/A — process/architecture contract, not versioned (verified against official publishing docs 2026-11)</td>
+<td>https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</td>
+<td>Reversibility is a stated vision value: the community can leave any host by re-running one build command. Content is never held hostage.</td>
+<td>The artifact is a directory of open web formats; every host in this table accepts it. Add <code>sha256sum</code> manifests per release to prove integrity.</td>
+<td>Requires discipline: no host-specific APIs, no CMS-only data, no panels that write to the site outside git. A quarterly exit drill is needed or the invariant decays.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Custom-domain portability</td>
+<td>Standard <code>CNAME</code>/<code>A</code> records only; avoid proprietary DNS features</td>
+<td>N/A — standards-based DNS choice (CNAME/A and HTTPS enforcement documented by hosts, verified 2026-11)</td>
+<td>https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site and https://docs.codeberg.org/codeberg-pages/</td>
+<td>A domain the community owns and can point anywhere embodies local control; switching hosts is a DNS edit, not a migration project.</td>
+<td>No registrar-specific "flattening" or vendor zone tricks; the domain survives any host exit.</td>
+<td>Apex domains need <code>A</code> records or a provider supporting CNAME flattening (e.g. Cloudflare); propagation and HTTPS re-provisioning take time. Keep DNS at a registrar independent of the host.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Durable, content-addressed copy</td>
+<td>IPFS (self-pinned node + at least one independent pinning service)</td>
+<td>Stable protocol; IPFS docs state persistence <strong>requires</strong> pinning because garbage collection removes unpinned data</td>
+<td>https://docs.ipfs.tech/concepts/persistence/</td>
+<td>Content addressing means the link proves the bytes — a strong anti-tamper, durability property for a knowledge base.</td>
+<td>CIDs are vendor-neutral hashes; mirrors can be checked without trusting a host. Self-pinning on a Pi keeps control local.</td>
+<td><strong>Not permanent by itself</strong>: if no one pins, content vanishes. Third-party pinning services can exit; docs explicitly warn about this. Gateway availability and speed vary. Use as an additional mirror only.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Permanent archive (experimental, milestone releases only)</td>
+<td>Arweave (permaweb, one-time-endowment storage)</td>
+<td>Live network; docs state a one-time fee based on ~200 years / 20 replicas; ar.io notes access/indexing is <strong>not</strong> incentivised</td>
+<td>https://docs.ar.io/learn/what-is-arweave</td>
+<td>A tamper-resistant, no-recurring-fee archive of released editions matches "durable" strongly — the research corpus deserves a permanent record.</td>
+<td>Independent of any hosting vendor; content survives even if all live mirrors die.</td>
+<td>Requires crypto payment; consensus is proof-of-work-based (energy cost — conflicts with the vision's anti-waste stance if used casually); "forever" is an economic assumption, not a guarantee; retrieval depends on gateways. Archive release snapshots, not the live site.</td>
+<td>LOW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision summary:</strong> adopt rows 1–3 + 11–13 now; keep rows 4–5 warm as the tested fallback; rows 6–10 are optional mirrors/previews; rows 14–15 are periodic archival experiments. That ordering is deliberate: every optional layer consumes the same portable artifact, so adding or removing a vendor never changes the content.</p>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why (verified)</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vercel Hobby as the canonical host</strong></td>
+<td>ToS updated 2026-10-19: Hobby is <strong>"personal or non-commercial use" only</strong>; by submitting content on Hobby you agree that Vercel "may use Your Content to train our artificial intelligence and machine learning models, and … share Your Content with third parties" for their model training. §4 allows disabling/removing any Hobby project "with or without notice … at our sole discretion". §23 imposes California law, binding JAMS arbitration and a class-action waiver. Limits: 200 projects, 50 domains/project, 100 deployments/day. This is a direct conflict with anti-surveillance, human-first and reversibility values — a knowledge base built to resist data extraction must not feed a model-training clause. Paid Pro removes default training (opt-in) but the non-commercial/asymmetry issues and arbitration remain, so it is still not the canonical choice.</td>
+<td>https://vercel.com/legal/terms and https://vercel.com/docs/plans/hobby</td>
+</tr>
+<tr>
+<td><strong>Budgeting on Netlify's old free tier</strong></td>
+<td>The "100 GB bandwidth + 300 build minutes, free forever" model has been replaced. Current free plan is 300 credits/month with hard caps; 15 credits per production deploy, 20 credits/GB bandwidth. Treat any plan that can pause a public knowledge base mid-month as a preview-only tool.</td>
+<td>https://www.netlify.com/pricing/ and https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-legacy-plans/legacy-pricing-plans</td>
+</tr>
+<tr>
+<td><strong>Cloudflare Pages as the default new build target</strong></td>
+<td>Cloudflare's own docs now say "For new static sites and full-stack applications, start with Cloudflare Workers" and provide a Pages → Workers migration guide. Pages is limited to 100 projects/account ("not routinely increased"), 20,000 files and 25 MiB assets on Free, and deletes deployments older than 30 days (breaking old preview URLs).</td>
+<td>https://developers.cloudflare.com/pages/ and https://developers.cloudflare.com/pages/platform/limits/</td>
+</tr>
+<tr>
+<td><strong>GitHub Pages for anything commercial/SaaS-like</strong></td>
+<td>GitHub states Pages is "not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at … commercial transactions or providing commercial software as a service". If HUMANUXUI later adds paid services, move them off Pages.</td>
+<td>https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits</td>
+</tr>
+<tr>
+<td><strong>"IPFS = permanent" as an assumption</strong></td>
+<td>Official IPFS docs: storage is finite, nodes garbage-collect, and persistence requires pinning; third-party pinning services are warned to be untrustworthy long-term. Calling an unpinned IPFS link "durable" is false.</td>
+<td>https://docs.ipfs.tech/concepts/persistence/</td>
+</tr>
+<tr>
+<td><strong>Arweave as the only live host</strong></td>
+<td>ar.io itself states Arweave does not incentivise indexing and access; the one-time fee rests on a 200-year/20-replica economic assumption; proof-of-work-based storage has an energy cost. Fine for archival snapshots, wrong for a site people must actually browse every day.</td>
+<td>https://docs.ar.io/learn/what-is-arweave</td>
+</tr>
+<tr>
+<td><strong>Closed site builders / proprietary CMS SaaS and host-only dashboards</strong> (Wix, Squarespace, Webflow and equivalents)</td>
+<td>Deliberately avoided on principle: content cannot be rebuilt from git, export is host-controlled, runtime and telemetry are closed, and there is no Pi/self-host path. Specific 2026 pricing/ToS for these vendors was not individually re-verified in this pass — see honesty notes.</td>
+<td>N/A — principle derived from the vision's open-source/local-control requirements; no product-specific claim made here.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p>The project currently has only Markdown research files, no git, no LICENSE, no CI. Stages are ordered so each one leaves a working, portable site.</p>
+<ol>
+<li><strong>Stage 0 — make the artifact portable first (before any host).</strong> <code>git init</code>; add <code>LICENSE</code> (MIT or Apache-2.0), <code>README.md</code> stating the portability invariant, and <code>.nojekyll</code>. Put research content in plain Markdown with portable front matter. Install the ADR's day-one publisher <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> (C-01; row 3 is SUPERSEDED) in a pinned, checksummed environment; define one command, e.g. <code>mkdocs build --strict --site-dir public/</code>, and commit a <code>sha256sum</code> manifest of <code>public/</code> for each tagged release. Keep Hugo 0.170.1 pinned separately as the 10-year escape hatch only.</li>
+<li><strong>Stage 1 — primary hosting on GitHub Pages.</strong> Create the GitHub repository the vision asks for — <strong>GitHub is the primary public forge</strong> (C-02). In Settings → Pages set Source to "GitHub Actions". Add a workflow using <code>actions/checkout</code>, pinned MkDocs NG, <code>actions/upload-pages-artifact</code>, <code>actions/deploy-pages</code> (row 2); deploy only from the default branch; add a deployment protection rule for the <code>github-pages</code> environment. Add a custom domain via repository settings and tick "Enforce HTTPS" (rows 1, 11, 13).</li>
+<li><strong>Stage 2 — prove the Pi fallback early, not later.</strong> On any Linux box (ideally an actual Raspberry Pi 4/5, ARM64), use the pinned MkDocs NG toolchain (or the Hugo ARM64 binary during an escape-hatch drill) plus Caddy v2.11.9 ARM64, serve <code>public/</code> with <code>caddy file-server --domain &lt;your-domain&gt;</code> and confirm the rendered site is byte-identical. Record the commands in <code>docs/deploy/self-host.md</code>. Add a <code>Containerfile</code> and a Podman rootless quadlet (row 5) for repeatable self-hosting. This is the "can be hosted anywhere" acceptance test.</li>
+<li><strong>Stage 3 — git-level mirror, not a second canonical forge.</strong> Mirror the git repo to Codeberg with <code>git push --mirror</code> (C-02: git-level mirror only, with Forgejo self-host as the exit ramp — not Codeberg-canonical and not a second publishing path). Optionally add a GitLab Pages CI job as a third mirror (row 7). Keep the mirror update in the same workflow as the primary deploy so it cannot silently rot.</li>
+<li><strong>Stage 4 — previews as a convenience layer only.</strong> Enable Netlify Deploy Previews (or Cloudflare Pages preview builds) for pull requests (rows 10, 8). Never point the canonical custom domain at a preview platform. Review the credit meter monthly; if the model changes, drop this stage without affecting anything upstream.</li>
+<li><strong>Stage 5 — durability snapshots.</strong> On tagged releases, pin the <code>public/</code> directory on a self-controlled IPFS node plus one independent pinner, record the CID; optionally archive the release tarball to Arweave with the transaction ID (rows 14–15). Store CID/TX in a signed <code>RELEASES.md</code> in git.</li>
+<li><strong>Stage 6 — quarterly exit drill.</strong> From a clean clone, rebuild <code>public/</code> with no vendor CLI, serve it via Caddy on a new machine, flip the custom domain's CNAME to it, verify HTTPS, then flip back. If the drill takes more than an hour, the portability invariant has regressed — fix the docs/CI before adding features.</li>
+</ol>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Load-bearing assumption</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Pages primary</td>
+<td>Free tier remains free, non-commercial-friendly, and 1 GB / 100 GB-soft-limit headroom is enough.</td>
+<td>ToS or limits page changes; enforcement of hard bandwidth caps; Pages deprecation notice; repository becomes commercial. Re-run Stage 2 immediately.</td>
+</tr>
+<tr>
+<td>GitHub Actions pipeline</td>
+<td>Runner minutes/artefacts remain available and action versions stay compatible.</td>
+<td>Pricing or minute-policy change; action deprecation; ARM runner changes. Keep the local build command tested.</td>
+</tr>
+<tr>
+<td>Hugo as build tool</td>
+<td>Stable API and continued maintenance; Markdown/front-matter stays portable.</td>
+<td>v1 breaking release, maintenance stall, or template-syntax drift. Pin version; keep content vendor-neutral.</td>
+</tr>
+<tr>
+<td>Caddy / Let's Encrypt self-host path</td>
+<td>Open-source licensing and free ACME certificates continue.</td>
+<td>Caddy licence/commercial policy shift; Let's Encrypt rate-limit or CA policy change; ACME protocol change. Watch Caddy release notes and ISRG announcements.</td>
+</tr>
+<tr>
+<td>Codeberg / GitLab mirrors</td>
+<td>Non-profit/FOSS hosts stay funded and abuse controls do not block our project.</td>
+<td>Codeberg blog sunsetting another Pages server; prolonged outage; new Terms restricting public repos.</td>
+</tr>
+<tr>
+<td>Netlify / Cloudflare previews</td>
+<td>Credit model and preview quotas stay usable and privacy-neutral.</td>
+<td>Pricing-page change; free tier removal; preview data-retention or AI-training clause appears. Both are optional and removable.</td>
+</tr>
+<tr>
+<td>IPFS durability</td>
+<td>At least one maintainer keeps a pin alive.</td>
+<td>Pinning service exit, gateway degradation, or our own node dropping offline. Verify pins each quarter.</td>
+</tr>
+<tr>
+<td>Arweave archival</td>
+<td>Endowment economics and gateway access hold.</td>
+<td>AR token instability, regulatory moves against proof-of-work, permanence claims challenged, access gateways failing. Treat as best-effort archive.</td>
+</tr>
+<tr>
+<td>Custom-domain portability</td>
+<td>Registrar allows standard CNAME/A records and DNS is not locked to a host.</td>
+<td>Registrar acquisition, DNSSEC/registry policy changes, host requiring proprietary DNS features. Keep DNS independent of the host.</td>
+</tr>
+<tr>
+<td>Vercel exclusion</td>
+<td>ToS keeps the Hobby AI-training and non-commercial clauses.</td>
+<td>If Vercel removes model-training from Hobby <em>and</em> allows organisational/open-source use, re-evaluate as an optional preview host — never as canonical.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>All version numbers above were fetched live on 29 November 2026: Caddy v2.11.9 (GitHub releases API, published 2026-11-05), Hugo v0.170.1 (published 2026-11-17, non-prerelease), Podman v6.2.1 (podman.io downloads page; 6.1.0 blog dated 2026-08), Cloudflare docs carry <code>dateModified: 2026-11-28</code>. Netlify and Vercel pricing/ToS pages were fetched directly.</li>
+<li>GitLab Pages numbers (1 GB site size, 150 custom domains) came from official docs search results rather than a full page fetch; re-check before treating them as contractual.</li>
+<li>Netlify's credits-to-USD figures are arithmetic from its published credit-pack rate ($10/1,500 credits); real billing may differ by region and usage mix. The claim "unlimited deploy previews" is taken from the Free plan listing; whether Functions/bandwidth on previews consume credits was not fully verified.</li>
+<li>Vercel's AI-training clause is quoted from the live ToS. I am not a lawyer; the exact scope of "Your Content" and its interaction with the DPA would need legal review before any future use.</li>
+<li>Arweave's "200 years / 20 replicas" is the network's stated endowment model, not a guarantee; IPFS "permanence" language in its docs is explicitly qualified by pinning requirements.</li>
+<li>Caddy's exact SPDX licence identifier was not re-verified in this pass (the official download page describes it as an open-source Go community project); the same applies to Podman's licence text — both are commonly Apache-2.0, but that specific claim is not independently checked here.</li>
+<li>No project repository, CI or code exists yet. The adoption path is a proposal, not a tested deployment; the Pi drill in Stage 2 is the first thing that would turn these claims into evidence.</li>
+<li>I did not verify paid GitHub/Enterprise or GitLab self-managed cost models, nor any product-specific terms for the closed builders listed in "Do not use" — those are principle-based exclusions, not 2026-price comparisons.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

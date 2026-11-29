@@ -1,0 +1,1259 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-03/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-03 — Frontend frameworks and rendering approaches (2026) - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-03-frontend-frameworks-and-rendering-approaches-2026" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-03 — Frontend frameworks and rendering approaches (2026)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-03-frontend-frameworks-and-rendering-approaches-2026">FS-03 — Frontend frameworks and rendering approaches (2026)<a class="headerlink" href="#fs-03-frontend-frameworks-and-rendering-approaches-2026" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F03 (frontend-architecture specialist, HUMANUXUI future-stack fleet)
+<strong>Verified as of:</strong> 29 November 2026
+<strong>Contract:</strong> <code>/home/nedaktov/Desktop/HUMANUXUI/future-stack/00-spec.md</code></p>
+<h2 id="scope-paragraph">Scope paragraph<a class="headerlink" href="#scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides the <strong>rendering and component model</strong> for HUMANUXUI: how the knowledge base of practices, findings and tools becomes a human-facing website that is fast, accessible, self-hostable and durable. It covers the mainstream component metaframeworks (React/Next.js, Svelte/SvelteKit, Solid, Vue/Nuxt), the content-first and standards-first alternatives (Astro and islands, Web Components/Lit, htmx hypermedia, zero-JavaScript progressive enhancement), the rendering models behind them (server components, resumability), and the accessibility conformance target (WCAG). This matters disproportionately here because HUMANUXUI is <strong>mostly content</strong> — thousands of verified practices and findings — not an application with a persistent interactive session. Choosing an app runtime by default would tax every reader, every contributor and every self-hosted instance with JavaScript that the content does not need, and would bind a human-first, anti-surveillance project to a single vendor's hosting model. The weights applied below are, in order: (1) accessibility outcome, (2) performance and low client cost, (3) contributor pool and learnability, (4) portability/lock-in and standards durability, and (5) novelty — explicitly last.</p>
+<blockquote>
+<p><strong>If the project is mostly content, choose X (ADR-reconciled):</strong> <strong>Day one — MkDocs NG 1.11.3 + NG Material</strong> as the docs publisher, with the corpus stored as plain Markdown and no framework, Node runtime or content rewrite (C-01). <strong>Astro 7.4.x is CONDITIONAL</strong> — an optional island site only when a real interactive-UI requirement or a reversibility drill appears; <strong>Hugo 0.170.1</strong> is the 10-year single-binary escape hatch. Concretely: publish the existing Markdown unchanged with semantic HTML and CSS; WCAG 2.2 AA as the conformance target; axe-core as a smoke test only, never proof of conformance. If an interactive site is later earned, use Astro's server-first HTML with islands and at most one small runtime (Svelte 5 or Lit 3) for the handful of widgets that need state (search/filter, theme toggle, copy-to-clipboard). Do <strong>not</strong> start with Next.js, Nuxt or SvelteKit — they are excellent app frameworks but they impose an application runtime and, for Next.js specifically, a Vercel-shaped hosting/caching model that a self-hostable, open-source knowledge base should not inherit by default. Treat React, Vue, Solid, SvelteKit, Qwik and RSC as <strong>watch items / island options</strong>, not as the site's foundation.</p>
+</blockquote>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Interactive site framework — <strong>CONDITIONAL, not day-one</strong> (C-01)</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>Astro 7.4.x</strong> as an <strong>optional island site only</strong>, triggered by a real interactive-UI requirement or a reversibility drill. Day-one docs publisher is <strong>MkDocs NG 1.11.3 + NG Material 9.8.2</strong> (C-01), which publishes the 47-file, zero-frontmatter corpus with no content rewrite; <strong>Hugo 0.170.1</strong> is the 10-year single-binary escape hatch.</td>
+<td>Astro <strong>7.4.13</strong> (npm <code>latest</code>, verified 2026-11-28); stable; major 7.0 shipped 2026-06-22 (Rust compiler, Vite 8, Rolldown). MIT, OpenCollective-funded; <strong>team joined Cloudflare Jan 2026 — MEDIUM, confirm (C-19)</strong>. MkDocs NG 1.11.3 / NG Material 9.8.2 per ADR C-01 (not re-verified in this file).</td>
+<td>https://registry.npmjs.org/astro/latest · https://astro.build/ · https://astro.build/blog/astro-7/ · /home/nedaktov/Desktop/HUMANUXUI/future-stack/reviews/RECONCILIATION-ADR.md</td>
+<td>Only when a genuine interactive UI is required: server-first HTML and islands keep reading calm and tracking-free, and islands can use any framework. <strong>Not</strong> the day-one choice — C-01 found only MkDocs NG measured the actual 47-file, 5,604-pipe-line, zero-frontmatter corpus; Astro would force a codemod and a Node runtime for no day-one benefit.</td>
+<td>Islands architecture is framework-neutral and reversible; content stays in portable Markdown; the Hugo escape hatch preserves the 10-year exit. Rust compiler + Vite 8 keeps a future build durable.</td>
+<td>Rapid minor cadence (7.4.x patches weekly); requires Node ≥22.23.4; <strong>governance/ownership: MIT and OpenCollective funding coexist with the Cloudflare team join — confirm licence/deployment terms (C-19)</strong>; 71% of Astro sites pass Core Web Vitals but that is a correlation, not a guarantee.</td>
+<td>HIGH (version) / MEDIUM (governance)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rendering pattern</td>
+<td><strong>Islands architecture (partial hydration)</strong></td>
+<td>Pattern, no version — <strong>stable/established</strong>; coined 2019, documented 2020, production-proven in Astro 7.x</td>
+<td>https://docs.astro.build/en/concepts/islands · https://jasonformat.com/islands-architecture/</td>
+<td>Renders everything as static HTML, hydrates only the small interactive regions. This is the direct technical expression of "technology serves the human outcome": the reader downloads code only for what they actually touch.</td>
+<td>Independently implementable; not owned by a vendor; supported by Astro, Nuxt, Fresh and others. Degrades gracefully to plain HTML.</td>
+<td>Islands still hydrate (unlike resumability), so many islands can re-create the payload problem; shared state across islands needs care.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rendering baseline</td>
+<td><strong>Zero-JS progressive enhancement / HTML-first</strong></td>
+<td>Web-standard practice, no version — <strong>stable</strong>; Custom Elements Baseline "widely available" since Jan 2020</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements · https://web.dev/articles/webcomponents-org</td>
+<td>The knowledge base works with JavaScript disabled, on low-end devices and on slow links. Semantic HTML + native focus/forms gives accessibility for free, which is the strongest human-first guarantee available.</td>
+<td>Depends only on HTML/CSS/JS standards (WHATWG/W3C/ECMA); survives framework churn entirely.</td>
+<td>Cannot express every desired interaction; needs discipline to keep JS optional; "no JS" must be tested, not assumed.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Portable component model</td>
+<td><strong>Web Components — Custom Elements + Shadow DOM + slots</strong></td>
+<td>WHATWG HTML Living Standard, last updated 2026-06-25 — <strong>stable standard</strong>; Core Custom Elements/Shadow DOM widely available; scoped registries new since Oct 2026</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements · https://html.spec.whatwg.org/multipage/custom-elements.html</td>
+<td>A component written once works in any page, any framework, or no framework. Ideal for a shared HUMANUXUI pattern library that outlives whichever app framework wins.</td>
+<td>Standards-based, browser-native, no vendor; components keep working even if a library is abandoned.</td>
+<td>Safari does not plan to support customized built-in elements (<code>is=</code>); Shadow DOM can complicate global theming and assistive-tech testing; scoped registries still new.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Component authoring layer</td>
+<td><strong>Lit</strong></td>
+<td><strong>3.3.3</strong> (2026-05-14); stable. BSD-3-Clause; joined <strong>OpenJS Foundation</strong> 2025-10-14; ~5 KB min+gzip</td>
+<td>https://lit.dev/ · https://github.com/lit/lit · https://lit.dev/blog/2025-10-14-openjs/</td>
+<td>Makes standards-based Web Components ergonomic (reactive properties, scoped styles, declarative templates) without a framework runtime. Good fit for a durable, shareable design system.</td>
+<td>Foundation-governed and standards-aligned; output is native custom elements, so migration is per-component rather than a rewrite.</td>
+<td>Smaller contributor pool than React/Vue; SSR is <code>@lit-labs/ssr</code> (Labs, incomplete for async/Shadow DOM); no router or app framework included.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hypermedia interactivity (alternative to islands for simple UI)</td>
+<td><strong>htmx</strong></td>
+<td><strong>4.0.2</strong> (2026-11-18) on the <code>next</code>/4.x line; <strong>2.0.11</strong> remains the npm <code>latest</code> stable line (4.x becomes <code>latest</code> in 2027); 0BSD (2.x)/BSD-2-Clause (4.x)</td>
+<td>https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released · https://github.com/bigskysoftware/htmx/releases · https://htmx.org/</td>
+<td>Server-rendered HTML fragments over AJAX: an elegant, low-JavaScript way to add search filters and partial updates, with URLs and forms kept as real hypertext. Aligns with dignity/calm and low client cost.</td>
+<td>Hypermedia/HATEOAS is a durable architectural style; no client state graph to maintain; works with any backend.</td>
+<td>4.x is a fetch-based rewrite with renames and explicit inheritance changes — use the migration checker; single maintainer ("sustainable" but thin); mixing presentation and server logic is a real design trade-off.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>UI library (island runtime option, not site foundation)</td>
+<td><strong>React</strong></td>
+<td><strong>19.3.1</strong> (2026-10-14); 19.3 stable 2026-09-09. MIT; owned by the <strong>React Foundation, hosted by the Linux Foundation</strong> since 2026-02-24 (no longer Meta-owned)</td>
+<td>https://react.dev/versions · https://github.com/react/react/releases · https://react.dev/blog/2026/02/24/the-react-foundation</td>
+<td>Largest contributor pool by far, so easiest to recruit designers/developers to contribute islands; foundation governance and MIT licence satisfy open-source durability.</td>
+<td>Vendor-neutral governance is a major improvement; stable major with documented versioning policy; full custom-element support since 19.</td>
+<td>Heavy client runtime for a content site; RSC has had critical security advisories (Dec 2025); requires a framework for routing; novelty is low.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Server rendering model</td>
+<td><strong>React Server Components (RSC)</strong></td>
+<td>Stable within React 19.3.1; View Transitions and Fragment Refs stable in 19.3; RSC transport protocol hardened in 19.3.1</td>
+<td>https://react.dev/blog/2026/09/09/react-19-3 · https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components · https://github.com/react/react/releases</td>
+<td>Moves rendering off the reader's device and keeps payloads small — useful in principle for a large content corpus.</td>
+<td>Part of React core, foundation-governed; the model (server-render + selective client) is converging across frameworks.</td>
+<td><strong>Two serious RSC security advisories in Dec 2025</strong> (RCE and DoS/source exposure); tightly coupled to React 19 and a supporting framework; not needed for static content. Use only if already committed to React.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Full-stack React metaframework (conditional only)</td>
+<td><strong>Next.js</strong></td>
+<td><strong>16.4.6</strong> stable (2026-11-09); v16 is Active LTS (ended) / Maintenance LTS to 2027-10-22; MIT, maintained by Vercel</td>
+<td>https://nextjs.org/ · https://endoflife.date/nextjs · https://nextjs.org/blog/november-2026-security-release</td>
+<td>Excellent if HUMANUXUI later becomes a real application with accounts and server actions; strong accessibility tooling and huge contributor pool.</td>
+<td>Two-year LTS window and a documented upgrade path; self-hostable in principle.</td>
+<td><strong>Not recommended as the default.</strong> Three security releases in five weeks (Sep/Oct/Nov 2026), including a critical RCE; several features (Cache Components, <code>use cache</code>, image optimisation) are Vercel-shaped; hosting and caching lock-in risk; heavy JS baseline.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>UI library (island runtime option)</td>
+<td><strong>Svelte</strong></td>
+<td><strong>5.59.2</strong> (2026-11-25); stable, active support; MIT</td>
+<td>https://github.com/sveltejs/svelte/releases · https://endoflife.date/svelte</td>
+<td>Compiler-based: minimal runtime, runes-based reactivity, and built-in a11y warnings at compile time — a genuinely strong accessibility ally. Good island choice because it ships little code.</td>
+<td>Small output, web-standards-friendly, community-governed; SvelteKit is optional.</td>
+<td>Smaller contributor pool than React; compiler toolchain churn (5.x runes); EOL policy not formally defined (only latest release maintained).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Svelte metaframework (conditional only)</td>
+<td><strong>SvelteKit</strong></td>
+<td><strong>3.4.1</strong> (2026-11-25); major 3.0 stable 2026-10-01; MIT</td>
+<td>https://svelte.dev/blog/sveltekit-3-is-here · https://github.com/sveltejs/kit/releases · https://svelte.dev/docs/kit</td>
+<td>Best-in-class DX and web-standards-based routing/forms if the site grows into an app; good static-adapter story for self-hosting.</td>
+<td>Framework-agnostic adapters; Vite 8-based; clean migration tooling (<code>sv migrate</code>).</td>
+<td>A major release landed 2026-10 — expect a settling period; still an app framework (runtime by default); smaller hiring pool than React.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Fine-grained reactivity (watch / specialist island)</td>
+<td><strong>Solid</strong></td>
+<td><strong>2.0.4</strong> (2026-11-25); <strong>2.0.0 stable 2026-11-16</strong> after 23 RCs; MIT; community/Open Collective</td>
+<td>https://www.solidjs.com/ · https://www.solidjs.com/blog/solid-2-0-the-long-hold · https://github.com/solidjs/solid/releases</td>
+<td>No virtual DOM; signals update only the exact DOM node — very low client cost, attractive for a high-density reference UI.</td>
+<td>Signals are converging across all frameworks (Svelte runes, Vue Vapor, TC39 proposal), so the mental model is portable.</td>
+<td><strong>Breaking 2.0 migration</strong> (removed APIs, new packages, Node ≥22.12); <strong>SolidStart metaframework retired</strong> in favour of "Start mode"; ecosystem libraries still catching up. Watch, don't lead with it.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Alternative ecosystem (watch / contributor-pool hedge)</td>
+<td><strong>Vue 3.5 + Nuxt 4.7</strong></td>
+<td>Vue <strong>3.5.46</strong> (2026-11-20); Nuxt <strong>4.7.0</strong> (2026-11-23), v4 active; MIT</td>
+<td>https://www.npmjs.com/package/vue · https://github.com/nuxt/nuxt/releases · https://endoflife.date/nuxt · https://nuxt.com/blog/v4-7</td>
+<td>Very large, approachable contributor pool and excellent docs — useful if the design community already knows Vue; Nuxt adds an accessibility announcer and Vapor support for lighter runtime.</td>
+<td>Clear annual-major policy with guaranteed consecutive upgrades; Vue Vapor (no virtual DOM) reaching RC in 3.6 removes the main performance objection.</td>
+<td>Vue 3.6/Vapor still RC (Nov 2026); <strong>Nuxt 3 reached EOL 2026-07-31</strong>; security patch releases are frequent; Nuxt is an app framework with hosting-shaped caching.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Resumability (watch item, not production choice)</td>
+<td><strong>Qwik</strong></td>
+<td><strong>2.0.0-rc.5</strong> (2026-11-09) on the RC line; stable line is 1.20.x; MIT, created at Builder.io, developed in public</td>
+<td>https://next.qwik.dev/blog/qwik-2-rc · https://qwik.dev/docs/concepts/resumable/ · https://www.infoq.com/news/2026/11/quik-2-streaming</td>
+<td>Resumability means no hydration at all — the theoretical ideal for a content-heavy site with occasional interaction and the closest thing to "instant, calm" loading.</td>
+<td>If it stabilises, it removes the hydration tax that islands still pay; framework-agnostic ideas (serialised state) may spread.</td>
+<td><strong>RC, not stable</strong> — out-of-order streaming and boundary APIs are experimental and may change; 2.x package rename (<code>@qwik.dev/core</code>); long wait from design to RC; small pool. Re-evaluate at 2.0 stable.</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Accessibility conformance target</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>WCAG 2.2 Level AA</strong> (WAI-ARIA + native semantics where needed)</td>
+<td>W3C Recommendation, <strong>5 October 2023, editorially updated 12 December 2024</strong> — the current standard. WCAG 3.0 is only a <strong>Working Draft (10 Sep 2026)</strong>, explicitly incomplete</td>
+<td>https://www.w3.org/TR/WCAG22/ · https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro · https://www.w3.org/TR/wcag-3.0/</td>
+<td>This is the non-negotiable human-first floor: keyboard operability, focus visibility, target size, contrast, reduced motion and cognitive load. Native HTML first minimises ARIA misuse.</td>
+<td>W3C standard, stable, backwards-compatible with 2.0/2.1; W3C explicitly advises meeting 2.2 now as preparation for WCAG 3.</td>
+<td>Conformance is a process, not a tool result; WCAG 3's proposed single-level/tagged model is still changing. Do not claim AA on automated checks alone.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Automated accessibility regression testing</td>
+<td><strong>axe-core</strong></td>
+<td><strong>4.14.1</strong> (npm <code>latest</code>, verified 2026-11); MPL-2.0; maintained by Deque</td>
+<td>https://registry.npmjs.org/axe-core/latest · https://github.com/dequelabs/axe-core</td>
+<td>Cheap, repeatable CI gate that stops regressions before they reach readers — directly supports "dignity" as an engineering property, not a slogan.</td>
+<td>Vendor-neutral engine embedded in Playwright/Cypress integrations; rules track WCAG ACT; MPL-2.0 is permissive enough for CI use.</td>
+<td>Detects only a subset (~automatable) of WCAG issues; must be paired with keyboard and screen-reader testing; single corporate maintainer.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Status (verified 2026-11)</th>
+<th>Why we deliberately avoid it</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Next.js as the default site framework</strong></td>
+<td>Stable 16.4.6, but three security releases in five weeks (2026-09-30, 2026-10-14, 2026-11-03), including a critical unauthenticated RCE fixed only in 15.5.28/16.4.1</td>
+<td>High maintenance/security burden for a mostly-static knowledge base; several fixes have no 14.x backport; Vercel-shaped caching and image features create hosting lock-in and data-egress risk for a self-hostable project</td>
+<td>https://nextjs.org/blog/november-2026-security-release · https://nextjs.org/feed/security.xml</td>
+</tr>
+<tr>
+<td><strong>Next.js 14.x and earlier / Nuxt 3.x</strong></td>
+<td>Next 14 maintenance LTS ended 2025-10-26 (EOL); Nuxt 3 EOL 2026-07-31</td>
+<td>Unpatched frameworks conflict with the project's durability and privacy promises; no security fixes for known critical issues</td>
+<td>https://endoflife.date/nextjs · https://github.com/nuxt/nuxt/releases/tag/v3.21.11</td>
+</tr>
+<tr>
+<td><strong>React Server Components as a default for static content</strong></td>
+<td>Stable in React 19.3, but RCE/DoS advisories disclosed 2025-12-03 and 2025-12-11</td>
+<td>Real unauthenticated RCE in the RSC protocol; unnecessary complexity when content can be prerendered to HTML. Use only if a React app is already justified</td>
+<td>https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components · https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components</td>
+</tr>
+<tr>
+<td><strong>Proprietary/closed hosted page builders and closed-source CMS runtimes</strong> (Wix, Squarespace, Webflow-hosted)</td>
+<td>N/A — closed</td>
+<td>Violates "open source at every layer", data portability and local control; creates a closed data silo and vendor egress lock-in</td>
+<td>https://www.w3.org/WAI/standards-guidelines/wcag/ (standards-based alternative)</td>
+</tr>
+<tr>
+<td><strong>Customized built-in Web Components (<code>is=</code>) as a core pattern</strong></td>
+<td>Specified, but Safari does not plan to support it</td>
+<td>Cross-browser inconsistency would break a durability promise; use autonomous custom elements instead</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements</td>
+</tr>
+<tr>
+<td><strong>Qwik 2 as a production foundation</strong></td>
+<td>2.0.0-rc.5, RC (Nov 2026); experimental streaming APIs</td>
+<td>An RC is not a durable base; APIs and package names are still moving. Keep as a watch item</td>
+<td>https://next.qwik.dev/blog/qwik-2-rc</td>
+</tr>
+<tr>
+<td><strong>SolidStart (legacy metaframework)</strong></td>
+<td>Retired by the Solid team on Solid 2.0 release, 2026-11-16</td>
+<td>Choosing a retired metaframework would strand contributors; Solid 2 "Start mode" replaces it</td>
+<td>https://www.solidjs.com/blog/solid-2-0-the-long-hold</td>
+</tr>
+<tr>
+<td><strong>IE11-era polyfill stacks / htmx 1.x for legacy browsers</strong></td>
+<td>htmx 1.x supported "in perpetuity"; htmx 2.x dropped IE</td>
+<td>Carrying dead-browser weight wastes energy and conflicts with a modern, calm web; no IE support required by the vision</td>
+<td>https://htmx.org/</td>
+</tr>
+<tr>
+<td><strong>WCAG 3.0 as a conformance claim</strong></td>
+<td>Incomplete Working Draft, 10 Sep 2026</td>
+<td>W3C says it will change and is not a replacement for WCAG 2.2; claiming it would be dishonest</td>
+<td>https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p>Staged, from the current state (Markdown research corpora, <strong>no git repository, no code, no README, no LICENSE, no CI</strong>):</p>
+<ol>
+<li><strong>Foundation first (no framework).</strong> <code>git init</code>; add a permissive licence (MIT or BSD-3-Clause to match the recommended stack); add a README that links the two certified research corpora; keep the corpora as plain Markdown — this is the durable, portable asset.</li>
+<li><strong>Pick the rendering model before the library.</strong> Adopt the decision above: Astro 7 server-first, zero JS by default, islands only where needed. Write a one-page ADR recording this and the rejected alternatives (Next.js, Nuxt 3, RSC-by-default, Qwik RC).</li>
+<li><strong>Scaffold content, not an app.</strong> <code>npm create astro@latest</code> with the docs/content template; configure <strong>content collections</strong> so <code>research/FINAL-REPORT.md</code> and <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code> (and their supporting files) become typed entries. Ship semantic HTML with a real <code>&lt;nav&gt;</code>, headings, skip link, visible focus and reduced-motion CSS. <strong>Ship with zero framework islands in the first release.</strong></li>
+<li><strong>Prove the baseline before adding JS.</strong> Run the site with JavaScript disabled; run Lighthouse/axe-core; require WCAG 2.2 AA on the core reading flow. Only then add an island.</li>
+<li><strong>Add the smallest possible island.</strong> Choose <strong>Svelte 5</strong> (compiler, tiny runtime, built-in a11y warnings) for the first interactive feature — likely the 150-practice / 627-finding filter-and-search. Keep it progressive enhancement: the same content must remain reachable without it. If the team already knows React, React 19 is an acceptable island runtime; if the team wants maximum portability for a shared pattern library, use Lit 3 custom elements. <strong>Pick one — do not mix frameworks on day one.</strong></li>
+<li><strong>Make accessibility a gate.</strong> Add <code>@axe-core/playwright</code> to CI plus a manual keyboard and screen-reader checklist (NVDA/VoiceOver) on each release. Record results as evidence, never as a self-declared "AA compliant" badge without testing.</li>
+<li><strong>Keep hosting portable.</strong> Prefer static output (Astro <code>output: 'static'</code>) that can be served by any static host or on-device server; avoid platform-specific caching directives and closed data stores. Document a self-hosting path.</li>
+<li><strong>Set a watch cadence.</strong> Quarterly: re-check Astro 7.x patches, SvelteKit 3.x stability, Vue 3.6/Vapor RC → stable, Solid 2.x ecosystem readiness, Qwik 2.0 RC → stable, and WCAG 3 draft progress. Re-open the ADR only on a trigger from the section below.</li>
+</ol>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Event that invalidates it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HUMANUXUI stays mostly <strong>content</strong> (read, search, filter) rather than becoming an app with accounts, real-time collaboration or persistent user state</td>
+<td>A product decision to add auth, multi-user workspaces or live editing</td>
+<td>First PR adding a session store, WebSocket or per-user database writes</td>
+</tr>
+<tr>
+<td>Astro's optional island site remains MIT-licensed and independently deployable (C-19)</td>
+<td><strong>Cloudflare changes Astro's licence/deployment terms</strong>, or islands fall out of favour and the project is abandoned</td>
+<td><strong>Cloudflare changes Astro's licence/deployment terms (C-19)</strong>; npm release cadence; HTTP Archive CWV trend</td>
+</tr>
+<tr>
+<td>Standards-based components remain the durable portability layer</td>
+<td>Browser vendors diverge (e.g. Safari reverses on customized built-ins) or a competing component standard replaces Custom Elements</td>
+<td>WHATWG HTML issue tracker; MDN Baseline status; web-features dataset</td>
+</tr>
+<tr>
+<td>WCAG 2.2 AA is an adequate conformance target</td>
+<td>WCAG 3.0 reaches Recommendation status with a changed conformance model</td>
+<td>W3C TR page status for <code>wcag-3.0</code>; WAI announcements</td>
+</tr>
+<tr>
+<td>Next.js security churn is not worth adopting for this project</td>
+<td>Security release cadence materially improves <em>and</em> the project needs server features that justify the runtime</td>
+<td>Next.js security feed frequency; presence of a stable LTS with no out-of-band advisories for two consecutive quarters</td>
+</tr>
+<tr>
+<td>React/Svelte/Vue/Solid/Qwik remain open, foundation- or community-governed</td>
+<td>A licence change, acquisition, or return to single-vendor control</td>
+<td>React Foundation board announcements; Svelte/Vue/Solid/Qwik licence fields on npm</td>
+</tr>
+<tr>
+<td>The contributor pool can maintain the chosen island runtime</td>
+<td>Key maintainer attrition or a breaking major with no migration path</td>
+<td>Contributor counts and major-version changelogs on GitHub</td>
+</tr>
+<tr>
+<td>Small JS payloads actually deliver better human outcomes for our audience</td>
+<td>Measurements show no improvement in INP/LCP on the project's real devices</td>
+<td>Field CWV/INP from real readers, not lab scores</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>All version numbers above were read from <strong>live official sources on 29 November 2026</strong>: project release pages, official blogs/docs, npm registry metadata (<code>registry.npmjs.org/&lt;pkg&gt;/latest</code>) and W3C TR pages. Where a version came from npm metadata (Astro 7.4.13, axe-core 4.14.1) rather than a project announcement, the npm URL is cited directly.</li>
+<li><strong>Fast-moving versions:</strong> React 19.3.1, Next.js 16.4.6, Svelte 5.59.2, SvelteKit 3.4.1, Solid 2.0.4, Vue 3.5.46, Nuxt 4.7.0, Astro 7.4.13, htmx 4.0.2 and axe-core 4.14.1 are patch-level snapshots; they will be stale within weeks. The <strong>major version and stability status</strong> are the durable part of each recommendation.</li>
+<li><strong>htmx nuance:</strong> 4.0.0 released 2026-08-28 but is deliberately <em>not</em> npm <code>latest</code>; 2.0.11 remains the default install until 2027. Both lines are listed because choosing "htmx" without a version pin can give either. Source of the "2027" claim: the official htmx homepage notice.</li>
+<li><strong>Qwik:</strong> 2.0 is RC (2.0.0-rc.5), not stable. The stable line is 1.20.x. Marked LOW confidence deliberately — a watch item, not a foundation.</li>
+<li><strong>Vue Vapor / 3.6:</strong> reported as RC.15 (2026-11-12) by a community newsletter, not confirmed from an official Vue release page in this pass; treated as context only and <strong>not</strong> used to justify a recommendation on its own.</li>
+<li><strong>Astro performance figures</strong> (71% CWV pass vs Next.js 35%, Nuxt 28%) are Astro's own marketing page citing HTTP Archive; they are correlational (site population differs) and are not evidence that any given HUMANUXUI build will be fast.</li>
+<li><strong>Accessibility:</strong> no fully automated tool proves WCAG conformance. axe-core, Lighthouse and compiler a11y warnings are gating aids only; manual screen-reader and keyboard testing was <strong>not</strong> performed for this research and must be done by the project.</li>
+<li><strong>Governance:</strong> React's move to a Linux Foundation-hosted React Foundation (2026-02-24) and Lit's move to OpenJS Foundation (2025-10-14) were verified from official posts. Svelte, Vue, Nuxt, Solid, Astro, htmx and Qwik are community/Open Collective projects; exact legal entity structures were not audited in depth.</li>
+<li><strong>Licences:</strong> MIT (React, Next.js, Svelte, SvelteKit, Solid, Vue, Nuxt, Astro, Qwik), BSD-3-Clause (Lit), 0BSD/BSD-2-Clause (htmx), MPL-2.0 (axe-core) as reported by official sites/npm metadata. Confirm at adoption time.</li>
+<li>No paywalls were encountered. No recommendation here requires a paid runtime; Web Awesome's paid Pro widgets were explicitly <strong>not</strong> considered.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1279 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-18/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-18 — Design token and component infrastructure - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-18-design-token-and-component-infrastructure" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-18 — Design token and component infrastructure
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-18-design-token-and-component-infrastructure">FS-18 — Design token and component infrastructure<a class="headerlink" href="#fs-18-design-token-and-component-infrastructure" title="Permanent link">&para;</a></h1>
+<h2 id="scope-paragraph">Scope paragraph<a class="headerlink" href="#scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This research covers the machinery that turns a human-first decision into a default: the token interchange format, the compilers and validators that move tokens from design tool to shipped CSS/native code, the headless component primitives that consume those tokens, the workshop used to review them, and the browser standards that let the user's own contrast, colour-scheme and motion preferences win. It matters to HUMANUXUI's future because the vision's "calm, dignity, local control, reversibility" cannot survive as a slide-note: it has to be encoded as a <code>$value</code> with a <code>$description</code>, linted in CI, and consumed by components that never hard-code a colour or a duration. A token pipeline is the difference between "we care about accessibility" and "an inaccessible contrast pair fails the build." Everything here is chosen for open-source licensing (MIT/Apache-2.0/MPL-2.0), standards-based formats (DTCG, W3C CSS), vendor portability (Git as the source of truth, no proprietary registry as the only copy), and on-device decision-making (CSS media queries and <code>localStorage</code> rather than a server that learns the user's preferences). Where the newest tool is immature, the stable one is primary and the newer one is a watch item.</p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Token interchange format</td>
+<td>W3C DTCG Design Tokens Format Module (<code>$value</code> / <code>$type</code> / <code>$description</code>, aliases via <code>{group.token}</code>)</td>
+<td><strong>2025.10</strong>, published 2025-10-28, marked <strong>Stable</strong> — a Final Community Group Report, explicitly <strong>not</strong> on the W3C Standards Track. 7 primitive + 6 composite types.</td>
+<td>https://www.designtokens.org/faq/ · https://www.designtokens.org/tr/2025.10/format/ · https://github.com/design-tokens/community-group · https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/</td>
+<td>Open, vendor-neutral format: a human decision is a portable JSON value with a description, not a colour trapped inside a Figma file or a vendor's theme object. Git can own it; every tool reads the same bytes.</td>
+<td>Backed by 40+ companies/projects (Adobe, Figma, Google, Salesforce, Penpot, Style Dictionary, Tokens Studio); version-by-date compliance lets tools declare support without forking the format. Small, dependency-free spec designed to be stable.</td>
+<td>Not a W3C Recommendation — "standard" is a community claim, not ISO/ECMA. <code>--</code> DTCG metadata extensions are tool-specific. Spec stable ≠ every tool fully compliant (see #2/#3).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Token compiler / multi-platform codegen</td>
+<td>Style Dictionary (<code>style-dictionary</code>)</td>
+<td><strong>5.8.0</strong>, stable npm latest; <strong>Apache-2.0</strong>; Node <code>&gt;=22</code>; repo moved to <code>style-dictionary/style-dictionary</code>; npm provenance attestation present.</td>
+<td>https://registry.npmjs.org/style-dictionary/latest · https://github.com/style-dictionary/style-dictionary/releases · https://styledictionary.com/info/dtcg/</td>
+<td>One source of token truth compiles to CSS custom properties, JS/TS, Swift and Android resources — no single-platform lock-in, and a token change is a reviewable diff. Apache-2.0 and foundation-style maintainers (Amazon-origin, multi-maintainer) suit an open project.</td>
+<td>Long-lived, widely adopted build system; transform/format/hook architecture lets HUMANUXUI add its own human-first transforms (e.g. emit <code>prefers-reduced-motion</code> overrides) without forking.</td>
+<td>Official docs state 2025.10 "does not have full support yet in Style Dictionary … work in progress in v5" even at 5.8.0. Requires Node 22+. Needs a companion validator (#3) for strict DTCG conformance.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DTCG validation + token linting in CI</td>
+<td>Terrazzo (<code>@terrazzo/cli</code>, <code>@terrazzo/token-tools</code>)</td>
+<td><strong>2.11.0</strong> (both packages), stable npm latest; <strong>MIT</strong>; <code>tz check</code> validates DTCG conformance, <code>tz lint</code> runs rules, <code>tz build</code> builds + lints.</td>
+<td>https://registry.npmjs.org/@terrazzo/cli/latest · https://registry.npmjs.org/@terrazzo/token-tools/latest · https://terrazzo.app/docs/ · https://terrazzo.app/docs/linting/</td>
+<td>This is where "good behaviour is the default" becomes mechanical: <code>a11y/min-contrast</code> (WCAG 2.2 AA/AAA on declared fg/bg pairs), <code>a11y/min-font-size</code>, <code>core/required-modes</code> (light+dark), <code>core/required-type</code>, <code>core/descriptions</code>, <code>core/consistent-naming</code>, <code>core/max-gamut</code>, <code>core/duplicate-values</code>. A human-first rule that isn't in CI is only a wish.</td>
+<td>DTCG-native by design (created by DTCG members), MIT, plugin/lint API modelled on ESLint so HUMANUXUI can add custom rules (e.g. "every motion token has a reduce counterpart"). <code>tz check</code> is the strict-spec gate Style Dictionary lacks.</td>
+<td>Terrazzo's own docs still say 2025.10 features are "coming in 2.0!" although 2.11.0 is released — docs lag the code, so verify behaviour locally. Vendor page claims it is "the only tool" with full DTCG support (marketing claim, not independently verified). Single-maintainer npm ownership.</td>
+<td>MEDIUM (MIT + stable release, but small maintainer base and stale docs)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Design-tool authoring / Git sync</td>
+<td>Tokens Studio for Figma (plugin) + <code>@tokens-studio/types</code></td>
+<td>Plugin <strong>2.13.5</strong> (2026-11-26 changelog), active stable release; plugin repo <strong>MIT</strong>; types package <strong>0.5.2</strong>, MIT. Plugin has DTCG migration, GitHub/GitLab/Bitbucket/ADO sync, token deprecation metadata with replacement + removal timeline (2.12.1).</td>
+<td>https://feedback.tokens.studio/changelog/ · https://github.com/tokens-studio/figma-plugin · https://registry.npmjs.org/@tokens-studio/types/latest</td>
+<td>Designers can work where they work, but the <em>source of truth stays in Git</em>: sync providers and DTCG JSON preserve local control and reversibility. Deprecation metadata lets human-first rules retire cleanly rather than silently breaking downstream work.</td>
+<td>DTCG-native token types, bidirectional sync, MIT plugin source means HUMANUXUI can fork or audit it; JSON export is portable to any compiler (#2/#3).</td>
+<td>Only the MIT-licensed plugin is recommended — the separate commercial "Tokens Studio Platform" is out of scope and its terms were not verified. Figma itself is a proprietary host; keep Git canonical. Credentials must never be committed into token files (2.13.4 fixed a credentials-in-file bug — verify after upgrade).</td>
+<td>MEDIUM (MIT + verified release, but host is proprietary and there is a commercial tier)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Primitive design values (opt-in base layer)</td>
+<td>Open Props</td>
+<td><strong>1.7.23</strong>, stable npm latest; <strong>MIT</strong>; author Adam Argyle; ships a DTCG-style <code>open-props.tokens.json</code> and <code>style-dictionary-tokens.json</code> alongside CSS.</td>
+<td>https://registry.npmjs.org/open-props/latest · https://open-props.style/</td>
+<td>A curated, free set of CSS custom properties (type scale, fluid sizes, easings, shadows, OKLCH colours) that can be <em>imported and overridden</em>, so a small project gets coherent, calm defaults without inventing 200 variables — and can still replace every value with its own token layer.</td>
+<td>Pure CSS custom properties, no runtime, no build step required, MIT, per-prop imports keep payloads small; token JSON exports let values be pulled into the DTCG pipeline rather than copied.</td>
+<td>It is a starting palette, not HUMANUXUI's design system — adopting it wholesale would import someone else's taste. Some values (e.g. fluid type) need a11y review. Treat as optional input, never as the canonical source of truth.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Accessible unstyled component primitives</td>
+<td>Radix Primitives (<code>@radix-ui/*</code>, e.g. <code>@radix-ui/react-dialog</code> <strong>1.3.1</strong>)</td>
+<td><strong>1.3.1</strong> stable latest for dialog; whole suite MIT; npm provenance attestations; React 19 peer support; npm maintainers include <code>mark-workos</code> / <code>npm-workos</code> (WorkOS stewardship observed in metadata).</td>
+<td>https://registry.npmjs.org/@radix-ui/react-dialog/latest · https://github.com/radix-ui/primitives · https://radix-ui.com/primitives</td>
+<td>Behaviour without decoration: focus management, keyboard semantics and ARIA are handled by the primitive, while HUMANUXUI's tokens own every visual decision. That is exactly "good behaviour by default, human taste on top."</td>
+<td>MIT, per-component packages (small surface), long track record, WAI-ARIA patterns encoded in code rather than docs; source can be audited and forked.</td>
+<td>WorkOS maintainer accounts indicate a stewardship change; I could not verify a public acquisition/stewardship announcement (see Honesty notes). React-only. Unstyled means accessibility of <em>appearance</em> (contrast, focus-ring visibility) is still HUMANUXUI's job — enforce via #3/#16.</td>
+<td>HIGH (version/licence); MEDIUM (governance direction)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Headless primitives — alternative / watch item</td>
+<td>Base UI (<code>@base-ui/react</code>)</td>
+<td><strong>1.9.0</strong>, stable npm latest; <strong>MIT</strong>; MUI Team, OpenCollective funding; description explicitly "headless ('unstyled') React components and low-level hooks"; React 17/18/19.</td>
+<td>https://registry.npmjs.org/@base-ui/react/latest · https://base-ui.com · https://github.com/mui/base-ui</td>
+<td>Same unstyled contract as #6 with a different governance model (MUI collective, OpenCollective) — useful as a second source so no single vendor owns HUMANUXUI's interaction layer.</td>
+<td>Backed by an established OSS org; shadcn CLI v4 documents Base UI API links alongside Radix, so component source is portable between the two.</td>
+<td>Newer and smaller ecosystem than Radix; one third-party report claims shadcn <code>init</code> defaults to Base UI since July 2026 (not confirmed in official changelog — see Honesty notes). Do not adopt both primitives simultaneously; pick one per project.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Component distribution / source-in-repo layer</td>
+<td>shadcn/ui CLI</td>
+<td><strong>CLI v4</strong> (released March 2026), stable, official changelog; <code>--base radix / base-ui</code>, <code>--dry-run</code>, <code>--diff</code>, <code>--view</code>, <code>--preset</code>, <code>--monorepo</code>, <code>registry:base</code>/<code>registry:font</code>, <code>shadcn/skills</code>.</td>
+<td>https://ui.shadcn.com/docs/changelog/2026-03-cli-v4 · https://ui.shadcn.com/docs/cli · https://github.com/shadcn-ui/ui</td>
+<td>Code is copied into <em>your</em> repo, not imported from a remote runtime — that is local control and reversibility in the strongest sense: you can read, edit and delete every line. <code>--diff</code>/<code>--dry-run</code> let a human approve changes before they land.</td>
+<td>Registry format is documented JSON (<code>registry-item.json</code>); supports both Radix and Base UI, so the choice in #6/#7 stays reversible. Presets let a whole design system be shared as a short code string.</td>
+<td>It is a CLI + registry convention, not a semver'd component library — pins matter and registries are third-party code (review every payload; prefer <code>shadcn</code> official registry). Site footer says "Built by shadcn at Vercel" (observed, not separately verified governance). Themes are CSS-variable based and must be wired to #1 tokens, not left at defaults.</td>
+<td>HIGH (official changelog + stable CLI); MEDIUM (governance/registry supply chain)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Component workshop, docs and visual review</td>
+<td>Storybook</td>
+<td><strong>10.6.9</strong>, stable npm latest (v10 line); <strong>MIT</strong>, OpenCollective funding, npm provenance attestation; v11 exists as a public beta (<code>storybook@next</code>) — watch item, not recommended.</td>
+<td>https://registry.npmjs.org/storybook/latest · https://storybook.js.org/releases/10.5 · https://storybook.js.org/blog/ · https://storybook.js.org/docs/releases</td>
+<td>A place to see every component in light, dark, high-contrast and reduced-motion states <em>before</em> shipping — the review surface where "designed for humans" is checked rather than asserted. Stories double as executable documentation for designers.</td>
+<td>Multi-framework, CSF-based, Vite 8 support (10.3), add-on ecosystem for a11y and testing; stories can be run in CI, which keeps docs from rotting.</td>
+<td>Heavy dependency tree and dev-server cost; v11 beta means breaking changes are coming (major upgrade planned). Storybook visual state is not proof of runtime accessibility — pair with #16.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Theme switching — no-JS path</td>
+<td>CSS <code>color-scheme</code> + <code>light-dark()</code></td>
+<td>W3C CSS Color Module Level 5 / CSS UI; <code>light-dark()</code> <strong>Baseline Widely available since 2024-05-13</strong>; <code>color-scheme</code> <strong>Baseline Widely available since 2022-01</strong>.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark · https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme · https://webstatus.dev/features/light-dark</td>
+<td>The user's OS preference is honoured with zero JavaScript, zero network call and zero profile — a direct expression of local control and anti-surveillance. One token pair per value instead of duplicated theme classes.</td>
+<td>W3C CSS WG spec, Baseline widely available; degrades predictably; generated by Style Dictionary/Terrazzo as plain CSS custom properties.</td>
+<td><code>light-dark()</code> silently returns the light value if <code>color-scheme</code> is not set — a classic invisible bug, so lint for it. Only handles two schemes; not a full multi-theme resolver.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Theme persistence — JS path where needed</td>
+<td><code>next-themes</code></td>
+<td><strong>0.4.6</strong>, stable npm latest; <strong>MIT</strong>; React 16.8–19 peer support; class/attribute strategy with <code>localStorage</code> persistence.</td>
+<td>https://registry.npmjs.org/next-themes/latest · https://github.com/pacocoursey/next-themes</td>
+<td>Only for the cases CSS alone cannot cover (manual override stored locally, Hydration-safe first paint). Preference stays on the device; no account, no telemetry, no server round-trip.</td>
+<td>Small, focused, framework-integrated; <code>attribute="class"</code>/<code>data-theme</code> works with token-generated CSS; can be removed later if CSS-only suffices.</td>
+<td>Last published in 2025 per registry metadata — stable but slow-moving. React-only. Must still set <code>color-scheme</code> and honour <code>prefers-color-scheme</code> as the initial value; a localStorage-only theme ignores the OS.</td>
+<td>MEDIUM (stable but low-velocity, React-bound)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>High-contrast variant — user preference</td>
+<td>CSS <code>@media (prefers-contrast: more / less / custom)</code></td>
+<td>W3C Media Queries Level 5; <strong>Baseline Widely available since 2022-05</strong>.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast</td>
+<td>Lets the user ask for more contrast and get it without an account or a "special mode" buried in settings — dignity and local control as a single media query. Tokens can define <code>contrast.more.*</code> aliases consumed only under the query.</td>
+<td>Standards-based, widely supported, declarative; maps cleanly to a token mode in Terrazzo (<code>core/required-modes</code>).</td>
+<td>Support for the <code>custom</code> keyword varies with forced-colors; OS-level preferences are coarse (no guarantee of WCAG AA by themselves) — still enforce contrast in #3.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>High-contrast variant — forced colours / system palette</td>
+<td>CSS <code>@media (forced-colors: active)</code> + system colour keywords + <code>forced-color-adjust</code></td>
+<td>W3C Media Queries Level 5 / CSS Color Adjustment; <strong><code>forced-colors</code> Baseline Widely available since 2022-09</strong>.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors</td>
+<td>Respects Windows High Contrast and similar modes by using the <em>user's</em> palette (<code>CanvasText</code>, <code>ButtonText</code>, <code>Highlight</code>), rather than overriding it with HUMANUXUI's branding. The user is in control of the final Contrast.</td>
+<td>Standards-based; browser enforces contrast at paint time; minimal, targeted tweaks (e.g. restore a <code>border</code> where <code>box-shadow</code> was forced to <code>none</code>) keep the system contract intact.</td>
+<td>Do <strong>not</strong> build a separate "high contrast theme" here or set <code>forced-color-adjust: none</code> as a default — MDN explicitly warns against both (it disables backplates and essential contrast). Native element semantics matter; a <code>div</code> with <code>role="button"</code> is not treated as a button by the UA.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Calm motion as a token default</td>
+<td>CSS <code>@media (prefers-reduced-motion: reduce)</code> + <code>duration</code> / <code>cubicBezier</code> DTCG tokens</td>
+<td>W3C Media Queries Level 5; <strong>Baseline Widely available since 2020-01</strong>. DTCG has native <code>duration</code> and <code>cubicBezier</code> types; Tokens Studio exported these to native Figma motion variables in 2.12.1.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion · https://feedback.tokens.studio/changelog/ · https://www.designtokens.org/tr/2025.10/format/</td>
+<td>The vision's "calm" becomes enforceable: every motion token has a reduce counterpart (duration → 0 / near-zero, replace scale/pan with opacity), driven by the user's device setting rather than a toggle in HUMANUXUI's UI.</td>
+<td>W3C standard, longest-supported of the accessibility media queries; DTCG types mean the decision lives in the token file and can be linted (custom Terrazzo rule) rather than scattered through CSS.</td>
+<td><code>reduce</code> must be the <em>default in the token set</em>, not an afterthought; otherwise components ship motion first and opt out later. MDN warns some demo animations are vestibular triggers — review token values, not just the query.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Token-level contrast gate in CI</td>
+<td>Terrazzo <code>a11y/min-contrast</code> + <code>a11y/min-font-size</code> lint rules (with <code>colorjs.io</code> <strong>0.7.1</strong> as the underlying colour maths library)</td>
+<td>Terrazzo <strong>2.11.0</strong> (stable, MIT); <code>colorjs.io</code> <strong>0.7.1</strong> (stable, MIT, W3C-affiliated maintainers, OpenCollective); rules target WCAG 2.2 AA/AAA on <em>declared</em> fg/bg pairs.</td>
+<td>https://terrazzo.app/docs/linting/ · https://registry.npmjs.org/colorjs.io/latest</td>
+<td>Makes the human-first claim auditable: a colour pair that fails AA breaks the build, before any browser is opened. No server, no paid audit SaaS, no data leaving the repo.</td>
+<td>Rules are configuration (<code>level</code>, <code>pairs</code>, <code>largeText</code>), not code, so the policy travels with the tokens; <code>colorjs.io</code> supports modern spaces (OKLCH/OKLab) and is used by both Style Dictionary and axe-core — one colour engine across the stack.</td>
+<td>Only tests pairs you declare — it cannot catch every runtime combination. WCAG 2.x formula, not a WCAG 3/APCA conformance claim. Token-level pass ≠ rendered-page pass (#16 still required).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Runtime accessibility regression test</td>
+<td><code>axe-core</code></td>
+<td><strong>4.14.1</strong>, stable npm latest; <strong>MPL-2.0</strong>; Deque Systems; runs in browser/jsdom; integrates with Storybook test runners and CI.</td>
+<td>https://registry.npmjs.org/axe-core/latest · https://www.deque.com/axe/</td>
+<td>Catches the human cost of a regression — missing names, focus order, and <em>rendered</em> contrast — on every PR, using an open-source engine rather than a closed scanning portal that uploads pages.</td>
+<td>MPL-2.0, huge rule corpus, W3C ACT-rules aligned, works locally and offline; complements #15 (token pairs) with #16 (actual DOM).</td>
+<td>Automated tools catch only a subset of WCAG issues — manual keyboard/screen-reader testing is still mandatory. Vendor-led (Deque) despite open licence; do not buy the paid SaaS to satisfy this requirement.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Semantic/type safety of token consumers</td>
+<td><code>@tokens-studio/types</code> + generated TypeScript from Terrazzo/Style Dictionary</td>
+<td><strong>0.5.2</strong>, stable npm latest; <strong>MIT</strong>; TypeScript types for DTCG/Tokens Studio token shapes.</td>
+<td>https://registry.npmjs.org/@tokens-studio/types/latest · https://github.com/tokens-studio/types</td>
+<td>A typo in a token name becomes a compile error instead of a silently unstyled control — protecting the human outcome from "it looked fine on my machine."</td>
+<td>Types are generated from the same JSON as CSS, so the two cannot drift; plain <code>.d.ts</code>, no runtime dependency, no lock-in.</td>
+<td>Package version moves slowly and reflects Tokens Studio's shape; validate against DTCG directly with <code>tz check</code> (#3) rather than trusting types alone. TS-only benefit.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legacy Style Dictionary v3 token shape (<code>value</code> / <code>type</code> / <code>description</code>) as the source of truth</td>
+<td>Superseded by DTCG <code>$value</code> / <code>$type</code> / <code>$description</code>; the official converter exists precisely to migrate it. Keeping the old shape guarantees a migration later and breaks tool interoperability.</td>
+<td>https://styledictionary.com/info/dtcg/</td>
+</tr>
+<tr>
+<td>DTCG pre-1.0 drafts (2021.09, 2022.06, third editors' draft) as a "standard"</td>
+<td>The DTCG version table marks them <strong>Draft</strong>; only 2025.10 is <strong>Stable</strong>. Citing a draft as a stable standard undermines the project's evidence discipline.</td>
+<td>https://github.com/design-tokens/community-group</td>
+</tr>
+<tr>
+<td>Hard-coded hex values / magic durations inside components</td>
+<td>Defeats the entire point of tokens: no single place to raise contrast, honour reduced motion or swap a mode. Terrazzo's <code>core/duplicate-values</code>, <code>core/required-type</code> and <code>a11y/min-contrast</code> exist to reject this.</td>
+<td>https://terrazzo.app/docs/linting/ · https://www.designtokens.org/</td>
+</tr>
+<tr>
+<td>A proprietary token registry or design tool as the <em>only</em> copy of the design system</td>
+<td>Data-egress and lock-in risk: if the service disappears or changes licence, the design system goes with it. Keep DTCG JSON in Git and use sync providers (Tokens Studio) only as a convenience.</td>
+<td>https://github.com/tokens-studio/figma-plugin · https://www.designtokens.org/faq/</td>
+</tr>
+<tr>
+<td><code>forced-color-adjust: none</code> as a default, or a bespoke "high contrast theme" that overrides forced colours</td>
+<td>MDN states this disables the browser's forced values <strong>and the text backplates</strong>, removing contrast essential to some users; authors are told to make only small, targeted tweaks, not a separate design.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors</td>
+</tr>
+<tr>
+<td><code>light-dark()</code> without <code>color-scheme</code>, or a JS-only theme that ignores <code>prefers-color-scheme</code></td>
+<td><code>light-dark()</code> silently returns the light value when <code>color-scheme</code> is unset — no error, no warning; a localStorage-only theme overrides an explicit user preference and breaks local control.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark · https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme</td>
+</tr>
+<tr>
+<td>Paid accessibility/token SaaS as the <em>gate</em></td>
+<td>Conflicts with open-source-at-every-layer and sends page/token data off-device. Open <code>axe-core</code> (MPL-2.0) and Terrazzo lint (MIT) cover the automatable gate locally; keep commercial tools as optional human aids, not CI authorities.</td>
+<td>https://registry.npmjs.org/axe-core/latest · https://terrazzo.app/docs/linting/</td>
+</tr>
+<tr>
+<td>Storybook 11 beta in production CI</td>
+<td>It is an explicit beta with breaking changes planned; "latest" via <code>@next</code> is not a stable contract. Use 10.6.9 and watch the beta.</td>
+<td>https://storybook.js.org/blog/storybook-11-beta/ · https://storybook.js.org/docs/releases</td>
+</tr>
+<tr>
+<td>APCA as a substitute for WCAG 2.2 AA in the CI gate</td>
+<td>The chosen CI rule is explicitly WCAG 2.2 AA/AAA; APCA's standards status was <strong>not verified</strong> for this report, so it must not be presented as a conformance claim. Revisit only when a normative source confirms it.</td>
+<td>https://terrazzo.app/docs/linting/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p>Staged from the current state: Markdown research files, no git, no code, no CI.</p>
+<ol>
+<li><strong>Establish the repository and the license first (day 0).</strong> <code>git init</code>, add <code>LICENSE</code> (MIT for project code; keep Apache-2.0/MIT/MPL-2.0 third-party notices in <code>THIRD-PARTY.md</code>), add a <code>README</code> that quotes the founding vision, and add a single <code>CI</code> workflow that initially runs only "does the token JSON parse". No token tool before there is a place to fail.</li>
+<li><strong>Write the canonical DTCG source (week 1).</strong> <code>tokens/primitives.json</code>, <code>tokens/semantic.json</code>, <code>tokens/component.json</code> in 2025.10 format with <code>$description</code> on every token. Encode human intent directly: <code>motion.duration.*</code> with a <code>reduce</code> mode, <code>color.text-on-*</code> pairs, <code>contrast.more.*</code> aliases. Git is the source of truth; nothing is generated into these files.</li>
+<li><strong>Install the validator before the compiler (week 1).</strong> <code>npm i -D @terrazzo/cli@2.11.0</code>; configure <code>terrazzo.config.ts</code> with <code>core/required-type</code>, <code>core/required-modes: ["light","dark"]</code>, <code>core/descriptions</code>, <code>core/colorspace</code>, <code>a11y/min-contrast</code> at AA on declared pairs, <code>a11y/min-font-size</code>, and a custom rule "every duration token has a reduce counterpart". CI runs <code>tz check tokens/*.json &amp;&amp; tz lint &amp;&amp; tz build</code>. This is the moment the vision becomes a gate.</li>
+<li><strong>Add the second compiler for portability (week 2).</strong> <code>npm i -D style-dictionary@5.8.0</code> (Node 22+) to emit CSS custom properties + JS/TS + native outputs. Document in <code>docs/tokens.md</code> that 2025.10 support is incomplete upstream and that <code>tz check</code> is authoritative for conformance. Never let two compilers write the same output file.</li>
+<li><strong>Wire the CSS-native theme path (week 2).</strong> Generated <code>:root</code> sets <code>color-scheme: light dark</code> and uses <code>light-dark(var(--light), var(--dark))</code>. Add <code>@media (prefers-contrast: more)</code> for the <code>contrast.more.*</code> mode and <code>@media (forced-colors: active)</code> with system colours + minimal border restores. Add <code>@media (prefers-reduced-motion: reduce)</code> that zeroes motion durations. Add <code>next-themes@0.4.6</code> only if a manual local override is a real requirement; it must initialise from the OS preference.</li>
+<li><strong>Choose one primitive family (week 3).</strong> Start with Radix (<code>-b radix</code>) for its longer track record, or Base UI 1.9.0 if the MUI governance model is preferred. Do not mix. Base all visual styling on generated tokens; no primitive gets a hard-coded colour or timing.</li>
+<li><strong>Bring the component source into the repo (week 3).</strong> Use <code>shadcn CLI v4</code> with <code>npx shadcn@latest add &lt;component&gt; --dry-run --diff --view</code> so a human reviews the payload before it lands. Commit the resulting source. Store the preset string in the repo so a fresh clone reproduces the design system exactly.</li>
+<li><strong>Open the workshop (week 4).</strong> <code>Storybook 10.6.9</code> with stories for every component × {light, dark, <code>prefers-contrast: more</code>, forced-colors, reduced-motion}. Add the a11y addon backed by <code>axe-core@4.14.1</code>, and run the axe checks in CI on the built story set.</li>
+<li><strong>Optional designer bridge (week 4+).</strong> If designers use Figma, add Tokens Studio plugin 2.13.5 with GitHub sync and keep Git canonical. Use its deprecation metadata (2.12.1+) with a replacement token and a removal date; require a PR for every sync commit.</li>
+<li><strong>Optional low-effort palette input (later).</strong> Import Open Props 1.7.23 values as <em>inputs</em> to <code>tokens/primitives.json</code> (it ships token JSON); never ship the CDN import as the live design system. Each imported value gets a <code>$description</code> explaining the human decision it encodes.</li>
+<li><strong>Make it reproducible.</strong> Pin every version in <code>package.json</code> (no <code>@latest</code> in CI), commit lockfile, and add a "tokens changed" CI check that regenerates CSS and fails if the committed output differs. Publish both the token JSON and generated CSS as release artifacts so downstream users never need the design tool.</li>
+</ol>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption behind the recommendation</th>
+<th>Event that breaks it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DTCG 2025.10 remains the interoperable stable format</td>
+<td>DTCG publishes 2026.x and tools fragment the ecosystem, or the group dissolves</td>
+<td>DTCG versions table gains a newer Stable row; tool changelogs declare a new compliance date</td>
+</tr>
+<tr>
+<td>"Final Community Group Report" is enough stability for HUMANUXUI</td>
+<td>The spec moves to W3C Standards Track with substantive breaking changes, or is abandoned</td>
+<td>W3C DTCG charter/process announcement; FAQ status line changes</td>
+</tr>
+<tr>
+<td>Style Dictionary will close its 2025.10 gap</td>
+<td>Gap persists indefinitely or v6 changes the config API again</td>
+<td><code>styledictionary.com/info/dtcg/</code> note removed or widened; breaking-change changesets</td>
+</tr>
+<tr>
+<td>Terrazzo <code>tz check</code> is a trustworthy conformance gate</td>
+<td>Its parser diverges from the published spec, or the project stops being maintained</td>
+<td>New DTCG errata not reflected in <code>@terrazzo/parser</code> releases; &gt;6 months of no releases; maintainer change</td>
+</tr>
+<tr>
+<td>Terrazzo's a11y rules encode the policy we want</td>
+<td>WCAG 3/APCA becomes normative and WCAG 2.2 AA is no longer accepted as the accessibility bar</td>
+<td>W3C WCAG 3 Recommendation; <code>a11y/min-contrast</code> gains an APCA option</td>
+</tr>
+<tr>
+<td>Tokens Studio MIT plugin stays MIT and Git-sync stays local</td>
+<td>Licence change, or sync moves to mandatory cloud-only</td>
+<td>LICENSE.md change in <code>tokens-studio/figma-plugin</code>; changelog entries removing Git/Bitbucket/ADO providers</td>
+</tr>
+<tr>
+<td>Radix remains a neutral OSS utility under WorkOS stewardship</td>
+<td>Stewardship narrows the licence, adds telemetry, or deprecates the unstyled primitives</td>
+<td><code>@radix-ui/*</code> licence field change; repo README governance section; maintainer list churn</td>
+</tr>
+<tr>
+<td>shadcn's source-in-repo model stays copyable</td>
+<td>CLI/registries move to remote runtime components or paid registry access</td>
+<td><code>ui.shadcn.com/docs/changelog</code> entries on registry auth/licence; <code>registry-item.json</code> schema changes</td>
+</tr>
+<tr>
+<td>OS-level preferences (<code>prefers-*</code>) are honoured by target browsers</td>
+<td>A major browser drops or alters a media feature, or the Baseline status regresses</td>
+<td>MDN Baseline badges and webstatus.dev entries for <code>light-dark</code>, <code>prefers-contrast</code>, <code>forced-colors</code>, <code>prefers-reduced-motion</code></td>
+</tr>
+<tr>
+<td>Next-themes is sufficient for manual override</td>
+<td>React framework changes make its hydration approach unsafe, or the package is abandoned</td>
+<td>No releases for 12+ months; React 20 peer gaps</td>
+</tr>
+<tr>
+<td>axe-core covers the automatable a11y gate</td>
+<td>Rules are narrowed or the MPL licence changes</td>
+<td>axe-core release notes; licence field in npm metadata</td>
+</tr>
+<tr>
+<td>Open Props stays a free, optional input</td>
+<td>Licence change or the project becomes a prescriptive framework</td>
+<td><code>open-props</code> npm <code>license</code> field; site docs moving from "props" to full framework</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Verification date and method:</strong> all versions and statuses were fetched live on <strong>2026-11-29</strong> from npm registry <code>/latest</code> endpoints, official project changelogs/docs, W3C/DTCG pages and MDN. npm <code>latest</code> is a moving tag; pin exact versions when adopting.</li>
+<li><strong>DTCG is not a W3C standard.</strong> It is a stable Final Community Group Report (2025.10). Calling it "the W3C design token standard" would be inaccurate; the project should say "W3C DTCG Community Group format, 2025.10".</li>
+<li><strong>Style Dictionary's DTCG support is explicitly incomplete</strong> for 2025.10 according to its own docs, even at 5.8.0. Terrazzo's docs also contain a stale statement about 2025.10 features "coming in 2.0" while 2.11.0 is released. Both were reported as-is rather than smoothed over.</li>
+<li><strong>Radix governance:</strong> npm metadata for <code>@radix-ui/react-dialog@1.3.1</code> lists <code>mark-workos</code> and <code>npm-workos</code> among maintainers, and the GitHub repo description says "Maintained by @workos". Multiple web searches for a public acquisition/stewardship announcement returned no results, so <strong>no acquisition claim is made</strong> — only the observed maintainer metadata.</li>
+<li><strong>shadcn default primitive:</strong> official CLI v4 docs confirm <code>--base radix</code> and Base UI API links; the claim that Base UI became the <code>init</code> default in July 2026 comes from a third-party blog and was <strong>not</strong> confirmed in the official changelog. Treat as unverified.</li>
+<li><strong>Tokens Studio:</strong> the GitHub repo displays an MIT licence and the plugin is MIT; the separate commercial "Tokens Studio Platform" was not examined and is not recommended. Figma remains a proprietary host — keep Git canonical.</li>
+<li><strong>Storybook 11 beta</strong> exists and is publicly installable via <code>@next</code>; it was deliberately not recommended as primary. Storybook 11 release-plan discussion was observed but the exact GA date is not announced.</li>
+<li><strong>next-themes 0.4.6</strong> registry metadata shows a 2025 publish timestamp. It is stable and MIT, but low-velocity; if CSS-only theming covers HUMANUXUI's needs, do not add it.</li>
+<li><strong>APCA / WCAG 3 status was not verified.</strong> WCAG 2.2 AA/AAA is used as the CI bar because that is what Terrazzo's <code>a11y/min-contrast</code> documents. No claim is made about APCA's normative status.</li>
+<li><strong><code>@property</code> (typed CSS custom properties) Baseline status was not verified</strong> and is therefore omitted rather than guessed. It is a plausible future addition for runtime type-checking of tokens.</li>
+<li><strong>Automated accessibility testing is partial by definition.</strong> <code>axe-core</code> cannot replace keyboard and screen-reader testing; Terrazzo cannot replace a human judging whether a design feels calm and dignified. These tools encode the floor, not the ceiling.</li>
+<li>Several web searches returned no results (WorkOS announcement, APCA status, Baseline pages for <code>prefers-reduced-motion</code>/<code>@property</code>); where that happened the relevant claim was either verified by direct fetch of an authoritative page or explicitly downgraded/omitted above.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

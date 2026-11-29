@@ -1,0 +1,1385 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-07/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>F07 — Version control and contribution workflow - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#f07-version-control-and-contribution-workflow" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              F07 — Version control and contribution workflow
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adoption-path-from-zero-git-to-a-designer-friendly-contribution-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adoption path — from zero git to a designer-friendly contribution loop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Adoption path — from zero git to a designer-friendly contribution loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-0-decide-the-home-and-the-licence-before-any-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 0 — Decide the home and the licence (before any code)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-the-first-commit-bootstrap-explicit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 — The first commit / bootstrap (explicit)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-2-contribution-contract-still-no-code-to-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2 — Contribution contract (still no code to review)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-light-automation-designer-friendly-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 — Light automation, designer-friendly gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-releases-when-there-is-something-to-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 — Releases when there is something to release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-engagement-rule-that-makes-the-whole-thing-human-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One engagement rule that makes the whole thing human-first
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-would-break-this-recommendation-and-watch-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What would break this recommendation — and watch signals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="f07-version-control-and-contribution-workflow">F07 — Version control and contribution workflow<a class="headerlink" href="#f07-version-control-and-contribution-workflow" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F07 (HUMANUXUI future-stack fleet), custom recipe <em>git-workflow specialist</em>.
+<strong>Date of verification:</strong> 29 November 2026.
+<strong>Contract:</strong> <code>future-stack/00-spec.md</code>; vision: <code>HUMANUXUI Vision.md</code>.</p>
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file decides <strong>how HUMANUXUI owns, versions and accepts contributions to its evidence</strong> — not which UI framework it renders with. Today the project is two certified research corpora (<code>research/FINAL-REPORT.md</code>: 50 paths / 150 practices / 1,566 repo entries; <code>psychology-research/PSYCHOLOGY-FINAL-REPORT.md</code>: 25 domains / 627 findings / 332 tools) sitting as Markdown with <strong>no git repository, no README, no LICENSE, no CI</strong>. That is the starting condition, and the bootstrap path is therefore part of the decision, not an afterthought.</p>
+<p>The territory covered: Git as the substrate; where the repo is hosted (and where it is mirrored); branching and commit conventions; legal provenance (DCO vs CLA) and cryptographic signing; the pull-request contract, code ownership and branch protection; release versioning, changesets, tagging and automation; how design sources and binaries are versioned; monorepo vs submodules; worktrees; and — the custom recipe's emphasis — <strong>beginner-friendly paths that let a designer contribute a screenshot, a critique or a corrected finding correctly, without needing to be an engineer</strong>. Git choices matter disproportionately here: the vision is "open source at every layer", "human-first", "anti-surveillance / local-first", and "reversibility". A contribution workflow is the mechanism by which those values become enforceable rather than aspirational — every design decision must be traceable to evidence that a human can inspect, revert and port elsewhere.</p>
+<p>Design principle carried through every recommendation: <strong>the tool should lower the barrier for the designer, and put the burden on the maintainer/CI gate</strong> (squash-time message cleanup, bot checks, templates) rather than demanding git fluency from a first-time contributor.</p>
+<h2 id="2-recommendations-table">2. Recommendations table<a class="headerlink" href="#2-recommendations-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Distributed VCS substrate</td>
+<td>Git</td>
+<td>2.56.1 — latest source release, 2026-10-26; Git for Windows also 2.56.1</td>
+<td>https://git-scm.com/</td>
+<td>Free/libre (GPL-2.0), fully distributed: every contributor owns a complete local copy — no account, no server, no surveillance needed to author or review evidence</td>
+<td>20+ year stable format; offline-first; portable to any forge; the durable base layer under every other choice</td>
+<td>2026 saw six patched flaws incl. CVE-2026-111760 (code execution via malicious recursive clone/submodule hooks) — pin a current version and never recursively clone untrusted repos casually</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Primary public forge</td>
+<td><strong>SUPERSEDED — see RECONCILIATION-ADR.md</strong> — GitHub is the primary public forge (Vision line 14), with GitHub Actions as the enforcement substrate; Codeberg is a git-level mirror (#3)</td>
+<td>Service, not versioned; docs current as of 2026-11</td>
+<td>https://github.com/ ; https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source</td>
+<td>The Vision names an "open source GitHub repo"; 8 of 26 fleet reports depend on GitHub-native enforcement — reach is what brings designers to the evidence</td>
+<td>One primary forge gives a single coherent, buildable default; "canonical" is recorded socially in ADR-0001</td>
+<td><strong>Governance warning retained as a consequence, not the default (ADR C-02):</strong> corporate-owned, AI-training/data-egress concerns — preserve the git-level Codeberg mirror (#3) and Forgejo self-host exit ramp (#4); watch GitHub ToS/AI-training changes</td>
+<td>HIGH (platform) / MEDIUM (governance)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Git-level mirror + exit ramp</td>
+<td><strong>SUPERSEDED — see RECONCILIATION-ADR.md</strong> — Codeberg as a git-level <code>git push --mirror</code> mirror of the GitHub-primary repo (#2); Forgejo self-host as the exit ramp</td>
+<td>Service + Git protocol; Forgejo v17.0.2 stable / v15.0.12 LTS (verified 2026-11-18)</td>
+<td>https://codeberg.org/ ; https://forgejo.org/releases/</td>
+<td>Preserves the anti-surveillance/self-host option without making a non-vision forge the default; designers still work on GitHub, where they discover the repo</td>
+<td>Git-level mirroring is protocol-level, not API-level — the whole object database moves with no vendor lock-in; Forgejo can be self-hosted later</td>
+<td><strong>Consequence (ADR C-02):</strong> the mirror is one-way and needs an automated push job; "canonical" is a social record in ADR-0001, not a technical claim; watch GitHub ToS/AI-training changes</td>
+<td>HIGH (mechanism) / MEDIUM (single smaller host)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Self-hostable forge engine (exit ramp)</td>
+<td>Forgejo</td>
+<td>v17.0.2 stable (2026-11-18; supported to 2027-01-28); v15.0.12 LTS (supported to 2027-07-15)</td>
+<td>https://forgejo.org/releases/</td>
+<td>Community-developed, self-hostable GPL forge — the engine behind Codeberg. HUMANUXUI can later run its own forge with zero permission from a vendor</td>
+<td>Guarantees the "self-hostable / user-owned data" escape hatch; LTS line gives a stable target; 16.x already discontinued shows the release cadence must be tracked</td>
+<td>Operational burden if self-hosted; non-LTS 17.x has a short life — choose 15.x LTS for a long-lived instance; repo data portability still needs disciplined backups</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Branching strategy</td>
+<td>Trunk-based: short-lived branches, squash-merge to <code>main</code>, <code>main</code> always publishable</td>
+<td>Practice, not versioned; Git's own branching-workflow guidance</td>
+<td>https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows</td>
+<td>One clear canonical history of the evidence; a designer opens one branch per finding/screenshot — easy to explain, easy to revert</td>
+<td>Avoids long-lived divergent branches and merge hell as the corpus grows from Markdown toward code; stable, tool-agnostic</td>
+<td>Needs maintainer discipline on squash/commit hygiene; deliberately <strong>not</strong> Git Flow (overkill for a docs-first project); no automated enforcement until CI lands</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Commit-message convention</td>
+<td>Conventional Commits</td>
+<td>1.0.0 (stable since 2019; unchanged — spec file last edited 2026-03-11)</td>
+<td>https://www.conventionalcommits.org/en/v1.0.0/</td>
+<td>Human- and machine-readable history; lets changelogs and version bumps be derived automatically so evidence updates are legible to non-engineers</td>
+<td>Dovetails with SemVer and release tools; deliberately a small grammar — only <code>feat</code> and <code>fix</code> are mandated, extra types are a house rule</td>
+<td>Overhead for design contributors; FAQ explicitly allows maintainers to clean messages at squash time — enforce lightly for humans, strictly in automation. Spec ≠ the familiar 11-type list</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Convention enforcement (commit lint)</td>
+<td>commitlint (<code>@commitlint/cli</code>)</td>
+<td>21.2.4 — stable, published 2026-10-18</td>
+<td>https://github.com/conventional-changelog/commitlint</td>
+<td>Optional, teachable gate: <code>--default-config</code> lets it lint with zero setup — a designer gets a clear message, not a cryptic failure</td>
+<td>MIT, widely adopted, actively maintained; can run server-side/CI rather than punishing contributors locally</td>
+<td>Node toolchain dependency; its default <code>type-enum</code> is stricter than the spec — configure a relaxed type list for research/docs commits; pin the version</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Local gate / hooks</td>
+<td>Lefthook</td>
+<td>2.2.4 — stable (npm 2026-11-26; Go 2.2.3)</td>
+<td>https://github.com/evilmartians/lefthook</td>
+<td>Single dependency-free Go binary; parallel jobs, re-stages fixes — run "evidence checklist" checks (screenshot present, link valid, license tag) on commit/push so designers are guided, not blocked</td>
+<td>Polyglot/framework-agnostic: one <code>lefthook.yml</code> survives framework changes; MIT; beta <code>ai:</code> block extends the same gates to coding agents</td>
+<td>Client-side only — not enforcement; must be paired with CI or it can be skipped (<code>LEFTHOOK=0</code>); install per developer, pin version explicitly</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Legal provenance</td>
+<td>DCO 1.1 sign-off (<code>git commit -s</code>), not a CLA</td>
+<td>DCO Version 1.1 — unchanged since 2004/2006</td>
+<td>https://developercertificate.org/</td>
+<td>One line (<code>Signed-off-by: Name &lt;email&gt;</code>), no contract, <strong>no copyright transfer</strong> — contributors keep their rights; the lowest barrier for a designer submitting a critique or asset</td>
+<td>LF-endorsed, tool-supported (<code>git commit -s</code>, GitHub web "Sign off and commit", DCO2 bot); lightweight enough to apply from day one</td>
+<td>The DCO is an assertion, <strong>not a license</strong> — must be paired with per-file licensing (see #16 REUSE); full name/email required (no anonymous sign-off); fixing unsigned commits needs rebase — have maintainers help, do not gate first-timers harshly</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cryptographic authorship</td>
+<td><strong>SUPERSEDED — see RECONCILIATION-ADR.md</strong> — SSH commit signing is the default; gitsign is <strong>watch-only and unpinned</strong></td>
+<td>SSH signing built into Git 2.56.1; gitsign <strong>version deliberately not pinned</strong> — no consistent first-party version policy (ADR C-17)</td>
+<td>https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work ; https://github.com/sigstore/gitsign</td>
+<td>Verifiable authorship without a GPG key ceremony; designers may already have an SSH key; applies to maintainer and release commits</td>
+<td>Provenance hardening that survives a forge change; signed annotated tags (#13) ride the same trust model</td>
+<td>gitsign needs an OIDC identity and has no consistent version to pin — watch only until a first-party version policy appears; SSH is the only default</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Pull-request contract</td>
+<td>Evidence PR template (<code>.github/pull_request_template.md</code> + variants)</td>
+<td>Feature, not versioned; multiple templates supported</td>
+<td>https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository</td>
+<td>Prompts exactly what HUMANUXUI needs: human problem addressed, source link, before/after screenshot, asset license, "what would break this" — makes <em>correct</em> evidence contribution the default path</td>
+<td>Plain Markdown travels to Forgejo/Codeberg too; a template is a documentation artefact, not a platform lock-in</td>
+<td>Only a prompt — pair with a short checklist and a CI check; a wall of checkboxes deters the very designers it is meant to help; keep it to ≈5 fields</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Review routing &amp; protection</td>
+<td>CODEOWNERS + branch protection / rulesets</td>
+<td>Feature, not versioned; settings include required reviews, signed commits, linear history</td>
+<td>https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches</td>
+<td>Route design-evidence PRs to a design steward and research-corpus PRs to a research steward; protect <code>main</code> so the canonical evidence line is never silently changed — "reversibility" made real</td>
+<td>Governance lives in versioned text (<code>CODEOWNERS</code>) plus portable rules; host-specific settings can be recreated on any forge</td>
+<td>Config is host-specific (re-do on Forgejo); over-gating (many approvals) can stall newcomers — exempt <code>good first issue</code> PRs to one approval</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Release versioning &amp; tags</td>
+<td>Semantic Versioning 2.0.0 + annotated, signed <code>git tag</code></td>
+<td>SemVer 2.0.0 (stable, CC BY 3.0); Git tag in 2.56.1</td>
+<td>https://semver.org/ ; https://git-scm.com/book/en/v2/Git-Basics-Tagging</td>
+<td>Meaningful version numbers; <code>0.y.z</code> is explicitly for initial development — honest about a young project; signed annotated tags record audited evidence snapshots</td>
+<td>Standard, host-independent, tool-interoperable; tags survive a forge migration</td>
+<td>SemVer's "public API" is ambiguous for an evidence corpus — define <em>what</em> is versioned (report/schema format, not every sentence); tags can be moved — adopt a no-rewrite rule</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Contributor-authored release notes</td>
+<td>Changesets (<code>@changesets/cli</code>)</td>
+<td>3.1.0 — published 2026-11-27, verified directly on npm registry</td>
+<td>https://changesets.dev ; https://github.com/changesets/changesets</td>
+<td>A contributor drops one small Markdown "changeset" file describing their change — an unusually beginner-friendly way for a designer to declare an evidence update and get credited in the changelog</td>
+<td>Human-readable changelogs, monorepo-aware, SLSA provenance + OIDC trusted publishing on the published package; MIT</td>
+<td>v3 is a breaking reset (Node ≥22.11, npm ≥10.9/pnpm ≥10/yarn ≥4.5) and fast-moving; overkill before v1 — adopt when the corpus becomes consumable packages</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Release automation</td>
+<td><strong>SUPERSEDED — see RECONCILIATION-ADR.md</strong> — <strong>deferred until a real package is published</strong>; if adopted, a human-reviewed release PR via release-please <strong>17.11.2</strong> (semantic-release remains a rejected alternative)</td>
+<td>No day-one pin active; release-please 17.11.2 is the adoption-time pin, not 17.11.1 (ADR C-16); semantic-release 25.0.9 recorded only as rejected option (C-21)</td>
+<td>https://github.com/googleapis/release-please</td>
+<td>Parses Conventional Commits and opens a <strong>release PR a human can review before tagging</strong> — matches "reversible, human-first" better than fully automatic publishing</td>
+<td>Deferring avoids automating a release process that has no package yet; when reopened, releases become ordinary reviewed PRs</td>
+<td>GitHub-Action-centric; with squash merges it reads the <strong>PR title</strong>, not individual commits — enforce title convention; watch signal: first published package reopens the choice (C-21)</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Design-source versioning &amp; per-file licensing</td>
+<td>Plain open formats (SVG/Markdown/JSON) in Git; Git LFS only for unavoidable binaries; REUSE for per-file headers</td>
+<td>Git LFS 3.8.1 (2026-10-22, four CVEs fixed); REUSE spec 3.3 / tool 6.3.x</td>
+<td>https://git-lfs.com/ ; https://reuse.software/spec-3.3</td>
+<td>Diffable text design sources let a designer review changes in a browser; REUSE puts copyright+license next to each file so an evidence screenshot travels with its rights — human and machine readable</td>
+<td>Open formats outlive any design tool; LFS is an escape hatch, not the default; REUSE is FSFE-governed and spec-based</td>
+<td>LFS implies a server and egress cost (lock-in risk if large binaries accumulate); 2026 LFS CVEs — stay patched; never make a proprietary design-tool binary the canonical source</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Repo topology &amp; parallel work</td>
+<td>Single monorepo; <strong>no submodules</strong>; Git worktrees for parallel evidence tracks</td>
+<td>Practice; worktree built into Git 2.56.1 (manual updated in 2.56.0)</td>
+<td>https://git-scm.com/docs/git-worktree ; https://git-scm.com/book/en/v2/Git-Tools-Submodules</td>
+<td>One clone, one history for research + evidence + design — the lowest-cognitive-load option for non-engineers; a worktree lets a designer keep a design branch checked out while a research PR stays open, with no stash/copy confusion</td>
+<td>Native Git, no extra tool; avoids the submodule pointer confusion that also featured in a 2026 malicious-clone CVE</td>
+<td>Monorepo grows large — use sparse checkout / LFS if needed; submodules create a real UX barrier, so they are deliberately retired; worktrees need <code>git worktree prune</code> hygiene and are optional for beginners</td>
+<td>MEDIUM / HIGH</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Beginner-friendly contribution path</td>
+<td><code>good first issue</code> + <code>help wanted</code> labels; explicit non-code contribution routes</td>
+<td>Feature/docs, current 2026-11; Kubernetes/Apache guidance confirms the grooming standard</td>
+<td>https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels</td>
+<td>GitHub docs state non-code contributions (docs, design, community) are "just as valuable as code" and lower the barrier — label concrete evidence tasks ("add a before/after screenshot to path X", "verify source link Y") so a designer can start without git fluency</td>
+<td>An onboarding convention, not a vendor feature; portable to any forge with labels; invests in future contributors and project sustainability</td>
+<td>Labels go stale — the Kubernetes standard requires a clear scope, stated solution, context, examples and a named contact: <strong>shepherd every first PR</strong>; a label alone is not a mentoring programme</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-do-not-use-retire">3. Do not use / retire<a class="headerlink" href="#3-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLA (Contributor License Agreement) as default</strong></td>
+<td>A contract with copyright transfer creates friction, needs employer permission, and is unpopular with developer/designer communities. For a beginner-facing project it is an active deterrent. DCO 1.1 is the recommended lightweight alternative (CERN, FINOS, LF all default to DCO). Revisit only if a corporate contributor later demands re-licensing flexibility.</td>
+<td>https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html ; https://ospo.docs.cern.ch/recommendations/CLAs-and-DCOs</td>
+</tr>
+<tr>
+<td><strong>Git Flow with long-lived <code>develop</code>/<code>release</code> branches</strong></td>
+<td>Excess ceremony for a docs/evidence-first repo; increases merge debt and confuses non-engineer contributors. Use trunk-based short-lived branches instead.</td>
+<td>https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows</td>
+</tr>
+<tr>
+<td><strong>Git submodules for research corpora or design assets</strong></td>
+<td>Contributors must learn <code>git submodule update</code>, stale pointers hide evidence drift, and a 2026 Git CVE (CVE-2026-111760) exploited submodule hooks during recursive clone. Use one monorepo.</td>
+<td>https://git-scm.com/book/en/v2/Git-Tools-Submodules ; https://thehackernews.com/2026/11/git-patches-flaw-that-lets-malicious.html</td>
+</tr>
+<tr>
+<td><strong>Proprietary design-tool binaries as canonical source</strong> (e.g. only a <code>.sketch</code>/<code>.fig</code> with no export)</td>
+<td>Locks the evidence behind a paid/closed format and defeats "open at every layer" and "portable exports". Keep an open SVG/Markdown/JSON master; treat binary exports as derived artefacts.</td>
+<td>https://reuse.software/</td>
+</tr>
+<tr>
+<td><strong>Codeberg-canonical / GitHub-mirror-only as the default</strong></td>
+<td>ADR C-02: <strong>GitHub is the primary public forge and canonical convention</strong> — the Vision names an open-source GitHub repo and 8 of 26 reports depend on GitHub-native enforcement. Codeberg is a git-level <code>git push --mirror</code> mirror with Forgejo self-host as the exit ramp; "canonical" is recorded socially in ADR-0001. <strong>Consequence (governance warning retained):</strong> GitHub is corporate-owned with AI-training/data-egress concerns — monitor ToS changes and keep the exit ramp exercised.</td>
+<td>https://github.com/ ; https://codeberg.org/ ; https://forgejo.org/releases/</td>
+</tr>
+<tr>
+<td><strong>GPG key ceremony as a prerequisite for every contributor</strong></td>
+<td>High barrier for designers; keyless gitsign or SSH signing gives provenance without it. Reserve mandatory signing for maintainers/releases.</td>
+<td>https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work</td>
+</tr>
+<tr>
+<td><strong>Unpinned forks of hooks/linters</strong></td>
+<td>Tools that write into <code>.git/hooks</code> or auto-publish releases must be version-pinned; floating versions caused multiple 2026 security fixes to be missed in the wild.</td>
+<td>https://github.com/evilmartians/lefthook ; https://github.com/cli/cli/releases</td>
+</tr>
+<tr>
+<td><strong>Git LFS for small text-like design sources</strong></td>
+<td>Unnecessary server dependency and egress cost; LFS should be reserved for genuinely large binaries.</td>
+<td>https://git-lfs.com/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-adoption-path-from-zero-git-to-a-designer-friendly-contribution-loop">4. Adoption path — from zero git to a designer-friendly contribution loop<a class="headerlink" href="#4-adoption-path-from-zero-git-to-a-designer-friendly-contribution-loop" title="Permanent link">&para;</a></h2>
+<p>The project has <strong>no repository</strong>. The path is staged; each stage ends with a check a human can see.</p>
+<h3 id="stage-0-decide-the-home-and-the-licence-before-any-code">Stage 0 — Decide the home and the licence (before any code)<a class="headerlink" href="#stage-0-decide-the-home-and-the-licence-before-any-code" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Create the non-profit home on <strong>Codeberg</strong> (no cost, no data monetisation); reserve the matching GitHub name for a <strong>one-way mirror</strong> later.</li>
+<li>Choose the project licence (an OSI-approved copyleft or permissive licence consistent with "open source at every layer") and adopt <strong>REUSE 3.3</strong> per-file headers so the two inherited research corpora carry copyright/licence next to the evidence. Do not start committing until <code>LICENSE</code>/<code>LICENSES/</code> and a <code>REUSE.toml</code> (or headers) exist.</li>
+</ol>
+<h3 id="stage-1-the-first-commit-bootstrap-explicit">Stage 1 — The first commit / bootstrap (explicit)<a class="headerlink" href="#stage-1-the-first-commit-bootstrap-explicit" title="Permanent link">&para;</a></h3>
+<p>This is the critical missing step. Run locally, from the project folder:</p>
+<pre><code class="language-bash">cd /home/nedaktov/Desktop/HUMANUXUI
+git init -b main                    # Git 2.56.1 supports -b
+git config user.name  &quot;HUMANUXUI Contributors&quot;
+git config user.email &quot;contributors@codeberg.org&quot;   # a real, contactable identity
+# Keep the design sources diffable from commit one:
+printf '*.png filter=lfs diff=lfs merge=lfs -text\n' &gt; .gitattributes   # only if LFS is actually needed
+git add LICENSE LICENSES/ REUSE.toml README.md \
+        research/FINAL-REPORT.md psychology-research/PSYCHOLOGY-FINAL-REPORT.md
+git commit -s -m &quot;docs: bootstrap HUMANUXUI evidence corpora&quot;   # -s = DCO sign-off
+git remote add origin https://codeberg.org/HUMANUXUI/HUMANUXUI.git
+git push -u origin main
+</code></pre>
+<ul>
+<li>The first commit is atomic and conventional (<code>docs:</code>), DCO-signed, and contains a licence — so every later contribution inherits a clean legal base.</li>
+<li>If LFS is <em>not</em> needed yet, omit the <code>.gitattributes</code> line entirely; add it later with <code>git lfs install</code> / <code>git lfs track</code> (Git LFS 3.8.1).</li>
+<li>Verify the bootstrap: <code>git status --short</code> is empty, <code>git log -1 --show-signature</code> shows the DCO trailer, and the Codeberg repo shows the same commit SHA.</li>
+</ul>
+<h3 id="stage-2-contribution-contract-still-no-code-to-review">Stage 2 — Contribution contract (still no code to review)<a class="headerlink" href="#stage-2-contribution-contract-still-no-code-to-review" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Add <code>.github/pull_request_template.md</code> with ≈5 fields: <em>human problem</em>, <em>evidence/source link</em>, <em>before/after</em>, <em>asset licence</em>, <em>what would break this</em>.</li>
+<li>Add <code>CONTRIBUTING.md</code> covering: fork → short-lived branch → <code>git commit -s</code> → PR; a plain-English "no git? comment on the issue and a maintainer will help" route; and the DCO text in full.</li>
+<li>Add <code>CODEOWNERS</code> mapping <code>research/</code> and <code>psychology-research/</code> to research stewards and <code>design/</code> to a design steward. Protect <code>main</code>: require one review, passing status checks, linear history; <strong>require signed commits only for the release path</strong>, not for first-time design PRs.</li>
+<li>Seed 5–10 <code>good first issue</code> items that are pure evidence work (verify a source link, add a screenshot, correct a citation) with the Kubernetes grooming standard: scope, solution, context, example, named contact.</li>
+</ol>
+<h3 id="stage-3-light-automation-designer-friendly-gates">Stage 3 — Light automation, designer-friendly gates<a class="headerlink" href="#stage-3-light-automation-designer-friendly-gates" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Add <code>commitlint</code> (21.2.4) with a <strong>relaxed</strong> type list (<code>docs</code>, <code>feat</code>, <code>fix</code>, <code>evidence</code>, <code>chore</code>) run in CI or at squash — not a hard local block for newcomers.</li>
+<li>Add <code>lefthook.yml</code> (2.2.4) with one pre-commit job: check REUSE compliance (<code>reuse lint</code>) and that changed evidence files have a source link. Keep it skippable and fix-forward.</li>
+<li>Enable the DCO check (DCO2 / dco-check action) as a status check, but have a maintainer repair a first-timer's missing sign-off rather than rejecting the PR.</li>
+<li>Add a mirror job (plain <code>git push --mirror</code>) from Codeberg to GitHub so designers can discover and open PRs there.</li>
+</ol>
+<h3 id="stage-4-releases-when-there-is-something-to-release">Stage 4 — Releases when there is something to release<a class="headerlink" href="#stage-4-releases-when-there-is-something-to-release" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Adopt <strong>SemVer 2.0.0</strong> from <code>0.1.0</code>; define explicitly that versions track the <em>report/evidence schema</em>, not prose.</li>
+<li><strong>SUPERSEDED — see RECONCILIATION-ADR.md</strong> — release automation is <strong>deferred until a real package is published</strong> (ADR C-16/C-21). At that trigger, pin <strong>release-please 17.11.2</strong> (not 17.11.1) to open a human-reviewed release PR and <strong>gh 2.106.0</strong> (not 2.105.0) for PR/release chores; semantic-release stays a rejected alternative. Changesets 3.1.0 may be adopted at the same trigger; tag with an annotated SSH-signed tag on merge.</li>
+<li>Only if the project splits into packages, revisit monorepo tooling and add <strong>semantic-release 25.0.9</strong>; keep <strong>Forgejo 15.x LTS</strong> ready as the self-host exit ramp.</li>
+</ol>
+<h3 id="one-engagement-rule-that-makes-the-whole-thing-human-first">One engagement rule that makes the whole thing human-first<a class="headerlink" href="#one-engagement-rule-that-makes-the-whole-thing-human-first" title="Permanent link">&para;</a></h3>
+<p>A first contribution from a designer must require <strong>no local toolchain beyond a browser and Git</strong>: they edit a Markdown file in the web UI, tick the PR template, sign off in the web UI, and a maintainer shepherds the merge. Every gate above is there to protect the evidence, not to filter the contributor.</p>
+<h2 id="5-what-would-break-this-recommendation-and-watch-signals">5. What would break this recommendation — and watch signals<a class="headerlink" href="#5-what-would-break-this-recommendation-and-watch-signals" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>What would break it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codeberg stays non-profit, neutral and reliable</td>
+<td>Commercial acquisition, data monetisation, or sustained outages</td>
+<td>Codeberg's own blog/budget posts; Forgejo release cadence; community migration chatter</td>
+</tr>
+<tr>
+<td>GitHub mirror is acceptable despite corporate ownership</td>
+<td>GitHub starts training models on private/public contributions by default, or restricts mirroring</td>
+<td>GitHub ToS/blog changes; a COPE-style forced evacuation of projects</td>
+</tr>
+<tr>
+<td>Git remains the durable substrate</td>
+<td>A new VCS achieves broad adoption, or Git's licence/governance shifts</td>
+<td>Git release cadence and LF governance; git-scm.com news; replacement forks</td>
+</tr>
+<tr>
+<td>Short-lived branches + squash are enough</td>
+<td>Contribution volume/parallel work makes CI queues or reviewer load unsustainable → need merge queue</td>
+<td>PR cycle time, merge-queue feature adoption on the forge</td>
+</tr>
+<tr>
+<td>Conventional Commits + relaxed lint stays usable</td>
+<td>Tooling forces the 11-type list and design contributors stop engaging</td>
+<td>commitlint <code>type-enum</code> changes; failed-lint PR rate from first-timers</td>
+</tr>
+<tr>
+<td>DCO suffices legally</td>
+<td>A corporate contributor needs copyright assignment or re-licensing → CLA becomes necessary</td>
+<td>Inbound contributions from organisations; legal advice; licence-change plans</td>
+</tr>
+<tr>
+<td>Keyless/SSH signing is optional for designers</td>
+<td>A supply-chain incident or funder mandate makes verified signatures mandatory for all commits</td>
+<td>Sigstore/gitsign reaching 1.0; CVEs involving unverified commits; branch-protection policy changes</td>
+</tr>
+<tr>
+<td>Changesets/release-please fit</td>
+<td>v3 changesets keeps breaking configs, or release tooling moves off GitHub</td>
+<td>@changesets/cli release notes every quarter; release-please GitHub-action dependency changes</td>
+</tr>
+<tr>
+<td>Text/open formats remain the design source</td>
+<td>Design work moves to a tool with no open export, or LFS objects balloon</td>
+<td>Share of committed binaries; LFS storage bill; new proprietary tool mandates</td>
+</tr>
+<tr>
+<td>Monorepo stays manageable</td>
+<td>Corpus + assets make clones slow for designers</td>
+<td>Clone size, CI time, contributor complaints → adopt sparse checkout or split repos (never submodules)</td>
+</tr>
+<tr>
+<td>Beginner path stays real</td>
+<td><code>good first issue</code> labels rot and first PRs go un-reviewed</td>
+<td>Median time-to-first-review on labelled issues; share of labelled issues touched in 90 days</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-honesty-notes">6. Honesty notes<a class="headerlink" href="#6-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Verified on 2026-11-29</strong> against official sources: git-scm.com (Git 2.56.1, worktree/branching/signing docs), conventionalcommits.org (1.0.0), forgejo.org (v17.0.2 stable / v15.0.12 LTS), Gitea blog (28.4.0 — evaluated but not recommended as primary), changesets.dev and the <strong>npm registry directly</strong> (@changesets/cli 3.1.0), sigstore/gitsign releases (v0.18.0), git-lfs releases (3.8.1), reuse.software (spec 3.3), developercertificate.org (DCO 1.1), cli.github.com / cli/cli releases (gh 2.105.0), semver.org (2.0.0), and docs.github.com (PR templates, CODEOWNERS, branch protection, labels).</li>
+<li><strong>Secondary-source facts not independently confirmed:</strong> Codeberg's ≈1,691 paying members (May 2026 budget post, reported by a third party); the precise CVE list for Git 2.56.x beyond CVE-2026-111760; the "latest" field on some npm mirrors lagged behind the registry's actual 3.1.0 — I trusted the registry response.</li>
+<li><strong>No git repository exists yet.</strong> All paths in §4 are a proposed bootstrap, not a description of current state. Nothing has been initialised, committed or pushed by this research.</li>
+<li><strong>Fast-moving:</strong> changesets (v3 breaking reset), gitsign (pre-1.0), lefthook and gh (near-weekly releases), GitLab/Gitea/Forgejo cadence. Re-verify at adoption time; pin versions in lockfiles/manifests.</li>
+<li><strong>Context-dependent:</strong> branching strategy, monorepo topology, PR-template content and the label/grooming standard are practices rather than versioned products — confidence is MEDIUM even where the practice is well established.</li>
+<li><strong>Legal caution:</strong> the DCO and REUSE guidance is engineering-process advice, not legal advice. Licence choice and any CLA decision should be confirmed with a lawyer.</li>
+<li><strong>Conflict with the vision noted explicitly (now a consequence, not a default):</strong> per ADR C-02/C-17, GitHub is the primary public forge and SSH signing the default; the corporate/OIDC dependencies of GitHub and gitsign are retained as a governance warning and a watch item, with the Codeberg <code>git push --mirror</code> mirror plus Forgejo self-host (#3/#4) as the exit ramp.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

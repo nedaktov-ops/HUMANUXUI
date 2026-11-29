@@ -1,0 +1,1285 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-13/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-13 — Local-first / embedded data options for HUMANUXUI - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-13-local-first-embedded-data-options-for-humanuxui" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-13 — Local-first / embedded data options for HUMANUXUI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-recommendations-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Recommendations table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Recommendations table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decision-shortcut-so-the-table-is-usable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision shortcut (so the table is usable)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adoption-path-from-only-markdown-files-no-git-to-a-local-first-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adoption path (from "only Markdown files, no git" to a local-first app)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-13-local-first-embedded-data-options-for-humanuxui">FS-13 — Local-first / embedded data options for HUMANUXUI<a class="headerlink" href="#fs-13-local-first-embedded-data-options-for-humanuxui" title="Permanent link">&para;</a></h1>
+<p><strong>Researcher:</strong> F13 (local-first data specialist)
+<strong>Date of verification:</strong> 29 November 2026 (all versions/statuses below were checked against live official sources on this date)
+<strong>Spec followed:</strong> <code>/home/nedaktov/Desktop/HUMANUXUI/future-stack/00-spec.md</code></p>
+<hr />
+<h2 id="1-scope-paragraph">1. Scope paragraph<a class="headerlink" href="#1-scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This file covers the <strong>data layer only</strong>, and only for the conditional case in which HUMANUXUI grows an interactive app (a designer workbench, a pattern library with offline state, a collaborative canvas, or an in-browser demo). Today the project is two certified Markdown research corpora with no git, no code, no runtime — so <strong>the primary recommendation is that no database is needed yet</strong>, and that whatever is eventually chosen must keep the user's data portable, inspectable and under their own control.</p>
+<p>The decision territory is: browser-native storage (Web Storage, IndexedDB), ergonomic wrappers (Dexie.js), embedded SQL engines (SQLite WASM, PGlite), the persistence substrate that makes them real (OPFS), analytical in-browser engines (DuckDB WASM), conflict-free replicated data types for multi-device/offline merging (Yjs, Automerge), sync layers (Electric), reactive client stores (TanStack DB), user-visible file export (File System Access API), and portable open file formats. It matters because the vision explicitly demands <strong>anti-surveillance, local control, reversibility and open formats</strong>: a wrong data-layer choice here is the one mistake that is hardest to reverse, because it turns the user's work into a hosted silo. Every recommendation below is judged against human-first outcomes first, and performance second.</p>
+<p>A note on my standing bias, made explicit as the spec requires honesty: I favour user-owned files, offline capability and open formats over cloud databases. I have tried to earn that preference with evidence and to state plainly where an embedded option is <em>worse</em> than a simple file or a plain server.</p>
+<hr />
+<h2 id="2-recommendations-table">2. Recommendations table<a class="headerlink" href="#2-recommendations-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Baseline: no database at all</td>
+<td>Plain Markdown / JSON / JSONL files in git, served statically</td>
+<td>Not versioned — open standards (JSON = RFC 8259); stable</td>
+<td>https://www.rfc-editor.org/rfc/rfc8259</td>
+<td>Zero runtime, zero telemetry, zero server; data is human-readable and owned by the contributor. This is the correct choice for the project <em>as it exists today</em>.</td>
+<td>Files outlive frameworks; <code>git</code> gives free history, diff and reversibility; a future app can read the same files.</td>
+<td>Does not scale to interactive state, concurrent editing or large datasets. Revisit when a real UI ships.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Trivial UI state only</td>
+<td>Web Storage (<code>localStorage</code> / <code>sessionStorage</code>)</td>
+<td>WHATWG Web Storage standard; stable, universally supported</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API</td>
+<td>No dependency, no network, no account. Fine for theme choice, panel position, a dismissed notice.</td>
+<td>Standardised by WHATWG, implemented everywhere, unlikely to disappear.</td>
+<td>Synchronous (blocks main thread), string-only, ~5 MB quota, shared with all scripts on the origin. <strong>Never</strong> put real user work here.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Browser-native structured store</td>
+<td>Raw IndexedDB (no wrapper)</td>
+<td>WHATWG IndexedDB standard; stable, universal</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API</td>
+<td>Fully local, quota-managed, transactional, no server; the only structured store built into every browser.</td>
+<td>W3C/WHATWG standard with a decade-plus track record; all wrappers sit on top of it, so learning it is not lock-in.</td>
+<td>Verbose, callback/event-heavy API; easy to write schema-upgrade bugs. Prefer #4 unless you need zero dependencies.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ergonomic offline store</td>
+<td><strong>Dexie.js</strong></td>
+<td><strong>4.4.7</strong> (npm, published 2026-10-19); Apache-2.0; stable</td>
+<td>https://github.com/dexie/Dexie.js/releases · https://www.npmjs.com/package/dexie</td>
+<td>Small, local-first wrapper with live queries and sync add-ons; keeps data in the user's browser with no backend required. Choice of offline-first projects that want IndexedDB without its boilerplate.</td>
+<td>Apache-2.0, long-lived maintainer team, v4 line mature; add-ons (live query, sync) are optional so you can stay minimal.</td>
+<td>Still IndexedDB underneath (quota eviction, origin-scoped, not a visible file). Cloud-sync add-ons must be evaluated separately for surveillance risk.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Primary embedded SQL engine</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>SQLite WASM</strong> (<code>@sqlite.org/sqlite-wasm@3.54.1-build1</code>)</td>
+<td>Pin <strong><code>@sqlite.org/sqlite-wasm@3.54.1-build1</code></strong> — engine <strong>3.54.1</strong> (npm <code>latest</code>, 2026-10-19); wrapper package Apache-2.0, SQLite core public domain; stable. The <strong>3.55.0</strong> WASM news item (2026-11-01) is a <strong>watch signal only</strong> — do not adopt until an official 3.55.0 WASM build actually ships (C-22).</td>
+<td>https://github.com/sqlite/sqlite-wasm/releases · https://sqlite.org/wasm/doc/trunk/index.md · https://www.sqlite.org/news.html</td>
+<td>Real SQL, ACID transactions, and a <strong>single portable <code>.sqlite</code> file</strong> the user can copy away. The strongest match to "user-owned, reversible, no surveillance": the whole database is one inspectable file with a documented, durable format.</td>
+<td>SQLite is public domain with a 25-year stability guarantee through 2050; no vendor can change the licence. Official WASM build is from sqlite.org itself, not a third-party port.</td>
+<td>WASM build is larger than Dexie; persistence via OPFS needs a Web Worker and often COOP/COEP headers; multi-tab write contention must be designed for. npm wrapper licence is Apache-2.0 (engine remains public domain). Pin the exact build.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Persistence substrate for #5</td>
+<td><strong>OPFS</strong> (Origin Private File System)</td>
+<td>WHATWG File System Living Standard; stable. Support: Chrome/Edge 86+, Firefox 111+, Safari 15.2+ (writable stream in Safari 26)</td>
+<td>https://web.dev/articles/origin-private-file-system · https://developer.mozilla.org/en-US/docs/Web/API/File_System_API</td>
+<td>Gives SQLite WASM a fast, origin-private, quota-managed filesystem that survives reloads and restarts — without the user's data touching a server.</td>
+<td>Standardised by WHATWG, shipped by all three engines; already the default persistence target for browser SQLite.</td>
+<td>Invisible to the user and not directly portable by them (unlike #14) — you must still offer an export. iOS can freeze background tabs; test multi-tab behaviour.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>High-performance SQLite browser VFS</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>OPFS SAHPool VFS</strong> (part of SQLite WASM; clarification only, no decision change)</td>
+<td>Shipping in the pinned <strong><code>@sqlite.org/sqlite-wasm@3.54.1-build1</code></strong> (engine <strong>3.54.1</strong>); SQLite release notes explicitly fix a filename-digest bug in this VFS; stable but actively evolving. The <strong>3.55.0</strong> news item is a <strong>watch item only</strong> — upgrade only when an official 3.55.0 WASM build actually ships (C-22).</td>
+<td>https://www.sqlite.org/changes.html · https://sqlite.org/wasm/doc/trunk/index.md</td>
+<td>Uses synchronous access handles to remove much of the worker/async overhead of OPFS, making a local-first SQL app feel instant — performance in service of the human experience, not of data collection.</td>
+<td>Ships from the SQLite project itself; ties to the same public-domain core.</td>
+<td>Browser-specific; depends on <code>FileSystemSyncAccessHandle</code> semantics; rapid fixes mean pin the SQLite build and read release notes on upgrade.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Embedded Postgres (when SQL fidelity matters)</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>PGlite</strong></td>
+<td>Pin npm <strong>0.6.1</strong> in a lockfile (published ~2026-11); Postgres <strong>18.7</strong> engine (2026-11-19); Apache-2.0; <strong>pre-1.0 — treat as alpha for production</strong></td>
+<td>https://github.com/electric-sql/pglite · https://registry.npmjs.org/@electric-sql/pglite/latest · https://pglite.dev</td>
+<td>Full Postgres — extensions, types, <code>node-postgres</code> compatibility — running in-browser/Node/Bun/Deno with no server, ~3.7 MB gzipped. Lets a designer prototype against real Postgres semantics offline.</td>
+<td>Portable across runtimes; open Apache-2.0 licence; can persist to OPFS or Node FS. Backed by Electric DB Limited (now within Neon/Databricks), with a large and growing user base.</td>
+<td><strong>Pre-1.0 — treat as alpha for production</strong> — API can change. Heavier than SQLite. Upstream corporate ownership changed in Aug 2026 (see §5). GitHub releases page still advertises 0.5.17 as "latest" while npm has 0.6.1 — pin the npm version in a lockfile.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Postgres → client sync (only if a server is genuinely required)</td>
+<td><strong>Electric sync engine</strong> (self-hosted)</td>
+<td><strong>sync-service 1.8.1</strong> (2026-09-07); 1.0 GA declared 2025-03-17; Apache-2.0; stable software, turbulent governance</td>
+<td>https://electric.ax/docs/sync/ · https://github.com/electric-sql/electric/releases · https://electric.ax/blog/2026/08/11/electric-joining-databricks</td>
+<td>Read-path sync of Postgres "shapes" to local clients over plain HTTP, so an app can hold a live local replica and keep working offline. Writes go through <em>your</em> API, so authorisation stays yours — no third party sees user data.</td>
+<td>Apache-2.0 and fully self-hostable as a single Docker container (<code>electricsql/electric</code>); CDN-cacheable; no proprietary protocol lock-in for the data itself.</td>
+<td><strong>Read-path only</strong> — optimistic writes and conflict handling are your job. Electric Cloud is winding down after the Databricks/Neon acquisition (announced 2026-08-11; no shutdown date published as of 2026-11-20), so plan to self-host. Requires Postgres 14+ with logical replication.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Multi-device / collaborative merging</td>
+<td><strong>Yjs</strong></td>
+<td><strong>13.6.33</strong> stable on npm; MIT; a <code>14.0.0-rc.*</code> line exists on main — mark v14 as experimental watch, not primary</td>
+<td>https://github.com/yjs/yjs · https://registry.npmjs.org/yjs/latest · https://docs.yjs.dev</td>
+<td>Mature CRDT with the widest editor/framework binding ecosystem; merges concurrent offline edits without a central authority. Ideal if HUMANUXUI ever supports shared design state with no surveillance server.</td>
+<td>MIT, single maintainer but very large downstream ecosystem and Rust/Go/.NET ports (y-crdt, ygo, ycs), so the algorithm is not trapped in one language.</td>
+<td>CRDT state is opaque binary — pair with an explicit human-readable export. Awareness/presence features need a network provider you must choose and audit. v14 RC is not a production target yet.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Alternative CRDT (rich text + provenance)</td>
+<td><strong>Automerge</strong></td>
+<td><strong>3.5.0</strong> (npm/GitHub, 2026-09-16); MIT; Rust core via WASM; stable</td>
+<td>https://github.com/automerge/automerge/releases · https://automerge.org/blog/2026-september/ · https://automerge.org/automerge/api-docs/js/</td>
+<td>JSON-like CRDT with strong document semantics, rich text and now <strong>change authors</strong> — provenance a human can inspect, which fits dignity and reversibility. Merges offline copies automatically.</td>
+<td>MIT; Rust core (since 2.0) with bindings beyond JS; authored by Ink &amp; Switch with an active research-backed roadmap (signed changes/provenance/revocation being developed).</td>
+<td>Smaller binding ecosystem than Yjs; requires a bundler in browsers; author/signature work is <strong>in progress</strong>, not yet a security guarantee. Choose Yjs for editor integrations, Automerge for document/provenance semantics.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>In-browser analytics / Parquet viewer</td>
+<td><strong>DuckDB WASM</strong> (<code>@duckdb/duckdb-wasm</code>)</td>
+<td>Engine <strong>DuckDB v2.0.1</strong>; npm <code>latest</code> tag is <strong>1.33.1-dev57.0</strong> (2026-06-22), <code>next</code> is 1.33.1-dev124.0; MIT</td>
+<td>https://duckdb.org/docs/2.0/clients/wasm/overview · https://github.com/duckdb/duckdb-wasm · https://www.npmjs.com/package/@duckdb/duckdb-wasm</td>
+<td>Runs a full analytical SQL engine entirely client-side; queries Parquet/CSV by reading only needed byte ranges, so data need never be uploaded. Perfect for an offline "explore the research corpus" feature.</td>
+<td>DuckDB Foundation-backed, MIT/Apache-2.0 ecosystem, Apache Arrow as the interchange format — open, standard, portable.</td>
+<td><strong>Versioning is confusing</strong> (dev-tagged builds are the <code>latest</code> npm tag; docs quote the engine version instead). Single-threaded by default (multithreading experimental); WASM 4 GB memory ceiling; <code>next</code> tag is not for production. Use only for analytics, not transactional app state.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Reactive client data layer</td>
+<td><strong>TanStack DB</strong></td>
+<td><strong>1.0.0-rc.1.6</strong> (npm, 2026-11-27); MIT; release-candidate, approaching 1.0</td>
+<td>https://github.com/TanStack/db/releases · https://tanstack.com/blog/tanstack-db-1.0-rc1-going-all-in-on-oracles · https://www.npmjs.com/package/@tanstack/db</td>
+<td>Typed collections, sub-millisecond live queries and optimistic writes take the network off the interaction path — directly serves "pleasurable, instant" interaction. Ships LocalStorage, LocalOnly and IndexedDB collections plus an Electric collection, so you can start local and add sync incrementally.</td>
+<td>MIT; framework adapters for React, Vue, Svelte, Solid, Preact, Angular; can sit on your existing REST/TanStack Query setup, so adopting it does not force a new backend.</td>
+<td><strong>RC, not final 1.0</strong> — pin exactly and expect breaking changes. Backed by Neon/Databricks post-acquisition. Adds a layer of abstraction; use only when UI reactivity demands it.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>14</td>
+<td>User-owned export to real files</td>
+<td><strong>File System Access API</strong> (<code>showSaveFilePicker</code>) as progressive enhancement, with <code>&lt;a download&gt;</code> fallback</td>
+<td>WICG draft, <strong>experimental / limited availability</strong>, Chromium only (Chrome/Edge 86+, Chrome Android 132+); Firefox position negative, Safari oppose</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Window/showSaveFilePicker · https://web-platform-dx.github.io/web-features-explorer/features/file-system-access/ · https://caniuse.com/native-filesystem-api</td>
+<td>Lets the user save a JSON / CSV / <code>.sqlite</code> / Parquet file to a location <em>they</em> choose — the strongest possible expression of data ownership and reversibility. Requires explicit user activation, so no silent writes.</td>
+<td>Open WICG draft; not Baseline and flagged unlikely to become Baseline in its current form, so it must be optional with a download fallback. Not a lock-in risk because the fallback is universal.</td>
+<td>Chromium-only; cannot be polyfilled; Firefox and Safari have negative/opposed standards positions. Treat as enhancement and always keep the <code>&lt;a download&gt;</code> path.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Durable, portable data formats</td>
+<td><strong>SQLite file format</strong>, <strong>Apache Parquet / Arrow</strong>, <strong>JSON (RFC 8259)</strong></td>
+<td>All stable open formats: SQLite format public domain and stable through 2050; Parquet a top-level Apache project; JSON RFC 8259</td>
+<td>https://www.sqlite.org/fileformat2.html · https://parquet.apache.org/ · https://www.rfc-editor.org/rfc/rfc8259</td>
+<td>Guarantees the user can take their work elsewhere forever — no proprietary blob, no export toll. This is the anti-egress floor beneath every other recommendation.</td>
+<td>Standards/bodies independent of any vendor; tool support across every language and OS; the safest long-horizon bet in this whole report.</td>
+<td>Formats alone do not preserve <em>meaning</em> — document your schema and keep a human-readable JSON export alongside binary formats.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation count: 15.</strong></p>
+<h3 id="decision-shortcut-so-the-table-is-usable">Decision shortcut (so the table is usable)<a class="headerlink" href="#decision-shortcut-so-the-table-is-usable" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Content site, no interactive state → <strong>#1 only</strong>.</li>
+<li>Interactive app, local state, no collaboration → <strong>#4 (Dexie)</strong> for simple state; <strong>#5 + #6 (SQLite WASM + OPFS)</strong> when you need real SQL, transactions and a portable file.</li>
+<li>Need Postgres-specific SQL/extensions offline → <strong>#8 (PGlite)</strong>.</li>
+<li>Need concurrent offline editing by several people → <strong>#10 (Yjs)</strong> or <strong>#11 (Automerge)</strong>, persisted through #4/#6.</li>
+<li>Need a server eventually → <strong>#9 (Electric), self-hosted</strong>, with #13 (TanStack DB) as the client layer.</li>
+<li>Need analytics over large local datasets → <strong>#12 (DuckDB WASM)</strong>.</li>
+<li>Always → <strong>#14 export</strong> and <strong>#15 open formats</strong>.</li>
+</ul>
+<hr />
+<h2 id="3-do-not-use-retire">3. Do not use / retire<a class="headerlink" href="#3-do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Why</th>
+<th>Verified source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WebSQL</strong></td>
+<td>Deprecated by the W3C in 2010 and never standardised; building new local-first apps on a dead API is the opposite of future-proof. Use IndexedDB/Dexie.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Web_SQL_Database</td>
+</tr>
+<tr>
+<td><strong><code>localStorage</code> as a real datastore</strong></td>
+<td>Synchronous, string-only, ~5 MB, shared with every script on the origin; quota eviction and main-thread blocking make it unsuitable for user work. Keep it for preferences only.</td>
+<td>https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API</td>
+</tr>
+<tr>
+<td><strong>Cloud-only proprietary BaaS as the sole source of truth</strong> (closed realtime DBs with no self-hosting and no full export)</td>
+<td>Directly conflicts with anti-surveillance and reversibility: user data lives on someone else's infrastructure, egress is gated, and the company can change terms or shut down. If used at all, mirror to a local file and keep an open-format export.</td>
+<td>Vision §Purpose/Notes; https://electric.ax/blog/2026/08/11/electric-joining-databricks (illustrates how hosting terms change)</td>
+</tr>
+<tr>
+<td><strong>Electric Cloud (hosted sync)</strong></td>
+<td>Winding down after Electric joined Neon/Databricks (2026-08-11). No shutdown/signup/data-deletion date published as of 2026-11-20 — uncertainty alone is a reason to self-host now, not later. The Apache-2.0 software remains available.</td>
+<td>https://electric.ax/blog/2026/08/11/electric-joining-databricks · https://layerbase.com/blog/electric-cloud-winding-down-self-host-sync</td>
+</tr>
+<tr>
+<td><strong>DuckDB WASM <code>@duckdb/duckdb-wasm@next</code> in production</strong></td>
+<td><code>next</code> tracks main and is explicitly for testing; the <code>latest</code> tag itself is a <code>-dev</code> build. Pin a known version and validate before shipping.</td>
+<td>https://duckdb.org/docs/2.0/clients/wasm/overview</td>
+</tr>
+<tr>
+<td><strong>TanStack DB v1 RC in a locked release</strong></td>
+<td><code>1.0.0-rc.1.6</code> is a release candidate with a ~2-day release cadence; breaking changes before 1.0 are likely. Pin exactly and plan an upgrade.</td>
+<td>https://www.npmjs.com/package/@tanstack/db · https://github.com/TanStack/db/releases</td>
+</tr>
+<tr>
+<td><strong>Yjs <code>14.0.0-rc.*</code> as a production dependency</strong></td>
+<td>RC on main while <code>13.6.33</code> is the stable npm line. Watch it, don't ship it yet.</td>
+<td>https://registry.npmjs.org/yjs/latest</td>
+</tr>
+<tr>
+<td><strong>File System Access API as a required path</strong></td>
+<td>Not Baseline; Firefox negative, Safari oppose, Chromium-only. Requiring it excludes most Firefox and all Safari users. Use progressive enhancement with <code>&lt;a download&gt;</code>.</td>
+<td>https://web-platform-dx.github.io/web-features-explorer/features/file-system-access/</td>
+</tr>
+<tr>
+<td><strong>"AI-optimised" hosted lakehouse/warehouse as the default data store for a human-first design tool</strong></td>
+<td>Databricks/Neon-style platforms are optimised for machine ingestion, not for calm, local control; they add cost, energy use and an egress dependency with no user benefit at this project's stage. If a server is ever needed, prefer self-hosted Postgres.</td>
+<td>https://electric.ax/blog/2026/08/11/electric-joining-databricks (context on where the stack is being pulled)</td>
+</tr>
+<tr>
+<td><strong>Unversioned, opaque binary state formats</strong></td>
+<td>If a format cannot be read without the vendor's SDK, reversibility is fake. Require a documented open-format export for every store chosen.</td>
+<td>https://www.sqlite.org/fileformat2.html · https://parquet.apache.org/</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-adoption-path-from-only-markdown-files-no-git-to-a-local-first-app">4. Adoption path (from "only Markdown files, no git" to a local-first app)<a class="headerlink" href="#4-adoption-path-from-only-markdown-files-no-git-to-a-local-first-app" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Stage 0 — do nothing to the data layer (now).</strong> Keep the two research corpora as Markdown in git. Add a LICENSE and README first. No database is needed, and adding one now would be premature optimisation. <em>(Uses #1, #15.)</em></li>
+<li><strong>Stage 1 — make export a feature, not an afterthought.</strong> When the first generated artefact appears, write it as JSON/JSONL and offer a direct file download with a documented schema. Add <code>showSaveFilePicker</code> only where supported, with the download fallback. This establishes the egress guarantee on day one. <em>(#14, #15.)</em></li>
+<li><strong>Stage 2 — first interactive state, offline.</strong> Add Dexie.js for local caching/UI state; keep everything on-device; no accounts, no telemetry, no server. Write a "data never leaves your browser" note in the README and verify it. <em>(#4, #3, #2.)</em></li>
+<li><strong>Stage 3 — real SQL when the data model earns it.</strong> Introduce SQLite WASM backed by OPFS in a Web Worker; store the app's state in a single <code>.sqlite</code> file; add an explicit "Export database" action that copies that file out. Pin the build (e.g. <code>3.54.1-build1</code>) and document COOP/COEP requirements. <em>(#5, #6, #7, #14.)</em></li>
+<li><strong>Stage 4 — collaboration only if users ask for it.</strong> Add Yjs (editor/binding-heavy) or Automerge (document/provenance-heavy), persist CRDT updates through Dexie or OPFS, and keep a human-readable JSON snapshot export. Choose the network provider deliberately and default to peer/user-controlled transport. <em>(#10, #11.)</em></li>
+<li><strong>Stage 5 — server only when a shared source of truth is unavoidable.</strong> Self-host Postgres 14+ with logical replication and the Apache-2.0 Electric sync container; put TanStack DB in the client for live queries and optimistic writes; route all writes through your own API so authorisation remains local policy. Do not adopt Electric Cloud. <em>(#9, #13, #8 if a Postgres-faithful offline dev mode is wanted.)</em></li>
+<li><strong>Stage 6 — analytics as an optional mode.</strong> Add DuckDB WASM behind a clearly-labelled "analyse locally" feature that reads Parquet/CSV from files the user picks; never upload. Pin the npm version. <em>(#12, #15.)</em></li>
+<li><strong>Throughout:</strong> pin every dependency in a lockfile; record SPDX licences (all core picks are MIT, Apache-2.0 or public domain); run a licence/egress audit in CI; add a test that asserts the export file can be re-imported; publish a <code>DATA.md</code> explaining where data lives and how to leave.</li>
+</ol>
+<hr />
+<h2 id="5-what-would-break-this-recommendation">5. What would break this recommendation<a class="headerlink" href="#5-what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Event that breaks it</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"No DB is needed yet" holds</td>
+<td>HUMANUXUI ships an interactive app with persistent user state</td>
+<td>First UI feature that must survive a reload → move to Stage 2/3 immediately</td>
+</tr>
+<tr>
+<td>SQLite WASM's public-domain core stays the safe default</td>
+<td>The official WASM wrapper changes licence or sqlite.org stops publishing builds</td>
+<td>npm <code>@sqlite.org/sqlite-wasm</code> licence field / release cadence (currently Apache-2.0 wrapper, ~quarterly builds)</td>
+</tr>
+<tr>
+<td>OPFS is available on all target browsers</td>
+<td>A browser removes or restricts OPFS/sync access handles, or iOS tab-freezing breaks multi-tab writes</td>
+<td>MDN/caniuse OPFS rows; SQLite <code>changes.html</code> for VFS fixes; user reports on iOS</td>
+</tr>
+<tr>
+<td>Dexie remains maintained and permissive</td>
+<td>Maintainership lapses or licence changes</td>
+<td>GitHub release dates (last 4.4.7, 2026-10-19) and the npm <code>license</code> field</td>
+</tr>
+<tr>
+<td>PGlite is a safe embedded Postgres</td>
+<td>Project destabilises or upstream ownership redirects it after the Neon/Databricks deal</td>
+<td>npm version jumps / release notes; <code>pglite.dev</code> blog; whether the repo stays Apache-2.0 and self-hostable</td>
+</tr>
+<tr>
+<td>Electric stays open and self-hostable</td>
+<td>Repo archived, licence changed, or self-hosting docs removed</td>
+<td><code>github.com/electric-sql/electric</code> activity; <code>electric.ax/docs/sync/guides/deployment</code>; any Electric Cloud shutdown notice</td>
+</tr>
+<tr>
+<td>Yjs/Automerge remain vendor-neutral</td>
+<td>A single company takes control and changes terms, or a broken v14 becomes the default</td>
+<td>Yjs npm <code>latest</code> tag moving from 13.6.x to 14.x; Automerge's author/signature roadmap at automerge.org/blog</td>
+</tr>
+<tr>
+<td>DuckDB WASM versions stabilise</td>
+<td><code>-dev</code> builds keep being <code>latest</code>, or the project changes licence</td>
+<td><code>@duckdb/duckdb-wasm</code> npm tags and duckdb.org/docs/2.0/clients/wasm/overview</td>
+</tr>
+<tr>
+<td>File System Access API never becomes Baseline</td>
+<td>It becomes widely supported (good news, changes the risk calculus) or is formally abandoned</td>
+<td>web-platform-dx feature entry; caniuse global usage (currently ~77% for <code>showSaveFilePicker</code> but zero Firefox/Safari)</td>
+</tr>
+<tr>
+<td>Open formats remain enough</td>
+<td>A required feature needs semantics no open format carries</td>
+<td>Any requirement for server-mediated conflict resolution or access control → re-open §2 #9/#13</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-honesty-notes">6. Honesty notes<a class="headerlink" href="#6-honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No code exists yet.</strong> Every recommendation here is forward-looking; none has been benchmarked against HUMANUXUI's actual workload because there is no workload. There is no live database to run EXPLAIN ANALYZE against, and no claim of measured performance is made — only the structural properties of each engine.</li>
+<li><strong>Version drift is real.</strong> All versions were checked on 29 November 2026 with official npm registries, GitHub releases and project docs, but these projects (especially PGlite, TanStack DB and Electric) release every few days. Pin in a lockfile and re-verify at implementation time.</li>
+<li><strong>PGlite version discrepancy:</strong> GitHub's releases page listed <code>@electric-sql/pglite@0.5.17</code> as latest while the npm <code>latest</code> dist-tag resolved to <strong>0.6.1</strong>. I report 0.6.1 (the installable version) and flag the mismatch; I could not determine why the releases page lags.</li>
+<li><strong>DuckDB WASM version ambiguity:</strong> the official docs say "the latest stable version ... is 2.0.1" while npm's <code>latest</code> tag is <code>1.33.1-dev57.0</code>. These appear to refer to the <em>engine</em> version versus the <em>npm package</em> version respectively. I report both and mark confidence MEDIUM rather than pretend the ambiguity away.</li>
+<li><strong>TanStack DB is an RC</strong>, not a final 1.0, despite the team calling the API "production-ready" in their 2026-10-29 post. I have marked it MEDIUM accordingly.</li>
+<li><strong>Electric's governance changed mid-research:</strong> it joined Neon inside Databricks in August 2026 and Electric Cloud is winding down. The Apache-2.0 software and self-hosting path are confirmed, but a published shutdown date did <strong>not</strong> exist as of 2026-11-20; I could not verify one.</li>
+<li><strong>File System Access API has a negative/opposed standards position</strong> from Firefox and WebKit; support percentages overstate usefulness because they are Chromium-only. Confidence is MEDIUM only because a universal fallback exists.</li>
+<li><strong>Yjs v14</strong> (<code>14.0.0-rc.*</code>) exists on the main branch but I did not verify a stable release date; the stable recommendation is 13.6.33.</li>
+<li><strong>Licences:</strong> SQLite core is public domain (not a licence in the usual sense) while the official WASM wrapper package declares Apache-2.0; Automerge, Yjs, Dexie, PGlite, Electric, DuckDB WASM and TanStack DB all declare MIT or Apache-2.0 in their package metadata. None of the recommended core components is GPL/AGPL, so there is no copyleft obligation for a downstream HUMANUXUI app — but this should be re-audited if transitive dependencies change.</li>
+<li><strong>My bias is declared:</strong> I systematically preferred portable files, self-hosting and permissive licences over managed services. Where a managed service would genuinely be simpler (Electric Cloud), I flag it but still recommend self-hosting because the vision requires user control. A different researcher may reasonably weigh operational cost more heavily.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

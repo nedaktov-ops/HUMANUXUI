@@ -1,0 +1,1245 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The certified HUMANUXUI evidence corpus, served verbatim with honest status strips.">
+      
+      
+      
+        <link rel="canonical" href="https://nedaktov-ops.github.io/HUMANUXUI/future-stack/research/fs-11/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.11.3, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>FS-11 — Docs-as-code and structured authoring - HUMANUXUI — evidence corpus</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fs-11-docs-as-code-and-structured-authoring" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-header__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HUMANUXUI — evidence corpus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FS-11 — Docs-as-code and structured authoring
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="HUMANUXUI — evidence corpus" class="md-nav__button md-logo" aria-label="HUMANUXUI — evidence corpus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HUMANUXUI — evidence corpus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated views
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generated views
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/50-path-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    50-path finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/25-domain-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25-domain finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/332-tool-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    332-tool index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/generated/folklore-register/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folklore register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certified corpora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certified corpora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research report (50 paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../psychology-research/PSYCHOLOGY-FINAL-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Psychology report (25 domains)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STACK-DECISION-REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future-stack decision report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HUMANUXUI%20Vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HUMANUXUI Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Site notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/llms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    llms.txt proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/hugo-escape-hatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hugo escape hatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/decisions/ADR-0000/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0000
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../docs/user-test/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-test protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#scope-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope paragraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use / retire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adoption-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adoption path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-would-break-this-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What would break this recommendation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honesty-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honesty notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fs-11-docs-as-code-and-structured-authoring">FS-11 — Docs-as-code and structured authoring<a class="headerlink" href="#fs-11-docs-as-code-and-structured-authoring" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Banner (A-04): I treat the full 47-file research corpus, not just the two summary reports, as the published asset.</p>
+</blockquote>
+<p>Researcher F11 (docs-as-code specialist) · verified against live sources on <strong>29 November 2026</strong>. Subordinate to <code>RECONCILIATION-ADR.md</code> where they conflict.</p>
+<h2 id="scope-paragraph">Scope paragraph<a class="headerlink" href="#scope-paragraph" title="Permanent link">&para;</a></h2>
+<p>This report decides the <strong>authoring and publishing stack for HUMANUXUI's structured knowledge</strong>. That decision is not peripheral: unlike most projects, HUMANUXUI's product <em>is</em> its corpus. At present that corpus is 47 plain Markdown files (~10,383 lines) containing 5,604 pipe-table lines, <strong>zero YAML frontmatter</strong>, no MDX components, no code fences, no admonitions, no footnotes, and only eight files with any raw HTML. Several files are extremely table-dense: <code>MASTER-RESEARCH-TABLE.md</code> is 1,891 pipe lines out of 2,821 (67%), and the <code>paths-*.md</code> reports run 59–75% tables. <strong>This measurement is ADOPTED by <code>RECONCILIATION-ADR.md</code> §D1/C-01 as the evidence basis for the day-one MkDocs NG + NG Material decision</strong>: it is the only file in the fleet that measured the corpus before choosing a generator. The stack must therefore accept CommonMark / GitHub-Flavored Markdown (GFM) pipe tables <strong>unchanged</strong>, must keep source files portable and human-readable, must run without a hosted SaaS or paid runtime, and must give a credible path to machine-readable frontmatter and JSON Schema validation without forcing a one-shot rewrite of 47 documents. This report covers the canonical source format, static-site generators and themes, the metadata/validation layer, Diátaxis information architecture, link integrity, versioning, pre-commit/CI gating, and multi-format export. It deliberately says <strong>no</strong> to stacks that require MDX conversion, per-page frontmatter on day one, an unnecessary day-one React/Node runtime (Node/TypeScript is conditional on a later interactive site per C-03), or a surveillance-adjacent vendor.</p>
+<h2 id="recommendations">Recommendations<a class="headerlink" href="#recommendations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision area</th>
+<th>Recommended technology / tool</th>
+<th>Current version + status (verified 2026-11)</th>
+<th>Verified source URL</th>
+<th>Why it fits the HUMANUXUI vision</th>
+<th>Future-proofing rationale</th>
+<th>Risks / caveats</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Canonical source format</td>
+<td>CommonMark + GFM pipe tables (plain <code>.md</code>)</td>
+<td>CommonMark <strong>0.31.2</strong> (2024-01-28, current); GFM <strong>0.29-gfm</strong> (2019-04-06, current, stable). Both CC BY-SA 4.0 specs.</td>
+<td>https://spec.commonmark.org/ ; https://github.github.com/gfm/</td>
+<td>The most portable, vendor-neutral, human-readable format possible: the 47 existing files already conform, so the source stays owned by the project and readable without any tool. Aligns with "standards-based and durable" and local control.</td>
+<td>Content outlives any renderer. Every generator in this table can ingest plain Markdown, which makes the publisher choice reversible — that reversibility <em>is</em> the future-proofing.</td>
+<td>GFM 0.29 is old but frozen/stable, not abandoned. Table cells cannot contain block-level content; the corpus already respects that. Spec is CC BY-SA, not a code licence — no issue for content.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Primary static-site generator</td>
+<td>SUPERSEDED — see RECONCILIATION-ADR.md — <strong>MkDocs NG</strong> (<code>mkdocs-ng</code>)</td>
+<td><strong>1.11.3</strong> (uploaded 2026-11-26); Development Status 5 = Production/Stable; BSD-2-Clause; Python ≥3.10. Community-maintained fork of MkDocs 1.x; support stated until at least 2028-12-31.</td>
+<td>https://pypi.org/project/mkdocs-ng/ ; https://mkdocs-ng.org/about/governance/</td>
+<td><strong>Adopted as the day-one publisher by <code>RECONCILIATION-ADR.md</code> C-01.</strong> The SUPERSEDED tag applies only to the original "Python-only" framing (C-03): Python is for corpus ETL; Node/TypeScript tooling is conditional on a later interactive site. Zero migration: keeps the <code>mkdocs</code> command, <code>mkdocs.yml</code>, plugins and themes, so the 47 files need no edits. Fully offline syntax highlighting with <strong>no CDNs and no analytics</strong> is a direct anti-surveillance win. Built-in <code>llms.txt</code> and per-page Markdown output make the corpus agent-readable without a hosted intermediary.</td>
+<td>Compatibility-first release policy; plugin compatibility tested on every PR; signed PyPI attestations via trusted publishing; BSD-2-Clause means anyone can fork if maintainers step away. Governance explicitly defines a 90-day-unmaintained handover via PEP 541.</td>
+<td><strong>Bus factor = 1 maintainer</strong> (the project says finding a second is its most important open task). Not the upstream MkDocs project. Node-free operation is a plus for the static docs tier; it is not a ban on Node/TypeScript for an optional interactive site. The "support until at least 2028-12-31" date is <strong>maintainer-stated, not contractual</strong> (O-11).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Theme / presentation layer — <strong>adopted day one (C-01)</strong></td>
+<td><strong>MkDocs NG Material</strong> (<code>mkdocs-ng-material</code>)</td>
+<td><strong>9.8.2</strong> (uploaded 2026-11-17); MIT; Development Status 5 = Production/Stable; Python ≥3.10. Community-maintained fork of Material for MkDocs.</td>
+<td>https://pypi.org/project/mkdocs-ng-material/ ; https://github.com/squidfunk/mkdocs-material</td>
+<td>GFM tables render natively via the Python-Markdown <code>tables</code> extension — no frontmatter required, because MkDocs infers the title from the first <code>#</code> heading or filename (verified in MkDocs' own writing guide). Client-side/offline search means no search SaaS receives reader queries. MIT licence, no paid tier needed for the core.</td>
+<td>Continues the most widely adopted docs theme (used by FastAPI, Pydantic, Ruff, OpenSSL) past upstream Material's end of life. Ported fixes land as upstream releases them; config and the <code>material</code> theme name are unchanged, so switching is a one-line requirements change.</td>
+<td>Upstream Material for MkDocs is in maintenance mode, <strong>EOL 2027-05-05</strong>. This fork is the mitigation, not upstream. No new features of its own by design. The <code>git</code>/<code>imaging</code>/<code>recommended</code> extras add dependencies — keep them minimal.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Forward publisher (watch item, not day-one primary)</td>
+<td><strong>Zensical</strong> (<code>zensical</code>)</td>
+<td><strong>0.1.4</strong> on PyPI (MIT, Python ≥3.11); <strong>0.1.0</strong> released 2026-11-05, beginning a "dependable release line"; still <strong>0.x</strong>, public APIs explicitly evolving.</td>
+<td>https://pypi.org/project/zensical/ ; https://zensical.org/upcoming-changes/ ; https://zensical.org/docs/compatibility/mkdocs/migration/</td>
+<td>Built by the creators of Material for MkDocs specifically to keep MkDocs-style authoring. Reads the existing <code>mkdocs.yml</code>, so <code>mkdocs build</code> and <code>zensical build</code> can run side by side against the same 47 files — a genuinely reversible migration with no content rewrite. MIT-licensed core; project promises "your content will always be yours".</td>
+<td>The maintained successor, with a stated roadmap toward structured authoring, content reuse, variants, governance and publishing to websites/PDFs — i.e. a future home for a structured-knowledge product. Incremental cache makes it faster than upstream on repeat builds.</td>
+<td>Pre-1.0: APIs will change. Does <strong>not</strong> run MkDocs plugins (reimplements ~30; ignores the rest); no <code>gh-deploy</code>, <code>get-deps</code> or <code>hooks</code>; MiniJinja instead of Jinja. Companion <strong>Studio/Spark are commercial</strong> (Studio Free/Pro/Team launched 2026-11-05; Spark Community planned Jan 2027) — not recommended here.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Modern JS-based alternative (if the project chooses a Vite/Node stack)</td>
+<td><strong>VitePress</strong></td>
+<td><strong>1.6.4</strong> (npm latest); MIT; Vue/Vite powered static-site generator; a <code>2.0.0-alpha.21</code> line is published alongside and must be avoided.</td>
+<td>https://registry.npmjs.org/vitepress/latest ; https://vitepress.dev/guide/frontmatter</td>
+<td>YAML frontmatter is <strong>supported but optional</strong> (parsed with gray-matter); there is no per-page <code>title</code> requirement, so the corpus can be ingested unchanged, then metadata added incrementally. GFM tables work through markdown-it. MIT, local Minisearch-based search, no hosted search dependency.</td>
+<td>Fast, modern, large ecosystem; Vite-based builds and Vue components available if HUMANUXUI later wants interactive demonstrations of UX patterns. MIT and foundation-adjacent (Vue/Evan You) rather than single-vendor.</td>
+<td>Requires a Node/Vue toolchain. Built-in versioning and PDF export are weaker than the MkDocs path (need plugins/external tooling). <code>2.0.0-alpha</code> is explicitly pre-release — pin to 1.6.x. Independent comparison reports a slower clean 1,000-page build (~85 s), but that figure comes from an interested party.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>CONDITIONAL — later interactive site only (C-01), not day-one</strong></td>
+<td><strong>Astro Starlight</strong></td>
+<td><strong>0.43.2</strong> (npm latest); MIT; peers on Astro ^7.2.10; pre-1.0.</td>
+<td>https://registry.npmjs.org/@astrojs/starlight/latest ; https://starlight.astro.build/guides/authoring-content/</td>
+<td><strong>Explicitly CONDITIONAL, not merely a watch item.</strong> Per <code>RECONCILIATION-ADR.md</code> §D1 the interactive island site is Astro 7.4.x, optional only, with a named trigger: a real interactive-UI requirement or a reversibility drill. The Starlight/MDX codemod is deferred (C-01); the day-one publisher remains MkDocs NG (r2/r3). If that trigger fires, Starlight's i18n, Pagefind search, Expressive Code and asides/footnotes become relevant; it supports standard Markdown tables.</td>
+<td>Astro's islands architecture ships minimal JavaScript; strong accessibility defaults and a large plugin ecosystem. Good long-term candidate if structured content moves into MDX components.</td>
+<td><strong>Every page must include at least a <code>title</code> in frontmatter</strong> (official docs) — that means editing all 47 files, so migration cost is non-zero; this is why it is conditional, not day-one. Pre-1.0 integration version. Astro/MDX JavaScript runtime adds supply-chain surface vs. the static docs tier. Governance: MIT, OpenCollective-funded; the team joined Cloudflare in Jan 2026 (MEDIUM — confirm) — watch for licence/deployment changes (C-19).</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Versioned-docs-heavy alternative (with explicit warning)</td>
+<td><strong>Docusaurus</strong></td>
+<td><strong><code>@docusaurus/core</code> 3.10.2</strong> (npm latest); MIT licence; Node ≥20; maintained by <code>fb</code> / Meta Platforms npm accounts.</td>
+<td>https://registry.npmjs.org/@docusaurus/core/latest ; https://docusaurus.io/docs/docs-introduction</td>
+<td>First-class built-in docs versioning, i18n and sidebar management — the strongest native version story of any option here. Plain <code>.md</code> is accepted, so tables survive.</td>
+<td>Mature, widely deployed, MIT code, large contributor base.</td>
+<td><strong>Governance warning:</strong> maintained by Meta Platforms. Although the code is MIT and self-hostable, it conflicts with the vision's anti-surveillance instinct at the ecosystem level; adopt only with an explicit waiver. MDX/React orientation and frontmatter conventions push toward conversion of all 47 files; heavy JS/Node build.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Print/PDF-first alternative</td>
+<td><strong>Sphinx</strong></td>
+<td><strong>9.2.0</strong> on PyPI (current); requires Python ≥3.13. PyPI JSON <code>license</code> field was empty — licence not re-verified here.</td>
+<td>https://pypi.org/project/sphinx/ ; https://pypi.org/pypi/sphinx/json</td>
+<td>The most mature path to high-quality PDF/LaTeX and cross-referenced technical reference output, which matters for offline, accessible distribution of a research corpus.</td>
+<td>Very long-lived project with a huge extension ecosystem; content can still be Markdown via MyST (row 9).</td>
+<td>Not a zero-migration day-one choice: needs <code>conf.py</code>, a toctree and build configuration; navigation model differs. Python ≥3.13 floor may bite older machines. Table styling depends on theme CSS.</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Markdown bridge for the Sphinx path</td>
+<td><strong>MyST-parser</strong> (<code>myst-parser</code>)</td>
+<td><strong>5.2.0</strong> on PyPI (current); Python ≥3.11. PyPI <code>license</code> field empty — licence not re-verified here.</td>
+<td>https://pypi.org/project/myst-parser/ ; https://myst-parser.readthedocs.io/en/latest/syntax/tables.html</td>
+<td>Verified from official docs: MyST writes tables using <strong>standard GFM syntax</strong>, so the 47 files' pipe tables are accepted as-is — this removes the main feared migration cost from the Sphinx option. Adds <code>{table}</code>/<code>{list-table}</code>/<code>{csv-table}</code> directives when captions and structured tables become useful.</td>
+<td>Lets the project move from Markdown to richer semantic publishing incrementally, without a big-bang reStructuredText rewrite.</td>
+<td>Richer tables require MyST directives (<code>:::</code>), so the corpus only stays unchanged while plain GFM is used. Sphinx/MyST still needs a <code>conf.py</code> and toctree. Python ≥3.11.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Machine-readable content schema</td>
+<td><strong>JSON Schema</strong>, draft <strong>2020-12</strong></td>
+<td><strong>2020-12</strong> is the current published version (previous: 2019-09); site notes a newer unreleased draft in progress.</td>
+<td>https://json-schema.org/specification</td>
+<td>Gives the corpus a portable, standard, vendor-neutral contract for frontmatter (<code>title</code>, <code>domain</code>, <code>verified_on</code>, <code>status</code>, <code>source_count</code>, licence), so "machine-readable frontmatter" is enforced rather than merely hoped for. Pure open standard, no vendor.</td>
+<td>Schemas are plain JSON, versionable in git, and readable by Python and JavaScript validators; ideal for a project whose product is structured knowledge.</td>
+<td>A draft newer than 2020-12 exists but was not verified; do not pin to it yet. Schema discipline adds authoring friction — introduce it gradually (stage 3 of the adoption path).</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Python-side schema validator</td>
+<td><strong><code>jsonschema</code></strong></td>
+<td><strong>4.26.0</strong> on PyPI (current); Python ≥3.10.</td>
+<td>https://pypi.org/pypi/jsonschema/json</td>
+<td>Natural fit for the Python/MkDocs stack: validate every file's YAML frontmatter against the row-10 schema in pre-commit and CI, so bad metadata fails the build instead of shipping.</td>
+<td>Standards-based (JSON Schema), mature, no network dependency at validation time.</td>
+<td>PyPI <code>license</code> field was empty in the retrieved metadata — licence not re-verified. Requires converting YAML frontmatter to a dict before validation.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>12</td>
+<td>JavaScript-side schema validator (only if the JS path is chosen)</td>
+<td><strong>Ajv</strong></td>
+<td><strong>8.20.0</strong> (npm latest); MIT; supports 2020-12 via the <code>ajv/dist/2020</code> entrypoint.</td>
+<td>https://registry.npmjs.org/ajv/latest</td>
+<td>If HUMANUXUI adopts VitePress/Starlight, Ajv validates the same JSON Schema as <code>jsonschema</code>, keeping one contract across two language stacks.</td>
+<td>Same standard, dual implementations — no lock-in to a validator vendor. Fast, widely used, MIT.</td>
+<td>Only relevant on the JS path; do not add a Node dependency just for validation if staying with MkDocs NG. <code>ajv-formats</code> is a separate package for format keywords.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Information architecture</td>
+<td><strong>Diátaxis</strong> (tutorials / how-to / reference / explanation)</td>
+<td>Living framework, no version number; site content current through 2026 (pages edited Aug 2026).</td>
+<td>https://diataxis.fr/</td>
+<td>The corpus currently mixes all four needs into research tables and reports. Diátaxis gives a lightweight, vendor-neutral way to organise 47 files so designers can find "learn", "do", "look up" and "understand" content separately — directly serving human-first outcomes.</td>
+<td>Explicitly "doesn't impose implementation constraints", so it survives a publisher swap. Widely adopted (Vonage, Gatsby, Cloudflare).</td>
+<td>It is a method, not a tool: no automated enforcement. Reorganising 47 files has a real editing cost; phase it via <code>nav</code> before moving files.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Link integrity / source verification</td>
+<td><strong>lychee</strong></td>
+<td><strong>0.24.2</strong> (stable, released 2026-05-01; release payload updated 2026-10-12). Written in Rust.</td>
+<td>https://github.com/lycheeverse/lychee/releases/latest</td>
+<td>The corpus's value is its thousands of verified URLs (1,566 repo entries per <code>00-spec.md</code>). lychee checks all links in Markdown in parallel from the local machine/CI — no external link-checking service sees the project's reading list. Fast enough for 5,604 table lines.</td>
+<td>Open source, single static binary, configurable cache, JSON schema for its config is published with the release. Works offline-friendly with cached results.</td>
+<td>GitHub rate limits can cause false failures on a large URL set; use caching and scheduled rather than every-commit runs. Licence not present in the release payload — verify in the repo before redistribution.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Multi-format export</td>
+<td><strong>Pandoc</strong></td>
+<td><strong>3.14</strong> (stable, published 2026-11-12).</td>
+<td>https://github.com/jgm/pandoc/releases/latest ; https://pandoc.org/</td>
+<td>Converts the same Markdown source to PDF, EPUB, DOCX, HTML and more, so knowledge remains portable and accessible offline — no proprietary document silo. Essential for an open-source research corpus meant to outlive any website.</td>
+<td>The de facto universal document converter; format support is broad and long-lived. Supports a WASM build for browser-local conversion.</td>
+<td>Pandoc is GPL-2.0 family — confirm compatibility if the project adopts a stricter licence. Very wide format support means some conversions need templates/LaTeX installed. Release notes mention changed LaTeX footnote macros for custom templates.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Versioned documentation</td>
+<td><strong>mike</strong></td>
+<td><strong>2.2.0</strong> (stable, published 2026-04-14).</td>
+<td>https://github.com/jimporter/mike/releases/latest</td>
+<td>Publishes multiple versions of the docs into one <code>gh-pages</code> branch from git tags, so every certified corpus state (e.g. the 96.4% and 154/154 certifications) remains addressable and auditable.</td>
+<td>Versioning lives in git, not in a vendor database; historical docs are plain static files. Works with the whole MkDocs family.</td>
+<td>Tied to the MkDocs/Material ecosystem (properdocs support was added in 2.2.0, but not VitePress/Starlight/Docusaurus). Needs a hosting target that serves static files.</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Local-first quality gate</td>
+<td><strong>pre-commit</strong></td>
+<td><strong>4.7.0</strong> (stable, published 2026-10-13).</td>
+<td>https://github.com/pre-commit/pre-commit/releases/latest</td>
+<td>Runs the schema check (row 11), link check (row 14) and link-integrity/format checks locally before every commit, so quality is enforced on the author's machine without a hosted CI dependency. Fits "local control" and "reversibility".</td>
+<td>Language-agnostic hook framework; hooks are pinned by revision in <code>.pre-commit-config.yaml</code>, so the gate is reproducible years later. Complements rather than replaces CI.</td>
+<td>Hooks must be pinned and updated deliberately; an unpinned hook is a supply-chain risk. First run on 47 large files can be slow — scope expensive hooks to changed files where safe.</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<h2 id="do-not-use-retire">Do not use / retire<a class="headerlink" href="#do-not-use-retire" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Avoided choice</th>
+<th>Verified reason</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Upstream MkDocs 1.6.1 as the runtime</strong></td>
+<td>Last 1.x release was 2024-08-30; upstream has had no 1.x release since. Choosing it knowingly adopts an unmaintained core when maintained, drop-in forks exist.</td>
+<td>https://pypi.org/project/mkdocs-ng/ (official project description) ; https://pypi.org/project/mkdocs/json</td>
+</tr>
+<tr>
+<td><strong>Upstream Material for MkDocs as a long-term bet</strong></td>
+<td>In maintenance mode; <strong>end of life 2027-05-05</strong> (extended from 2026-11-05). No new features since 9.7.0. Security fixes only until EOL. Use the MIT-licensed NG Material fork (row 3) or plan for Zensical (row 4) instead.</td>
+<td>https://github.com/squidfunk/mkdocs-material ; https://zensical.org/upcoming-changes/</td>
+</tr>
+<tr>
+<td><strong>MkDocs 2.0 pre-releases (e.g. 2.0.dev6)</strong></td>
+<td>A rewrite that refuses to run with an existing <code>mkdocs.yml</code> and cannot build existing sites — precisely the wrong tool for 47 unchanged files.</td>
+<td>https://mkdocs-ng.org/about/comparison/ (maintainer comparison; treated as directional because it is an interested party)</td>
+</tr>
+<tr>
+<td><strong>MDX as the default authoring format for the current corpus</strong></td>
+<td>Starlight's own docs state Markdown and MDX support "can differ"; Docusaurus is MDX-oriented. Converting 47 table-dense files to MDX buys no benefit for data tables and adds JSX coupling and migration cost. Keep plain <code>.md</code> as canonical; treat MDX as an opt-in per page.</td>
+<td>https://starlight.astro.build/guides/authoring-content/ ; https://docusaurus.io/docs/docs-introduction</td>
+</tr>
+<tr>
+<td><strong>Docusaurus as the default (not a technical ban)</strong></td>
+<td>Technically stable and MIT-licensed, but Meta-maintained (<code>fb</code> npm account; site footer "Copyright © 2026 Meta Platforms, Inc."). For a vision centred on anti-surveillance and local control, this needs an explicit governance waiver before adoption.</td>
+<td>https://registry.npmjs.org/@docusaurus/core/latest ; https://docusaurus.io/docs/docs-introduction</td>
+</tr>
+<tr>
+<td><strong>Hosted proprietary docs SaaS / hosted search/analytics</strong> (principle-level, <strong>not source-verified</strong>)</td>
+<td>Rejected on first principles: a hosted silo or analytics integration conflicts with "no surveillance, user-owned data, self-hostable". No live source was fetched for specific products, so no product is named here.</td>
+<td>n/a — flagged as an unverifiable-category judgement, not a factual claim</td>
+</tr>
+<tr>
+<td><strong>Paid companion products</strong> (Zensical Studio Pro/Team, Insiders tiers)</td>
+<td>Not needed and deliberately excluded. Zensical's core is MIT and Studio launched with a Free edition; the Material Insiders page redirected during verification, so no paid-feature list can be asserted. Recommend the MIT-licensed core only.</td>
+<td>https://zensical.org/upcoming-changes/ ; https://github.com/squidfunk/mkdocs-material</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adoption-path">Adoption path<a class="headerlink" href="#adoption-path" title="Permanent link">&para;</a></h2>
+<p>Steps are staged so each one is reversible and each ends with printed evidence. Do not combine stages.</p>
+<p><strong>Stage 0 — establish the repo (no tool lock-in).</strong> Run <code>git init</code>, add a permissive <code>LICENSE</code>, a README that passes the 5-second test (what this is / why it matters / how to read it), and <code>.gitignore</code>. Copy the 47 Markdown files and the two research reports into <code>docs/</code>, preserving filenames and bytes. <em>Evidence:</em> <code>git status --short</code>, <code>find docs -name '*.md' | wc -l</code> = 47.</p>
+<p><strong>Stage 1 — stand up the primary publisher with zero content edits.</strong> Install <code>mkdocs-ng</code> + <code>mkdocs-ng-material</code> (rows 2–3). Write a minimal <code>mkdocs.yml</code> with <code>theme: {name: material}</code>, <code>markdown_extensions: [tables, toc]</code>, and <strong>no <code>nav</code></strong> (MkDocs auto-discovers all files). Build with <code>mkdocs build --strict</code>. <em>Evidence:</em> the build exits 0, the site contains 47 HTML pages, and a script counts the same number of pipe-table rows in source and rendered HTML. Do not add frontmatter yet.</p>
+<p><strong>Stage 2 — impose Diátaxis architecture without moving files.</strong> Add a <code>nav:</code> section grouping the existing filenames under <code>Tutorials</code>, <code>How-to guides</code>, <code>Reference</code>, <code>Explanation</code> (row 13). Only after the grouping is reviewed, move files into matching directories and add redirects for old paths. <em>Evidence:</em> every one of the 47 files appears in exactly one nav section; no orphan pages.</p>
+<p><strong>Stage 3 — introduce machine-readable frontmatter via codemod.</strong> Write a one-off script that prepends YAML frontmatter to each file: <code>title</code> (from the first <code>#</code> heading), <code>quadrant</code>, <code>domain</code>, <code>status</code>, <code>verified_on</code>, <code>source_count</code>. Define the JSON Schema (row 10) and validate with <code>jsonschema</code> (row 11). Because titles were already inferred from <code>#</code> headings, this adds metadata without changing rendering. <em>Evidence:</em> 47/47 files parse as YAML frontmatter; <code>jsonschema</code> exits 0 on all 47.</p>
+<p><strong>Stage 4 — link and source integrity.</strong> Run lychee (row 14) over <code>docs/**/*.md</code>, with caching and a scheduled cadence rather than on every commit, to keep GitHub rate limits from producing false failures. Fail the build on broken internal links; report external 4xx/5xx as a tracked list. <em>Evidence:</em> lychee summary with zero internal-link errors and a timestamped report committed under <code>reports/</code>.</p>
+<p><strong>Stage 5 — gate locally and in CI.</strong> Add <code>.pre-commit-config.yaml</code> pinning <code>pre-commit</code> (row 17), the schema validator, and lychee; install the hook. Mirror the same commands in CI so a contributor without hooks installed cannot merge broken metadata. <em>Evidence:</em> <code>pre-commit run --all-files</code> exits 0; a deliberately invalid frontmatter fixture fails the gate.</p>
+<p><strong>Stage 6 — version and publish.</strong> Tag each certified corpus state and publish versions with mike (row 16) to a static host (GitHub Pages, Codeberg Pages, or self-hosted nginx/Caddy). No analytics, no hosted search service, no CDN dependency. <em>Evidence:</em> <code>/v1.0/</code>, <code>/v2.0/</code> etc. resolve; <code>curl</code> returns the expected version selector.</p>
+<p><strong>Stage 7 — export and evaluate the successor.</strong> Generate PDF/EPUB/DOCX snapshots with Pandoc (row 15) and commit or release them as artifacts. In parallel, run <code>zensical build</code> (row 4) against the same <code>mkdocs.yml</code> and diff representative pages, navigation and search. Keep <code>mkdocs build</code> as the safety net; switch only when Zensical's plugin coverage and API stability are acceptable. <em>Evidence:</em> side-by-side build logs, a page-level diff report, and a written go/no-go decision.</p>
+<h2 id="what-would-break-this-recommendation">What would break this recommendation<a class="headerlink" href="#what-would-break-this-recommendation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Watch signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The corpus stays plain GFM Markdown with negligible component needs.</td>
+<td>Any PR adding <code>.mdx</code>, <code>:::</code>, <code>import</code>, or custom JSX to more than ~5% of files → re-evaluate Starlight/VitePress and remeasure migration cost.</td>
+</tr>
+<tr>
+<td>MkDocs NG remains maintained and compatible.</td>
+<td>The project's own governance threshold: no maintainer response to issues/security reports for <strong>90 days</strong>, or no second maintainer found. If triggered, fork under BSD-2-Clause or move to Zensical/ProperDocs.</td>
+</tr>
+<tr>
+<td>The NG Material fork keeps pace with upstream security fixes.</td>
+<td>Fork version falling &gt;1 minor behind <code>mkdocs-material</code>, or a published security fix not ported within ~30 days → switch theme or publisher.</td>
+</tr>
+<tr>
+<td>Zensical reaches a stable 1.0 with adequate plugin parity before upstream Material's EOL.</td>
+<td><strong>2027-05-05</strong> arrives while Zensical is still 0.x, or required plugins remain unsupported → stay on MkDocs NG + NG Material indefinitely (both are independently maintained) rather than forcing a risky switch.</td>
+</tr>
+<tr>
+<td>No surveillance features creep into the docs stack.</td>
+<td>Any proposal to add hosted analytics, hosted search (e.g. DocSearch), tracking pixels or CDN-only assets → reject against the vision, or escalate for an explicit waiver.</td>
+</tr>
+<tr>
+<td>JSON Schema 2020-12 remains the right target.</td>
+<td>The "unreleased" draft on json-schema.org becoming a Recommendation <em>and</em> both <code>jsonschema</code> and Ajv shipping stable support → re-pin the <code>$schema</code> and revalidate.</td>
+</tr>
+<tr>
+<td>The giant tables stay manageable as Markdown.</td>
+<td><code>MASTER-RESEARCH-TABLE.md</code> exceeding ~5,000 lines or becoming multi-author → split into data files (YAML/JSON) validated by JSON Schema and render tables from data; do not keep growing a 2,800-line table by hand.</td>
+</tr>
+<tr>
+<td>Licences permit the intended distribution.</td>
+<td>If the project adopts a licence stricter than GPL-compatible terms, Pandoc-generated artifacts need an alternate export path; re-check before shipping PDFs.</td>
+</tr>
+<tr>
+<td>Link checking is reliable against GitHub.</td>
+<td>&gt;10% false failures from rate limiting → switch to cached/offline checking and a weekly schedule.</td>
+</tr>
+<tr>
+<td>No interactive-UI requirement exists at day one (C-01/C-03): Python is the corpus-ETL language, not a ban on Node/TypeScript tooling.</td>
+<td>A real interactive-UI requirement appears, or the reversibility drill is run → the Astro 7.4.x island site becomes active and Starlight (r6) moves from CONDITIONAL to in-scope. If that never happens, MkDocs NG + NG Material remains the only publisher.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="honesty-notes">Honesty notes<a class="headerlink" href="#honesty-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No build was executed.</strong> This is a research task with no git repository or dependency install in the target project. The migration-cost verdict is based on a static scan of all 47 files (47/47 without frontmatter; 5,604 pipe lines; zero fenced code blocks, admonitions, footnotes, MDX imports or images) plus official documentation — that is evidence about <em>compatibility</em>, not a claim that a build succeeded. Stage 1 of the adoption path is where the claim becomes testable.</li>
+<li><strong>Version snapshot is dated 2026-11-29.</strong> All versions came from live registries/release APIs (PyPI JSON, npm registry, GitHub Releases API) or official project pages. These move quickly; re-verify before pinning. Pre-1.0 items (Zensical 0.1.4, Starlight 0.43.2) and the VitePress 2.0 alpha are marked accordingly.</li>
+<li><strong>Licence metadata was empty</strong> in the PyPI JSON responses for MkDocs, Material, Sphinx, MyST-parser and <code>jsonschema</code>. Licences are stated only where an official README, npm payload or project page confirmed them (MkDocs NG BSD-2-Clause; NG Material MIT; Zensical MIT; VitePress MIT; Starlight MIT; Docusaurus MIT; Ajv MIT; Pandoc GPL, confirmed at https://pandoc.org/). Confirm the others from <code>LICENSE</code> files before redistribution.</li>
+<li><strong>Build-speed comparisons are not independent evidence.</strong> The 1,000-page timings come from <code>mkdocs-ng.org</code>, a maintainer-run comparison site with a stake in the result. They were used only as directional context, not as a basis for the recommendation.</li>
+<li><strong>Zensical Studio/Spark and Material Insiders were not evaluated.</strong> The Insiders URL redirected during verification; no paid-feature list is asserted. The recommendation uses only MIT-licensed cores.</li>
+<li><strong>Raw HTML is a small unverified edge.</strong> Eight files contain HTML tags and one contains <code>&lt;br&gt;</code>. MkDocs' own docs note raw HTML is passed through but links inside it are not validated. Low risk, but Stage 1 should explicitly check those eight files.</li>
+<li><strong>Corpus-level numbers (1,566 repo entries, 96.4% certification, 154/154) are quoted from <code>00-spec.md</code>, not re-verified here.</strong></li>
+<li><strong>Diátaxis has no version number</strong>; its currency is asserted from the live site's 2026 content, not from a release tag.</li>
+<li><strong>"Future-proof" cannot be guaranteed.</strong> The strongest durable choice here is the <em>portable source format</em> (row 1) and the git-owned content, not any single generator. Rows 4–7 are deliberately framed as replaceable alternatives with named watch signals.</li>
+<li><strong>Reconciliation (<code>RECONCILIATION-ADR.md</code>).</strong> The corpus measurement (47 files, zero frontmatter, 5,604 pipe-table lines) and the Material/MkDocs EOL findings are <strong>adopted unchanged</strong> as evidence for the day-one MkDocs NG + NG Material decision (C-01). The <code>SUPERSEDED</code> tag on r2 applies only to the earlier "Python-only" framing (C-03), not to the adopted publisher or the measurement. Astro/Starlight (r6) is now CONDITIONAL on a later interactive site with a named trigger, not a passive watch item.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
