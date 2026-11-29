@@ -1,37 +1,44 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
 
-# Human-validity round 1 — raw record
+# Human-validity round 1 — raw record (volunteers)
 
 **Protocol:** [protocol.md](protocol.md) · **Round:** 1 (diagnostic, n=5, intentionally small) · **Record opened:** 2026-11-29
 
+**Cost: 0. Trade-off: slower recruiting, self-selection bias and volunteer availability;
+findings are labelled volunteer-sourced. No payment, no remuneration, no gift card and no
+voucher are offered, and no paid recruitment platform is used — acknowledgement or skill
+exchange only.**
+
 ## Result
 
-**RESULT: `NOT PROVEN`**
+**RESULT: NOT PROVEN**
 
 **Sessions run:** 0 of 5. **Raw logs pasted:** 0 of 5. **Issues confirmed by two reviewers:** 0.
 
 Nothing in this record is a pass, a conformance endorsement, or a "publishable as a
-resource" claim. All cells below are **blank by design** and stay blank until a real paid
-session is run and its raw log is pasted here verbatim. A check that cannot run is
-`NOT PROVEN`, never `PASS`. `unaided / aided / failed` are the only success values;
-`NOT RUN` is the only status for an unexecuted cell.
+resource" claim. All cells below are **blank by design** and stay blank until a real
+volunteer session is run and its raw log is pasted here verbatim. A check that cannot run is
+**NOT PROVEN**, never `PASS`. `unaided / aided / failed` are the only success values;
+`NOT RUN` is the only status for an unexecuted cell. No claim outruns the log.
 
 ---
 
 ## Session register
 
-| Session ID | Seat (paid) | Recruited / paid (Y/N) | Date (UTC) | Duration (min) | AT / device profile | Status |
+| Session ID | Seat (volunteer) | Recruited via (community channel) | Date (UTC) | Duration (min) | AT / device profile | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | S1 | Designer |  |  |  |  | NOT RUN |
 | S2 | Outsider developer |  |  |  |  | NOT RUN |
-| S3 | Daily AT user (co-researcher) |  |  |  |  | NOT RUN |
+| S3 | Daily AT user (volunteer co-researcher) |  |  |  |  | NOT RUN |
 | S4 | Constrained-device user |  |  |  |  | NOT RUN |
-| S5 | Neurodivergent co-researcher (paid) |  |  |  |  | NOT RUN |
+| S5 | Neurodivergent co-researcher (volunteer) |  |  |  |  | NOT RUN |
 
-All five seats are **paid**; co-researchers S3 and S5 helped shape the protocol. No seat is
-filled by a corpus author. Screening kept coarse categories only — no diagnosis, health
-data, or credentials recorded here.
+All five seats are volunteer seats; no seat is paid, and no participant name is invented or
+required — only session IDs S1–S5 appear here. S3 and S5 serve as volunteer co-researchers
+who helped shape the protocol. Screening kept coarse categories only — no diagnosis, health
+data, or credentials recorded here. Consent and withdrawal terms are in
+[consent.md](consent.md); reciprocity terms are in [reciprocity.md](reciprocity.md).
 
 ---
 
@@ -55,7 +62,7 @@ No analytics, cookies, tracking or session replay were added to the site to run 
 
 ---
 
-## Session S1 — designer (paid)
+## Session S1 — designer (volunteer; no payment)
 
 **Status:** NOT RUN · **Date (UTC):** · **AT/device:** · **Consent for recording (explicit Y/N):**
 
@@ -94,7 +101,7 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 
 ---
 
-## Session S2 — outsider developer (paid)
+## Session S2 — outsider developer (volunteer; no payment)
 
 **Status:** NOT RUN · **Date (UTC):** · **AT/device:** · **Consent for recording (explicit Y/N):**
 
@@ -105,6 +112,8 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 | T1 | Find Plausible `plausible/analytics` entry + P21 #17 and P01 #1 (author + year) |  |  |  |  |
 | T2 | Verify P21 #17 by title + author + year; name resolver path |  |  |  |  |
 | T3 | Dry-run a DCO correction via CONTRIBUTING (no file change / no commit) |  |  |  |  |
+
+Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure · 5 certain, could show the evidence`.
 
 ### Calm scale — 3 labelled items
 
@@ -131,7 +140,7 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 
 ---
 
-## Session S3 — daily AT user / co-researcher (paid)
+## Session S3 — daily AT user / volunteer co-researcher (no payment)
 
 **Status:** NOT RUN · **Date (UTC):** · **AT/device:** · **Consent for recording (explicit Y/N):**
 
@@ -142,6 +151,8 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 | T1 | Find Plausible `plausible/analytics` entry + P21 #17 and P01 #1 (author + year) |  |  |  |  |
 | T2 | Verify P21 #17 by title + author + year; name resolver path |  |  |  |  |
 | T3 | Dry-run a DCO correction via CONTRIBUTING (no file change / no commit) |  |  |  |  |
+
+Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure · 5 certain, could show the evidence`.
 
 ### Calm scale — 3 labelled items
 
@@ -172,7 +183,7 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 
 ---
 
-## Session S4 — constrained-device user (paid)
+## Session S4 — constrained-device user (volunteer; no payment)
 
 **Status:** NOT RUN · **Date (UTC):** · **AT/device:** · **Consent for recording (explicit Y/N):**
 
@@ -183,6 +194,8 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 | T1 | Find Plausible `plausible/analytics` entry + P21 #17 and P01 #1 (author + year) |  |  |  |  |
 | T2 | Verify P21 #17 by title + author + year; name resolver path |  |  |  |  |
 | T3 | Dry-run a DCO correction via CONTRIBUTING (no file change / no commit) |  |  |  |  |
+
+Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure · 5 certain, could show the evidence`.
 
 ### Calm scale — 3 labelled items
 
@@ -210,7 +223,7 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 
 ---
 
-## Session S5 — neurodivergent co-researcher (paid)
+## Session S5 — neurodivergent co-researcher (volunteer; no payment)
 
 **Status:** NOT RUN · **Date (UTC):** · **AT/device:** · **Consent for recording (explicit Y/N):**
 
@@ -223,6 +236,8 @@ Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure ·
 | T1 | Find Plausible `plausible/analytics` entry + P21 #17 and P01 #1 (author + year) |  |  |  |  |
 | T2 | Verify P21 #17 by title + author + year; name resolver path |  |  |  |  |
 | T3 | Dry-run a DCO correction via CONTRIBUTING (no file change / no commit) |  |  |  |  |
+
+Confidence anchors: `1 guessing · 2 low · 3 roughly/unsure · 4 fairly sure · 5 certain, could show the evidence`.
 
 ### Calm scale — 3 labelled items
 
@@ -267,24 +282,26 @@ replication", not a confirmed finding.
 
 | Field | Value |
 | --- | --- |
-| Reviewer A (not author of observations) |  |
-| Reviewer B (not author of observations) |  |
+| Reviewer A (not author of observations; named human — to be confirmed) |  |
+| Reviewer B (not author of observations; named human — to be confirmed) |  |
 | Both agree each logged issue is supported by raw evidence (Y/N) |  |
 | Issues deferred to "needs replication" |  |
 | Date of independent review (UTC) |  |
 
 No self-certification: a finding is accepted only when **both** reviewers agree against the
-raw log. "Correction applied" is not proof — the source is re-resolved.
+raw log. AI review is advisory only and never an approval. "Correction applied" is not
+proof — the source is re-resolved.
 
 ---
 
 ## Result — final
 
-**RESULT: `NOT PROVEN`**
+**RESULT: NOT PROVEN**
 
-Round 1 is complete only when all five paid sessions are run, raw data is logged and pasted
-here, and issues are filed and triaged with regression checks — **and even then this is a
-diagnostic, not a validity claim.** No conformance endorsement and no "publishable as a
+Round 1 is complete only when all five volunteer sessions are run, raw data is logged and
+pasted here, and issues are filed and triaged with regression checks — **and even then this
+is a diagnostic, not a validity claim.** No conformance endorsement and no "publishable as a
 resource" claim is made from this record. Five participants cannot establish statistical
 generality. The only defensible statement at that point is: *"we have tested this with real
-designers and AT users and are fixing what they found."*
+designers and AT users, as volunteers, and are fixing what they found."* No claim outruns the
+log.

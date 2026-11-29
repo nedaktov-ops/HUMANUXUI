@@ -68,3 +68,17 @@
 ---
 
 *End of record. Sources read, not edited: `DECISION-FREEZE.md`, `PM-EXECUTION-BOARD.md`, `PACE-DECISION-FRAMEWORK.md`, `SUPERVISOR-*.md`, `REVIEWER-*.md`, `RESEARCH-D1.md`, `RESEARCH-D2.md`, `evidence/*`, the bible, the charter and the role cards. The 78-file certified corpus was not touched.*
+
+---
+
+## 4. FS-23 DISPOSITION — dated 2026-11-29 (addendum)
+
+> **Recorder:** FIX AGENT ZB-F2 (*provenance recorder with a long memory* — records dispositions from dated commits and evidence files; ran no gate, no git write, no credential access, and claims no gate green).
+> **Source of truth (read-only):** `git log --oneline`, `git show 526ff39 -- future-stack/research/fs-23.md`, `git show --stat 4cedb0b`, `evidence/reuse-compliance.md` §3, and `evidence/baseline-current.sha256`.
+
+- **Correction committed at `526ff39`:** the one-line SPDX-ID correction inside `future-stack/research/fs-23.md` — `CC BY-SA-4.0` (space) → `CC-BY-SA-4.0` (hyphen), at its two occurrences (table row 6 and the Stage-0 action) — was committed at **526ff39** (`fix(governance): REUSE 3.3 compliance via sidecars; documented single corpus typo correction`). The exact unified diff and the before/after hashes are recorded in `evidence/reuse-compliance.md` §3.
+- **Before SHA-256:** `d0d760c15730831c99de5cdbc4911ccd547884344792ad6ea165d62c325e02ef`
+- **After SHA-256:** `277370714de7a84e2e6a38959640e165d718d36dfe1e4bdedcb446f05411d92f` (the current file hashes to this value; `evidence/baseline-current.sha256` line 27 records the same hash).
+- **Baseline re-anchored at `4cedb0b`:** `evidence/baseline-current.sha256` was re-anchored at **4cedb0b** (`fix(gate): exclude REUSE sidecars from 78-file corpus manifest; re-anchor baseline`) and holds **78 lines**, with `fs-23.md` at the after-hash above. The §0 hash contradiction is accounted for by this checksum-gated commit pair (`526ff39` → `4cedb0b`) with recorded before/after hashes — not by a fresh unqualified "zero corpus rewrite" assertion.
+- **Consequence:** zero-rewrite claims are valid **only against that re-anchored baseline** (`4cedb0b`). Any zero-rewrite claim measured against the pre-re-anchor baseline is stale and **NOT PROVEN**; no packet may state a fresh zero-rewrite proof on that basis.
+- **Gate status unchanged:** GATE-0 **NOT GREEN** · GATE-1 **NOT GREEN** · GATE-2 **NOT GREEN — 0/6**. This disposition is provenance only; it advances no gate, and Wave 2 stays closed. No gate was run or claimed green by this recorder.

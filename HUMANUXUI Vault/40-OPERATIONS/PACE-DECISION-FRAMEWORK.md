@@ -98,3 +98,93 @@
   - **NOT PROVEN (exactly what is NOT PROVEN):** Codeberg mirror; IA named human and IA-signed correction annotations; named non-author sign-off (all reviewers/supervisors are advisory AI and DCO is self-sign-off only); user test — **NOT RUN**, `RESULT: NOT PROVEN`; REUSE/SPDX scan — **pending F-3**, no `reuse lint-file` output artefact; live registry resolver governance (untracked, no PACE entry/handoff/certification); fresh ≥0.80 recomputation; ≥36-finding persisted spot-check log; real watch first report with LINK-001 misses triaged; research §8 backlog cleared; V1–V9 ratification in ADR-0001; D2-R programme-wide scope decision; standalone dated `F-D1`/`F-D2` fleet records and a `REVIEWER-WAVE1-RECERT.md`; GATE-0 green; GATE-1 green; GATE-2; Wave 2; any "accessible"/"validated"/new-certification badge; and the "wow"/100× claim (deferred to GATE-2 with measurement).
   - **No certification is claimed by this entry.** "CERTIFIED" in the referenced records applies only to the three inherited, sampled, dated corpora (research 1,566 @ 96.4%; psychology 627 / 154-of-154; future stack 457 recs / 315 HIGH / 22 conflicts closed) and to the Wave 0 **written packets** — never to a gate pass, a named-human approval, a census, or a new badge.
 - **Follow-up / unblock condition:** Execute `SUPERVISOR-FINAL-BUILD.md` §4 items 1–9 and `REVIEWER-FINAL-BUILD.md` §5 items 1–5 in order with pasted raw output; name the IA (distinct from every author) and supply all `[NAMED HUMAN — to be confirmed]` values without inventing a person; dispose of the three untracked files; close REUSE-1 (**pending F-3**) and D2-R; re-certify D1/D2 by reopening files; then have `nedaktov-ops` run GATE-0 and GATE-1 and paste the raw output. **Wave 2 may NOT start until GATE-1 is green with pasted raw output and a named, non-author human sign-off.**
+
+---
+
+## 8. Zero-budget packet decisions — D-015 … D-020
+
+> **Recorder:** FIX AGENT ZB-F2 (*provenance recorder with a long memory* — records decisions from dated files; ran no gate, no git command and no approval; claims no gate green).
+> **Authority:** `40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md` §5.1 template and §5.2 register (D-015…D-020); `40-OPERATIONS/ZERO-BUDGET-PROOF.md` §2 (acceptance commands and raw-output locations); gate truth copied verbatim from `40-OPERATIONS/GATE-STATUS.md` (GATE-0 / GATE-1 / GATE-2 all **NOT GREEN**). Lane definitions and invariants in §1–§2 are unchanged; the existing D-001…D-003 entries above are not altered by this append.
+> **Rule:** a pointer is not pasted output. Every Result below is **NOT PROVEN — Cost: 0** until nedaktov-ops pastes raw output after human confirmation. No person is invented: PM/LM/IA remain `[NAMED HUMAN — to be confirmed]`.
+
+### D-015 — ZB-A01: real stdlib canon ETL
+
+- **Date / actor:** 2026-11-29 / code agent ZB-A01 (*Stdlib canon fundamentalist* — writes files only; recorded by FIX AGENT ZB-F2, provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** packet ZB-A01 (`ZERO-BUDGET-PM-PLAN.md` §3.2, §5.2 D-015); acceptance command and raw-output location in `ZERO-BUDGET-PROOF.md` §2. Deliverables: `scripts/canon_etl.py`, `canon/data/findings.jsonl`, `canon/data/repos.jsonl`, `canon/canon.sqlite`, `evidence/canon_manifest.sha256`; corpus read-only; §0 `fs-23.md` hash conflict recorded as `BLOCKED — PM disposition required`.
+- **Primary:** Write `scripts/canon_etl.py` + `canon/data/*` + `canon/canon.sqlite`; read-only over 78 files; `Cost: 0`.
+- **Alternate:** Emit JSONL only and defer SQLite if `sqlite3` version cannot be proven; state the deferral, no gate advance.
+- **Contingency:** Vault-only record with `BLOCKED — PM disposition required` on the §0 corpus-hash conflict; no rebuild; never advances a gate.
+- **Emergency:** Any corpus byte changed, any hash claimed without paste, any pip/network use → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001; Alternate is the documented reversible fallback; Contingency/Emergency defined above. No lane change has been recorded.
+- **Evidence required to close (acceptance command pointer):** `python3 $ROOT/scripts/canon_etl.py --root $ROOT --build && python3 $ROOT/scripts/canon_etl.py --root $ROOT --check`; plus byte-identical double rebuild and current manifest printed; raw output into `VAULT/30-EVIDENCE/reviews/handoffs/ZB-A01-handoff.md`.
+- **Result:** **NOT PROVEN — Cost: 0** — decision and files recorded only; no raw output pasted and no gate advanced.
+- **Follow-up / unblock condition:** supervisor value/zero-cost verdict, reviewer correctness verdict, named non-author human confirmation, then `nedaktov-ops` runs the check and pastes raw output.
+
+### D-016 — ZB-A02: `verify:live` fail-closed
+
+- **Date / actor:** 2026-11-29 / code agent ZB-A02 (*Fail-closed entry-point maintainer* — writes files only; recorded by FIX AGENT ZB-F2, provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** packet ZB-A02 (`ZERO-BUDGET-PM-PLAN.md` §3.2, §5.2 D-016); acceptance command and raw-output location in `ZERO-BUDGET-PROOF.md` §2. Deliverables: `ROOT/justfile` (`verify-live` + `_guard-live`), `ROOT/tests/verify_meta.bats`; offline `verify` stays authoritative; UNTRACKED-1 disposal remains `nedaktov-ops`; contact from owner env `HUX_CONTACT` (empty ⇒ fail closed).
+- **Primary:** Add `verify-live` + `_guard-live` + extended Bats; offline `verify` unchanged; `Cost: 0`.
+- **Alternate:** Keep live path as a standalone documented command if just grammar conflicts; no hidden workflow.
+- **Contingency:** Leave resolver untracked/quarantined; publish `NOT PROVEN`, do not touch GATE-1.
+- **Emergency:** Missing contact treated as skip, 429 cached as success, `--skip` introduced, or credential printed → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001; Alternate is the documented reversible fallback; Contingency/Emergency defined above. No lane change has been recorded.
+- **Evidence required to close (acceptance command pointer):** `just --justfile $ROOT/justfile verify` ; `env -u HUX_CONTACT just --justfile $ROOT/justfile verify-live` ; `bats $ROOT/tests/verify_meta.bats` — raw output into `VAULT/30-EVIDENCE/reviews/handoffs/ZB-A02-handoff.md`.
+- **Result:** **NOT PROVEN — Cost: 0** — decision and files recorded only; no raw output pasted and no gate advanced.
+- **Follow-up / unblock condition:** supervisor value/zero-cost verdict, reviewer correctness verdict, named non-author human confirmation, then `nedaktov-ops` runs the checks and pastes raw output.
+
+### D-017 — ZB-A03: free axe-core smoke
+
+- **Date / actor:** 2026-11-29 / code agent ZB-A03 (*Local smoke auditor* — writes files only; recorded by FIX AGENT ZB-F2, provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** packet ZB-A03 (`ZERO-BUDGET-PM-PLAN.md` §3.2, §5.2 D-017); acceptance command and raw-output location in `ZERO-BUDGET-PROOF.md` §2. Deliverables: `ROOT/scripts/axe_smoke.mjs`, `ROOT/evidence/axe-smoke.md` (template with `Result: NOT PROVEN (smoke only)`); axe-core 4.14.1 installed with `--no-save` to a temp dir; smoke only, never a conformance result.
+- **Primary:** Temp npm install + local Node runner + evidence template; `Cost: 0`.
+- **Alternate:** jsdom fallback if no browser binary; still `NOT PROVEN (smoke only)`.
+- **Contingency:** Report template only with no run; no "accessible" claim; never advances a gate.
+- **Emergency:** Hosted audit service, paid tier, lockfile or badge endpoint appears → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001; Alternate is the documented reversible fallback; Contingency/Emergency defined above. No lane change has been recorded.
+- **Evidence required to close (acceptance command pointer):** `npm install --no-save --prefix /tmp/opencode/hux-axe axe-core@4.14.1` ; `node $ROOT/scripts/axe_smoke.mjs --site-dir /tmp/hux-site --axe-version 4.14.1` — raw output into `VAULT/30-EVIDENCE/reviews/handoffs/ZB-A03-handoff.md`.
+- **Result:** **NOT PROVEN — Cost: 0** — smoke only; no raw output pasted and no gate advanced.
+- **Follow-up / unblock condition:** supervisor value/zero-cost verdict, reviewer correctness verdict, named non-author human confirmation, then `nedaktov-ops` runs the smoke test and pastes raw output.
+
+### D-018 — ZB-A04: zero-budget volunteer protocol
+
+- **Date / actor:** 2026-11-29 / code agent ZB-A04 (*Reciprocity realist* — writes files only; recorded by FIX AGENT ZB-F2, provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** packet ZB-A04 (`ZERO-BUDGET-PM-PLAN.md` §3.2, §5.2 D-018); acceptance command and raw-output location in `ZERO-BUDGET-PROOF.md` §2. Deliverables: `ROOT/docs/user-test/protocol.md`, `round-1-record.md`, `volunteer-call.md`, `consent.md`, `reciprocity.md`; protocol identical to bible §6 action 1.8; **five volunteer sessions, unpaid, not yet run (RESULT: NOT PROVEN)**; GATE-1 #8 stays open.
+- **Primary:** Reassign the two W1-A09 files + three new volunteer/consent/reciprocity files; identical fixed tasks and AT; `Cost: 0`.
+- **Alternate:** Run a paper dry-run of the protocol with no sessions booked, labelled `NOT PROVEN`.
+- **Contingency:** Keep blank session tables; no booking, no gate #8 claim; never advances a gate.
+- **Emergency:** Any payment, gift, voucher, paid recruitment, invented participant name, or dropped AT control → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001; Alternate is the documented reversible fallback; Contingency/Emergency defined above. No lane change has been recorded.
+- **Evidence required to close (acceptance command pointer):** `grep -Rin 'remuneration' $ROOT/docs/user-test/ && grep -Fq 'RESULT:' $ROOT/docs/user-test/round-1-record.md` (full banned-string and marker greps in plan §3.2) — raw output into `VAULT/30-EVIDENCE/reviews/handoffs/ZB-A04-handoff.md`.
+- **Result:** **NOT PROVEN — Cost: 0** — sessions 0/5 run; no raw output pasted and no gate advanced.
+- **Follow-up / unblock condition:** supervisor value/zero-cost verdict, reviewer correctness verdict, named non-author human confirmation, then five volunteer sessions run and `nedaktov-ops` pastes raw logs.
+
+### D-019 — ZB-A05: Codeberg mirror preparation
+
+- **Date / actor:** 2026-11-29 / code agent ZB-A05 (*Credential-free mirror preparer* — writes files only; recorded by FIX AGENT ZB-F2, provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** packet ZB-A05 (`ZERO-BUDGET-PM-PLAN.md` §3.2, §5.2 D-019); acceptance command and raw-output location in `ZERO-BUDGET-PROOF.md` §2. Deliverables: `ROOT/scripts/mirror_codeberg.sh`, `ROOT/evidence/codeberg-mirror-template.md`; remote URL only from owner-supplied `CODEBERG_REMOTE`; GATE-0 #4 stays open; no agent performs a push.
+- **Primary:** Write script + proof template; owner supplies `CODEBERG_REMOTE`; `Cost: 0`.
+- **Alternate:** Script generates a paste-ready command block only if bash guard cannot be tested.
+- **Contingency:** Owner records a dated deferral; GATE-0 #4 stays open; never advances a gate.
+- **Emergency:** Agent runs a push, reads/prints a credential, or hard-codes a URL/token → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001; Alternate is the documented reversible fallback; Contingency/Emergency defined above. No lane change has been recorded.
+- **Evidence required to close (acceptance command pointer):** `bash -n $ROOT/scripts/mirror_codeberg.sh` ; `env -u CODEBERG_REMOTE bash $ROOT/scripts/mirror_codeberg.sh --dry-run` — raw output into `VAULT/30-EVIDENCE/reviews/handoffs/ZB-A05-handoff.md`.
+- **Result:** **NOT PROVEN — Cost: 0** — push not run; no raw output pasted and no gate advanced.
+- **Follow-up / unblock condition:** supervisor value/zero-cost verdict, reviewer correctness verdict, owner supplies `CODEBERG_REMOTE` after human confirmation, then `nedaktov-ops` performs the push and pastes raw output.
+
+### D-020 — ZB-A06: consolidated proof + README
+
+- **Date / actor:** 2026-11-29 / code agent ZB-A06 (*Consolidated proof keeper* — writes files only; recorded by FIX AGENT ZB-F2, provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** packet ZB-A06 (`ZERO-BUDGET-PM-PLAN.md` §3.2, §5.2 D-020); acceptance command and raw-output location in `ZERO-BUDGET-PROOF.md` §2. Deliverables: `VAULT/40-OPERATIONS/ZERO-BUDGET-PROOF.md`; `ROOT/README.md`; `ROOT/docs/start-here.md`; exact authority sentence preserved byte-for-byte: `The ADR is the sole build plan and \`fs-*.md\` are evidence.`
+- **Primary:** Write proof record + amend README/start-here stale lines only; `Cost: 0`.
+- **Alternate:** Proof record alone if README ownership disputed; log the dispute, no silent edit.
+- **Contingency:** Keep stale text flagged in the defect register; no gate claim; never advances a gate.
+- **Emergency:** Any green gate claim, invented name, `wow`/`accessible`/`validated` claim, or corpus edit → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001; Alternate is the documented reversible fallback; Contingency/Emergency defined above. No lane change has been recorded.
+- **Evidence required to close (acceptance command pointer):** `grep -Fq 'sole build plan' $ROOT/README.md && grep -Fq 'fs-*.md are evidence' $ROOT/README.md` — raw output into `VAULT/30-EVIDENCE/reviews/handoffs/ZB-A06-handoff.md` and `ZERO-BUDGET-PROOF.md`.
+- **Result:** **NOT PROVEN — Cost: 0** — proof record and stale-text corrections recorded only; no raw output pasted and no gate advanced.
+- **Follow-up / unblock condition:** supervisor value/zero-cost verdict, reviewer correctness verdict, named non-author human confirmation, then `nedaktov-ops` pastes the raw greps.
+
+---
+
+**End of append.** D-015…D-020 contribute evidence only; none advances a gate. Gate status is unchanged and copied verbatim: GATE-0 **NOT GREEN**, GATE-1 **NOT GREEN**, GATE-2 **NOT GREEN — 0/6**; Wave 2 stays closed. No gate was run or claimed green by this recorder.

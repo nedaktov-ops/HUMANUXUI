@@ -5,7 +5,9 @@
 
 HUMANUXUI brings together the best practices of the UX/UI industry so designers can use modern, open-source technology to build for **humans first** — better ways to interact with the internet, rather than interfaces tuned for machine data collection. Technology serves the human goal, never the reverse. This is not a recycling of existing recipes: the aim is work that is genuinely, measurably better than what came before.
 
-> **Stage 0 — repository skeleton only. No code, no site, no CI, no backend. Certification scores below are sampled judgements, with date and sample size; unsampled rows are not re-audited.** At the time of writing (2026-11-29) **no git repository, no code and no CI exist** — this README describes the intended first commit, not a shipped product or a running service.
+> **Stage 0 — honest current state (2026-11-29).** A public repository exists at `github.com/nedaktov-ops/HUMANUXUI` with eight DCO-signed commits; code, an offline `just verify` gate, a labelled live resolver (`scripts/resolve_live.py`, `LIVE REGISTRY COMPARISON (not a certification gate)`) and a `mkdocs build --strict` result (`evidence/build-strict.md`, exit 0, 89 pages) are present. **CI wiring is still deferred** — no workflow exists and none is claimed. All gates remain **NOT GREEN** (`docs/start-here.md`; `HUMANUXUI Vault/40-OPERATIONS/GATE-STATUS.md`). The certification scores below are sampled judgements with date and sample size; unsampled rows are not re-audited. This README is not a deployment or certification claim.
+
+> **Zero budget:** expenditure policy and the six-packet proof record are in [`HUMANUXUI Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md`](HUMANUXUI%20Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md) and [`ZERO-BUDGET-PROOF.md`](HUMANUXUI%20Vault/40-OPERATIONS/ZERO-BUDGET-PROOF.md). Cost is 0 by default; no gate is green without pasted raw output and a named non-author human sign-off.
 
 ## Forge
 

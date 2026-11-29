@@ -1,9 +1,9 @@
 # HUMANUXUI — the one command surface (packet W1-A06).
 #
-# Recipe: entry-point minimalizer. One command (`just verify`), five targets,
-# no hidden workflow file. If a corrupted fixture still goes green, the entry
-# point is a liar — so every target propagates its exit code and there is no
-# skip flag, no `|| true`, and no cached false green.
+# Recipe: entry-point minimalizer. One command (`just verify`), five offline
+# targets plus the live entry point; no hidden workflow file. If a corrupted
+# fixture still goes green, the entry point is a liar — every target propagates
+# its exit code and there is no bypass switch, no forced-success, no cached green.
 #
 # Tool pins (ADR §D1 Stage 1): just 1.59.0, mise 2026.11.14
 # (mise pins Python 3.15.2 + Bats 1.14.0). This justfile is the portable
@@ -15,12 +15,21 @@
 #   verify:compare   -> recipe `verify-compare`
 #   verify:controls  -> recipe `verify-controls`
 #   verify:meta      -> recipe `verify-meta`
-#   verify           -> recipe `verify` (aggregate)
+#   verify           -> recipe `verify` (aggregate, offline only)
+#   verify:live      -> recipe `verify-live` (documented alias; live path)
 # just 1.59 grammar reserves ':' for module paths and rejects ':' in a recipe
 # name; a module named `verify` also cannot coexist with a `verify` recipe.
 # The hyphenated spellings are therefore the real, invocable just targets and
 # carry identical semantics. No hidden workflow file or extra module file is
 # introduced (deliverables = this justfile + tests/verify_meta.bats only).
+#
+# Live entry point (ZB-A02). `verify-live` is the invocable alias of `verify:live`.
+# It is deliberately NOT a dependency of the offline `verify` aggregate, so live
+# registry results can never replace GATE-1. `_guard-live` fails closed when
+# scripts/resolve_live.py is absent or HUX_CONTACT is empty. Live output keeps
+# the label "LIVE REGISTRY COMPARISON (not a certification gate)"; a 429 is never
+# cached as success, and no credential is printed — the owner supplies the
+# contact through HUX_CONTACT and the resolver alone decides the verdict.
 #
 # The four verify scripts are the read-only deliverables of W1-A05:
 #   scripts/verify_structure.py, scripts/compare_metadata.py,
@@ -54,8 +63,14 @@ verify-controls: _guard
 verify-meta:
     {{bats_bin}} "{{root}}/tests/verify_meta.bats"
 
+# Live registry comparison: invocable alias of the blueprint's `verify:live`.
+# Not part of the offline `verify` aggregate — live results never replace GATE-1.
+# `_guard-live` fails closed before the resolver is ever launched.
+verify-live: _guard-live
+    {{python_bin}} "{{scripts_dir}}/resolve_live.py" --root "{{root}}" --evidence "{{root}}/evidence" --contact "${HUX_CONTACT}"
+
 # Early, fail-closed tool/script check for a self-hosted runner. A missing
-# script or tool is a hard non-zero, never a skipped check.
+# script or tool is a hard non-zero, never an omitted check.
 doctor:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -66,7 +81,7 @@ doctor:
       || echo "doctor: WARNING just is not 1.59.0 (pinned value)" >&2
     echo "doctor: python=$({{python_bin}} --version 2>&1) bats=$({{bats_bin}} --version) just=$(just --version)"
 
-# Internal guard: every gate input must exist. Not a skip flag — the absence
+# Internal guard: every gate input must exist. Not a bypass — the absence
 # of an input is a failed gate.
 _guard:
     #!/usr/bin/env bash
@@ -77,3 +92,17 @@ _guard:
         exit 1
       fi
     done
+
+# Live fail-closed guard. A missing resolver or an empty owner contact is a
+# hard non-zero: the live path never degrades to a warning or a false green.
+_guard-live:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/resolve_live.py" ]]; then
+      echo "HUX-GATE-LIVE: missing required resolver {{scripts_dir}}/resolve_live.py" >&2
+      exit 1
+    fi
+    if [[ -z "${HUX_CONTACT:-}" ]]; then
+      echo "HUX-GATE-LIVE: HUX_CONTACT is empty; live resolution is fail-closed" >&2
+      exit 1
+    fi

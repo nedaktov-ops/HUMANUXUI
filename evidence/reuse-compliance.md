@@ -135,3 +135,80 @@ Command: `reuse lint`
 
 Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)
 ```
+
+---
+
+## 7. Addendum — 2026-11-29 (Fix Agent ZB-F1): six new zero-budget deliverables
+
+After the first-commit proof above was recorded, six further zero-budget
+deliverables entered the working tree without licensing. `reuse lint` (reuse
+6.3.0) again exited **1**, listing exactly those six files under "MISSING
+COPYRIGHT AND LICENSING INFORMATION"; it reported 0 bad licenses, 0 invalid
+SPDX expressions and 176/182 files covered before the fix.
+
+**New sidecars added: 6.** Each is `<file>.license` with exactly two lines —
+`SPDX-License-Identifier: <id>` then
+`SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors`:
+
+| File | Lane | `SPDX-License-Identifier` |
+| --- | --- | --- |
+| `scripts/axe_smoke.mjs` | code | `Apache-2.0 OR MIT` |
+| `evidence/axe-smoke.md` | prose | `CC-BY-SA-4.0` |
+| `canon/canon.sqlite` | data | `CC0-1.0` |
+| `canon/data/findings.jsonl` | data | `CC0-1.0` |
+| `canon/data/repos.jsonl` | data | `CC0-1.0` |
+| `evidence/canon_manifest.sha256` | data | `CC0-1.0` |
+
+The optional inline-SPDX-header route was tested for `scripts/axe_smoke.mjs` in
+an isolated scratch copy: putting `// SPDX-*` tags on line 1 pushes the
+`#!/usr/bin/env node` shebang off byte 0 and `node --check` then fails with
+`SyntaxError: Invalid or unexpected token`. The sidecar is lint-clean and leaves
+the script byte-for-byte unchanged, so it was used instead.
+
+No corpus file, historical vault report, or any file other than these six
+targets plus the two named evidence files was edited. No git command, credential
+or paid tool was used; no history was rewritten.
+
+### Final `reuse lint` — raw output, exit code **0**
+
+Command: `reuse lint` (cwd `/home/nedaktov/Desktop/HUMANUXUI`)
+
+```
+# SUMMARY
+
+* Bad licenses: 0
+* Deprecated licenses: 0
+* Licenses without file extension: 0
+* Missing licenses: 0
+* Unused licenses: 0
+* Used licenses: Apache-2.0, CC-BY-SA-4.0, CC0-1.0, MIT
+* Read errors: 0
+* Invalid SPDX License Expressions: 0
+* Files with copyright information: 183 / 183
+* Files with license information: 183 / 183
+
+Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)
+```
+
+The denominator moved 182 → 183 between the baseline run and the final run
+because other, concurrent working-tree activity in this shared folder added one
+further licensed file; it is not an effect of the six sidecars (removing them
+temporarily yields 177/183 with exactly the same six files missing, then 183/183
+on restore).
+
+### Scope correction — "zero certified corpus bytes were rewritten"
+
+That wording in `evidence/reuse-lint.md` applies **only to the FIRST COMMIT
+byte-provenance proof** (consistent with the no-git-history-change statement in
+§5 here) — the baseline-vs-fresh manifest `diff` / `cmp`
+comparison that showed the corpus as committed was reproduced byte-for-byte. It
+does **not** apply to the later, separately documented correction to the
+certified file `future-stack/research/fs-23.md` (`CC BY-SA-4.0` → `CC-BY-SA-4.0`,
+two occurrences; §3 above, before SHA-256
+`d0d760c15730831c99de5cdbc4911ccd547884344792ad6ea165d62c325e02ef`, after
+`277370714de7a84e2e6a38959640e165d718d36dfe1e4bdedcb446f05411d92f`). That one
+later correction did change bytes and re-anchored the baseline:
+`evidence/baseline-current.sha256` line 27 now holds the **after** hash, which is
+why `sha256sum -c` passes today. `evidence/reuse-lint.md` has been amended to
+state this precisely; no claim is made that the corpus was byte-identical across
+that correction.

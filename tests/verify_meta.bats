@@ -149,3 +149,93 @@ corrupt_sandbox_fixture() {
   [[ "$output" == *"E2=MISMATCH"* ]] || { echo "FAIL: E2 control not reported"; echo "$output"; return 1; }
   [[ "$output" == *"E3=CAUGHT"* ]]   || { echo "FAIL: E3 control not reported"; echo "$output"; return 1; }
 }
+
+# ---- ZB-A02: fail-closed live entry point ---------------------------------
+
+@test "ZB-A02 (i): exactly five offline targets plus verify-live; aggregate stays offline" {
+  [ -f "$JUSTFILE" ] || return 1
+
+  # The five offline invocable targets: the aggregate and its four checks.
+  for recipe in verify verify-structure verify-compare verify-controls verify-meta; do
+    grep -Eq "^${recipe}:" "$JUSTFILE" || { echo "FAIL: missing offline target $recipe"; return 1; }
+  done
+
+  # The live alias is invocable and gated; the guard recipe exists.
+  grep -Eq '^verify-live:[[:space:]]*_guard-live' "$JUSTFILE" \
+    || { echo "FAIL: verify-live must depend on _guard-live"; return 1; }
+  grep -Eq '^_guard-live:' "$JUSTFILE" \
+    || { echo "FAIL: _guard-live prerequisite not defined"; return 1; }
+
+  # Exactly six verify* recipes: five offline + verify-live. No live path may
+  # be smuggled into the offline aggregate (live results never replace GATE-1).
+  local n
+  n="$(grep -Ec '^verify(-[a-z]+)*:' "$JUSTFILE")"
+  [ "$n" -eq 6 ] || { echo "FAIL: expected 6 verify targets, found $n"; return 1; }
+  local agg
+  agg="$(grep '^verify:' "$JUSTFILE" | head -n 1)"
+  [[ "$agg" != *"verify-live"* ]] \
+    || { echo "FAIL: live path leaked into offline aggregate"; return 1; }
+
+  # Documented alias and fail-closed report contract.
+  grep -Fq 'verify:live' "$JUSTFILE"
+  grep -Fq 'LIVE REGISTRY COMPARISON (not a certification gate)' "$JUSTFILE"
+  grep -Fq 'HUX_CONTACT' "$JUSTFILE"
+  grep -Fq '429' "$JUSTFILE"
+  grep -Fq 'cached as success' "$JUSTFILE"
+}
+
+@test "ZB-A02 (ii): simulated resolver failure exits non-zero twice (no cached green)" {
+  # A stub resolver replaces the real one in an isolated scripts dir: it always
+  # fails, so no network, no credential and no real registry is contacted.
+  mkdir -p "$SANDBOX/scripts"
+  cat > "$SANDBOX/scripts/resolve_live.py" <<'PY'
+#!/usr/bin/env python3
+import sys
+print("SIMULATED_RESOLVER_FAILURE", file=sys.stderr)
+raise SystemExit(7)
+PY
+
+  local attempt
+  for attempt in 1 2; do
+    run env HUX_SCRIPTS_DIR="$SANDBOX/scripts" HUX_CONTACT="owner@example.org" \
+      just --justfile "$JUSTFILE" verify-live
+    [ "$status" -ne 0 ] \
+      || { echo "FAIL: simulated resolver failure went green (attempt $attempt)"; echo "$output"; return 1; }
+    [[ "$output" == *"SIMULATED_RESOLVER_FAILURE"* ]] \
+      || { echo "FAIL: stub resolver not reached (attempt $attempt)"; echo "$output"; return 1; }
+  done
+}
+
+@test "ZB-A02 (iii): no skip flag in justfile" {
+  # Literal 'skip' must occur zero times anywhere in the justfile, including
+  # comments. grep -c exits 1 for zero matches but still prints the count.
+  run grep -c 'skip' "$JUSTFILE"
+  [ "$output" -eq 0 ] \
+    || { echo "FAIL: 'skip' appears $output time(s) in justfile"; return 1; }
+
+  ! grep -Eq '\|\|[[:space:]]*true|--skip|continue-on-error|SKIP_VERIFY|--bypass' "$JUSTFILE"
+
+  # No hidden workflow file was authored by this packet.
+  if [ -d "$ROOT/.github/workflows" ]; then
+    ! grep -Rqs 'verify-live' "$ROOT/.github/workflows"
+  fi
+}
+
+@test "ZB-A02 guard: empty or unset contact and missing resolver fail closed" {
+  # Contact checks run against the real scripts dir; the guard must reject an
+  # empty/unset HUX_CONTACT before the resolver is ever launched.
+  run env HUX_CONTACT='' just --justfile "$JUSTFILE" verify-live
+  [ "$status" -ne 0 ] || { echo "FAIL: empty contact went green"; echo "$output"; return 1; }
+  [[ "$output" == *"HUX-GATE-LIVE"* ]] || { echo "FAIL: empty-contact guard not reported"; echo "$output"; return 1; }
+
+  run env -u HUX_CONTACT just --justfile "$JUSTFILE" verify-live
+  [ "$status" -ne 0 ] || { echo "FAIL: unset contact went green"; echo "$output"; return 1; }
+  [[ "$output" == *"HUX-GATE-LIVE"* ]] || { echo "FAIL: unset-contact guard not reported"; echo "$output"; return 1; }
+
+  # A non-empty contact cannot rescue a missing resolver script.
+  run env HUX_CONTACT="owner@example.org" HUX_SCRIPTS_DIR="$SANDBOX/no-scripts" \
+    just --justfile "$JUSTFILE" verify-live
+  [ "$status" -ne 0 ] || { echo "FAIL: missing resolver went green"; echo "$output"; return 1; }
+  [[ "$output" == *"missing required resolver"* ]] \
+    || { echo "FAIL: missing-resolver guard not reported"; echo "$output"; return 1; }
+}

@@ -5,7 +5,17 @@
 
 **Five-second test.** HUMANUXUI publishes a certified evidence corpus — [50 paths](generated/50-path-finder.md), [25 psychology domains](generated/25-domain-finder.md), [332 tools](generated/332-tool-index.md) — as browsable pages *without changing a byte of the source*. You can open a claim, follow it to its source file, and see the audit score beside it. Start with a finder or read the [research report](../research/FINAL-REPORT.md).
 
-> **Honest status: shell only.** The `mkdocs build --strict` check is **NOT PROVEN** on this machine — MkDocs is not installed. No site is deployed and no host exists. This is a source document, not a live site.
+> **Honest status: source document; strict build proven, gates red.** `python3 -m mkdocs build --strict --site-dir /tmp/hux-site` exited 0 with 89 built pages and an empty before/after manifest diff on 2026-11-29 (`evidence/build-strict.md`; GATE-1 #7). No site is deployed and no host exists — `site_url` is still `https://example.invalid/`. This is a source document, not a live site.
+
+Gate status, copied verbatim from [`../HUMANUXUI Vault/40-OPERATIONS/GATE-STATUS.md`](../HUMANUXUI%20Vault/40-OPERATIONS/GATE-STATUS.md):
+
+| Gate | Status |
+| --- | --- |
+| **GATE-0** | **NOT GREEN** |
+| **GATE-1** | **NOT GREEN** |
+| **GATE-2** | **NOT GREEN — 0/6** |
+
+Wave 2 stays closed. Row-level counts and raw-evidence locations are in `40-OPERATIONS/GATE-STATUS.md`; nothing here claims a gate green. Zero-budget policy and the six-packet proof record: [`../HUMANUXUI Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md`](../HUMANUXUI%20Vault/40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md).
 
 ## What this is
 
@@ -15,10 +25,10 @@ The rule is absolute: **the corpus is evidence**. No table is reformatted, no ci
 
 ```sh
 python3 scripts/manifest.py --out /tmp/hux-docs-check.sha256
-diff -u /tmp/hux-corpus-before.sha256 /tmp/hux-docs-check.sha256
+diff -u evidence/baseline-current.sha256 /tmp/hux-docs-check.sha256
 ```
 
-An empty `diff` means zero rewrite. A non-empty diff means the asset is damaged and nothing downstream may call itself proven.
+The baseline is the 78-line `evidence/baseline-current.sha256`, not a `/tmp` file; the strict-build run records the same comparison in `evidence/build-strict.md`. An empty `diff` means zero rewrite. A non-empty diff means the asset is damaged and nothing downstream may call itself proven.
 
 ## Honest status strip
 
@@ -50,7 +60,7 @@ Every evidence page carries the same strip: **score + date + sample + "unsampled
 ## Boundaries of this shell
 
 - **WCAG 2.2 AA is a design floor, not a conformance claim.** No page here claims to be "accessible" or conformant.
-- **axe-core 4.14.1 is named as a smoke test only.** A clean smoke run is not evidence of WCAG conformance. The human-validity record is a separate packet and remains `NOT PROVEN` until five paid sessions are run and pasted.
+- **axe-core 4.14.1 is named as a smoke test only.** A clean smoke run is not evidence of WCAG conformance. The human-validity record is a separate packet and remains `NOT PROVEN` — five volunteer sessions, unpaid, not yet run (RESULT: NOT PROVEN) — pending pasted raw logs per ZB-A04.
 - **No analytics, cookies, tracking, third-party fonts or hosted search SaaS.** Search is a local lunr index built into the static site.
 - **No hosted proprietary service is required to read or build this corpus.**
 - **`/llms.txt` is an informal proposal v2.1, not a standard.** It is a convenience index, not a protocol promise.

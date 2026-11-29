@@ -1,16 +1,25 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
 
-# Human-validity round 1 — runnable protocol
+# Human-validity round 1 — runnable protocol (volunteer, zero budget)
 
 **Status: PLANNED — not executed.** The outcome of this round lives in
-[round-1-record.md](round-1-record.md) and reads `NOT PROVEN` until five real, paid
-sessions have actually been run and their raw logs pasted into that record.
+[round-1-record.md](round-1-record.md) and reads **RESULT: NOT PROVEN** until five real
+**volunteer** sessions (no payment) have actually been run and their raw logs pasted into
+that record.
 
-This protocol operationalises `governance/next-steps/06-user-testing.md` (N06) and
-`governance/ACTION-ROADMAP.md` row 13. It is written against the **published docs shell**
-carrying the corpus unchanged; it does not invent patterns and it does not re-audit the
-78 corpus files.
+This protocol operationalises `governance/next-steps/06-user-testing.md` (N06),
+`governance/ACTION-ROADMAP.md` row 13 and bible §6 action 1.8, and implements substitution
+SUB-01 in `40-OPERATIONS/ZERO-BUDGET-PM-PLAN.md`. The seats, fixed tasks, apparatus,
+measures and evidence rules below are **identical to bible §6 action 1.8**; only the
+recruitment and funding mechanism changes — self-selected volunteers replace the earlier
+funded plan, and no money changes hands. See [volunteer-call.md](volunteer-call.md),
+[consent.md](consent.md) and [reciprocity.md](reciprocity.md).
+
+**Cost: 0. Trade-off: slower recruiting, self-selection bias and no duty-of-care framework;
+sessions must be scheduled around volunteers and findings labelled volunteer-sourced.
+No payment, no remuneration, no gift card and no voucher are offered — acknowledgement or
+skill exchange only (see [reciprocity.md](reciprocity.md)).**
 
 ---
 
@@ -19,7 +28,7 @@ carrying the corpus unchanged; it does not invent patterns and it does not re-au
 **Under test:** the published docs shell (MkDocs NG + NG Material, static first, JS as
 progressive enhancement, offline search, `.md` and `llms.txt` twins per ADR §D1) carrying
 the three corpora **unchanged** (~1,566 research repo entries, 627 psychology findings,
-457 stack recommendations). Participants use the real site, never a mock.
+457 stack recommendations). Volunteers use the real site, never a mock.
 
 **Not under test, explicitly:**
 - The truth of the findings — that is the Stage 1 evidence gate's job. Here we test whether
@@ -29,28 +38,33 @@ the three corpora **unchanged** (~1,566 research repo entries, 627 psychology fi
   research artefact, never injected into the product.
 - Any human-validity or conformance endorsement. Real AT testing is a mandatory trigger,
   not a pass; until the gate in §7 is met, the only honest public wording is
-  "AT review in progress — known issues tracked".
+  "AT review in progress — known issues tracked". No "accessible" claim is made.
 
 ---
 
-## 1. Paid seats (n = 5)
+## 1. Volunteer seats (n = 5) — no payment
 
-Five **paid** seats; P3 and P5 are engaged as **co-researchers** who help shape the
-protocol, not as unpaid subjects. Pay all five at the same rate, promptly, regardless of
-completion. No seat may be filled by an author of a corpus or of this protocol.
+Five **volunteer** seats. No seat is paid; volunteer recruitment uses existing community
+channels, never a paid recruitment platform. Reciprocity is acknowledgement or skill
+exchange only, never money or anything priced. Informed consent and a right to withdraw
+are in [consent.md](consent.md). S3 and S5 serve as volunteer **co-researchers** who help
+shape the protocol, not as subjects. No seat may be filled by an author of a corpus or of
+this protocol.
 
 | Seat / Session ID | Profile | Non-negotiable reason |
 | --- | --- | --- |
 | S1 | Working **product/UX designer**, occasional docs consumer | Judges findability and whether "human-first" is legible in the artefact |
-| S2 | **Developer new to the repo** (outsider, not an author) | Tests repo-entry and contribution path as an outsider; authors cannot self-certify |
-| S3 | **Daily assistive-technology user** (NVDA/VoiceOver/Orca), AT-fluent | Only a real user validates the Stage 2 real-AT trigger; automation finds roughly half of issues |
+| S2 | **Outsider developer** — developer new to the repo, not an author | Tests repo-entry and contribution path as an outsider; authors cannot self-certify |
+| S3 | **Daily assistive-technology user** (NVDA/VoiceOver/Orca), AT-fluent, volunteer co-researcher | Only a real user validates the Stage 2 real-AT trigger; automation finds roughly half of issues |
 | S4 | **Constrained-device / low-bandwidth user** (older Android, tethering, or throttled) | Tests static-first rendering and offline search under the conditions they exist for |
-| S5 | **Neurodivergent participant with lived experience, recruited as a paid co-researcher** | "Nothing about us without us" as a release gate, not a quote on a slide |
+| S5 | **Neurodivergent participant with lived experience, recruited as a volunteer co-researcher** | "Nothing about us without us" as a release gate, not a quote on a slide |
 
+Participation is voluntary and unpaid: there is **no payment** and no penalty for stopping.
 Capacity is fluctuating: build in breaks, no time pressure, a low-demand path, and honour
 a stop request at any point. Partial data is kept and labelled, never silently discarded.
 Screening allocates seats using coarse categories only — no diagnosis, no identifiable
-health data, no credentials.
+health data, no credentials. Only session IDs (S1–S5) appear in the record; no participant
+name is invented or required.
 
 ---
 
@@ -124,7 +138,7 @@ engagement/time-on-site metrics.
 ## 4. Real-AT and rendering matrix (ADR Stage 2 trigger)
 
 Automated smoke is necessary but insufficient. Run on the **same build** as Tasks 1–3,
-with S3 as co-researcher. Each row needs a run-log reference in the record.
+with S3 as volunteer co-researcher. Each row needs a run-log reference in the record.
 
 | ID | Check | Tool / setting | What must be observed |
 | --- | --- | --- | --- |
@@ -145,7 +159,8 @@ with S3 as co-researcher. Each row needs a run-log reference in the record.
 5 min consent, comfort and accommodation check · 5 min baseline questions · 25 min
 Tasks 1–3 (optional think-aloud) · 10 min post scales and debrief. Think-aloud is optional
 and never scored. Consent is explicit and separate for any recording; withdrawal is
-honoured before publication.
+honoured before publication and at any point during a session (see [consent.md](consent.md)).
+Volunteers are never required to complete a task to keep their acknowledgement.
 
 ---
 
@@ -174,5 +189,6 @@ The word describing a conformance endorsement is permitted **only** if all three
 completed by S3 with no unassisted Blocker, the keyboard/zoom/reduced-motion rows pass, and
 axe smoke has no untriaged violations — **and** a second round of 5–10 meets the agreed
 threshold with no Blocker open. Until then the correct wording is the honest boundary in
-§0, and the round-1 record's result stays `NOT PROVEN`. No "publishable as a resource"
-claim is made at round 1.
+§0, and the round-1 record's result stays **NOT PROVEN**. No "publishable as a resource"
+claim is made at round 1, and no claim outruns the raw log: volunteer-sourced findings are
+reported as volunteer-sourced.

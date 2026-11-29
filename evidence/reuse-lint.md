@@ -331,5 +331,14 @@ FAILED lines: 0
 
 `sha256sum -c evidence/baseline-current.sha256` exit code **0**:
 `OK` lines = **78**, `FAILED` lines = **0**. The before/after manifest diff is
-**empty** and `cmp` exits 0 — **zero certified corpus bytes were rewritten**.
+**empty** and `cmp` exits 0 — **zero certified corpus bytes were rewritten in
+the FIRST COMMIT byte-provenance proof only**. That statement is scoped strictly
+to the first-commit proof; it does not cover the one later documented correction
+to `future-stack/research/fs-23.md` (`CC BY-SA-4.0` → `CC-BY-SA-4.0`, two
+occurrences), which did change bytes in a certified file and re-anchored the
+baseline: `evidence/baseline-current.sha256` line 27 now records the *after* hash
+`277370714de7a84e2e6a38959640e165d718d36dfe1e4bdedcb446f05411d92f` (before:
+`d0d760c15730831c99de5cdbc4911ccd547884344792ad6ea165d62c325e02ef`, recorded in
+`evidence/reuse-compliance.md` §3). No claim of byte-identity is made across that
+one later correction.
 <!-- REUSE-IgnoreEnd -->
