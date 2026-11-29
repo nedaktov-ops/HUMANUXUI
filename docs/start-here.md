@@ -56,6 +56,7 @@ Every evidence page carries the same strip: **score + date + sample + "unsampled
 - [Psychology final report](../psychology-research/PSYCHOLOGY-FINAL-REPORT.md) and [future-stack decision report](../future-stack/STACK-DECISION-REPORT.md).
 - [`/llms.txt` proposal](llms.md) — explicitly an informal proposal v2.1, not a standard.
 - [Hugo escape hatch](hugo-escape-hatch.md) — the documented fallback generator, not an adopted stack.
+- [Run the interaction lab locally](how-to/run-the-interaction-lab.md) — open the seventeen advisory primitives on this machine; `NOT PROVEN`, no measurement.
 
 ## Boundaries of this shell
 

@@ -1,0 +1,163 @@
+{
+  "claim_gate_compatible": false,
+  "command": "hux simulate",
+  "control_arms": [
+    "optimistic-done",
+    "timer-driven",
+    "asymmetric-consent",
+    "person-blame",
+    "fixed-depth-no-fade"
+  ],
+  "detection": {
+    "all_detected": true,
+    "detected_count": 10,
+    "per_arm": [
+      {
+        "control_arm": "optimistic-done",
+        "detected": "optimistic-done",
+        "expected_detection": "optimistic-done",
+        "match": true
+      },
+      {
+        "control_arm": "timer-driven",
+        "detected": "timer-driven",
+        "expected_detection": "timer-driven",
+        "match": true
+      },
+      {
+        "control_arm": "asymmetric-consent",
+        "detected": "asymmetric-consent",
+        "expected_detection": "asymmetric-consent",
+        "match": true
+      },
+      {
+        "control_arm": "person-blame",
+        "detected": "person-blame",
+        "expected_detection": "person-blame",
+        "match": true
+      },
+      {
+        "control_arm": "fixed-depth-no-fade",
+        "detected": "fixed-depth-no-fade",
+        "expected_detection": "fixed-depth-no-fade",
+        "match": true
+      }
+    ],
+    "undetected_count": 0
+  },
+  "dispersion": {
+    "all_detected": true,
+    "arm_index_max": 5,
+    "arm_index_min": 1,
+    "arm_index_spread": 4,
+    "detected_count": 10,
+    "source_mechanism": "scripts/hux_variance.py (min/max/spread)",
+    "subject": "fixture arm indices only; never a human measurement",
+    "undetected_count": 0,
+    "verdict": "AGREE — all control arms detected"
+  },
+  "inputs": {
+    "fixtures": "tools/fixtures/synthetic",
+    "read_only": true
+  },
+  "method": "Deterministic synthetic rows exercising control-arm detection and dispersion reporting; rows are labelled SYNTHETIC and never mapped to a person or an outcome.",
+  "mode": "synthetic-fixture-plumbing",
+  "note": "Dispersion is of fixture indices, not of human measurements. No measurement was taken, no gate was run and no claim is made.",
+  "row_stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM",
+  "rows": [
+    {
+      "detected": "optimistic-done",
+      "expected_detection": "optimistic-done",
+      "fixture_id": "SIM-20261129-optimistic-done-01",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "optimistic-done",
+      "expected_detection": "optimistic-done",
+      "fixture_id": "SIM-20261129-optimistic-done-02",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "timer-driven",
+      "expected_detection": "timer-driven",
+      "fixture_id": "SIM-20261129-timer-driven-01",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "timer-driven",
+      "expected_detection": "timer-driven",
+      "fixture_id": "SIM-20261129-timer-driven-02",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "asymmetric-consent",
+      "expected_detection": "asymmetric-consent",
+      "fixture_id": "SIM-20261129-asymmetric-consent-01",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "asymmetric-consent",
+      "expected_detection": "asymmetric-consent",
+      "fixture_id": "SIM-20261129-asymmetric-consent-02",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "person-blame",
+      "expected_detection": "person-blame",
+      "fixture_id": "SIM-20261129-person-blame-01",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "person-blame",
+      "expected_detection": "person-blame",
+      "fixture_id": "SIM-20261129-person-blame-02",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "fixed-depth-no-fade",
+      "expected_detection": "fixed-depth-no-fade",
+      "fixture_id": "SIM-20261129-fixed-depth-no-fade-01",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "detected": "fixed-depth-no-fade",
+      "expected_detection": "fixed-depth-no-fade",
+      "fixture_id": "SIM-20261129-fixed-depth-no-fade-02",
+      "label": "SYNTHETIC",
+      "match": true,
+      "seed": 20261129,
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    }
+  ],
+  "seed": 20261129,
+  "stamp": "NOT PROVEN — synthetic fixture, not human data",
+  "verdict": "PLUMBING EXERCISED — NOT PROVEN for any human outcome",
+  "version": "0.1.0"
+}

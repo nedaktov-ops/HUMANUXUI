@@ -3,8 +3,12 @@
 # SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
 """hux.py — the one entry point that tells the truth about HUMANUXUI.
 
-Four subcommands, all offline and read-only except ``build`` (which writes only
-to the caller-supplied site directory):
+Four core subcommands (``doctor``, ``verify``, ``build``, ``status``), all
+offline and read-only except ``build`` (which writes only to the caller-supplied
+site directory). Six earlier packet tools (``foundry``, ``challenge``,
+``prereg``, ``capture``, ``claim-gate``, ``simulate``) and two opt-in additive
+lanes (``verify-engine``, ``verify-moonshot``) are dispatched separately; none
+joins the offline ``verify`` aggregate:
 
   doctor   report tool availability and versions; install nothing
   verify   run the offline gate, the prototype check, the Engine suites, four
@@ -642,6 +646,197 @@ def cmd_status(_: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_challenge(args: argparse.Namespace) -> int:
+    """Delegate to the source-bound §7 folklore challenger (M-02).
+
+    The standalone module owns the register, the verbatim fields and every
+    refusal; this entry point only forwards the parsed arguments. It cannot
+    promote a finding or relax a refusal.
+    """
+    argv = ["--root", args.root, "--format", args.format]
+    if args.claim is not None:
+        argv += ["--claim", args.claim]
+    if args.challenge_id is not None:
+        argv += ["--id", args.challenge_id]
+    if args.upgrade:
+        argv += ["--upgrade"]
+    from hux_challenge import main as challenge_main
+
+    return challenge_main(argv)
+
+
+def _run_expected(command: Sequence[str], expected: int, name: str) -> int:
+    """Run one additive moonshot lane; only its documented exit is a PASS.
+
+    Refusal lanes are expected to exit 2 — that exit is the successful
+    observation of a refusal, never a relaxed or ignored failure. Any other
+    exit is a hard failure. Every line carries LABEL; no step joins `verify`.
+    """
+    print(f"[hux] $ {' '.join(command)}", flush=True)
+    try:
+        result = subprocess.run(
+            [str(part) for part in command], cwd=str(ROOT), check=False
+        )
+    except OSError as exc:
+        print(f"[hux] FAIL-EXEC: {exc}", file=sys.stderr)
+        return 1
+    code = result.returncode
+    print(f"[hux] step {name}: EXIT={code} expected={expected}; {LABEL}", flush=True)
+    if code != expected:
+        print(
+            f"[hux] FAIL-EXPECTED: {name} exited {code}, expected {expected}; {LABEL}",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+def cmd_verify_engine(_: argparse.Namespace) -> int:
+    """Opt-in additive alias of `just verify-engine`; never joins `verify`."""
+    _banner("verify-engine")
+    if not _require_file(JUSTFILE, "justfile"):
+        return 2
+    code = _run(["just", "--justfile", str(JUSTFILE), "verify-engine"])
+    print(f"[hux] verify-engine: EXIT={code}; {LABEL}")
+    return code
+
+
+def cmd_verify_moonshot(args: argparse.Namespace) -> int:
+    """Opt-in additive moonshot lane over the six M-01…M-07 tools.
+
+    doctor/verify/build/status and the offline `verify` aggregate are untouched.
+    The positive lanes must exit 0; the three refusal lanes must exit 2. A bad
+    or missing input is a hard non-zero, never an omitted step. No gate is run.
+    """
+    _banner("verify-moonshot")
+    root = Path(args.root).expanduser()
+    if not root.is_dir():
+        print(f"[hux] FAIL-INPUT: root is not a directory: {root}", file=sys.stderr)
+        return 2
+
+    fixtures = root / "tools" / "fixtures"
+    required_files = (
+        SCRIPTS / "hux_foundry.py",
+        SCRIPTS / "hux_challenge.py",
+        SCRIPTS / "hux_prereg.py",
+        SCRIPTS / "hux_capture.py",
+        SCRIPTS / "hux_claim_gate.py",
+        SCRIPTS / "hux_simulate.py",
+        fixtures / "foundry" / "positive.json",
+        fixtures / "synthetic" / "optimistic-done.json",
+        root / "evidence" / "claims" / "sample-incomplete.json",
+    )
+    for path in required_files:
+        if not _require_file(path, "moonshot input"):
+            return 2
+    if not (fixtures / "synthetic").is_dir():
+        print(
+            f"[hux] FAIL-INPUT: missing synthetic fixtures directory: "
+            f"{fixtures / 'synthetic'}",
+            file=sys.stderr,
+        )
+        return 2
+
+    seed = "20261129"
+    steps: list[tuple[Sequence[str], int, str]] = [
+        (
+            [
+                PYTHON,
+                str(SCRIPTS / "hux_foundry.py"),
+                "--root",
+                str(root),
+                "--seed",
+                seed,
+                "--check-contracts",
+                "--format",
+                "json",
+            ],
+            0,
+            "foundry --check-contracts",
+        ),
+        (
+            [
+                PYTHON,
+                str(SCRIPTS / "hux_challenge.py"),
+                "--root",
+                str(root),
+                "--claim",
+                "7±2",
+                "--format",
+                "json",
+            ],
+            0,
+            "challenge registered claim",
+        ),
+        (
+            [
+                PYTHON,
+                str(SCRIPTS / "hux_prereg.py"),
+                "--pattern",
+                "p1",
+                "--format",
+                "json",
+            ],
+            0,
+            "prereg p1 skeleton",
+        ),
+        (
+            [
+                PYTHON,
+                str(SCRIPTS / "hux_simulate.py"),
+                "--root",
+                str(root),
+                "--fixtures",
+                str(fixtures / "synthetic"),
+                "--seed",
+                seed,
+                "--format",
+                "json",
+            ],
+            0,
+            "simulate seeded fixtures",
+        ),
+        (
+            [
+                PYTHON,
+                str(SCRIPTS / "hux_capture.py"),
+                "--row",
+                str(fixtures / "synthetic" / "optimistic-done.json"),
+                "--format",
+                "text",
+            ],
+            2,
+            "capture refuses a synthetic row",
+        ),
+        (
+            [
+                PYTHON,
+                str(SCRIPTS / "hux_claim_gate.py"),
+                "--claim",
+                str(root / "evidence" / "claims" / "sample-incomplete.json"),
+                "--format",
+                "text",
+            ],
+            2,
+            "claim-gate refuses an incomplete claim",
+        ),
+    ]
+    failures = 0
+    for command, expected, name in steps:
+        failures += _run_expected(command, expected, name)
+    if failures:
+        print(
+            f"[hux] VERDICT: {failures} moonshot lane(s) failed; " + LABEL,
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"[hux] VERDICT: {len(steps)} moonshot lanes exercised "
+        f"(4 exit 0, 2 refusals exit 2); {LABEL}"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hux.py",
@@ -664,16 +859,76 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("--site-dir", required=True, help="output site directory")
     subs.add_parser("status", help="print git facts and quoted gate verdicts")
 
+    # M-02 (2026-11-29): source-bound dogma challenge. Additive only; doctor,
+    # verify, build and status keep their contracts unchanged.
+    challenge = subs.add_parser(
+        "challenge", help="source-bound folklore challenge over the §7 register"
+    )
+    challenge.add_argument("--root", default=str(ROOT))
+    challenge.add_argument("--claim", default=None)
+    challenge.add_argument("--id", dest="challenge_id", default=None)
+    challenge.add_argument("--format", choices=("json", "text"), default="text")
+    challenge.add_argument("--upgrade", action="store_true")
+
+    # M-10 (2026-11-29): two additive opt-in lanes. Neither is a dependency of
+    # `verify`; doctor/verify/build/status keep their contracts unchanged.
+    subs.add_parser(
+        "verify-engine",
+        help="opt-in alias of just verify-engine; never joins the verify aggregate",
+    )
+    moonshot = subs.add_parser(
+        "verify-moonshot",
+        help="opt-in exercise of all six moonshot lanes; refusals must exit 2",
+    )
+    moonshot.add_argument("--root", default=str(ROOT))
+    moonshot.add_argument("--format", choices=("json", "text"), default="text")
+
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    # M-01 opt-in moonshot lane shim: delegate `foundry` to its own stdlib
+    # module so the packet's acceptance commands run before M-10 registers the
+    # full lane. M-10 may replace this with a proper subparser; delegation is
+    # identical and doctor/verify/build/status are never affected.
+    if raw and raw[0] == "foundry":
+        sys.path.insert(0, str(SCRIPTS))
+        import hux_foundry
+
+        return hux_foundry.main(raw[1:])
+    # M-05 opt-in measurement-readiness lane: delegate the three refusal-first
+    # tools to their own stdlib modules. Additive only — doctor, verify, build,
+    # status, the M-01 foundry shim and the M-02 challenge subparser keep their
+    # contracts unchanged. Each module owns its own exit codes and refusals.
+    if raw and raw[0] in ("prereg", "capture", "claim-gate"):
+        sys.path.insert(0, str(SCRIPTS))
+        module_name = {
+            "prereg": "hux_prereg",
+            "capture": "hux_capture",
+            "claim-gate": "hux_claim_gate",
+        }[raw[0]]
+        module = __import__(module_name)
+        return module.main(raw[1:])
+    # M-07 opt-in synthetic-fixture plumbing tester: delegate `simulate` to its
+    # own stdlib module. Additive only — doctor, verify, build, status, the M-01
+    # foundry shim, the M-05 lane and the M-02 challenge subparser keep their
+    # contracts unchanged. The module owns its stamp, refusals and exit codes.
+    if raw and raw[0] == "simulate":
+        sys.path.insert(0, str(SCRIPTS))
+        import hux_simulate
+
+        return hux_simulate.main(raw[1:])
+    args = build_parser().parse_args(raw)
     handlers = {
         "doctor": cmd_doctor,
         "verify": cmd_verify,
         "build": cmd_build,
         "status": cmd_status,
+        "challenge": cmd_challenge,
+        # M-10 additive opt-in lanes; both end with LABEL and never touch verify.
+        "verify-engine": cmd_verify_engine,
+        "verify-moonshot": cmd_verify_moonshot,
     }
     return handlers[args.command](args)
 

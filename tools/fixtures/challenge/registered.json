@@ -1,0 +1,202 @@
+{
+  "argv": [
+    "/home/nedaktov/Desktop/HUMANUXUI/scripts/hux.py",
+    "challenge",
+    "--root",
+    "/home/nedaktov/Desktop/HUMANUXUI",
+    "--claim",
+    "7±2",
+    "--format",
+    "json"
+  ],
+  "description": "A registered §7 claim: only canon-resolved ids, verbatim fields, stamp.",
+  "expected_exit": 0,
+  "fixture": "registered",
+  "observed_exit": 0,
+  "raw_stderr": "",
+  "raw_stdout": {
+    "correction_source": "psychology-research/PSYCHOLOGY-FINAL-REPORT.md §7",
+    "finding_ids": [
+      "P01-F01",
+      "P01-F02",
+      "P08-F29",
+      "P09-F04",
+      "P09-F05",
+      "P15-F14",
+      "P15-F15"
+    ],
+    "findings": [
+      {
+        "audit_verdict": "PARTIAL",
+        "claim": "Miller never claimed a hard seven-item limit. He distinguished the span of absolute judgment (about seven categories) from the span of immediate memory (about seven chunks), called conflating them \"a fundamental mistake\", and argued the bottleneck is broken by recoding/chunking — packaging more bits into each chunk.",
+        "confidence": "HIGH",
+        "confidence_note": "Source caveat: foundational, peer-reviewed. Limit: Miller himself called seven a rough estimate; he studied recoding of simple lab stimuli, not menus or dashboards.",
+        "content_hash": "sha256:5f616d61aa4ca742af93fd49fbb99011f74195ccb2eb291cb18f08302b276c74",
+        "id": "P01-F01",
+        "last_verified": "2026-11-28",
+        "replication_status": "SINGLE_STUDY",
+        "source_confidence_label": "HIGH",
+        "source_dois": [
+          "10.1037/h0043158"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P01-cognitive-architecture.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 13,
+          "table_row": 1
+        },
+        "source_urls": [],
+        "title": "Miller's \"magical number seven\" — correctly read"
+      },
+      {
+        "audit_verdict": "PARTIAL",
+        "claim": "Reviewing 17 independent estimates, all but one fell between 3 and 5 chunks and most between 3 and 4. Miller's seven was \"meant more as a rough estimate and a rhetorical device than as a real capacity limit\". The limit applies to the focus of attention under conditions that block rehearsal and recoding.",
+        "confidence": "HIGH",
+        "confidence_note": "Source caveat: peer-reviewed target article with wide citation. Limit: only observable under specific blocking conditions; real users chunk freely, so real-world spans are larger and highly strategy-dependent.",
+        "content_hash": "sha256:a8697cb31bd92f750095d8e8ebab5b65ba78fd261e94b17ed6c6748d55a03cc4",
+        "id": "P01-F02",
+        "last_verified": "2026-11-28",
+        "replication_status": "SINGLE_STUDY",
+        "source_confidence_label": "HIGH",
+        "source_dois": [
+          "10.1017/S0140525X01003922"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P01-cognitive-architecture.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 14,
+          "table_row": 2
+        },
+        "source_urls": [],
+        "title": "Cowan's capacity limit ≈ 4 chunks"
+      },
+      {
+        "audit_verdict": "PARTIAL",
+        "claim": "[think] Miller's paper concerns channel capacity for one-dimensional absolute judgement and immediate memory span; the design folklore that interfaces must show no more than seven menu items is a misapplication of it.",
+        "confidence": "HIGH",
+        "confidence_note": "Source caveat: for Miller's original result; LOW for the menu folklore. Limit: the popular UI rule is not Miller's claim and should never be cited as if it were.",
+        "content_hash": "sha256:dcffdaca0424e51645ce9dc1d7be63ca56d8de6cd9e01cc813293ece7313cacd",
+        "id": "P08-F29",
+        "last_verified": "2026-11-28",
+        "replication_status": "SINGLE_STUDY",
+        "source_confidence_label": "HIGH",
+        "source_dois": [
+          "10.1037/h0043158"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P08-hci-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 39,
+          "table_row": 29
+        },
+        "source_urls": [],
+        "title": "Miller's \"7 ± 2\" and its misapplication"
+      },
+      {
+        "audit_verdict": "DOWNGRADED",
+        "claim": "Miller's paper is about recoding into chunks, not a design law that interfaces must contain seven items. Miller himself called the convergence of sevens \"a pernicious, Pythagorean coincidence,\" and later said the important contribution was chunking, not the number.",
+        "confidence": "HIGH",
+        "confidence_note": "Source caveat: for the original and the retrospective. Limit: the folklore claim is false; treat any source quoting \"Miller says 7 items on a screen\" as unreliable. Archive alias preserved (soft-delete only) for duplicate-register pair 3; canonical owner domain P01 pending human approval.",
+        "content_hash": "sha256:831f7597c8037b7825a54677381521bf6d4dbd750e3f9100be84cce5ec66861d",
+        "id": "P09-F04",
+        "last_verified": "2026-11-28",
+        "replication_status": "ESTABLISHED_MYTH_CORRECTION",
+        "source_confidence_label": "HIGH",
+        "source_dois": [
+          "10.1037/h0043158",
+          "10.1037/a0039035"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 4
+        },
+        "source_urls": [],
+        "title": "Chunking — and the \"7±2\" folklore flag"
+      },
+      {
+        "audit_verdict": "CONFIRMED",
+        "claim": "Under conditions that block recoding and rehearsal, the focus of attention holds roughly three to five chunks, not seven. Capacity estimates depend heavily on task and on what counts as a chunk.",
+        "confidence": "MEDIUM",
+        "confidence_note": "Source caveat: peer-reviewed target article with peer commentary; the exact number and its boundary conditions remain debated. Archive alias preserved (soft-delete only) for duplicate-register pair 3; canonical owner domain P01 pending human approval.",
+        "content_hash": "sha256:1fd247c318ea08abaa59eb8c5af280f8b77aa4fe5674d1fec2df7dab2b0e637e",
+        "id": "P09-F05",
+        "last_verified": "2026-11-28",
+        "replication_status": "CONTESTED",
+        "source_confidence_label": "MEDIUM",
+        "source_dois": [
+          "10.1017/S0140525X01003922"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 24,
+          "table_row": 5
+        },
+        "source_urls": [],
+        "title": "Cowan's capacity limit (~4 chunks)"
+      },
+      {
+        "audit_verdict": "DOWNGRADED",
+        "claim": "Miller's paper concerns absolute judgement and memory span with chunking; it never gave a universal rule that interfaces should show seven items. Treating 7 ± 2 as a design law is a misquotation.",
+        "confidence": "HIGH",
+        "confidence_note": "Source caveat: for what the paper actually says; the folklore is false. Caveat: Miller's capacity findings are still valid for the tasks he studied.",
+        "content_hash": "sha256:3237f4467ec026c8a8f33f23b750b8d23012bb74cbe08bba2c78028dfaac0a8d",
+        "id": "P15-F14",
+        "last_verified": "2026-11-28",
+        "replication_status": "ESTABLISHED_MYTH_CORRECTION",
+        "source_confidence_label": "HIGH",
+        "source_dois": [
+          "10.1037/h0043158"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P15-visual-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 32,
+          "table_row": 14
+        },
+        "source_urls": [],
+        "title": "\"7 ± 2 items\" is a folklore misquote"
+      },
+      {
+        "audit_verdict": "PARTIAL",
+        "claim": "With rehearsal and grouping controlled, adult working-memory capacity is closer to four chunks than seven; capacity varies with the material and strategy.",
+        "confidence": "MEDIUM",
+        "confidence_note": "Source caveat: peer-reviewed target article with commentary; the precise capacity number is theoretically contested.",
+        "content_hash": "sha256:f26c35b30f9adcb32662b6c6e0e40737fdaf083702fc3cad8d26685127214d7d",
+        "id": "P15-F15",
+        "last_verified": "2026-11-28",
+        "replication_status": "CONTESTED",
+        "source_confidence_label": "MEDIUM",
+        "source_dois": [
+          "10.1017/S0140525X01003922"
+        ],
+        "source_provenance": {
+          "file": "psychology-research/P15-visual-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 33,
+          "table_row": 15
+        },
+        "source_urls": [],
+        "title": "Working memory capacity ≈ 4 chunks"
+      }
+    ],
+    "label": "NOT PROVEN — advisory evidence, not a gate",
+    "popular_claim": "\"Interfaces must show no more than 7±2 items\"",
+    "query": {
+      "kind": "claim",
+      "value": "7±2"
+    },
+    "source_urls": [],
+    "stamp": "NOT PROVEN — advisory evidence, not a gate",
+    "tool": "hux_challenge",
+    "trace": "HUX-BUILD-M-02-20261129",
+    "upgrade_refused": false,
+    "verified_correction": "Miller distinguished absolute judgement from memory span and called the conflation \"a fundamental mistake\"; the key contribution was **recoding/chunking**; focus of attention is closer to **~4 chunks** under blocking conditions. The menu rule is a misquote.",
+    "version": "0.1.0"
+  },
+  "root": "/home/nedaktov/Desktop/HUMANUXUI",
+  "stamp": "NOT PROVEN — advisory evidence, not a gate",
+  "trace": "HUX-BUILD-M-02-20261129"
+}

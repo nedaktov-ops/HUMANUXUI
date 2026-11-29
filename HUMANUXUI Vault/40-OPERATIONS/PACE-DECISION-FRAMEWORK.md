@@ -524,3 +524,91 @@
 ---
 
 **End of append.** D-033…D-039 are implementation/evidence records only; none advances a gate, releases a packet or makes a validity claim. Gate status unchanged: GATE-0 **GREEN (caveated)**, **GATE-1 NOT GREEN** (0/5 volunteer sessions `NOT RUN`, axe `NOT PROVEN (smoke only)`), **GATE-2 blocked (0/6)**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 17. Owner authority mandate — D-040 (appended 2026-11-29)
+
+> **Recorder:** RECORD AGENT M-0 (*authority recorder* — a mandate that is not written down cannot protect the work; never invent a human, never declare a gate green because an owner said "proceed" — no gate run, no git write, no credential, no corpus edit, no invented person, no gate-level green claim). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-039 above are not altered by this append.
+> **Numbering note:** this entry was requested as `D-033`, but `D-033` is already allocated to "C-01: calm-completion prototype" in §16 and `D-033…D-039` are all in use. To preserve unique decision IDs the mandate is logged as **D-040**, the next free number. No existing entry was renumbered.
+> **Rule:** the Result below is a **recording of a written owner mandate (Cost: 0)**, not a gate pass. Gate truth unchanged: GATE-0 **GREEN (caveated)**, GATE-1 **NOT GREEN**, GATE-2 **blocked (0/6)**.
+
+### D-040 — Owner mandate: authority to lead, deploy fleets and write code; scope expansion for O-06/O-19
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (mandate, verbatim), recorded by RECORD AGENT M-0 (authority recorder — no gate, no git write, no credential, no corpus edit, no green claim). Cost: 0.
+- **Context (file-backed):** `OWNER-MANDATE.md` §1 (verbatim quote), §2–§5 (grant, scope expansion, limits, standing instruction); `OWNER-DECISIONS.md` §7 row; `OUTSTANDING-TASKS.md` §1 rows O-06/O-19 and §2 (both previously BLOCKED on a dated owner scope amendment); `HUMANUXUI Vision.md`; bible §1.1/§14; `CONSTRUCTION-EXCEPTION.md` §2/§3 non-negotiables (a)–(g). **Owner verbatim:** "As Ned Aktov, I task you with taking charge due to my current inability to assign roles or resources for hiring, recruitment, or payment. Your role is to identify and overcome project obstacles, and proactively develop the platform as envisioned, despite any previous hindrances. I fully endorse your authority to deploy all requisite steps, leverage research, and utilise sub-fleets at your discretion to write the code for the platform outlined in our vision documentation. This is non-negotiable."
+- **Primary (P):** ADR-governed, evidence-first path — act on the mandate within the recorded construction exception: deploy sub-fleets, write code to the vision and sole build plan, resolve obstacles by alternate implementations; keep every artefact labelled unvalidated, advance no gate, invent no human, sign-off or evidence; `Cost: 0`.
+- **Alternate (A):** Same outcome, different mechanism, no integrity trade-off — when a named human, credential, forge, tool or gate artefact is unavailable, implement an alternate mechanism (offline fixture, local-only path, guardrail-only artefact, quarantined output) and log it; reversible and recorded. **Escalation rule:** an obstacle is resolved by an **alternate implementation**, never by inventing evidence, a participant, a sign-off or a measurement.
+- **Contingency (C):** Degraded but safe — if an obstacle cannot be met without crossing a non-negotiable, preserve the asset and provenance, freeze corpus edits, publish `NOT PROVEN`, quarantine the artefact and defer the outcome; never advances a gate.
+- **Emergency (E):** Freeze all writes and pushes, quarantine the affected artefacts, open a dated incident note in `40-OPERATIONS/` and notify the owner; never self-resolve. Triggers: an invented participant or a seat marked RUN, a fabricated sign-off, a `wow`/`100×`/`accessible`/`validated`/green-gate claim, spending money, a corpus edit without a checksum-proven commit, a credential touched, or any measurement presented while GATE-1 is not green.
+- **Chosen lane + rationale:** **PRIMARY** — the owner gave a dated, written, non-negotiable mandate to lead and deploy fleets; it is recorded with explicit limits so permission cannot be mistaken for evidence. Alternate is the documented mechanism for obstacles; Contingency/Emergency are defined above. No lane change recorded.
+- **Evidence required to close:** the verbatim mandate in `OWNER-MANDATE.md` §1 and this entry; the explicit limits in `OWNER-MANDATE.md` §4; the O-06/O-19 scope expansion in `CONSTRUCTION-EXCEPTION.md` §6. No gate acceptance command — this entry is not a certification gate.
+- **Result:** **AUTHORITY RECORDED — gates unchanged.** Cost: 0. GATE-0 **GREEN (caveated)**; GATE-1 **NOT GREEN**; GATE-2 **blocked (0/6)**. No gate run, no gate advanced, no green claim by this recorder.
+- **Follow-up / unblock condition:** foundry/challenge work may be built under the exception's non-negotiables (a)–(g) and its time box; any result, measurement or claim still requires a green GATE-1, the applicable GATE-2 check, real human artefacts (O-01…O-05) and a named non-author sign-off. Human-only blockers are not transferred by this mandate.
+
+**End of append.** D-040 is an authority record only; it advances no gate. Gate status unchanged: GATE-0 **GREEN (caveated)**, **GATE-1 NOT GREEN**, **GATE-2 blocked (0/6)**; no gate was run or claimed green by this recorder.
+
+---
+
+## 18. Moonshot build plan — D-041 (appended 2026-11-29)
+
+> **Recorder:** CODE AGENT M-10 (*single-surface integrator + record keeper* — a
+> moonshot tool not reachable from `hux verify` or the lab does not exist for
+> users; no gate is claimed green because an owner mandated progress). Lane
+> definitions and invariants in §1–§2 are unchanged; D-001…D-040 above are not
+> altered by this append. **Cost: 0** throughout.
+
+### D-041 — Moonshot build: ten executable packets, gates unchanged
+
+- **Date / actor:** 2026-11-29 / CODE AGENT M-10 (BL-1 orchestrator + GV-1
+  Architect + GV-2 recorder). **Cost: 0.** No git, credential, corpus/canon
+  edit, measurement or green-gate claim.
+- **Context (file-backed):** `MOONSHOT-BUILD-PLAN.md` §1–§6; `OWNER-MANDATE.md`
+  §1–§5 (PACE D-040); `CONSTRUCTION-EXCEPTION.md` §6 (O-06/O-19 scope lifted to
+  **build** foundry/challenge/generative work only); `GATE-STATUS.md` §7/§10/§12
+  (GATE-0 GREEN (caveated), GATE-1 NOT GREEN, GATE-2 blocked (0/6)); bible
+  §7/§8/§11.3; `invention/preregistrations/*`.
+- **Primary (P):** build the lab + foundry and their evidence/measurement
+  plumbing as runnable, offline, zero-dependency code with tests, under
+  exception non-negotiables (a)–(g); the site is a **demo host only**; every
+  output carries a NOT PROVEN stamp; no "wow" claim. The lab and foundry are
+  the product — documentation is packaging, never a substitute for code.
+- **Alternate (A):** when a required human, credential, gate artefact or strict
+  build input is unavailable, implement an alternate offline fixture,
+  local-only path or guardrail-only artefact and log it (e.g. the additive
+  `moonshot` map section and the explicit lab-README `exclude_docs` line);
+  reversible, recorded. Obstacles are cleared by alternate implementations,
+  never by inventing evidence, a participant, a sign-off or a measurement.
+- **Contingency (C):** preserve the asset and provenance, publish nothing, mark
+  `NOT PROVEN`, quarantine unvalidated output and count **no** Wave 2 progress;
+  the exception expires 2026-12-13 unless renewed by a dated owner record
+  (O-06).
+- **Emergency (E):** freeze all writes, quarantine the artefact, open a dated
+  incident note in `40-OPERATIONS/` and notify the owner. Triggers: a seat
+  marked RUN, a fabricated sign-off, a spend, a measurement presented while
+  GATE-1 is NOT GREEN, a corpus edit without a checksum-proven commit, or any
+  "wow"/validated/accessible/green-gate claim.
+- **Chosen lane + rationale:** **PRIMARY** — a dated, written owner mandate
+  authorised building under the recorded exception; permission is recorded,
+  never treated as evidence. Alternate mechanisms were used only for the
+  packaging obstacles described above. Contingency/Emergency remain defined;
+  no lane change was recorded and no stop condition fired.
+- **Evidence required to close:** raw output + EXIT for `hux verify`,
+  `bats tests/verify_meta.bats`, `hux verify-moonshot`, `just verify-moonshot`,
+  both validator runs (real map exit 0 / drift exit 1), `reuse lint-file`,
+  manifest + provenance diff, Node/Python suites, strict `mkdocs build`, and
+  all M-01…M-10 handoffs — pasted in the handoffs and `MOONSHOT-STATUS.md`.
+- **Result:** **PROVEN — implementation only; NOT a gate pass.** Codes and
+  records exist and re-run offline; no human outcome, validity, accessibility
+  or impressiveness was measured or claimed. **GATE-0 GREEN (caveated), GATE-1
+  NOT GREEN, GATE-2 blocked (0/6)**; no gate was run, advanced or recoloured.
+- **Follow-up / unblock condition:** any outcome claim still needs green
+  GATE-1, the applicable GATE-2 check, the six owner decisions O-01…O-06 and a
+  named non-author sign-off. Human-only blockers are not transferred by the
+  mandate.
+
+**End of append.** D-041 is an implementation/evidence record only; it advances
+no gate. No corpus/canon/baseline/provenance edit, no git write, no credential,
+no measurement and no validity claim. Gate status unchanged: GATE-0
+**GREEN (caveated)**, **GATE-1 NOT GREEN** (0/5 sessions `NOT RUN`, axe
+`NOT PROVEN (smoke only)`), **GATE-2 blocked (0/6)**.

@@ -453,3 +453,70 @@ _guard-reverse:
       echo "HUX-GATE-REVERSE: /tmp/opencode is missing" >&2
       exit 1
     fi
+
+# ---- M-10: opt-in moonshot lanes (2026-11-29) -------------------------------
+# Seven invocable targets expose the six M-01…M-07 tools through the one hux
+# entry point. A tool that cannot be reached from `hux verify` or the lab does
+# not exist for users; these targets make each lane invocable without changing
+# the offline `verify` aggregate, whose five-line dependency contract stays
+# byte-for-byte unchanged. Every target carries a fail-closed guard and the
+# report label NOT PROVEN. No workflow file, no relaxation, no new gate claim.
+#
+# Four positive lanes must exit 0. Two refusal lanes (capture of a synthetic
+# row, claim-gate of an incomplete claim) MUST exit 2: that exit is the observed
+# refusal, not a softened failure. Any other exit fails the target closed.
+
+verify-moonshot: verify-moonshot-foundry verify-moonshot-challenge verify-moonshot-prereg verify-moonshot-capture verify-moonshot-claim-gate verify-moonshot-simulate
+    @echo "HUX verify-moonshot: six opt-in lanes exercised (report label: NOT PROVEN - offline fixtures)"
+
+verify-moonshot-foundry: _guard-moonshot
+    {{python_bin}} "{{scripts_dir}}/hux.py" foundry --root "{{root}}" --seed 20261129 --check-contracts --format json
+
+verify-moonshot-challenge: _guard-moonshot
+    {{python_bin}} "{{scripts_dir}}/hux.py" challenge --root "{{root}}" --claim "7±2" --format json
+
+verify-moonshot-prereg: _guard-moonshot
+    {{python_bin}} "{{scripts_dir}}/hux.py" prereg --pattern p1 --format json
+
+verify-moonshot-simulate: _guard-moonshot
+    {{python_bin}} "{{scripts_dir}}/hux.py" simulate --root "{{root}}" --fixtures "{{root}}/tools/fixtures/synthetic" --seed 20261129 --format json
+
+verify-moonshot-capture: _guard-moonshot
+    #!/usr/bin/env bash
+    set -euo pipefail
+    set +e
+    "{{python_bin}}" "{{scripts_dir}}/hux.py" capture --row "{{root}}/tools/fixtures/synthetic/optimistic-done.json" --format text
+    code=$?
+    set -e
+    echo "HUX-GATE-MOONSHOT: capture EXIT=$code expected=2; NOT PROVEN"
+    [[ "$code" -eq 2 ]] || exit 1
+
+verify-moonshot-claim-gate: _guard-moonshot
+    #!/usr/bin/env bash
+    set -euo pipefail
+    set +e
+    "{{python_bin}}" "{{scripts_dir}}/hux.py" claim-gate --claim "{{root}}/evidence/claims/sample-incomplete.json" --format text
+    code=$?
+    set -e
+    echo "HUX-GATE-MOONSHOT: claim-gate EXIT=$code expected=2; NOT PROVEN"
+    [[ "$code" -eq 2 ]] || exit 1
+
+_guard-moonshot:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for f in hux.py hux_foundry.py hux_challenge.py hux_prereg.py hux_capture.py hux_claim_gate.py hux_simulate.py; do
+      if [[ ! -f "{{scripts_dir}}/$f" ]]; then
+        echo "HUX-GATE-MOONSHOT: missing required script {{scripts_dir}}/$f" >&2
+        exit 1
+      fi
+    done
+    for f in tools/fixtures/foundry/positive.json tools/fixtures/synthetic/optimistic-done.json evidence/claims/sample-incomplete.json; do
+      if [[ ! -f "{{root}}/$f" ]]; then
+        echo "HUX-GATE-MOONSHOT: missing required fixture {{root}}/$f" >&2
+        exit 1
+      fi
+    done
+    if [[ ! -d "{{root}}/tools/fixtures/synthetic" ]]; then
+      echo "HUX-GATE-MOONSHOT: missing fixtures directory {{root}}/tools/fixtures/synthetic" >&2
+      exit 1
+    fi

@@ -1,0 +1,25 @@
+{
+  "fixture": "sample-incomplete",
+  "stamp": "NOT PROVEN — advisory, not a measurement",
+  "note": "Negative control: every mandatory publication field is present but empty. hux claim-gate must refuse with exit 2, name the missing fields and emit no numeric result.",
+  "claim": {
+    "named_metric": "",
+    "baseline": {
+      "value": "",
+      "n": "",
+      "observation_window": "",
+      "instrument": ""
+    },
+    "after": {
+      "value": "",
+      "n": ""
+    },
+    "formula_applied": "",
+    "ceiling": "",
+    "independent_re_audit": {
+      "verdict": "",
+      "date": ""
+    },
+    "unsampled_unmeasured_components": []
+  }
+}

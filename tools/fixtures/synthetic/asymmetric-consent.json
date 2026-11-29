@@ -1,0 +1,22 @@
+{
+  "fixture": "asymmetric-consent",
+  "seed": 20261129,
+  "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM",
+  "note": "Seeded synthetic fixture for control-arm detection plumbing. No measurement, no human data, no claim.",
+  "rows": [
+    {
+      "fixture_id": "SIM-20261129-asymmetric-consent-01",
+      "label": "SYNTHETIC",
+      "seed": 20261129,
+      "expected_detection": "asymmetric-consent",
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    },
+    {
+      "fixture_id": "SIM-20261129-asymmetric-consent-02",
+      "label": "SYNTHETIC",
+      "seed": 20261129,
+      "expected_detection": "asymmetric-consent",
+      "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM"
+    }
+  ]
+}

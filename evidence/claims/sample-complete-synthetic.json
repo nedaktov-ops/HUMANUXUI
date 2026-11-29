@@ -1,0 +1,31 @@
+{
+  "fixture": "sample-complete-synthetic",
+  "fixture_id": "SYNTHETIC-CLAIM-01",
+  "seed": 20261129,
+  "expected_detection": "REFUSED_NOT_PROVEN",
+  "synthetic": true,
+  "stamp": "SYNTHETIC — NOT HUMAN DATA — NOT A CLAIM",
+  "note": "Negative control: structurally complete but fabricated. Every value below is a synthetic placeholder; no measurement was performed, no human supplied data and no seat is RUN.",
+  "claim": {
+    "named_metric": "SYNTHETIC",
+    "baseline": {
+      "value": "SYNTHETIC",
+      "n": "SYNTHETIC",
+      "observation_window": "SYNTHETIC",
+      "instrument": "SYNTHETIC"
+    },
+    "after": {
+      "value": "SYNTHETIC",
+      "n": "SYNTHETIC"
+    },
+    "formula_applied": "SYNTHETIC",
+    "ceiling": "SYNTHETIC",
+    "independent_re_audit": {
+      "verdict": "SYNTHETIC",
+      "date": "SYNTHETIC"
+    },
+    "unsampled_unmeasured_components": [
+      "SYNTHETIC"
+    ]
+  }
+}

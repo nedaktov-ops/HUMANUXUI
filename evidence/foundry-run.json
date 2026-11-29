@@ -1,0 +1,111 @@
+{
+  "command": "hux foundry",
+  "version": "0.1.0",
+  "stamp": "NOT PROVEN — advisory, not a validated outcome",
+  "seed": 20261129,
+  "mode": "generate",
+  "fixture": null,
+  "inputs": {
+    "findings": "canon/data/findings.jsonl",
+    "evidence_map": "engine/evidence-map.json",
+    "read_only": true
+  },
+  "method": "seeded cross-domain recombination; candidates are hypotheses, not outcomes",
+  "domain_count": 25,
+  "source_domains_used": [
+    "P01-cognitive-architecture",
+    "P03-emotional-psychology",
+    "P07-persuasion-and-ethics",
+    "P14-cross-cultural-psychology",
+    "P17-trust-and-risk-psychology",
+    "P21-wellbeing-stress-digital-overload",
+    "P22-group-collaboration-psychology"
+  ],
+  "contract_count": 3,
+  "check": {
+    "performed": true,
+    "result": "constraints satisfied — advisory, not a validated outcome",
+    "ids_re_resolved": 9
+  },
+  "contracts": [
+    {
+      "id": "FOUNDRY-20261129-01",
+      "name": "Cognitive-Architecture-Cross-Cultural-Psychology-Handoff",
+      "source_domains": [
+        "P01-cognitive-architecture",
+        "P14-cross-cultural-psychology",
+        "P22-group-collaboration-psychology"
+      ],
+      "finding_ids": [
+        "P01-F11",
+        "P14-F06",
+        "P22-F03"
+      ],
+      "transplant_statement": "Transplant the finding-implied move 'Announce important changes at a task boundary or in the current focus; add motion/size contrast, and never make safety-critical info purely incidental.' from P01-cognitive-architecture onto the P14-cross-cultural-psychology decision surface, holding P22-group-collaboration-psychology as a constraint.",
+      "mechanism": "Mechanism grounded in P01-F11: When attention is engaged by one task, people routinely fail to see a fully visible, unexpected object — the famous \"invisible gorilla\". Applied as: Announce important changes at a task boundary or in the current focus; add motion/size contrast, and never make safety-critical info purely incidental.",
+      "anti_pattern_avoided": "Avoid the failure mode recorded in P16-F07: Source caveat: heavily replicated; magnitude varies by person and stimulus.",
+      "falsifiable_control": "Negative control: a seeded arm omitting the transplanted cue and instead applying optimistic-done, predicted to show no benefit or a reversal.",
+      "acceptance_test": "Acceptance test (one sentence, unrun): with a seeded negative control, compare task-success and calm traces against P14-F06 and P22-F03 as secondary guardrails; a null or reversed difference would refute this candidate.",
+      "guardrail_ids": [
+        "P16-F07",
+        "P07-F20",
+        "P14-F06",
+        "P22-F03"
+      ],
+      "stamp": "NOT PROVEN — advisory, not a validated outcome"
+    },
+    {
+      "id": "FOUNDRY-20261129-02",
+      "name": "Persuasion-And-Ethics-Wellbeing-Stress-Digital-Overload-Dial",
+      "source_domains": [
+        "P07-persuasion-and-ethics",
+        "P21-wellbeing-stress-digital-overload",
+        "P01-cognitive-architecture"
+      ],
+      "finding_ids": [
+        "P07-F03",
+        "P21-F17",
+        "P01-F06"
+      ],
+      "transplant_statement": "Transplant the finding-implied move 'Use a real \"was/now\" price only if the original price was genuinely charged; ban invented list prices and fake \"concession\" discounts.' from P07-persuasion-and-ethics onto the P21-wellbeing-stress-digital-overload decision surface, holding P01-cognitive-architecture as a constraint.",
+      "mechanism": "Mechanism grounded in P07-F03: Refuse an oversized request first and people are more likely to accept the smaller request you actually wanted: 54.1% versus 33.3% in one experiment. Applied as: Use a real \"was/now\" price only if the original price was genuinely charged; ban invented list prices and fake \"concession\" discounts.",
+      "anti_pattern_avoided": "Avoid the failure mode recorded in P18-F16: Source caveat: foundational theory with broad empirical support.",
+      "falsifiable_control": "Negative control: a seeded arm omitting the transplanted cue and instead applying timer-driven, predicted to show no benefit or a reversal.",
+      "acceptance_test": "Acceptance test (one sentence, unrun): with a seeded negative control, compare task-success and calm traces against P21-F17 and P01-F06 as secondary guardrails; a null or reversed difference would refute this candidate.",
+      "guardrail_ids": [
+        "P18-F16",
+        "P09-F04",
+        "P21-F17",
+        "P01-F06"
+      ],
+      "stamp": "NOT PROVEN — advisory, not a validated outcome"
+    },
+    {
+      "id": "FOUNDRY-20261129-03",
+      "name": "Trust-And-Risk-Psychology-Emotional-Psychology-Interval",
+      "source_domains": [
+        "P17-trust-and-risk-psychology",
+        "P03-emotional-psychology",
+        "P21-wellbeing-stress-digital-overload"
+      ],
+      "finding_ids": [
+        "P17-F14",
+        "P03-F20",
+        "P21-F01"
+      ],
+      "transplant_statement": "Transplant the finding-implied move 'Test consent UI for comprehension, not just for a recorded click; shorten and layer the information.' from P17-trust-and-risk-psychology onto the P03-emotional-psychology decision surface, holding P21-wellbeing-stress-digital-overload as a constraint.",
+      "mechanism": "Mechanism grounded in P17-F14: A two-stage usability assessment found that consent interfaces often fail awareness and comprehension, pushing users toward \"okay, whatever\" disengagement and contributing to privacy fatigue. Applied as: Test consent UI for comprehension, not just for a recorded click; shorten and layer the information.",
+      "anti_pattern_avoided": "Avoid the failure mode recorded in P14-F03: Source caveat: peer-reviewed methodological critique, widely cited.",
+      "falsifiable_control": "Negative control: a seeded arm omitting the transplanted cue and instead applying asymmetric-consent, predicted to show no benefit or a reversal.",
+      "acceptance_test": "Acceptance test (one sentence, unrun): with a seeded negative control, compare task-success and calm traces against P03-F20 and P21-F01 as secondary guardrails; a null or reversed difference would refute this candidate.",
+      "guardrail_ids": [
+        "P14-F03",
+        "P14-F21",
+        "P03-F20",
+        "P21-F01"
+      ],
+      "stamp": "NOT PROVEN — advisory, not a validated outcome"
+    }
+  ],
+  "note": "Candidates are hypotheses to be measured later under a green GATE-1 and applicable GATE-2 check; no outcome is claimed here."
+}

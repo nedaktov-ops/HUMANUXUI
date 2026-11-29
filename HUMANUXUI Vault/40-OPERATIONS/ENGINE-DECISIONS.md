@@ -390,3 +390,55 @@ GREEN / GATE-2 blocked (0/6)**. Report label: NOT PROVEN — advisory evidence,
 not a gate.
 
 *End of 2026-11-29 RE-I7 addendum.*
+
+---
+
+## M-10 addendum (2026-11-29) — moonshot integration; verified-target count 23 → 30
+
+**Recorded change.** On 2026-11-29 CODE AGENT M-10 exposed all six moonshot
+tools through the one `scripts/hux.py` entry point (doctor/verify/build/status
+unchanged; `foundry`, `challenge`, `prereg`, `capture`, `claim-gate`, `simulate`
+already shimmed additively; two new opt-in lanes `verify-engine` and
+`verify-moonshot` added, each ending with `NOT PROVEN (offline fixtures)`). No
+step was added to the offline `verify` aggregate: its step-and-verdict trace is
+byte-identical before and after (SHA-256
+`3912018e80c41beb59b95bbf4ff95f750ba33186e10bcceffde6d0c9fc490f5b`).
+`justfile` gained `verify-moonshot` plus one fail-closed target per tool; each
+refusal lane requires exit 2 and treats any other exit as a hard failure.
+
+**Honest count amendment.** `tests/verify_meta.bats` §ZB-A02 (i) asserted
+exactly twenty-three `verify*` recipes after the RE-I7 addendum. Adding seven
+real recipes makes the count **thirty** (twenty-nine offline + `verify-live`).
+The Bats assertion, its recipe list and its comments were updated on this date.
+No workflow file was authored, no live path entered the offline aggregate and
+no core `verify` dependency was changed.
+
+**Evidence-map merge.** `moonshot-patterns.json` (23 canon-verified pattern
+entries) is merged into `engine/evidence-map.json` as a dedicated top-level
+`moonshot` section carrying the source file's label/stamp/sources/advisory/
+patterns/bindings verbatim. The core `bindings` object keeps its **29 keys /
+161 entries**, `label` and the seven-file `sources` list; no primitive key was
+widened to smuggle a claim. `engine/validate_evidence_map.py` now cross-checks
+the merged section field-for-field against the source file, resolves every
+entry verbatim against canon, rejects any pattern-role leak into the core
+bindings, and reports the check explicitly. `tools/fixtures/evidence/
+drift-binding.json` was regenerated from the merged map with exactly one canon
+field drifted (`bindings.verifiedCompletion[0].confidence` HIGH → LOW); the
+validator still accepts the real map (exit 0) and rejects the drift (exit 1).
+Its new `.license` sidecar makes the regenerated fixture SPDX-clean under
+`reuse lint-file`.
+
+**Site packaging.** `mkdocs.yml` gained one nav entry linking
+`docs/how-to/run-the-interaction-lab.md` as a demo host only, plus an explicit
+`exclude_docs` line for `labs/interaction-lab/README.md` (it conflicts with the
+lab `index.html` and had made `mkdocs build --strict` abort with one warning).
+Strict build now exits 0. No corpus file, generated page, gate record or
+credential was touched.
+
+**Scope and truth.** This is integration evidence, not a gate decision.
+**Cost: 0.** No canon/corpus/baseline/provenance edit, no credential, no git
+write, no measurement, no validity claim. Gates unchanged: **GATE-0 GREEN
+(caveated), GATE-1 NOT GREEN, GATE-2 blocked (0/6)**. Report label: NOT PROVEN
+— advisory evidence, not a gate. No "wow"/validated/accessible claim is made.
+
+*End of 2026-11-29 M-10 addendum.*

@@ -42,3 +42,19 @@
 
 - This exception **expires** at the time box (2026-12-13), at the first stop condition (e) or expiry trigger (f), or on any owner withdrawal (Alternate).
 - Nothing here is a certification gate. Gate truth on the record is unchanged: **GATE-1 NOT GREEN**, **GATE-2 blocked (0/6)**. No "wow"/100×/accessible/validated claim; no green claim by this recorder.
+
+---
+
+## 6. SCOPE EXPANSION — owner mandate dated 2026-11-29 (RECORD AGENT M-0)
+
+> **Recorder:** RECORD AGENT M-0 (*authority recorder* — a mandate that is not written down cannot protect the work; never invent a human, never declare a gate green because an owner said "proceed" — no gate run, no git write, no credential, no corpus edit, no invented person, no green claim). This is an **appended, dated section**; §1–§5 are left intact. It changes no gate verdict.
+
+- **Authority:** dated owner mandate (verbatim in `OWNER-MANDATE.md` §1; PACE D-040; appended row in `OWNER-DECISIONS.md` §7): "As Ned Aktov, I task you with taking charge due to my current inability to assign roles or resources for hiring, recruitment, or payment. Your role is to identify and overcome project obstacles, and proactively develop the platform as envisioned, despite any previous hindrances. I fully endorse your authority to deploy all requisite steps, leverage research, and utilise sub-fleets at your discretion to write the code for the platform outlined in our vision documentation. This is non-negotiable."
+- **What changed — scope only:** the time-boxed permission now includes **foundry / challenge / generative work** — building the offline cross-domain concept foundry (`hux foundry`) and the source-based dogma-challenge CLI (`hux challenge`) (O-19), each with negative controls and resolvable finding IDs. This is the dated owner scope authorisation required by O-06; the O-19 owner-scope block is lifted for **building** only.
+- **Time box:** the permission runs through **2026-12-13** and stands unless the owner changes it in a new dated, written record. A later change is a new decision, not an automatic extension. It lapses sooner at the first stop condition (e), expiry trigger (f), or owner withdrawal (§4 Alternate).
+- **Non-negotiables still binding:** (a)–(g) in §3 apply unchanged to every artefact under this expansion — including the `UNVALIDATED PROTOTYPE — NOT A CLAIM` label, no "wow"/100×/accessible/validated claim, no analytics/tracking/paid service/proprietary runtime, no corpus rewrite, immediate freeze + incident note on dignity violation / banned class / fabricated measurement, expiry on any measurement attempted while GATE-1 is not green, and GATE-1/GATE-2 remaining NOT GREEN on the record.
+- **No outcome claim without measurement:** foundry candidates and challenge output are **artefacts to be measured**, never results. No "unseen-before", "impressive", "100×", "wow", premise-acceptance, accessibility, validation or Wave 2 progress claim may be derived from them. Any such claim requires measurement under a green GATE-1, the applicable GATE-2 check and named non-author human sign-off — none of which this expansion supplies.
+- **Limits not transferred:** human-only blockers remain human-only — five real volunteer sessions (O-01), IA annotations and non-author sign-off (O-02), fresh 0.80 recomputation and EE sign-off (O-03), legal holder ratification (O-04), and founding-premise acceptance (O-05). No invented human, sign-off or evidence.
+- **Gates restated — UNCHANGED:** GATE-0 **GREEN (caveated)**; GATE-1 **NOT GREEN** (0/5 sessions, axe `NOT PROVEN (smoke only)`); GATE-2 **blocked (0/6)**. This expansion changes permission, not evidence. No gate was run or claimed green by this recorder.
+
+**End of scope expansion.**

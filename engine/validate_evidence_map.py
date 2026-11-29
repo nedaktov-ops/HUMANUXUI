@@ -23,6 +23,15 @@ RE-I7 on 2026-11-29) are validated on their own terms, then every one of their e
 subgroup lists are flattened) MUST appear verbatim under the same key in the
 merged map. Missing, altered or relabelled entries, a missing `sources` field,
 or a changed source label is a hard non-zero exit. No label is upgraded.
+
+Moonshot-patterns cross-check: `moonshot-patterns.json` is merged into a
+dedicated top-level `moonshot` section (label/stamp/sources/advisory/patterns/
+bindings). The core `bindings` object keeps its 29 keys and 161 entries and
+`sources` stays the seven-file list; no primitive key is widened to smuggle a
+claim. The merged section MUST equal the source file field for field, every
+entry MUST resolve verbatim against canon, no pattern-role entry may leak into
+the core bindings, and the pattern index must agree. A drifted entry or fixture
+is a hard non-zero exit. No label is upgraded.
 """
 
 from __future__ import annotations
@@ -174,6 +183,14 @@ BINDING_FILES = (
 )
 DEFAULT_BINDINGS_DIR = Path(__file__).resolve().parent / "evidence-bindings"
 EXPECTED_SOURCES = [f"engine/evidence-bindings/{name}" for name in BINDING_FILES]
+
+# M-10 (2026-11-29): the moonshot file is merged into the five fixed section 1.1
+# primitive keys. It is cross-checked separately so the seven-file `sources`
+# list and the 29-key map stay unchanged. No new primitive key is smuggled in.
+MOONSHOT_FILE = "moonshot-patterns.json"
+MOONSHOT_PRIMITIVES = tuple(PRIMITIVES)
+MOONSHOT_PATTERNS = ("p1", "p2", "p3", "p4", "p5")
+MOONSHOT_ENTRY_COUNT = 23
 
 
 class Result:
@@ -432,6 +449,134 @@ def validate_binding_sources(
     return {"keys": keys, "checked": checked, "drifted": drifted}
 
 
+def validate_moonshot_binding(
+    bindings_dir: Path, map_doc, findings: dict, res: Result
+) -> dict:
+    """Cross-check the merged `moonshot` section against moonshot-patterns.json.
+
+    The 23 pattern entries are merged into a dedicated top-level `moonshot`
+    section. The existing `bindings` object keeps its 29 keys and 161 entries
+    and `sources` stays the seven-file list, so no primitive key is widened to
+    smuggle a claim. The merged section MUST equal the source file field for
+    field, and no pattern-role entry may leak into the core bindings. A drifted
+    map or a drift fixture is rejected for the intended reason; no upgrade.
+    """
+    label = f"source[{MOONSHOT_FILE}]"
+    doc = load_json(bindings_dir / MOONSHOT_FILE, label, res)
+    merged = map_doc.get("moonshot") if isinstance(map_doc, dict) else None
+    if not isinstance(merged, dict):
+        res.error("map: missing required top-level 'moonshot' merged section")
+        merged = {}
+    if doc is None:
+        res.error(f"{label}: required moonshot binding file could not be loaded")
+        return {"checked": 0, "drifted": 1}
+
+    drifted = 0
+    if doc.get("version") != EXPECTED_VERSION:
+        res.error(
+            f"{label}: version must be {EXPECTED_VERSION!r}, got {doc.get('version')!r}"
+        )
+    check_source_label(doc, label, "label", res)
+    if "stamp" in doc:
+        check_source_label(doc, label, "stamp", res)
+
+    # The merged section must be the source file, field for field. Comparing
+    # each field separately gives a precise drift message, not one opaque blob.
+    for field in ("label", "stamp", "sources", "advisory", "patterns", "bindings"):
+        if merged.get(field) != doc.get(field):
+            res.error(
+                f"drift: map moonshot.{field} no longer matches "
+                f"{MOONSHOT_FILE} verbatim"
+            )
+            drifted += 1
+
+    entries = list(iter_source_entries(doc, label, res))
+    keys = {key for key, _, _ in entries}
+    if keys != set(MOONSHOT_PRIMITIVES):
+        res.error(
+            f"{label}: binding keys must be exactly the five section 1.1 primitives "
+            f"{set(MOONSHOT_PRIMITIVES)!r}, got {sorted(keys)!r}"
+        )
+    if len(entries) != MOONSHOT_ENTRY_COUNT:
+        res.error(
+            f"{label}: expected {MOONSHOT_ENTRY_COUNT} pattern entries, got {len(entries)}"
+        )
+
+    merged_bindings = merged.get("bindings")
+    if not isinstance(merged_bindings, dict):
+        merged_bindings = {}
+    for key, where, entry in entries:
+        check_entry(where, entry, findings, res)
+        target = merged_bindings.get(key)
+        if not isinstance(target, list) or not any(
+            isinstance(e, dict) and e == entry for e in target
+        ):
+            res.error(
+                f"drift: {where} not present verbatim in map moonshot.bindings[{key!r}]"
+            )
+            drifted += 1
+
+    # No pattern-role entry may leak into the 29-key core `bindings` object.
+    role_re = re.compile(r"^p[1-5]-")
+    core = map_doc.get("bindings") if isinstance(map_doc, dict) else {}
+    if isinstance(core, dict):
+        for key, target in core.items():
+            if not isinstance(target, list):
+                continue
+            for pos, entry in enumerate(target):
+                role = entry.get("role", "") if isinstance(entry, dict) else ""
+                if isinstance(role, str) and role_re.match(role):
+                    res.error(
+                        f"drift: moonshot entry leaked into core map "
+                        f"bindings[{key!r}][{pos}] (role={role!r})"
+                    )
+                    drifted += 1
+
+    patterns = doc.get("patterns")
+    if not isinstance(patterns, dict) or set(patterns) != set(MOONSHOT_PATTERNS):
+        res.error(f"{label}: 'patterns' must index exactly {set(MOONSHOT_PATTERNS)!r}")
+    else:
+        for pid, meta in patterns.items():
+            where = f"{label}: patterns[{pid!r}]"
+            if not isinstance(meta, dict):
+                res.error(f"{where}: not an object")
+                continue
+            primitive = meta.get("primitive")
+            if primitive not in MOONSHOT_PRIMITIVES:
+                res.error(f"{where}: primitive {primitive!r} is not a fixed key")
+            cited = meta.get("finding_ids")
+            if not isinstance(cited, list) or not cited:
+                res.error(f"{where}: finding_ids must be a non-empty list")
+                cited = []
+            actual = sorted(
+                {
+                    e.get("finding_id")
+                    for k, _, e in entries
+                    if k == primitive
+                    and isinstance(e.get("role"), str)
+                    and e["role"].startswith(f"{pid}-")
+                }
+            )
+            if sorted(set(cited)) != actual:
+                res.error(
+                    f"{where}: finding_ids do not match that primitive's bindings "
+                    f"(index={sorted(set(cited))}, bindings={actual})"
+                )
+            status = meta.get("status")
+            if not isinstance(status, str) or "NOT A CLAIM" not in status:
+                res.error(f"{where}: status must carry the prototype stamp NOT A CLAIM")
+            doc_path = meta.get("doc")
+            if not isinstance(doc_path, str) or not doc_path.endswith(".md"):
+                res.error(f"{where}: doc must be a pattern document path")
+
+    res.note(
+        f"moonshot binding cross-check: ENFORCED against {MOONSHOT_FILE} "
+        f"({len(entries)} entries, {drifted} drift finding(s)); merged section "
+        "field-for-field, no pattern-role leak into the 29-key core"
+    )
+    return {"checked": len(entries), "drifted": drifted}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Validate the HUMANUXUI Engine evidence map (fail closed)."
@@ -459,6 +604,7 @@ def main(argv: list[str] | None = None) -> int:
     findings = load_findings(args.findings, res)
     src_stats = validate_binding_sources(args.bindings_dir, doc, findings, res)
     source_keys = src_stats["keys"]
+    moon_stats = validate_moonshot_binding(args.bindings_dir, doc, findings, res)
 
     if doc is not None:
         if doc.get("version") != EXPECTED_VERSION:
@@ -556,6 +702,7 @@ def main(argv: list[str] | None = None) -> int:
     print("rule-ID keys checked:", res.rule_refs)
     print("binding files cross-checked:", ", ".join(BINDING_FILES))
     print("source entries cross-checked:", src_stats["checked"])
+    print("moonshot entries cross-checked:", moon_stats["checked"])
     print("consolidated primitive keys:", ", ".join(sorted(source_keys)))
     print("section 1.1 seeds resolved:", len(SEED_ALL))
     print(

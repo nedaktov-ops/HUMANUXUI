@@ -321,3 +321,17 @@ codeberg_main=02e1bf21f01725c96c181c42d554b5db53666c34
 - **Scope note:** anything built under the exception is unvalidated by construction and is **not** gate evidence; the hard board order is overridden only by this written owner instruction, for this scoped exception.
 
 **End of addendum.**
+
+---
+
+## 13. MANDATE UPDATE — dated 2026-11-29 (RECORD AGENT M-0)
+
+> **Recorder:** RECORD AGENT M-0 (*authority recorder* — a mandate that is not written down cannot protect the work; never invent a human, never declare a gate green because an owner said "proceed" — no gate run, no git write, no credential, no corpus edit, no invented person, no green claim). This is an **appended, dated addendum**; §0–§12 are left intact. It changes no gate verdict — it records a written authority to act.
+
+- **Owner mandate (verbatim, 2026-11-29):** "As Ned Aktov, I task you with taking charge due to my current inability to assign roles or resources for hiring, recruitment, or payment. Your role is to identify and overcome project obstacles, and proactively develop the platform as envisioned, despite any previous hindrances. I fully endorse your authority to deploy all requisite steps, leverage research, and utilise sub-fleets at your discretion to write the code for the platform outlined in our vision documentation. This is non-negotiable." Source: `OWNER-MANDATE.md` §1; PACE D-040; `OWNER-DECISIONS.md` §7.
+- **What the mandate grants:** authority to lead, deploy sub-fleets, write code, leverage research and overcome obstacles; the dated owner scope authorisation for O-06/O-19 under which foundry/challenge/generative work may be **built** (construction exception §6).
+- **What it does not grant:** no invented human participants or filled S1–S5 seats, no fabricated sign-offs, no false or outcome claims, no spending, no certified-corpus change without a checksum-proven commit, no credentials or git writes, no measurement while GATE-1 is not green, and no gate greened by assertion.
+- **Gate truth — UNCHANGED:** **GATE-0 — GREEN (caveated)** (§7/§10/§12); **GATE-1 — NOT GREEN** (0/5 volunteer sessions `NOT RUN`, axe `NOT PROVEN (smoke only)`); **GATE-2 — blocked (0/6)**. The mandate changes **permission, not evidence**: it opens no gate row and supplies none of the outstanding artefacts (O-01…O-05).
+- **Scope note:** anything built under this mandate remains unvalidated by construction and is not gate evidence; no "wow"/100×/accessible/validated claim; no green claim by this recorder.
+
+**End of addendum.**

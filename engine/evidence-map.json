@@ -3290,5 +3290,425 @@
         "note": "Caution: low expressed concern is not permission; never infer pairing consent from silence or an absent confirmation. Advisory sampled finding; no gate authority."
       }
     ]
+  },
+  "moonshot": {
+    "label": "NOT PROVEN — advisory evidence, not a gate",
+    "stamp": "NOT PROVEN — advisory evidence, not a gate",
+    "sources": [
+      "canon/data/findings.jsonl",
+      "HUMANUXUI Vault/40-OPERATIONS/MOONSHOT-BUILD-PLAN.md",
+      "invention/patterns/p1-calm-completion.md",
+      "invention/patterns/p2-honest-wait.md",
+      "invention/patterns/p3-consent-symmetry.md",
+      "invention/patterns/p4-blameless-error-recovery.md",
+      "invention/patterns/p5-competence-adaptive-depth-dial.md"
+    ],
+    "advisory": {
+      "sampled": true,
+      "no_gate_authority": true,
+      "verified_against": "canon/data/findings.jsonl",
+      "explanation": "Bindings for the five moonshot interaction patterns. Every finding_id was resolved against canon before writing; confidence, replication_status, audit_verdict and source_provenance are copied verbatim and are not upgraded. role/note are advisory text only and carry no gate authority.",
+      "canon_label_policy": "A DOWNGRADED/LOW canon label is copied verbatim, flagged and never promoted.",
+      "primitive_key_policy": "Only the five fixed ENGINE-BUILD-PLAN section 1.1 primitive names are used as binding keys; patterns are compositions of existing primitives, so no new primitive key and no Architect amendment is introduced here."
+    },
+    "patterns": {
+      "p1": {
+        "doc": "invention/patterns/p1-calm-completion.md",
+        "primitive": "verifiedCompletion",
+        "finding_ids": [
+          "P03-F22",
+          "P19-F06",
+          "P24-F05",
+          "P21-F07",
+          "P18-F05"
+        ],
+        "control_arm": "optimistic-done",
+        "status": "UNVALIDATED PROTOTYPE — NOT A CLAIM"
+      },
+      "p2": {
+        "doc": "invention/patterns/p2-honest-wait.md",
+        "primitive": "honestProgress",
+        "finding_ids": [
+          "P19-F17",
+          "P19-F13",
+          "P19-F24",
+          "P19-F07",
+          "P15-F04"
+        ],
+        "control_arm": "timer-driven",
+        "status": "UNVALIDATED PROTOTYPE — NOT A CLAIM"
+      },
+      "p3": {
+        "doc": "invention/patterns/p3-consent-symmetry.md",
+        "primitive": "symmetricConsent",
+        "finding_ids": [
+          "P07-F22",
+          "P17-F13",
+          "P02-F07",
+          "P07-F12",
+          "P25-F01",
+          "P04-F25"
+        ],
+        "control_arm": "asymmetric-consent",
+        "status": "UNVALIDATED PROTOTYPE — NOT A CLAIM"
+      },
+      "p4": {
+        "doc": "invention/patterns/p4-blameless-error-recovery.md",
+        "primitive": "blamelessError",
+        "finding_ids": [
+          "P18-F01",
+          "P18-F06",
+          "P18-F16",
+          "P18-F07"
+        ],
+        "control_arm": "person-blame",
+        "status": "UNVALIDATED PROTOTYPE — NOT A CLAIM"
+      },
+      "p5": {
+        "doc": "invention/patterns/p5-competence-adaptive-depth-dial.md",
+        "primitive": "adaptiveDepth",
+        "finding_ids": [
+          "P09-F11",
+          "P09-F14",
+          "P01-F23"
+        ],
+        "control_arm": "fixed-depth-no-fade",
+        "status": "UNVALIDATED PROTOTYPE — NOT A CLAIM"
+      }
+    },
+    "bindings": {
+      "verifiedCompletion": [
+        {
+          "finding_id": "P03-F22",
+          "confidence": "HIGH",
+          "replication_status": "REPLICATED",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P03-emotional-psychology.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 32,
+            "table_row": 22
+          },
+          "role": "p1-calm-completion:grounding",
+          "note": "Advisory binding for pattern p1 (calm-completion) via primitive verifiedCompletion; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P19-F06",
+          "confidence": "MEDIUM",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 19,
+            "table_row": 6
+          },
+          "role": "p1-calm-completion:grounding",
+          "note": "Advisory binding for pattern p1 (calm-completion) via primitive verifiedCompletion; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P24-F05",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P24-narrative-and-meaning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 22,
+            "table_row": 5
+          },
+          "role": "p1-calm-completion:grounding",
+          "note": "Advisory binding for pattern p1 (calm-completion) via primitive verifiedCompletion; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P21-F07",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P21-wellbeing-stress-digital-overload.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 21,
+            "table_row": 7
+          },
+          "role": "p1-calm-completion:grounding",
+          "note": "Advisory binding for pattern p1 (calm-completion) via primitive verifiedCompletion; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P18-F05",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 21,
+            "table_row": 5
+          },
+          "role": "p1-calm-completion:grounding",
+          "note": "Advisory binding for pattern p1 (calm-completion) via primitive verifiedCompletion; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        }
+      ],
+      "honestProgress": [
+        {
+          "finding_id": "P19-F17",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 30,
+            "table_row": 17
+          },
+          "role": "p2-honest-wait:grounding",
+          "note": "Advisory binding for pattern p2 (honest-wait) via primitive honestProgress; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P19-F13",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 26,
+            "table_row": 13
+          },
+          "role": "p2-honest-wait:grounding",
+          "note": "Advisory binding for pattern p2 (honest-wait) via primitive honestProgress; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P19-F24",
+          "confidence": "MEDIUM",
+          "replication_status": "META_ANALYSIS",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 37,
+            "table_row": 24
+          },
+          "role": "p2-honest-wait:grounding",
+          "note": "Advisory binding for pattern p2 (honest-wait) via primitive honestProgress; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P19-F07",
+          "confidence": "MEDIUM",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P19-waiting-time-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 20,
+            "table_row": 7
+          },
+          "role": "p2-honest-wait:grounding",
+          "note": "Advisory binding for pattern p2 (honest-wait) via primitive honestProgress; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P15-F04",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P15-visual-perception.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 22,
+            "table_row": 4
+          },
+          "role": "p2-honest-wait:grounding",
+          "note": "Advisory binding for pattern p2 (honest-wait) via primitive honestProgress; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        }
+      ],
+      "symmetricConsent": [
+        {
+          "finding_id": "P07-F22",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P07-persuasion-and-ethics.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 39,
+            "table_row": 22
+          },
+          "role": "p3-consent-symmetry:grounding",
+          "note": "Advisory binding for pattern p3 (consent-symmetry) via primitive symmetricConsent; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P17-F13",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "CONFIRMED",
+          "source_provenance": {
+            "file": "psychology-research/P17-trust-and-risk-psychology.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 27,
+            "table_row": 13
+          },
+          "role": "p3-consent-symmetry:grounding",
+          "note": "Advisory binding for pattern p3 (consent-symmetry) via primitive symmetricConsent; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P02-F07",
+          "confidence": "HIGH",
+          "replication_status": "REPLICATED",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P02-decision-science.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 19,
+            "table_row": 7
+          },
+          "role": "p3-consent-symmetry:grounding",
+          "note": "Advisory binding for pattern p3 (consent-symmetry) via primitive symmetricConsent; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P07-F12",
+          "confidence": "HIGH",
+          "replication_status": "REPLICATED",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P07-persuasion-and-ethics.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 29,
+            "table_row": 12
+          },
+          "role": "p3-consent-symmetry:grounding",
+          "note": "Advisory binding for pattern p3 (consent-symmetry) via primitive symmetricConsent; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P25-F01",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P25-anthropology-practice.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 13,
+            "table_row": 1
+          },
+          "role": "p3-consent-symmetry:grounding",
+          "note": "Advisory binding for pattern p3 (consent-symmetry) via primitive symmetricConsent; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P04-F25",
+          "confidence": "MEDIUM",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "CONFIRMED",
+          "source_provenance": {
+            "file": "psychology-research/P04-motivation.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 35,
+            "table_row": 25
+          },
+          "role": "p3-consent-symmetry:grounding",
+          "note": "Advisory binding for pattern p3 (consent-symmetry) via primitive symmetricConsent; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        }
+      ],
+      "blamelessError": [
+        {
+          "finding_id": "P18-F01",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 17,
+            "table_row": 1
+          },
+          "role": "p4-blameless-error-recovery:grounding",
+          "note": "Advisory binding for pattern p4 (blameless-error-recovery) via primitive blamelessError; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P18-F06",
+          "confidence": "HIGH",
+          "replication_status": "META_ANALYSIS",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 22,
+            "table_row": 6
+          },
+          "role": "p4-blameless-error-recovery:grounding",
+          "note": "Advisory binding for pattern p4 (blameless-error-recovery) via primitive blamelessError; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P18-F16",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 32,
+            "table_row": 16
+          },
+          "role": "p4-blameless-error-recovery:grounding",
+          "note": "Advisory binding for pattern p4 (blameless-error-recovery) via primitive blamelessError; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P18-F07",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P18-error-feedback-learning.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 23,
+            "table_row": 7
+          },
+          "role": "p4-blameless-error-recovery:grounding",
+          "note": "Advisory binding for pattern p4 (blameless-error-recovery) via primitive blamelessError; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        }
+      ],
+      "adaptiveDepth": [
+        {
+          "finding_id": "P09-F11",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P09-cognitive-load.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 30,
+            "table_row": 11
+          },
+          "role": "p5-competence-adaptive-depth-dial:grounding",
+          "note": "Advisory binding for pattern p5 (competence-adaptive-depth-dial) via primitive adaptiveDepth; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P09-F14",
+          "confidence": "MEDIUM",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "CONFIRMED",
+          "source_provenance": {
+            "file": "psychology-research/P09-cognitive-load.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 33,
+            "table_row": 14
+          },
+          "role": "p5-competence-adaptive-depth-dial:grounding",
+          "note": "Advisory binding for pattern p5 (competence-adaptive-depth-dial) via primitive adaptiveDepth; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        },
+        {
+          "finding_id": "P01-F23",
+          "confidence": "HIGH",
+          "replication_status": "SINGLE_STUDY",
+          "audit_verdict": "PARTIAL",
+          "source_provenance": {
+            "file": "psychology-research/P01-cognitive-architecture.md",
+            "ingested_at": "2026-11-29T00:00:00Z",
+            "line_no": 35,
+            "table_row": 23
+          },
+          "role": "p5-competence-adaptive-depth-dial:grounding",
+          "note": "Advisory binding for pattern p5 (competence-adaptive-depth-dial) via primitive adaptiveDepth; canon fields copied verbatim, not upgraded; no gate authority and no outcome result."
+        }
+      ]
+    }
   }
 }

@@ -73,6 +73,7 @@ exclude_docs: |
   /LICENSE
   /.gitignore
   /tests/
+  /labs/interaction-lab/README.md
   /engine/
   /examples/
   /fixtures/
@@ -102,6 +103,8 @@ validation:
 
 nav:
   - Start here: docs/start-here.md
+  # Demo host only — the lab is the product; this page only links to it.
+  - Run the interaction lab (demo host only): docs/how-to/run-the-interaction-lab.md
   - Generated views:
       - 50-path finder: docs/generated/50-path-finder.md
       - 25-domain finder: docs/generated/25-domain-finder.md

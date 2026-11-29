@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/nedaktov/Desktop/HUMANUXUI/scripts/hux.py",
+    "challenge",
+    "--root",
+    "/home/nedaktov/Desktop/HUMANUXUI",
+    "--claim",
+    "NOT IN REGISTER",
+    "--format",
+    "text"
+  ],
+  "description": "An unregistered claim: fail closed, no claim output.",
+  "expected_exit": 2,
+  "fixture": "unregistered",
+  "observed_exit": 2,
+  "raw_stderr": "FAIL-INPUT: claim is not in the §7 register: NOT IN REGISTER\nstamp: NOT PROVEN — advisory evidence, not a gate\n",
+  "raw_stdout": "",
+  "root": "/home/nedaktov/Desktop/HUMANUXUI",
+  "stamp": "NOT PROVEN — advisory evidence, not a gate",
+  "trace": "HUX-BUILD-M-02-20261129"
+}

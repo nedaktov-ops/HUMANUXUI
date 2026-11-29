@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/nedaktov/Desktop/HUMANUXUI/scripts/hux.py",
+    "challenge",
+    "--root",
+    "/home/nedaktov/Desktop/HUMANUXUI",
+    "--id",
+    "P19-F17",
+    "--upgrade",
+    "--format",
+    "text"
+  ],
+  "description": "A status-upgrade attempt: refused unconditionally, no finding promoted.",
+  "expected_exit": 2,
+  "fixture": "upgrade-attempt",
+  "observed_exit": 2,
+  "raw_stderr": "REFUSED: --upgrade is not available; no agent may promote a finding's status.\nstamp: NOT PROVEN — advisory evidence, not a gate\n",
+  "raw_stdout": "",
+  "root": "/home/nedaktov/Desktop/HUMANUXUI",
+  "stamp": "NOT PROVEN — advisory evidence, not a gate",
+  "trace": "HUX-BUILD-M-02-20261129"
+}
