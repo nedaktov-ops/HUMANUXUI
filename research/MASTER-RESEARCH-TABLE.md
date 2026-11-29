@@ -1,6 +1,6 @@
 # HUMANUXUI — Master Research Table (all 50 paths)
 
-Combined from the 10 per-file researcher outputs. Verified by the independent re-audit at 96.4% relevance accuracy.
+Generated from the ten `research/paths-*.md` files. Do not hand-edit.
 
 Files combined: paths-01-05.md, paths-06-10.md, paths-11-15.md, paths-16-20.md, paths-21-25.md, paths-26-30.md, paths-31-35.md, paths-36-40.md, paths-41-45.md, paths-46-50.md
 
@@ -2818,4 +2818,3 @@ Researcher R10 (measurement-and-community specialist). **Strict correction round
 - **Verification:** every URL in this file was fetched and returned HTTP 200. Small actively maintained projects are marked "small project"; no zero-star or archived repo is presented as a live solution.
 
 ---
-
