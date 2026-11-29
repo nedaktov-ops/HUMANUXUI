@@ -152,18 +152,20 @@ corrupt_sandbox_fixture() {
 
 # ---- ZB-A02: fail-closed live entry point ---------------------------------
 
-@test "ZB-A02 (i): thirty invocable verify targets; aggregate stays offline" {
+@test "ZB-A02 (i): thirty-one invocable verify targets; aggregate stays offline" {
   [ -f "$JUSTFILE" ] || return 1
 
-  # The twenty-nine offline invocable targets: the aggregate, its four checks,
+  # The thirty offline invocable targets: the aggregate, its four checks,
   # the two checker targets added by P-3, the four advisory checkers wired by
   # the Fleet 2/3 entry-point integration on 2026-11-29, the five component
   # targets added by CODE AGENT X-7 on 2026-11-29 (verify-components, -sbom,
   # -ledger, -pwa, -energy), the six reverse-engineering targets added by CODE
-  # AGENT RE-I7 on 2026-11-29 (verify-reverse plus one per tool), and the seven
+  # AGENT RE-I7 on 2026-11-29 (verify-reverse plus one per tool), the seven
   # opt-in moonshot targets added by CODE AGENT M-10 on 2026-11-29
-  # (verify-moonshot plus one per tool). Each dated count amendment is recorded
-  # in VAULT/40-OPERATIONS/ENGINE-DECISIONS.md.
+  # (verify-moonshot plus one per tool), and the single opt-in future-stack
+  # diagnostic target added by CODE AGENT FS-I8 on 2026-11-29 (verify-future).
+  # Each dated count amendment is recorded in
+  # VAULT/40-OPERATIONS/ENGINE-DECISIONS.md.
   for recipe in verify verify-structure verify-compare verify-controls verify-meta \
                 verify-prototypes verify-site \
                 verify-privacy verify-outcome verify-tokens verify-canon \
@@ -172,7 +174,8 @@ corrupt_sandbox_fixture() {
                 verify-reverse-infer verify-reverse-content-id verify-reverse-offline-audit \
                 verify-moonshot verify-moonshot-foundry verify-moonshot-challenge \
                 verify-moonshot-prereg verify-moonshot-capture \
-                verify-moonshot-claim-gate verify-moonshot-simulate; do
+                verify-moonshot-claim-gate verify-moonshot-simulate \
+                verify-future; do
     grep -Eq "^${recipe}:" "$JUSTFILE" || { echo "FAIL: missing offline target $recipe"; return 1; }
   done
 
@@ -182,17 +185,19 @@ corrupt_sandbox_fixture() {
   grep -Eq '^_guard-live:' "$JUSTFILE" \
     || { echo "FAIL: _guard-live prerequisite not defined"; return 1; }
 
-  # Exactly thirty verify* recipes: twenty-nine offline + verify-live.
+  # Exactly thirty-one verify* recipes: thirty offline + verify-live.
   # The count was eight until the four advisory targets were added (12), then
   # five component targets were added by X-7 on 2026-11-29 (17), then six
   # reverse-engineering targets were added by RE-I7 on 2026-11-29 (23), then
-  # seven opt-in moonshot targets were added by M-10 on 2026-11-29 (30). All
-  # four amendments are recorded with dated notes in ENGINE-DECISIONS.md.
+  # seven opt-in moonshot targets were added by M-10 on 2026-11-29 (30), then
+  # one opt-in future-stack diagnostic target was added by FS-I8 on 2026-11-29
+  # (31). All five amendments are recorded with dated notes in
+  # ENGINE-DECISIONS.md.
   # No live path may be smuggled into the offline aggregate (live results never
-  # replace GATE-1), and the twenty-four extra checker targets stay separate.
+  # replace GATE-1), and the twenty-five extra checker targets stay separate.
   local n
   n="$(grep -Ec '^verify(-[a-z]+)*:' "$JUSTFILE")"
-  [ "$n" -eq 30 ] || { echo "FAIL: expected 30 verify targets, found $n"; return 1; }
+  [ "$n" -eq 31 ] || { echo "FAIL: expected 31 verify targets, found $n"; return 1; }
   local agg
   agg="$(grep '^verify:' "$JUSTFILE" | head -n 1)"
   [[ "$agg" != *"verify-live"* ]] \
@@ -203,7 +208,7 @@ corrupt_sandbox_fixture() {
       && "$agg" != *"verify-components"* && "$agg" != *"verify-sbom"* \
       && "$agg" != *"verify-ledger"* && "$agg" != *"verify-pwa"* \
       && "$agg" != *"verify-energy"* && "$agg" != *"verify-reverse"* \
-      && "$agg" != *"verify-moonshot"* ]] \
+      && "$agg" != *"verify-moonshot"* && "$agg" != *"verify-future"* ]] \
     || { echo "FAIL: extra checker target leaked into the aggregate"; return 1; }
 
   grep -Eq '^hux-status:' "$JUSTFILE" \

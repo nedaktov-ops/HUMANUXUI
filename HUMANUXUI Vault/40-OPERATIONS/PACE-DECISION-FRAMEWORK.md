@@ -612,3 +612,79 @@ no gate. No corpus/canon/baseline/provenance edit, no git write, no credential,
 no measurement and no validity claim. Gate status unchanged: GATE-0
 **GREEN (caveated)**, **GATE-1 NOT GREEN** (0/5 sessions `NOT RUN`, axe
 `NOT PROVEN (smoke only)`), **GATE-2 blocked (0/6)**.
+
+---
+
+## 19. Future-stack single-surface integration — D-042 (appended 2026-11-29)
+
+> **Recorder:** CODE AGENT FS-I8 (*single-surface integrator and coverage
+> closer* — nothing built by FS-I1…I7 is visible until it is in `hux`, the
+> fleet register and a handoff). Lane definitions and invariants in §1–§2 are
+> unchanged; D-001…D-041 above are not altered by this append. **Cost: 0**
+> throughout.
+
+### D-042 — Future-stack visibility and coverage close; gates unchanged
+
+- **Date / actor:** 2026-11-29 / CODE AGENT FS-I8. **Cost: 0.** No git,
+  credential, corpus/canon/baseline/provenance edit, gate write, measurement or
+  gate-green claim.
+- **Context (file-backed):** `OWNER-MANDATE.md` §1–§5 (PACE D-040);
+  `CONSTRUCTION-EXCEPTION.md` §6 (build-only scope); PACE D-041 (ten-packet
+  build plan); `GATE-STATUS.md` §7/§10/§12 (GATE-0 GREEN (caveated), GATE-1 NOT
+  GREEN, GATE-2 blocked (0/6)); `evidence/future-stack-analysis/C-2-coverage.md`
+  (26 files / 457 rows / 764 URLs / 6 slices); the six `ROW-COVERAGE-*.md`
+  reports (67+95+85+90+78+42=457); the FS-I1…I7 artefacts indexed in
+  `evidence/future-stack-analysis/FINAL-COVERAGE.md`.
+- **Primary (P):** expose the already-built FS-I tools through the one `hux`
+  entry point without adding any step to the offline `verify` aggregate:
+  `scripts/hux.py` gains `mcp` (one JSON-RPC line to the read-only stdio canon
+  server), `verify-future` (the five FS-I checkers; licence checker in
+  diagnostic mode) and `coverage` (mechanical 457/764 re-count). `justfile`
+  gains `verify-future` with a fail-closed `_guard-future`; the Bats count is
+  honestly amended 30 → 31 with a dated note in `ENGINE-DECISIONS.md`. The
+  fleet register is `FINAL-COVERAGE.md`; this handoff is the third visibility
+  surface. Every new lane ends `NOT PROVEN (offline fixtures)`.
+- **Alternate (A):** when a tool cannot exit 0 honestly, record the true exit
+  rather than soften it. The licence-field checker reports 1,566 `null`
+  licence findings on the real corpus and exits 1; it is invoked in diagnostic
+  mode (0 clean / 1 findings are both observed, 2 input error fails closed)
+  and labelled "NOT a gate pass". No fixture was substituted for the corpus,
+  no corpus row was edited and no exit was relabelled green.
+- **Contingency (C):** preserve the assets and provenance, publish no gate
+  claim, mark every new lane `NOT PROVEN`, quarantine any outcome wording and
+  count no Wave 2 progress; the construction exception still expires
+  2026-12-13 unless renewed by a dated owner record.
+- **Emergency (E):** freeze writes, quarantine the artefact, open a dated
+  incident note in `40-OPERATIONS/` and notify the owner. Triggers: a seat
+  marked RUN, a fabricated sign-off, a spend, a measurement presented while
+  GATE-1 is NOT GREEN, a corpus edit without a checksum-proven commit, or any
+  "wow"/validated/accessible/green-gate claim. No trigger fired.
+- **Chosen lane + rationale:** **PRIMARY** — a dated owner mandate authorised
+  building (D-040) and the ten-packet plan authorised integration (D-041);
+  permission is recorded, never treated as evidence. The ALTERNATE mechanism
+  was used only for the honest diagnostic exit of the licence checker.
+  Contingency/Emergency remain defined; no lane change was recorded.
+- **Evidence required to close (all re-run, raw output in the handoff):**
+  `python3 scripts/hux.py verify` (exit 0, aggregate step trace unchanged),
+  `python3 scripts/hux.py verify-future` (exit 0, five steps observed),
+  `just --justfile justfile verify-future` (exit 0),
+  `bats tests/verify_meta.bats` (17/17, exit 0), `hux coverage` (457/764
+  reconciled), `hux mcp` (stamped response), `reuse lint-file` on all FS-I8
+  files (exit 0), and manifest + provenance (`78 = 78`, byte-identical, exit
+  0). Whole-tree `reuse lint` remains exit 1 on FS-I1…I7 evidence outputs and
+  is disclosed, not claimed clean.
+- **Result:** **PROVEN — implementation only; not a gate pass.** Codes, lanes
+  and records exist and re-run offline; no human outcome, validity,
+  accessibility, conformance or impressiveness was measured or claimed.
+  GATE-0 **GREEN (caveated)**, GATE-1 **NOT GREEN**, GATE-2 **blocked (0/6)**;
+  no gate was run, advanced or recoloured.
+- **Follow-up / unblock condition:** any outcome claim still needs green
+  GATE-1, the applicable GATE-2 check, the six owner decisions O-01…O-06 and a
+  named non-author sign-off. Human-only blockers are not transferred by this
+  decision.
+
+**End of append.** D-042 is an implementation/evidence record only; it advances
+no gate. No corpus/canon/baseline/provenance edit, no git write, no credential,
+no measurement and no validity claim. Gate status unchanged: GATE-0
+**GREEN (caveated)**, **GATE-1 NOT GREEN** (0/5 sessions `NOT RUN`, axe
+`NOT PROVEN (smoke only)`), **GATE-2 blocked (0/6)**.

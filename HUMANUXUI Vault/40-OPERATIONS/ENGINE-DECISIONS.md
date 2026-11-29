@@ -442,3 +442,36 @@ write, no measurement, no validity claim. Gates unchanged: **GATE-0 GREEN
 — advisory evidence, not a gate. No "wow"/validated/accessible claim is made.
 
 *End of 2026-11-29 M-10 addendum.*
+
+---
+
+## FS-I8 addendum (2026-11-29) — future-stack visibility; verified-target count 30 → 31
+
+**Recorded change.** On 2026-11-29 CODE AGENT FS-I8 added three additive opt-in
+lanes to `scripts/hux.py`: `mcp` (one JSON-RPC line delegated to the read-only
+stdio canon server at `tools/mcp/server.py`), `verify-future` (the five FS-I
+checkers: `dtcg_drift.py`, `check_discovery.py`, `tracker_scan.py`,
+`vision_clause_lint.py` and the licence-field checker in diagnostic mode) and
+`coverage` (re-counts 26 files / 457 rows / 764 URLs / 6 link slices and
+reconciles `67+95+85+90+78+42=457` from the six `ROW-COVERAGE-*.md` reports).
+All three end with `NOT PROVEN (offline fixtures)`. The licence-field checker
+is the one diagnostic lane: exit 1 is its honest finding report over the
+1,566-row corpus (all rows classified `null`); exit 2 (input error) fails
+closed. No step was added to the offline `verify` aggregate: its five-line
+dependency contract and `doctor`/`build`/`status` are untouched.
+
+**Honest count amendment.** `tests/verify_meta.bats` §ZB-A02 (i) asserted
+exactly thirty `verify*` recipes after the M-10 addendum. Adding one real
+recipe makes the count **thirty-one** (thirty offline + `verify-live`). The Bats
+assertion, its recipe list and its comments were updated on this date. No
+workflow file was authored, no live path entered the offline aggregate and no
+core `verify` dependency was changed. `justfile` gained `verify-future` with a
+fail-closed `_guard-future` checking every checker, input file and directory.
+
+**Scope and truth.** This is integration evidence, not a gate decision.
+**Cost: 0.** No canon/corpus/baseline/provenance edit, no credential, no git
+write, no measurement, no validity claim. Gates unchanged: **GATE-0 GREEN
+(caveated), GATE-1 NOT GREEN, GATE-2 blocked (0/6)**. Report label: NOT PROVEN
+— advisory evidence, not a gate.
+
+*End of 2026-11-29 FS-I8 addendum.*

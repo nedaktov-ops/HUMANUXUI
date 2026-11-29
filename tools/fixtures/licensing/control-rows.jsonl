@@ -1,0 +1,4 @@
+{"id": "CTRL-VALID-01", "licence": "MIT", "expected": "expression", "note": "resolved SPDX expression control"}
+{"id": "CTRL-NOASSERTION-01", "licence": "NOASSERTION", "expected": "NOASSERTION", "note": "NOASSERTION control row - must be detected, never counted as a resolved expression"}
+{"id": "CTRL-LICENSEREF-01", "licence": "LicenseRef-UNVERIFIED", "expected": "LicenseRef-", "note": "custom licence reference - manual review, never inferred"}
+{"id": "CTRL-MISSING-01", "expected": "missing", "note": "absent licence key control"}

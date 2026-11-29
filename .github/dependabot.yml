@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+#
+# GitHub-native dependency updates only (neglected items N-05 / N-08): one
+# ecosystem, github-actions. No second update bot is configured; Renovate
+# remains a watch-only ADR item, never a live default here. The platform's
+# default 3-day cooldown for version updates is deliberately left at its
+# default (not set to 0). Dependabot opens reviewable PRs; it does not certify
+# the tree and does not replace the evidence artifact.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 5

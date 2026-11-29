@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+#
+# Report-only evidence job (neglected item N-05). It executes the two real
+# offline checks and uploads their raw stdout plus their TRUE exit codes as an
+# artifact. It never self-certifies: a failing check still produces evidence,
+# and this file declares no merge enforcement of any kind. The artifact is the
+# product; a green job title is not a verdict.
+# Prerequisites are adopt-time values (see tools/fixtures/runtime/pins.md):
+# just 1.59.0 and Bats 1.14.0. If a prerequisite is absent on the runner, the
+# exit-code files record that honestly and the artifact still uploads.
+# Action refs are pinned version tags, not floating majors; upgrading them to
+# full commit SHAs / a workflow lockfile is an adoption-time task, not asserted
+# here.
+name: Evidence gate (report-only)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Record observed tool versions (read-only doctor)
+        run: |
+          set -euo pipefail
+          OUT="${RUNNER_TEMP}/hux-evidence"
+          mkdir -p "$OUT"
+          just doctor > "$OUT/doctor.txt" 2>&1 || printf 'doctor unavailable on this runner\n' >> "$OUT/doctor.txt"
+          cat "$OUT/doctor.txt"
+
+      - name: Run just verify (report-only; true exit code captured)
+        run: |
+          set -uo pipefail
+          OUT="${RUNNER_TEMP}/hux-evidence"
+          rc=0
+          just verify > "$OUT/just-verify.stdout" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$OUT/just-verify.exit"
+          cat "$OUT/just-verify.stdout"
+          printf '[report-only] just verify exit=%s — read the artifact, not the job title\n' "$rc"
+
+      - name: Run hux verify (report-only; true exit code captured)
+        run: |
+          set -uo pipefail
+          OUT="${RUNNER_TEMP}/hux-evidence"
+          rc=0
+          python3 scripts/hux.py verify > "$OUT/hux-verify.stdout" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$OUT/hux-verify.exit"
+          cat "$OUT/hux-verify.stdout"
+          printf '[report-only] hux verify exit=%s — evidence, not a certificate\n' "$rc"
+
+      - name: Upload evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: evidence-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hux-evidence
+          if-no-files-found: warn

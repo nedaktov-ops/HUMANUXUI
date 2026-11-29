@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+# No grant, funding, copyright-assignment or CLA claim is made in this file.
+# Provenance is recorded in the `notes`/`abstract` fields and in
+# evidence/baseline-current.sha256; no person is invented (corporate author only).
+cff-version: 1.2.0
+message: "If you use either HUMANUXUI certified corpus, cite the corpus you used."
+type: dataset
+title: "HUMANUXUI certified research corpora (UX/UI practice report and human-psychology report)"
+abstract: >-
+  Two certified, sampled research corpora published as plain Markdown under
+  CC-BY-SA-4.0, with a derived CC0-1.0 metadata canon in canon/data/. Corpus
+  one: research/FINAL-REPORT.md (50 paths / 150 practices / 1,566 repository
+  entries). Corpus two: psychology-research/PSYCHOLOGY-FINAL-REPORT.md (25
+  domains / 627 findings / 332 tools). Both reports are dated judgements over
+  sampled rows; unsampled rows were not re-audited, and this citation is not a
+  certification or validation claim.
+authors:
+  - name: "HUMANUXUI Project Contributors"
+version: "1.0.0"
+date-released: 2026-11-29
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/nedaktov-ops/HUMANUXUI"
+url: "https://nedaktov-ops.github.io/HUMANUXUI/"
+identifiers:
+  - type: url
+    value: "https://github.com/nedaktov-ops/HUMANUXUI"
+keywords:
+  - human-computer interaction
+  - user experience
+  - psychology
+  - evidence corpus
+  - local-first
+  - anti-surveillance
+references:
+  - type: report
+    title: "HUMANUXUI Final Research Report — 50 paths / 150 practices / 1,566 repository entries"
+    authors:
+      - name: "HUMANUXUI Project Contributors"
+    license: CC-BY-SA-4.0
+    date-released: 2026-11-28
+    url: "https://github.com/nedaktov-ops/HUMANUXUI/blob/main/research/FINAL-REPORT.md"
+    identifiers:
+      - type: url
+        value: "https://github.com/nedaktov-ops/HUMANUXUI/blob/main/research/FINAL-REPORT.md"
+    notes: >-
+      Provenance: research/FINAL-REPORT.md; derived metadata canon
+      canon/data/repos.jsonl (1,566 rows) with source_provenance.file,
+      ingested_at 2026-11-29T00:00:00Z and sha256 content_hash per row;
+      byte-anchored by evidence/baseline-current.sha256. Sampled, dated
+      judgement; unsampled rows not re-audited. No grant claim.
+  - type: report
+    title: "HUMANUXUI Human Psychology Research Programme Final Report — 25 domains / 627 findings / 332 tools"
+    authors:
+      - name: "HUMANUXUI Project Contributors"
+    license: CC-BY-SA-4.0
+    date-released: 2026-11-28
+    url: "https://github.com/nedaktov-ops/HUMANUXUI/blob/main/psychology-research/PSYCHOLOGY-FINAL-REPORT.md"
+    identifiers:
+      - type: url
+        value: "https://github.com/nedaktov-ops/HUMANUXUI/blob/main/psychology-research/PSYCHOLOGY-FINAL-REPORT.md"
+    notes: >-
+      Provenance: psychology-research/PSYCHOLOGY-FINAL-REPORT.md; derived
+      metadata canon canon/data/findings.jsonl (627 rows) with
+      source_provenance and sha256 content_hash per row; byte-anchored by
+      evidence/baseline-current.sha256. Certified against a final gate dated
+      2026-11-28; sampled, dated judgement; unsampled rows not re-audited.
+      No grant claim.

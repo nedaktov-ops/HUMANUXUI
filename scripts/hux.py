@@ -6,18 +6,27 @@
 Four core subcommands (``doctor``, ``verify``, ``build``, ``status``), all
 offline and read-only except ``build`` (which writes only to the caller-supplied
 site directory). Six earlier packet tools (``foundry``, ``challenge``,
-``prereg``, ``capture``, ``claim-gate``, ``simulate``) and two opt-in additive
-lanes (``verify-engine``, ``verify-moonshot``) are dispatched separately; none
-joins the offline ``verify`` aggregate:
+``prereg``, ``capture``, ``claim-gate``, ``simulate``) and four opt-in additive
+lanes (``verify-engine``, ``verify-moonshot``, ``verify-future``, ``coverage``)
+plus the read-only ``mcp`` delegation are dispatched separately; none joins the
+offline ``verify`` aggregate:
 
-  doctor   report tool availability and versions; install nothing
-  verify   run the offline gate, the prototype check, the Engine suites, four
-           later-fleet advisory checkers, four component checkers (SBOM,
-           decision ledger, offline PWA fixture, energy model) and (optionally)
-           the site check; every step propagates its exit status
-  build    mkdocs strict build into a supplied directory, then the site check
-  status   print git HEAD and remotes, and quote gate verdicts verbatim from
-           the Vault record; no number is turned into a claim
+  doctor        report tool availability and versions; install nothing
+  verify        run the offline gate, the prototype check, the Engine suites,
+                four later-fleet advisory checkers, four component checkers
+                (SBOM, decision ledger, offline PWA fixture, energy model) and
+                (optionally) the site check; every step propagates its exit
+  build         mkdocs strict build into a supplied directory, then site check
+  status        print git HEAD and remotes, and quote gate verdicts verbatim
+                from the Vault record; no number is turned into a claim
+  mcp           delegate one JSON-RPC line to the read-only stdio canon server
+                at tools/mcp/server.py; no write tool, no network, no new tool
+  verify-future opt-in diagnostic exercise of the five FS-I checkers (DTCG
+                drift, discovery, tracker scan, vision clause, licence fields);
+                the licence check is diagnostic (0 clean / 1 findings), and no
+                result is a gate pass
+  coverage      re-count the 26-file / 457-row / 764-URL future-stack inventory
+                and reconcile the six ROW-COVERAGE reports (67+95+85+90+78+42)
 
 Hard rules, enforced by construction: no network, no credential, no git write,
 no publication, no relaxation switch and no cached result. A missing tool,
@@ -39,6 +48,7 @@ from typing import Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
+TOOLS = ROOT / "tools"
 JUSTFILE = ROOT / "justfile"
 ENGINE = ROOT / "engine"
 ENGINE_TESTS = ENGINE / "tests"
@@ -837,6 +847,292 @@ def cmd_verify_moonshot(args: argparse.Namespace) -> int:
     return 0
 
 
+# ---- FS-I8: single-surface visibility for the future-stack work -------------
+# Three additive opt-in lanes. doctor/verify/build/status and every earlier
+# lane keep their contracts unchanged; no step here joins the offline `verify`
+# aggregate and no child exit is relabelled as a gate pass. Every lane ends
+# with LABEL. No checker is authored here: each tool already exists and is only
+# invoked, behind a fail-closed input guard. A missing tool, input or record is
+# a hard non-zero, never an omitted step.
+
+MCP_SERVER = TOOLS / "mcp" / "server.py"
+
+
+def _run_future(
+    command: Sequence[str], *, input_text: str | None = None
+) -> tuple[int, str]:
+    """Run one additive lane child, preserving its raw output verbatim."""
+    print(f"[hux] $ {' '.join(command)}", flush=True)
+    try:
+        result = subprocess.run(
+            [str(part) for part in command],
+            cwd=str(ROOT),
+            check=False,
+            input=input_text,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+    except OSError as exc:
+        print(f"[hux] FAIL-EXEC: {exc}", file=sys.stderr)
+        return 127, ""
+    text = result.stdout
+    sys.stdout.write(text if text.endswith("\n") else text + "\n")
+    print(f"[hux] EXIT={result.returncode}", flush=True)
+    return result.returncode, text
+
+
+def cmd_mcp(args: argparse.Namespace) -> int:
+    """Delegate one JSON-RPC request line to the read-only stdio canon server.
+
+    The server owns the tool register, the verbatim canon reads and every
+    refusal; this entry point only forwards stdin/stdout. With ``--request`` a
+    caller supplies one literal JSON line (default: ``server/discover``) so the
+    lane is re-runnable without a TTY. No write tool, network or new tool is
+    introduced here, and the server's own stamp is unchanged.
+    """
+    _banner("mcp")
+    if not _require_file(MCP_SERVER, "MCP-style read-only canon server"):
+        return 2
+    request = args.request.strip() if args.request else ""
+    if not request:
+        request = '{"jsonrpc":"2.0","id":1,"method":"server/discover"}'
+    try:
+        json.loads(request)
+    except json.JSONDecodeError as exc:
+        print(f"[hux] FAIL-INPUT: --request is not valid JSON: {exc}", file=sys.stderr)
+        return 2
+    code, text = _run_future([PYTHON, str(MCP_SERVER)], input_text=request + "\n")
+    if code != 0:
+        print(f"[hux] mcp: server exited {code}; {LABEL}", file=sys.stderr)
+        return 1
+    if "NOT PROVEN" not in text:
+        print(
+            "[hux] FAIL-VERDICT: server response missing NOT PROVEN stamp",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"[hux] mcp: one request delegated, stamped response returned; {LABEL}")
+    return 0
+
+
+def _future_checkers() -> list[tuple[str, list[str], tuple[int, ...], list[Path]]]:
+    """The five FS-I checkers, their acceptable diagnostic exits and inputs."""
+    prototypes = ROOT / "prototypes"
+    examples = ROOT / "examples"
+    return [
+        (
+            "dtcg_drift",
+            [
+                PYTHON,
+                str(TOOLS / "fixtures" / "tokens" / "dtcg_drift.py"),
+                "--format",
+                "json",
+            ],
+            (0,),
+            [
+                TOOLS / "fixtures" / "tokens" / "dtcg_drift.py",
+                ROOT / "tokens" / "primary" / "tokens.json",
+                ENGINE / "tokens" / "tokens.json",
+            ],
+        ),
+        (
+            "discovery",
+            [
+                PYTHON,
+                str(TOOLS / "fixtures" / "discovery" / "check_discovery.py"),
+                "--root",
+                str(ROOT),
+                "--format",
+                "json",
+            ],
+            (0,),
+            [
+                TOOLS / "fixtures" / "discovery" / "check_discovery.py",
+                ROOT / "robots.txt",
+                ROOT / "sitemap.xml",
+                ROOT / "atom.xml",
+                ROOT / "llms.txt",
+            ],
+        ),
+        (
+            "tracker_scan",
+            [
+                PYTHON,
+                str(SCRIPTS / "fixtures" / "tracker_scan.py"),
+                str(prototypes),
+                str(examples),
+                "--format",
+                "json",
+            ],
+            (0,),
+            [
+                SCRIPTS / "fixtures" / "tracker_scan.py",
+                prototypes,
+                examples,
+            ],
+        ),
+        (
+            "vision_clause_lint",
+            [
+                PYTHON,
+                str(TOOLS / "fixtures" / "governance" / "vision_clause_lint.py"),
+                "--root",
+                str(ROOT),
+                "--format",
+                "json",
+            ],
+            (0,),
+            [
+                TOOLS / "fixtures" / "governance" / "vision_clause_lint.py",
+                ROOT / "docs" / "decisions",
+            ],
+        ),
+        (
+            "licence_fields [diagnostic]",
+            [
+                PYTHON,
+                str(TOOLS / "fixtures" / "licensing" / "check_licence_fields.py"),
+                "--format",
+                "json",
+            ],
+            # Diagnostic mode: exit 1 is an honest finding report over the
+            # 1,566-row corpus (null licence fields), not a lane failure.
+            (0, 1),
+            [
+                TOOLS / "fixtures" / "licensing" / "check_licence_fields.py",
+                ROOT / "canon" / "data" / "repos.jsonl",
+                TOOLS / "fixtures" / "licensing" / "control-rows.jsonl",
+            ],
+        ),
+    ]
+
+
+def cmd_verify_future(_: argparse.Namespace) -> int:
+    """Opt-in diagnostic exercise of the five FS-I checkers; never a gate.
+
+    Four checkers must exit 0. The licence checker runs in diagnostic mode:
+    exit 0 (clean) or exit 1 (findings on the real corpus) are both observed
+    and printed; exit 2 (input error) fails closed. No result is promoted to a
+    gate pass, no corpus/canon byte is written, and no checker is added here.
+    """
+    _banner("verify-future")
+    checkers = _future_checkers()
+    for name, _, _, inputs in checkers:
+        for path in inputs:
+            if not path.exists():
+                print(
+                    f"[hux] FAIL-INPUT: missing {name} input: {path}", file=sys.stderr
+                )
+                return 2
+    failures: list[str] = []
+    for name, command, allowed, _ in checkers:
+        code, _ = _run_future(command)
+        if code not in allowed:
+            print(
+                f"[hux] FAIL-EXPECTED: future step {name} exited {code}, "
+                f"allowed={','.join(str(c) for c in allowed)}; {LABEL}",
+                file=sys.stderr,
+            )
+            failures.append(name)
+            continue
+        extra = ""
+        if name.startswith("licence_fields") and code == 1:
+            extra = " (diagnostic findings observed; NOT a gate pass)"
+        print(f"[hux] future step {name}: EXIT={code}; {LABEL}{extra}", flush=True)
+    if failures:
+        print(
+            f"[hux] VERDICT: {len(failures)} future step(s) failed: "
+            f"{','.join(failures)}; {LABEL}",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"[hux] VERDICT: {len(checkers)} future steps observed; {LABEL}")
+    return 0
+
+
+def cmd_coverage(_: argparse.Namespace) -> int:
+    """Re-count the 26-file / 457-row / 764-URL future-stack reconciliation.
+
+    Every number is recomputed from disk, never remembered from a report. The
+    six ROW-COVERAGE reports must sum to the inventory's 457 rows exactly; a
+    missing file, a changed count or a malformed inventory is a hard failure.
+    This is a coverage record, not a gate result and not a claim that any
+    recommendation was implemented or validated.
+    """
+    _banner("coverage")
+    analysis = ROOT / "evidence" / "future-stack-analysis"
+    inventory_path = ROOT / "evidence" / "future-stack-inventory.json"
+    if not _require_file(inventory_path, "future-stack inventory"):
+        return 2
+    report_names = ("A", "B", "C", "D", "E", "F")
+    expected_counts = {"A": 67, "B": 95, "C": 85, "D": 90, "E": 78, "F": 42}
+    reports: list[tuple[str, Path]] = []
+    for letter in report_names:
+        path = analysis / f"ROW-COVERAGE-{letter}.md"
+        if not _require_file(path, f"ROW-COVERAGE-{letter} report"):
+            return 2
+        reports.append((letter, path))
+    try:
+        inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"[hux] FAIL-INPUT: cannot read inventory: {exc}", file=sys.stderr)
+        return 2
+
+    declared_rows = inventory.get("recommendation_count")
+    declared_urls = inventory.get("unique_urls")
+    records = inventory.get("recommendations")
+    links = inventory.get("links")
+    if not isinstance(declared_rows, int) or not isinstance(declared_urls, int):
+        print("[hux] FAIL-INPUT: inventory counts are not integers", file=sys.stderr)
+        return 2
+    if not isinstance(records, list) or not isinstance(links, dict):
+        print(
+            "[hux] FAIL-INPUT: inventory records/links are malformed", file=sys.stderr
+        )
+        return 2
+
+    row_re = re.compile(r"^\|\s*fs-\d+\.md\s*\|\s*\d+\s*\|")
+    counted: dict[str, int] = {}
+    for letter, path in reports:
+        n = sum(
+            1
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if row_re.match(line)
+        )
+        counted[letter] = n
+        print(
+            f"[hux] ROW-COVERAGE-{letter}: {n} row(s); expected {expected_counts[letter]}"
+        )
+    total = sum(counted.values())
+    print(
+        f"[hux] reconciliation: {'+'.join(str(counted[x]) for x in report_names)}={total}"
+    )
+    print(
+        f"[hux] inventory: rows={len(records)}/{declared_rows} "
+        f"urls={len(links)}/{declared_urls} files=26 slices=6"
+    )
+    problems: list[str] = []
+    for letter in report_names:
+        if counted[letter] != expected_counts[letter]:
+            problems.append(f"ROW-COVERAGE-{letter}")
+    if total != 457 or len(records) != 457 or declared_rows != 457:
+        problems.append("row total")
+    if len(links) != 764 or declared_urls != 764:
+        problems.append("url total")
+    if problems:
+        print(
+            f"[hux] VERDICT: FAIL reconciliation: {','.join(problems)}; {LABEL}",
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"[hux] VERDICT: 26 files, 457 rows, 764 URLs, 6 link slices, "
+        f"6 reports reconciled; {LABEL}"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hux.py",
@@ -882,6 +1178,27 @@ def build_parser() -> argparse.ArgumentParser:
     )
     moonshot.add_argument("--root", default=str(ROOT))
     moonshot.add_argument("--format", choices=("json", "text"), default="text")
+
+    # FS-I8 (2026-11-29): three additive opt-in lanes. None is a dependency of
+    # `verify`; doctor/verify/build/status and all earlier lanes keep their
+    # contracts unchanged. Every new lane ends with LABEL and makes no gate claim.
+    mcp = subs.add_parser(
+        "mcp",
+        help="delegate one JSON-RPC line to the read-only stdio canon server",
+    )
+    mcp.add_argument(
+        "--request",
+        default=None,
+        help="one literal JSON request line (default: server/discover)",
+    )
+    subs.add_parser(
+        "verify-future",
+        help="opt-in diagnostic exercise of the five FS-I checkers; not a gate",
+    )
+    subs.add_parser(
+        "coverage",
+        help="re-count the 26-file / 457-row / 764-URL future-stack reconciliation",
+    )
 
     return parser
 
@@ -929,6 +1246,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         # M-10 additive opt-in lanes; both end with LABEL and never touch verify.
         "verify-engine": cmd_verify_engine,
         "verify-moonshot": cmd_verify_moonshot,
+        # FS-I8 additive opt-in lanes; all end with LABEL, never touch verify.
+        "mcp": cmd_mcp,
+        "verify-future": cmd_verify_future,
+        "coverage": cmd_coverage,
     }
     return handlers[args.command](args)
 

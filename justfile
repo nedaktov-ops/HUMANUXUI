@@ -520,3 +520,46 @@ _guard-moonshot:
       echo "HUX-GATE-MOONSHOT: missing fixtures directory {{root}}/tools/fixtures/synthetic" >&2
       exit 1
     fi
+
+# ---- FS-I8: single-surface visibility for the future-stack work -------------
+# One invocable target exposes the five FS-I checkers through the one hux entry
+# point. It is deliberately NOT a dependency of the offline `verify` aggregate,
+# whose five-line dependency contract stays byte-for-byte unchanged. The
+# licence-field checker runs in diagnostic mode: exit 1 is an honest finding
+# report over the real corpus, not a lane failure; exit 2 (input error) fails
+# closed. Every other checker must exit 0. No workflow file, no relaxation and
+# no gate claim; report label stays NOT PROVEN (offline fixtures).
+
+verify-future: _guard-future
+    {{python_bin}} "{{scripts_dir}}/hux.py" verify-future
+
+_guard-future:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v "{{python_bin}}" >/dev/null || { echo "HUX-GATE-FUTURE: {{python_bin}} missing" >&2; exit 1; }
+    for f in hux.py fixtures/tracker_scan.py; do
+      if [[ ! -f "{{scripts_dir}}/$f" ]]; then
+        echo "HUX-GATE-FUTURE: missing required script {{scripts_dir}}/$f" >&2
+        exit 1
+      fi
+    done
+    for f in tools/fixtures/tokens/dtcg_drift.py \
+             tools/fixtures/discovery/check_discovery.py \
+             tools/fixtures/governance/vision_clause_lint.py \
+             tools/fixtures/licensing/check_licence_fields.py \
+             tokens/primary/tokens.json \
+             engine/tokens/tokens.json \
+             canon/data/repos.jsonl \
+             tools/fixtures/licensing/control-rows.jsonl \
+             robots.txt sitemap.xml atom.xml llms.txt; do
+      if [[ ! -f "{{root}}/$f" ]]; then
+        echo "HUX-GATE-FUTURE: missing required input {{root}}/$f" >&2
+        exit 1
+      fi
+    done
+    for d in docs/decisions prototypes examples; do
+      if [[ ! -d "{{root}}/$d" ]]; then
+        echo "HUX-GATE-FUTURE: missing required directory {{root}}/$d" >&2
+        exit 1
+      fi
+    done

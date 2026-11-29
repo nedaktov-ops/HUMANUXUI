@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+#
+# Advisory source scan (neglected items N-08 / N-09). It runs the two existing
+# offline verifiers: hux_privacy.py against a deliberately clean /tmp fixture,
+# and hux_sbom.py against the as-built tree. Both write raw reports and their
+# TRUE exit codes to an artifact. No credential or token is referenced by this
+# file, no check is enforced on any branch, and nothing here publishes a pass mark.
+# Action refs are pinned version tags, not floating majors; SHA pins / a
+# workflow lockfile are an adoption-time task, not asserted here.
+name: Security advisory (report-only)
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advisory-source-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Prepare evidence output directory
+        run: mkdir -p "${RUNNER_TEMP}/hux-security-evidence"
+
+      - name: Build a clean /tmp fixture (no network primitives)
+        run: |
+          set -euo pipefail
+          FIXTURE="$(mktemp -d /tmp/hux-privacy-fixture.XXXXXX)"
+          mkdir -p "$FIXTURE/scripts"
+          printf '%s\n' \
+            '# SPDX licence identifier: Apache-2.0 OR MIT' \
+            '"""Advisory fixture: pure local computation, no network primitives."""' \
+            'VALUE = 1' > "$FIXTURE/scripts/clean.py"
+          printf '%s\n' "$FIXTURE" > "${RUNNER_TEMP}/hux-security-evidence/fixture-path.txt"
+
+      - name: Run hux_privacy.py against the clean fixture
+        run: |
+          set -uo pipefail
+          OUT="${RUNNER_TEMP}/hux-security-evidence"
+          FIXTURE="$(cat "$OUT/fixture-path.txt")"
+          rc=0
+          python3 scripts/hux_privacy.py privacy --root "$FIXTURE" \
+            --format json --report "$OUT/privacy-clean-fixture.json" \
+            > "$OUT/privacy-clean-fixture.stdout" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$OUT/privacy-clean-fixture.exit"
+          cat "$OUT/privacy-clean-fixture.stdout"
+          printf '[advisory] privacy clean-fixture exit=%s — advisory, not a gate\n' "$rc"
+
+      - name: Run hux_sbom.py inventory of the as-built tree
+        run: |
+          set -uo pipefail
+          OUT="${RUNNER_TEMP}/hux-security-evidence"
+          rc=0
+          python3 scripts/hux_sbom.py sbom --format json \
+            --report "$OUT/sbom.json" \
+            > "$OUT/sbom.stdout" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$OUT/sbom.exit"
+          cat "$OUT/sbom.stdout"
+          printf '[advisory] sbom exit=%s — advisory, not a certification\n' "$rc"
+
+      - name: Upload advisory evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: security-advisory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hux-security-evidence
+          if-no-files-found: warn

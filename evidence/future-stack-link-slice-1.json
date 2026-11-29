@@ -1,0 +1,960 @@
+{
+ "slice": 1,
+ "count": 128,
+ "links": {
+  "https://martinfowler.com/bliki/MonolithFirst.html": {
+   "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+   "occurrences": [
+    "fs-01.md:15",
+    "fs-01.md:52"
+   ],
+   "context": "| 1 | Overall system shape \u2014 modular monolith, **not** microservices | Modular monolith (single deployable, hard internal module seams); reference implementation: `kgrzybek/modular-monolith-with-ddd` (MIT, idea-only, not a dependency) | Established pattern, no semver. Martin Fowler \"Monolith First\" 3 June 2015; reference repo 14.2k stars, active, MIT (read 2026-11-29) | https://martinfowler.com/bl"
+  },
+  "https://github.com/gohugoio/hugo": {
+   "url": "https://github.com/gohugoio/hugo",
+   "occurrences": [
+    "fs-01.md:18"
+   ],
+   "context": "| 4 | Delivery architecture \u2014 10-year fallback generator | SUPERSEDED \u2014 see RECONCILIATION-ADR.md Hugo **0.170.1** retained only as a 10-year escape hatch, not as a day-one or fallback publisher (D2 C-01). | **v0.170.1**, 17 Nov 2026; v0.170.0 (13 Nov 2026) removed the \"extended\" build and LibSass, leaving one binary (Go 1.27.4) | https://gohugo.io/news/ \u00b7 https://github.com/gohugoio/hugo | One st"
+  },
+  "https://json-schema.org/specification": {
+   "url": "https://json-schema.org/specification",
+   "occurrences": [
+    "fs-01.md:23",
+    "fs-11.md:24",
+    "fs-12.md:21",
+    "fs-12.md:313",
+    "fs-12.md:316",
+    "fs-20.md:40",
+    "fs-20.md:69"
+   ],
+   "context": "| 9 | Data contracts / validation | JSON Schema **2020-12** for every structured research record (repo entries, practices, findings, tools) | **2020-12** current per json-schema.org; successor draft is in progress (IETF draft-bhutton-json-schema) | https://json-schema.org/specification | A machine-checkable definition of \"what counts as a verified row\" is how the FINAL-REPORT's \u226580% relevance gate"
+  },
+  "https://go.dev/dl/": {
+   "url": "https://go.dev/dl/",
+   "occurrences": [
+    "fs-01.md:29"
+   ],
+   "context": "| 15 | Implementation language durability | SUPERSEDED \u2014 see RECONCILIATION-ADR.md **TypeScript 7.0.x on Node 26 LTS** for JS/TS tooling; **Python 3.15.2** for corpus ETL; **Go 1.27.4** as a conditional single-binary option only; no Rust/Zig/Mojo/Bun/Deno for prestige (D2 C-03). | **go1.27.4** stable (featured download, go.dev/dl, read 2026-11-29); Go 1 source-level backward-compatibility guarante"
+  },
+  "https://www.npmjs.com/package/@11ty/eleventy": {
+   "url": "https://www.npmjs.com/package/@11ty/eleventy",
+   "occurrences": [
+    "fs-01.md:58"
+   ],
+   "context": "| **Eleventy v4 alpha as the primary generator** | `4.0.0-alpha.12` is on the canary tag; stable is `3.1.8` (3 Nov 2026). The project is now branded **Build Awesome** and `@awesome.me/buildawesome@latest` is `0.0.3` with no dependency on the real build \u2014 a live naming trap. Use as watch/alternative only, install `@11ty/eleventy` if used at all. | https://11ty.dev/docs/versions \u00b7 https://www.npmjs."
+  },
+  "https://nodejs.org/en/about/previous-releases": {
+   "url": "https://nodejs.org/en/about/previous-releases",
+   "occurrences": [
+    "fs-02.md:33",
+    "fs-04.md:22",
+    "fs-04.md:92",
+    "fs-21.md:19",
+    "fs-21.md:44"
+   ],
+   "context": "| 3 | **Primary runtime** | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 **Node.js 26.13.1 \"Lithium\" LTS, pinned exactly** as the JS/TS runtime in the reconciled stack (ADR D1/C-03); **Dependabot is the GitHub-native default** for dependency updates, with Renovate 45.4.0 only for multi-forge/grouped updates \u2014 never both bots (C-09). | **v26.13.1 \"Lithium\" (LTS)**, 11 Nov 2026 security release (ADR-pin"
+  },
+  "https://ziglang.org/download/": {
+   "url": "https://ziglang.org/download/",
+   "occurrences": [
+    "fs-02.md:37",
+    "fs-02.md:56"
+   ],
+   "context": "| 7 | **Experimental systems watch \u2014 NOT a foundation** | **Zig** | **0.17.1 stable** (2 Nov 2026); master is 0.18.0-dev (28 Nov 2026); MIT; Zig Software Foundation | https://ziglang.org/download/ | Attractive for tiny, dependency-free binaries and C interop; worth reading as a design influence. | Explicit cross-compilation model; no hidden runtime. | **Pre-1.0 with frequent breaking changes** \u2014 t"
+  },
+  "https://github.com/WebAssembly/WASI/releases": {
+   "url": "https://github.com/WebAssembly/WASI/releases",
+   "occurrences": [
+    "fs-02.md:41",
+    "fs-02.md:60"
+   ],
+   "context": "| 11 | **Portability target \u2014 system interface** | **WASI** | **0.3.2** (13 Oct 2026); WASI 0.3.0 ratified 11 Jun 2026 with native Component Model async; WASI 0.2 line still widely supported but superseded | https://github.com/WebAssembly/WASI/releases | Capability-based I/O matches the vision's \"no surveillance, local control\" stance: a plugin gets only the capabilities explicitly granted. | Comp"
+  },
+  "https://bun.com/blog": {
+   "url": "https://bun.com/blog",
+   "occurrences": [
+    "fs-02.md:45",
+    "fs-02.md:61"
+   ],
+   "context": "| 15 | **Runtime watch (declined for foundation)** | **Bun** | **v1.4.5** (security release, Nov 2026); 1.4 rewrote the runtime from Zig to Rust; **Bun has been acquired by Anthropic** (first-party blog) | https://bun.com/blog ; https://bun.com/blog/bun-in-rust.md | Fast install/test runner and built-in Markdown support could help a docs pipeline. | Node-compatible APIs mean low switching cost if "
+  },
+  "https://registry.npmjs.org/astro/latest": {
+   "url": "https://registry.npmjs.org/astro/latest",
+   "occurrences": [
+    "fs-03.md:17"
+   ],
+   "context": "| 1 | Interactive site framework \u2014 **CONDITIONAL, not day-one** (C-01) | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 **Astro 7.4.x** as an **optional island site only**, triggered by a real interactive-UI requirement or a reversibility drill. Day-one docs publisher is **MkDocs NG 1.11.3 + NG Material 9.8.2** (C-01), which publishes the 47-file, zero-frontmatter corpus with no content rewrite; **Hugo "
+  },
+  "https://web.dev/articles/webcomponents-org": {
+   "url": "https://web.dev/articles/webcomponents-org",
+   "occurrences": [
+    "fs-03.md:19"
+   ],
+   "context": "| 3 | Rendering baseline | **Zero-JS progressive enhancement / HTML-first** | Web-standard practice, no version \u2014 **stable**; Custom Elements Baseline \"widely available\" since Jan 2020 | https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements \u00b7 https://web.dev/articles/webcomponents-org | The knowledge base works with JavaScript disabled, on low-end devices and on slo"
+  },
+  "https://github.com/bigskysoftware/htmx/releases": {
+   "url": "https://github.com/bigskysoftware/htmx/releases",
+   "occurrences": [
+    "fs-03.md:22"
+   ],
+   "context": "| 6 | Hypermedia interactivity (alternative to islands for simple UI) | **htmx** | **4.0.2** (2026-11-18) on the `next`/4.x line; **2.0.11** remains the npm `latest` stable line (4.x becomes `latest` in 2027); 0BSD (2.x)/BSD-2-Clause (4.x) | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released \u00b7 https://github.com/bigskysoftware/htmx/releases \u00b7 https://htmx.org/ | Server-rendered "
+  },
+  "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components": {
+   "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components",
+   "occurrences": [
+    "fs-03.md:24",
+    "fs-03.md:40"
+   ],
+   "context": "| 8 | Server rendering model | **React Server Components (RSC)** | Stable within React 19.3.1; View Transitions and Fragment Refs stable in 19.3; RSC transport protocol hardened in 19.3.1 | https://react.dev/blog/2026/09/09/react-19-3 \u00b7 https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components \u00b7 https://github.com/react/react/releases | Moves rendering off the re"
+  },
+  "https://svelte.dev/blog/sveltekit-3-is-here": {
+   "url": "https://svelte.dev/blog/sveltekit-3-is-here",
+   "occurrences": [
+    "fs-03.md:27"
+   ],
+   "context": "| 11 | Svelte metaframework (conditional only) | **SvelteKit** | **3.4.1** (2026-11-25); major 3.0 stable 2026-10-01; MIT | https://svelte.dev/blog/sveltekit-3-is-here \u00b7 https://github.com/sveltejs/kit/releases \u00b7 https://svelte.dev/docs/kit | Best-in-class DX and web-standards-based routing/forms if the site grows into an app; good static-adapter story for self-hosting. | Framework-agnostic adapte"
+  },
+  "https://www.npmjs.com/package/vue": {
+   "url": "https://www.npmjs.com/package/vue",
+   "occurrences": [
+    "fs-03.md:29"
+   ],
+   "context": "| 13 | Alternative ecosystem (watch / contributor-pool hedge) | **Vue 3.5 + Nuxt 4.7** | Vue **3.5.46** (2026-11-20); Nuxt **4.7.0** (2026-11-23), v4 active; MIT | https://www.npmjs.com/package/vue \u00b7 https://github.com/nuxt/nuxt/releases \u00b7 https://endoflife.date/nuxt \u00b7 https://nuxt.com/blog/v4-7 | Very large, approachable contributor pool and excellent docs \u2014 useful if the design community already"
+  },
+  "https://www.infoq.com/news/2026/11/quik-2-streaming": {
+   "url": "https://www.infoq.com/news/2026/11/quik-2-streaming",
+   "occurrences": [
+    "fs-03.md:30"
+   ],
+   "context": "| 14 | Resumability (watch item, not production choice) | **Qwik** | **2.0.0-rc.5** (2026-11-09) on the RC line; stable line is 1.20.x; MIT, created at Builder.io, developed in public | https://next.qwik.dev/blog/qwik-2-rc \u00b7 https://qwik.dev/docs/concepts/resumable/ \u00b7 https://www.infoq.com/news/2026/11/quik-2-streaming | Resumability means no hydration at all \u2014 the theoretical ideal for a content-"
+  },
+  "https://nextjs.org/feed/security.xml": {
+   "url": "https://nextjs.org/feed/security.xml",
+   "occurrences": [
+    "fs-03.md:38"
+   ],
+   "context": "| **Next.js as the default site framework** | Stable 16.4.6, but three security releases in five weeks (2026-09-30, 2026-10-14, 2026-11-03), including a critical unauthenticated RCE fixed only in 15.5.28/16.4.1 | High maintenance/security burden for a mostly-static knowledge base; several fixes have no 14.x backport; Vercel-shaped caching and image features create hosting lock-in and data-egress r"
+  },
+  "https://www.typescriptlang.org/download": {
+   "url": "https://www.typescriptlang.org/download",
+   "occurrences": [
+    "fs-04.md:23"
+   ],
+   "context": "| 3 | Implementation and contract language | TypeScript | **7.0**, released 2026-07-08, stable production; native Go port, 8\u201312x faster builds; Apache-2.0-era Microsoft OSS | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ ; https://www.typescriptlang.org/download | Types are a human-readable, machine-checkable contract for the project's data model \u2014 exactly the \"standards-bas"
+  },
+  "https://www.postgresql.org/": {
+   "url": "https://www.postgresql.org/",
+   "occurrences": [
+    "fs-04.md:28"
+   ],
+   "context": "| 8 | Optional durable server database (only if \u00a73 Stage 1+ is reached) | PostgreSQL | **19.0**, GA 2026-11-19, supported to 2031-11-19; PostgreSQL Licence, global community governance | https://www.postgresql.org/ ; https://www.postgresql.org/support/versioning | If a shared, durable record is unavoidable, a self-hostable community-governed database with a 5-year support window keeps ownership wi"
+  },
+  "https://github.com/caddyserver/caddy/releases": {
+   "url": "https://github.com/caddyserver/caddy/releases",
+   "occurrences": [
+    "fs-04.md:31"
+   ],
+   "context": "| 11 | Self-hostable edge: TLS, static files, reverse proxy | Caddy | **v2.11.9**, released 2026-11-05, stable; Apache-2.0; written in Go | https://github.com/caddyserver/caddy/releases ; https://caddyserver.com/docs/install | Automatic HTTPS from one small Caddyfile lets a human host HUMANUXUI on their own machine with no cloud account and no vendor-specific console. | Single static binary, Docke"
+  },
+  "https://wasi.dev/releases": {
+   "url": "https://wasi.dev/releases",
+   "occurrences": [
+    "fs-04.md:34",
+    "fs-04.md:96"
+   ],
+   "context": "| 14 | Portable sandboxed plugin runtime | WebAssembly + WASI | **WASI 0.3.2** current stable (0.3.0 ratified 2026-06-11); W3C CG / Bytecode Alliance | https://wasi.dev/releases ; https://component-model.bytecodealliance.org/ | A third-party \"practice plugin\" can be run with capability-based access to exactly the files/network it needs, instead of being trusted with the host. Security that protect"
+  },
+  "https://www.python.org/downloads/": {
+   "url": "https://www.python.org/downloads/",
+   "occurrences": [
+    "fs-04.md:37",
+    "fs-04.md:93",
+    "fs-12.md:34",
+    "fs-12.md:317"
+   ],
+   "context": "| 17 | Optional data/ETL and research tooling runtime | Python | **3.15.2**, released 2026-10-25 (bugfix line, supported to 2031-10); **3.14.10** also current; PSF licence | https://www.python.org/downloads/ ; https://devguide.python.org/versions/ | The two certified research corpora are naturally processed with Python scripts; it keeps the research-to-site pipeline transparent and editable by non"
+  },
+  "https://endoflife.date/deno": {
+   "url": "https://endoflife.date/deno",
+   "occurrences": [
+    "fs-04.md:43",
+    "fs-04.md:90"
+   ],
+   "context": "- **Deno \u2014 v2.9.8** (2026-10-21, stable), https://github.com/denoland/deno/releases/tag/v2.9.8. Deno pioneered secure-by-default permissions and web-standard APIs, which matches the vision. However, **Deno announced it is joining Cloudflare** (2026-10-09), a transition to runtime maintenance with monthly bug-fix/security releases for one year and a **planned end of runtime development by the Deno "
+  },
+  "https://github.com/actions/checkout/releases": {
+   "url": "https://github.com/actions/checkout/releases",
+   "occurrences": [
+    "fs-05.md:24"
+   ],
+   "context": "| 2 | Checkout and untrusted-PR safety | `actions/checkout` | **v7.0.1** latest (2026-07-20, Node 24); v4\u2192v4.4.0, v5\u2192v5.1.0, v6\u2192v6.1.0 backports; v7 refuses fork-PR checkout under `pull_request_target`/`workflow_run` by default | https://github.com/actions/checkout/releases ; https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/ | Anti-surveillanc"
+  },
+  "https://crates.io/crates/just": {
+   "url": "https://crates.io/crates/just",
+   "occurrences": [
+    "fs-05.md:27"
+   ],
+   "context": "| 5 | One reproducible command surface | `just` (justfile) | **1.59.0** (stable, 2026-10-15), licence **CC0-1.0**, MSRV 1.89 | https://github.com/casey/just/releases/tag/1.59.0 ; https://crates.io/crates/just | A single `just verify` that runs doctor + structure + DOI + links + spot-check makes the gate legible to a designer who does not read YAML. This is the \"one config, one truth\" pattern prove"
+  },
+  "https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2": {
+   "url": "https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2",
+   "occurrences": [
+    "fs-05.md:31"
+   ],
+   "context": "| 9 | Link-liveness and negative controls | `lychee` | **0.24.2** stable (2026-05-01), Apache-2.0 OR MIT; `nightly` tag is pre-release; exit codes 0/1/2/3 | https://github.com/lycheeverse/lychee/releases/tag/lychee-v0.24.2 ; https://github.com/lycheeverse/lychee/blob/master/README.md | One async Rust binary checks all 1,566 GitHub links and every publisher URL locally, with per-host throttling, re"
+  },
+  "https://developers.openalex.org/api-reference/introduction": {
+   "url": "https://developers.openalex.org/api-reference/introduction",
+   "occurrences": [
+    "fs-05.md:34"
+   ],
+   "context": "| 12 | Fallback resolver, bulk DOI lookup and seeded sampling | OpenAlex API | OpenAPI **1.0.0**; free key recommended (30 req/s vs 10 keyless); bulk `filter=doi:a OR b OR \u2026` up to 100 per call; `sample=N&seed=N`; `/text` marked DEPRECATED | https://developers.openalex.org/api-reference/introduction ; https://help.openalex.org/api/authentication/ ; https://developers.openalex.org/guides/llm-quick-"
+  },
+  "https://github.com/evilmartians/lefthook/releases/tag/v2.2.4": {
+   "url": "https://github.com/evilmartians/lefthook/releases/tag/v2.2.4",
+   "occurrences": [
+    "fs-05.md:37"
+   ],
+   "context": "| 15 | Fast local pre-commit checks | lefthook | **v2.2.4** (2026-11-26), MIT | https://github.com/evilmartians/lefthook/releases/tag/v2.2.4 | A pre-commit hook that checks table structure, placeholder URLs and secret scanning gives designers immediate, calm feedback \u2014 before a broken row reaches the shared branch. | One `lefthook.yml` is committed and works the same on every machine; no per-devel"
+  },
+  "https://nixos.org/download/": {
+   "url": "https://nixos.org/download/",
+   "occurrences": [
+    "fs-05.md:41"
+   ],
+   "context": "| 19 | Reproducible tool environment | Nix (package manager) | **2.36.0** stable (official download page, 2026-11); NixOS 26.11; flake-based dev shell available for lychee | https://nixos.org/download/ | Bit-for-bit reproducible verification environment: in five years, `nix develop` can reproduce the exact `just`/`lychee`/Python used to certify a claim \u2014 the strongest form of \"standards-based and "
+  },
+  "https://github.com/casey/just": {
+   "url": "https://github.com/casey/just",
+   "occurrences": [
+    "fs-05.md:281"
+   ],
+   "context": "- **Unpinned `just.systems/install.sh` on CI.** Its own README warns the GitHub API calls are per-IP rate-limited on shared runners; use `--tag 1.59.0` or a package manager. Source: https://github.com/casey/just ."
+  },
+  "https://github.com/gohugoio/hugo/releases/tag/v0.170.1": {
+   "url": "https://github.com/gohugoio/hugo/releases/tag/v0.170.1",
+   "occurrences": [
+    "fs-06.md:26"
+   ],
+   "context": "| 3 | Day-one publisher / deployment-agnostic build output | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 **MkDocs NG 1.11.3 + NG Material 9.8.2** is the day-one publisher (C-01); Hugo 0.170.1 is retained only as the 10-year single-binary escape hatch, not the day-one choice | MkDocs NG 1.11.3 + NG Material 9.8.2 (adopted from RECONCILIATION-ADR.md \u00a7D1/C-01; not re-verified in this pass). Hugo 0.170.1"
+  },
+  "https://docs.gitlab.com/user/project/pages/": {
+   "url": "https://docs.gitlab.com/user/project/pages/",
+   "occurrences": [
+    "fs-06.md:30"
+   ],
+   "context": "| 7 | Second forge fallback | GitLab Pages (CI-driven, custom domains, automatic TLS) | GitLab.com: 1 GB max site size, up to 150 custom domains per Pages site; GA | https://docs.gitlab.com/user/project/pages/ and https://docs.gitlab.com/administration/instance_limits/ | GitLab is open core with a self-managed option, so the whole pipeline can move off Big Tech if the community wants sovereignty. "
+  },
+  "https://letsencrypt.org/about/": {
+   "url": "https://letsencrypt.org/about/",
+   "occurrences": [
+    "fs-06.md:34"
+   ],
+   "context": "| 11 | Self-hosted TLS on a custom domain | Let's Encrypt / ACME (automated via Caddy) | GA; free, automated, open CA run by non-profit ISRG; ACME is a published open standard | https://letsencrypt.org/about/ | Free, transparent, open certificates let a home server offer HTTPS with no corporate gatekeeper \u2014 privacy-respecting by design. | Open protocol + multiple ACME client implementations means "
+  },
+  "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-legacy-plans/legacy-pricing-plans": {
+   "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-legacy-plans/legacy-pricing-plans",
+   "occurrences": [
+    "fs-06.md:47"
+   ],
+   "context": "| **Budgeting on Netlify's old free tier** | The \"100 GB bandwidth + 300 build minutes, free forever\" model has been replaced. Current free plan is 300 credits/month with hard caps; 15 credits per production deploy, 20 credits/GB bandwidth. Treat any plan that can pause a public knowledge base mid-month as a preview-only tool. | https://www.netlify.com/pricing/ and https://docs.netlify.com/manage/"
+  },
+  "https://www.conventionalcommits.org/en/v1.0.0/": {
+   "url": "https://www.conventionalcommits.org/en/v1.0.0/",
+   "occurrences": [
+    "fs-07.md:24",
+    "fs-22.md:66"
+   ],
+   "context": "| 6 | Commit-message convention | Conventional Commits | 1.0.0 (stable since 2019; unchanged \u2014 spec file last edited 2026-03-11) | https://www.conventionalcommits.org/en/v1.0.0/ | Human- and machine-readable history; lets changelogs and version bumps be derived automatically so evidence updates are legible to non-engineers | Dovetails with SemVer and release tools; deliberately a small grammar \u2014 o"
+  },
+  "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository": {
+   "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository",
+   "occurrences": [
+    "fs-07.md:29",
+    "fs-26.md:19"
+   ],
+   "context": "| 11 | Pull-request contract | Evidence PR template (`.github/pull_request_template.md` + variants) | Feature, not versioned; multiple templates supported | https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository | Prompts exactly what HUMANUXUI needs: human problem addressed, source link, before/after"
+  },
+  "https://git-lfs.com/": {
+   "url": "https://git-lfs.com/",
+   "occurrences": [
+    "fs-07.md:34",
+    "fs-07.md:49"
+   ],
+   "context": "| 16 | Design-source versioning & per-file licensing | Plain open formats (SVG/Markdown/JSON) in Git; Git LFS only for unavoidable binaries; REUSE for per-file headers | Git LFS 3.8.1 (2026-10-22, four CVEs fixed); REUSE spec 3.3 / tool 6.3.x | https://git-lfs.com/ ; https://reuse.software/spec-3.3 | Diffable text design sources let a designer review changes in a browser; REUSE puts copyright+lice"
+  },
+  "https://ospo.docs.cern.ch/recommendations/CLAs-and-DCOs": {
+   "url": "https://ospo.docs.cern.ch/recommendations/CLAs-and-DCOs",
+   "occurrences": [
+    "fs-07.md:42",
+    "fs-23.md:43"
+   ],
+   "context": "| **CLA (Contributor License Agreement) as default** | A contract with copyright transfer creates friction, needs employer permission, and is unpopular with developer/designer communities. For a beginner-facing project it is an active deterrent. DCO 1.1 is the recommended lightweight alternative (CERN, FINOS, LF all default to DCO). Revisit only if a corporate contributor later demands re-licensin"
+  },
+  "https://ecma-international.org/publications-and-standards/standards/ecma-424": {
+   "url": "https://ecma-international.org/publications-and-standards/standards/ecma-424",
+   "occurrences": [
+    "fs-08.md:17"
+   ],
+   "context": "| 1 | SBOM format \u2014 primary | **CycloneDX JSON** (OWASP / Ecma TC54) | **1.7** released 2025-10-21; latest patch **1.7.2** (schema fix) = ECMA-424 **2nd ed., Dec 2025**. Stable. 2.0 announced, not final. | https://cyclonedx.org/specification/overview/ ; https://ecma-international.org/publications-and-standards/standards/ecma-424 | Open standard backed by a foundation (OWASP) and an international s"
+  },
+  "https://github.com/google/osv-scanner/releases": {
+   "url": "https://github.com/google/osv-scanner/releases",
+   "occurrences": [
+    "fs-08.md:20"
+   ],
+   "context": "| 4 | Vulnerability data + scanning | **OSV.dev + OSV-Scanner** (Google / OpenSSF OSV schema) | **OSV-Scanner v2.7.1**, released 2026-11-09 (stable). OpenSSF OSV Schema; aggregator includes GitHub Advisories, PyPA, RustSec, GSD. Apache-2.0. | https://github.com/google/osv-scanner/releases ; https://osv.dev/ ; https://google.github.io/osv-scanner | Distributed, open, auditable advisory data \u2014 every"
+  },
+  "https://github.com/slsa-framework/slsa": {
+   "url": "https://github.com/slsa-framework/slsa",
+   "occurrences": [
+    "fs-08.md:22"
+   ],
+   "context": "| 6 | Supply-chain framework \u2014 realistic target | **SLSA**, target **Build L2** (provenance) now; L3 only if a real release pipeline appears | **v1.2**, approved 2025-11-12/24, current; v1.1 and v1.0 retired. Backwards compatible with v1.1. OpenSSF project, Community Specification License 1.0 / Apache-2.0. | https://slsa.dev/spec/v1.2/ ; https://slsa.dev/ ; https://github.com/slsa-framework/slsa |"
+  },
+  "https://docs.sigstore.dev/cosign/system_config/installation/": {
+   "url": "https://docs.sigstore.dev/cosign/system_config/installation/",
+   "occurrences": [
+    "fs-08.md:26"
+   ],
+   "context": "| 10 | Release artifact signing (only when shipping files people run) | **Sigstore cosign**, keyless (Fulcio + Rekor v2) | **Cosign v3.x \u2014 pin whatever you actually install** (sources disagree: official releases 3.1.4, Homebrew 3.1.6, aggregator 3.1.5). Apache-2.0. The load-bearing claim is the v3 standard bundle format, not a patch number. | https://github.com/sigstore/cosign/releases ; https://d"
+  },
+  "https://github.com/gitleaks/gitleaks/releases": {
+   "url": "https://github.com/gitleaks/gitleaks/releases",
+   "occurrences": [
+    "fs-08.md:29"
+   ],
+   "context": "| 13 | Secret scanning in hooks / CI | **Gitleaks v8.30.1** pinned, as the stable baseline; **Betterleaks v1.10.1** as watch; **TruffleHog v3.100.1** only if live verification is wanted | Gitleaks v8.30.1 (2026-03-21) \u2014 README now says **feature complete, security patches only**. Betterleaks v1.10.1 (MIT, active successor by the original Gitleaks author); v2 RC not stable. TruffleHog v3.100.1 (202"
+  },
+  "https://docs.renovatebot.com/upgrade-best-practices": {
+   "url": "https://docs.renovatebot.com/upgrade-best-practices",
+   "occurrences": [
+    "fs-08.md:31"
+   ],
+   "context": "| 15 | Multi-forge / high-control update automation (conditional) | **SUPERSEDED \u2014 see RECONCILIATION-ADR.md** \u2014 **Dependabot is the GitHub-native default (see r14); Mend Renovate CLI v45.4.0 only when multi-forge or grouped updates become a real requirement \u2014 never run both bots.** | **v45.4.0** if Renovate is chosen (ADR C-09 pin). Only the latest major is supported. AGPL-3.0-only. | https://git"
+  },
+  "https://github.com/ossf/scorecard/releases": {
+   "url": "https://github.com/ossf/scorecard/releases",
+   "occurrences": [
+    "fs-08.md:34"
+   ],
+   "context": "| 18 | Security-posture measurement | **SUPERSEDED \u2014 see RECONCILIATION-ADR.md** \u2014 **OpenSSF Scorecard** CLI + official GitHub Action (**pin scorecard-action v2.6.0**, ADR C-15) | CLI **v5.7.0** (2026-11-19); Action **v2.6.0** (ADR C-15 pin). Apache-2.0, OpenSSF, hosted scans on AboutCode Foundation infrastructure. | https://github.com/ossf/scorecard/releases ; https://github.com/ossf/scorecard-ac"
+  },
+  "https://pkg.go.dev/github.com/slsa-framework/verifier": {
+   "url": "https://pkg.go.dev/github.com/slsa-framework/verifier",
+   "occurrences": [
+    "fs-08.md:45"
+   ],
+   "context": "| **`slsa-framework/slsa-verifier` as a new dependency** | Its own README states: \"This project is no longer actively maintained.\" Last stable v2.7.1 (2025-06-27). Official guidance is to generate with GitHub artifact attestations and verify with `gh attestation verify`. A fresh replacement CLI (`slsa-framework/verifier` v0.1.2, 2026-11-22) exists but is pre-1.0. | https://github.com/slsa-framewor"
+  },
+  "https://crates.io/docs/trusted-publishing": {
+   "url": "https://crates.io/docs/trusted-publishing",
+   "occurrences": [
+    "fs-08.md:48"
+   ],
+   "context": "| **Long-lived npm / PyPI / crates.io publish tokens; PGP-signed PyPI uploads** | Trusted Publishing exchanges them for short-lived OIDC tokens (npm 15-min style; PyPI 15 min; crates.io 30 min). PyPI stopped accepting PGP signatures in 2023; npm generates provenance by default for OIDC publishes from public repos. Keeping static tokens is the highest-value credential an attacker can steal. | https"
+  },
+  "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1": {
+   "url": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1",
+   "occurrences": [
+    "fs-09.md:19",
+    "fs-10.md:26"
+   ],
+   "context": "| 3 | Secret scanning \u2014 local + CI gate | gitleaks | v8.30.1, stable; published 2026-03-21 (verified from official release) | https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1 | Fast, offline, single-binary scanning of the Markdown corpus and any future code with no data egress \u2014 aligned with local-first, anti-surveillance design. | Self-hostable, no service dependency, broad detector set,"
+  },
+  "https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.27.5/": {
+   "url": "https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.27.5/",
+   "occurrences": [
+    "fs-09.md:26"
+   ],
+   "context": "| 10 | SAST \u2014 TypeScript + Python, primary | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u00b7 CodeQL via GitHub code scanning (default setup), with **CodeQL CLI v2.x \u2014 re-verify and pin the exact version at adoption (snapshots one week apart: 2.27.5 / 2.27.6)** | CodeQL CLI v2.x \u2014 re-verify and pin the exact version at adoption (snapshots one week apart: 2.27.5 / 2.27.6); code scanning free on public repo"
+  },
+  "https://github.com/fsfe/reuse-tool/blob/main/CHANGELOG.md": {
+   "url": "https://github.com/fsfe/reuse-tool/blob/main/CHANGELOG.md",
+   "occurrences": [
+    "fs-09.md:31",
+    "fs-23.md:22"
+   ],
+   "context": "| 15 | Licence hygiene \u2014 every file | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u00b7 REUSE (FSFE) CLI, **pinned to 6.3.0** (not 6.2.0), with REUSE spec 3.3 (ADR C-07) | v6.3.0, released 2026-10-30; stable; Python 3.10+; spec 3.3; pin it rather than track `latest` | https://github.com/fsfe/reuse-tool/blob/main/CHANGELOG.md \u00b7 https://pypi.org/project/reuse/ | Machine-checkable SPDX headers on every file m"
+  },
+  "https://github.com/step-security/harden-runner/releases/tag/v2.23.0": {
+   "url": "https://github.com/step-security/harden-runner/releases/tag/v2.23.0",
+   "occurrences": [
+    "fs-09.md:35"
+   ],
+   "context": "| 19 | CI hardening \u2014 runner + egress | step-security/harden-runner | v2.23.0, stable, immutable release; published 2026-11-18 (verified from official release) | https://github.com/step-security/harden-runner/releases/tag/v2.23.0 | Adds egress observation/blocking and action-pinning enforcement to CI so a compromised dependency cannot quietly exfiltrate research data or tokens \u2014 defensive, not sur"
+  },
+  "https://github.com/renovatebot/renovate": {
+   "url": "https://github.com/renovatebot/renovate",
+   "occurrences": [
+    "fs-09.md:47"
+   ],
+   "context": "- **AGPL/GPL tools vendored into distributed artifacts.** TruffleHog and Renovate are AGPL-3.0. Running them in CI is fine; copying them into a shipped repo/release would attach copyleft obligations to the project. Sources: https://github.com/trufflesecurity/trufflehog \u00b7 https://github.com/renovatebot/renovate"
+  },
+  "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action": {
+   "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action",
+   "occurrences": [
+    "fs-10.md:23"
+   ],
+   "context": "| 6 | Dependency review at PR time | GitHub `dependency-review-action` (+ Dependabot version updates with a cooldown) | **actions/dependency-review-action@v4**, documented current in GitHub's official how-to (2026-11); Dependabot built into GitHub | https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action | Blocks "
+  },
+  "https://docs.semgrep.dev/metrics.md": {
+   "url": "https://docs.semgrep.dev/metrics.md",
+   "occurrences": [
+    "fs-10.md:41",
+    "fs-10.md:42"
+   ],
+   "context": "| Semgrep Registry configs (`--config=p/ci`) or `semgrep login && semgrep ci` in our CI | Registry configs turn on telemetry; logged-in scans send scan data, findings data and contributor identity/commit metadata to Semgrep's cloud. Direct conflict with \"the project must not become a data collector\". Use local rule files plus `--metrics off` / `SEMGREP_SEND_METRICS=off` and `--disable-version-chec"
+  },
+  "https://github.github.com/gfm/": {
+   "url": "https://github.github.com/gfm/",
+   "occurrences": [
+    "fs-11.md:15"
+   ],
+   "context": "| 1 | Canonical source format | CommonMark + GFM pipe tables (plain `.md`) | CommonMark **0.31.2** (2024-01-28, current); GFM **0.29-gfm** (2019-04-06, current, stable). Both CC BY-SA 4.0 specs. | https://spec.commonmark.org/ ; https://github.github.com/gfm/ | The most portable, vendor-neutral, human-readable format possible: the 47 existing files already conform, so the source stays owned by the "
+  },
+  "https://registry.npmjs.org/vitepress/latest": {
+   "url": "https://registry.npmjs.org/vitepress/latest",
+   "occurrences": [
+    "fs-11.md:19"
+   ],
+   "context": "| 5 | Modern JS-based alternative (if the project chooses a Vite/Node stack) | **VitePress** | **1.6.4** (npm latest); MIT; Vue/Vite powered static-site generator; a `2.0.0-alpha.21` line is published alongside and must be avoided. | https://registry.npmjs.org/vitepress/latest ; https://vitepress.dev/guide/frontmatter | YAML frontmatter is **supported but optional** (parsed with gray-matter); ther"
+  },
+  "https://pypi.org/project/sphinx/": {
+   "url": "https://pypi.org/project/sphinx/",
+   "occurrences": [
+    "fs-11.md:22"
+   ],
+   "context": "| 8 | Print/PDF-first alternative | **Sphinx** | **9.2.0** on PyPI (current); requires Python \u22653.13. PyPI JSON `license` field was empty \u2014 licence not re-verified here. | https://pypi.org/project/sphinx/ ; https://pypi.org/pypi/sphinx/json | The most mature path to high-quality PDF/LaTeX and cross-referenced technical reference output, which matters for offline, accessible distribution of a resear"
+  },
+  "https://diataxis.fr/": {
+   "url": "https://diataxis.fr/",
+   "occurrences": [
+    "fs-11.md:27"
+   ],
+   "context": "| 13 | Information architecture | **Di\u00e1taxis** (tutorials / how-to / reference / explanation) | Living framework, no version number; site content current through 2026 (pages edited Aug 2026). | https://diataxis.fr/ | The corpus currently mixes all four needs into research tables and reports. Di\u00e1taxis gives a lightweight, vendor-neutral way to organise 47 files so designers can find \"learn\", \"do\", "
+  },
+  "https://pypi.org/project/mkdocs/json": {
+   "url": "https://pypi.org/project/mkdocs/json",
+   "occurrences": [
+    "fs-11.md:37"
+   ],
+   "context": "| **Upstream MkDocs 1.6.1 as the runtime** | Last 1.x release was 2024-08-30; upstream has had no 1.x release since. Choosing it knowingly adopts an unmaintained core when maintained, drop-in forks exist. | https://pypi.org/project/mkdocs-ng/ (official project description) ; https://pypi.org/project/mkdocs/json |"
+  },
+  "https://github.com/ajv-validator/ajv/releases": {
+   "url": "https://github.com/ajv-validator/ajv/releases",
+   "occurrences": [
+    "fs-12.md:24"
+   ],
+   "context": "| 6 | JSON Schema validation in JS tooling | Ajv | v8.20.0, stable (2026-04-24); MIT licence | https://github.com/ajv-validator/ajv/releases | Independent, standard-dialect validator: use it to prove the site's copy of the canon satisfies the published 2020-12 schema, not merely the TS type. | Long-lived reference implementation of the standard; draft-2020-12 support is explicit. | Slower-moving t"
+  },
+  "https://www.w3.org/TR/sparql11-query/": {
+   "url": "https://www.w3.org/TR/sparql11-query/",
+   "occurrences": [
+    "fs-12.md:30"
+   ],
+   "context": "| 12 | Graph modelling of the evidence network | W3C RDF 1.1 with Turtle serialisation and SPARQL 1.1 queries | SPARQL 1.1, W3C Recommendation 21 March 2013; stable, endorsed by W3C | https://www.w3.org/TR/sparql11-query/ | Graph-shaped questions (\"show every finding that supports a human-first path and was downgraded after replication failure\") are natural graph traversals; RDF uses stable IRIs d"
+  },
+  "https://humanuxui.org/schemas/repo-entry.schema.json\"": {
+   "url": "https://humanuxui.org/schemas/repo-entry.schema.json\"",
+   "occurrences": [
+    "fs-12.md:193"
+   ],
+   "context": "  \"$id\": \"https://humanuxui.org/schemas/repo-entry.schema.json\","
+  },
+  "https://json-schema.org/draft/2020-12/schema": {
+   "url": "https://json-schema.org/draft/2020-12/schema",
+   "occurrences": [
+    "fs-12.md:326",
+    "fs-20.md:69"
+   ],
+   "context": "2. **Stage 1 \u2014 define the contract before code.** Add `schemas/finding.schema.json` and `schemas/repo-entry.schema.json` from \u00a73, pin `https://json-schema.org/draft/2020-12/schema`, and check them into Git. Write a short `schemas/VOCABULARY.md` ratifying the six verbs, vision clauses, confidence and audit-verdict enums \u2014 including the explicit `MEDIUM-HIGH \u2192 MEDIUM + note` normalisation rule."
+  },
+  "https://www.sqlite.org/news.html": {
+   "url": "https://www.sqlite.org/news.html",
+   "occurrences": [
+    "fs-13.md:27"
+   ],
+   "context": "| 5 | Primary embedded SQL engine | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 **SQLite WASM** (`@sqlite.org/sqlite-wasm@3.54.1-build1`) | Pin **`@sqlite.org/sqlite-wasm@3.54.1-build1`** \u2014 engine **3.54.1** (npm `latest`, 2026-10-19); wrapper package Apache-2.0, SQLite core public domain; stable. The **3.55.0** WASM news item (2026-11-01) is a **watch signal only** \u2014 do not adopt until an official 3"
+  },
+  "https://pglite.dev": {
+   "url": "https://pglite.dev",
+   "occurrences": [
+    "fs-13.md:30"
+   ],
+   "context": "| 8 | Embedded Postgres (when SQL fidelity matters) | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 **PGlite** | Pin npm **0.6.1** in a lockfile (published ~2026-11); Postgres **18.7** engine (2026-11-19); Apache-2.0; **pre-1.0 \u2014 treat as alpha for production** | https://github.com/electric-sql/pglite \u00b7 https://registry.npmjs.org/@electric-sql/pglite/latest \u00b7 https://pglite.dev | Full Postgres \u2014 extens"
+  },
+  "https://docs.yjs.dev": {
+   "url": "https://docs.yjs.dev",
+   "occurrences": [
+    "fs-13.md:32"
+   ],
+   "context": "| 10 | Multi-device / collaborative merging | **Yjs** | **13.6.33** stable on npm; MIT; a `14.0.0-rc.*` line exists on main \u2014 mark v14 as experimental watch, not primary | https://github.com/yjs/yjs \u00b7 https://registry.npmjs.org/yjs/latest \u00b7 https://docs.yjs.dev | Mature CRDT with the widest editor/framework binding ecosystem; merges concurrent offline edits without a central authority. Ideal if HU"
+  },
+  "https://tanstack.com/blog/tanstack-db-1.0-rc1-going-all-in-on-oracles": {
+   "url": "https://tanstack.com/blog/tanstack-db-1.0-rc1-going-all-in-on-oracles",
+   "occurrences": [
+    "fs-13.md:35"
+   ],
+   "context": "| 13 | Reactive client data layer | **TanStack DB** | **1.0.0-rc.1.6** (npm, 2026-11-27); MIT; release-candidate, approaching 1.0 | https://github.com/TanStack/db/releases \u00b7 https://tanstack.com/blog/tanstack-db-1.0-rc1-going-all-in-on-oracles \u00b7 https://www.npmjs.com/package/@tanstack/db | Typed collections, sub-millisecond live queries and optimistic writes take the network off the interaction pa"
+  },
+  "https://parquet.apache.org/": {
+   "url": "https://parquet.apache.org/",
+   "occurrences": [
+    "fs-13.md:37",
+    "fs-13.md:66"
+   ],
+   "context": "| 15 | Durable, portable data formats | **SQLite file format**, **Apache Parquet / Arrow**, **JSON (RFC 8259)** | All stable open formats: SQLite format public domain and stable through 2050; Parquet a top-level Apache project; JSON RFC 8259 | https://www.sqlite.org/fileformat2.html \u00b7 https://parquet.apache.org/ \u00b7 https://www.rfc-editor.org/rfc/rfc8259 | Guarantees the user can take their work els"
+  },
+  "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts": {
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts",
+   "occurrences": [
+    "fs-14.md:16"
+   ],
+   "context": "| 4 | Human-selected workflows: MCP Prompts | `prompts/list` + `prompts/get`, e.g. `design_brief_for_problem`, `compare_practices`, `audit_path_against_findings` | **`2026-07-28`** server Prompts spec; prompts are explicitly **user-controlled**. Stable. | https://modelcontextprotocol.io/specification/2026-07-28/server/prompts | The human explicitly invokes the workflow; the AI does the synthesis. "
+  },
+  "https://llmstxt.org/changes.html": {
+   "url": "https://llmstxt.org/changes.html",
+   "occurrences": [
+    "fs-14.md:22",
+    "fs-14.md:41",
+    "fs-14.md:66",
+    "fs-16.md:61"
+   ],
+   "context": "| 10 | Content negotiation / Markdown twins | `rel=\"alternate\" type=\"text/markdown\"` and `rel=\"describedby\"` as HTML `<link>` or HTTP `Link:` headers; `page.md` or `page.html.md` | llms.txt **v2/v2.1** link-relation convention; stable within the proposal as of 2026-11. | https://llmstxt.org/changes.html | The literal \"best of both worlds\": humans keep the designed HTML page, agents get clean Markd"
+  },
+  "https://developer.chrome.com/docs/ai/webmcp": {
+   "url": "https://developer.chrome.com/docs/ai/webmcp",
+   "occurrences": [
+    "fs-14.md:29",
+    "fs-16.md:32",
+    "fs-16.md:69",
+    "fs-16.md:77"
+   ],
+   "context": "| 17 | In-page agent tools (watch / progressive enhancement only) | WebMCP Imperative API (`document.modelContext.registerTool()`); Declarative form annotations as a watch item | **Proposed web standard**, Chrome origin trial from Chrome **149**; Chrome docs updated 2026-10-07. GitHub spec is experimental (\ud83e\uddea). **Discrepancy**: Chrome documents a Declarative API; the webmachinelearning README says "
+  },
+  "https://www.w3.org/groups/wg/json-ld/publications": {
+   "url": "https://www.w3.org/groups/wg/json-ld/publications",
+   "occurrences": [
+    "fs-14.md:42"
+   ],
+   "context": "| JSON-LD 1.0 (2014) and JSON-LD 1.2 / CBOR-LD / YAML-LD drafts as production targets | 1.0 was superseded by the 1.1 Recommendation; 1.2 and the new serialisations are still in the W3C pipeline (1.2 expected Q4 2027). | https://www.w3.org/groups/wg/json-ld/publications |"
+  },
+  "https://github.com/ggml-org/whisper.cpp/releases/latest": {
+   "url": "https://github.com/ggml-org/whisper.cpp/releases/latest",
+   "occurrences": [
+    "fs-15.md:16"
+   ],
+   "context": "| 3 | Private speech interaction (transcription) | **whisper.cpp** (MIT, ggml-org) | **v1.9.6**, stable release 2026-11-23 | [github.com/ggml-org/whisper.cpp/releases/latest](https://github.com/ggml-org/whisper.cpp/releases/latest) | Voice notes, dictation and captions can be transcribed on-device, so a designer's unreleased research never reaches a hosted ASR service. Also has a WebGPU/WASM examp"
+  },
+  "https://registry.npmjs.org/onnxruntime-web/latest": {
+   "url": "https://registry.npmjs.org/onnxruntime-web/latest",
+   "occurrences": [
+    "fs-15.md:22"
+   ],
+   "context": "| 9 | Portable inference substrate for custom models | **ONNX Runtime Web / `onnxruntime-web`** (MIT, Microsoft) | **1.31.1**, stable npm latest (MIT) | [registry.npmjs.org/onnxruntime-web/latest](https://registry.npmjs.org/onnxruntime-web/latest) | WASM/WebGPU execution of standard ONNX graphs; lets HUMANUXUI ship small private classifiers or embedders without writing a runtime. | ONNX is an open"
+  },
+  "https://registry.npmjs.org/@assistant-ui/react/latest": {
+   "url": "https://registry.npmjs.org/@assistant-ui/react/latest",
+   "occurrences": [
+    "fs-15.md:28"
+   ],
+   "context": "| 15 | Human-in-the-loop chat components | **assistant-ui** (MIT, AgentbaseAI) | **`@assistant-ui/react` 0.15.38**, npm latest, MIT (published Nov 2026) | [registry.npmjs.org/@assistant-ui/react/latest](https://registry.npmjs.org/@assistant-ui/react/latest) | Ships approval cards, tool-call UI, message editing, branching and regeneration \u2014 the concrete implementation of path 28's \"override and cor"
+  },
+  "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html": {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+   "occurrences": [
+    "fs-15.md:33"
+   ],
+   "context": "| 20 | Provenance for AI-assisted outputs | **C2PA Content Credentials** (C2PA, CC BY 4.0 specification) | **2.5**, published October 2026 (prior 2.4 April 2026); spec text CC BY 4.0 | [spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html) | Digitally signed manifests record what an asse"
+  },
+  "https://www.rfc-editor.org/rfc/rfc9421": {
+   "url": "https://www.rfc-editor.org/rfc/rfc9421",
+   "occurrences": [
+    "fs-16.md:20",
+    "fs-16.md:70"
+   ],
+   "context": "| HTTP Message Signatures | **Actual IETF standard-track RFC** \u2014 RFC 9421, *Proposed Standard*, Feb 2024 | https://www.rfc-editor.org/rfc/rfc9421 |"
+  },
+  "https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/": {
+   "url": "https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/",
+   "occurrences": [
+    "fs-16.md:30",
+    "fs-16.md:58",
+    "fs-16.md:78",
+    "fs-16.md:79"
+   ],
+   "context": "| `__usage_ai-training` policy token | **Individual Internet-Draft only** \u2014 `draft-kelley-aipref-training-preference-signal-01`, 16 Nov 2026, author Kevin Kelley (Anthropic); Datatracker states: \"This I-D is not endorsed by the IETF and has no formal standing in the IETF standards process.\" Anthropic began honouring it 30 Oct 2026 | https://datatracker.ietf.org/doc/draft-kelley-aipref-training-pre"
+  },
+  "https://docs.perplexity.ai/docs/resources/perplexity-crawlers": {
+   "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+   "occurrences": [
+    "fs-16.md:55",
+    "fs-16.md:80"
+   ],
+   "context": "| 4 | Perplexity crawler split | Allow `PerplexityBot` (search + citation, explicitly *not* foundation-model training); decide separately on user-driven `Perplexity-User` | PerplexityBot/1.0 UA example; published IP ranges endpoints; up to 24 h to reflect robots.txt changes; WAF guidance provided | https://docs.perplexity.ai/docs/resources/perplexity-crawlers | Direct citation traffic source for d"
+  },
+  "https://github.com/google/robotstxt": {
+   "url": "https://github.com/google/robotstxt",
+   "occurrences": [
+    "fs-16.md:70"
+   ],
+   "context": "| 19 | Verification and enforcement | Use Google's open-source robots parser for CI checks; verify crawler identity with published IP ranges and Web Bot Auth; use edge behaviour policies only where the initiator has chosen to enforce | `google/robotstxt` C++14 library, Apache-2.0, includes a binary with exit 0=ALLOWED / 1=DISALLOWED. RFC 9421 HTTP Message Signatures, IETF Proposed Standard, Feb 20"
+  },
+  "https://'": {
+   "url": "https://'",
+   "occurrences": [
+    "fs-16.md:119",
+    "fs-16.md:134"
+   ],
+   "context": "grep -Eq '^Sitemap: https://' /tmp/robots.txt"
+  },
+  "https://registry.npmjs.org/jest-axe/latest": {
+   "url": "https://registry.npmjs.org/jest-axe/latest",
+   "occurrences": [
+    "fs-17.md:23"
+   ],
+   "context": "| 3 | Component unit tests | **jest-axe** | **11.0.0** \u2014 stable, published 2026-07-26. MIT. Community-maintained (Nick Colley). Depends on axe-core 4.12.1, supports Jest 30, Node \u226518. | https://registry.npmjs.org/jest-axe/latest ; https://github.com/NickColley/jest-axe/releases | Puts an accessibility assertion at the smallest unit, so exclusion is caught before a component reaches the docs site. "
+  },
+  "https://www.npmjs.com/package/@lhci/cli": {
+   "url": "https://www.npmjs.com/package/@lhci/cli",
+   "occurrences": [
+    "fs-17.md:26"
+   ],
+   "context": "| 6 | CI regression gate (with a hard label) | **Lighthouse CI \u2014 @lhci/cli** | **0.16.1** \u2014 stable, published ~2026-11-12. Apache-2.0. Google / Chrome team. Official releases show v0.16.0 tagged 2026-11-02. | https://www.npmjs.com/package/@lhci/cli ; https://github.com/GoogleChrome/lighthouse-ci/releases ; https://developer.chrome.com/docs/lighthouse/accessibility/ | Excellent at \"did this commit "
+  },
+  "https://www.nvaccess.org/download/": {
+   "url": "https://www.nvaccess.org/download/",
+   "occurrences": [
+    "fs-17.md:29",
+    "fs-17.md:65"
+   ],
+   "context": "| 9 | Manual AT reference \u2014 Windows | **NVDA** | **2026.3.1** \u2014 current stable from the official download page (Windows 10+). Free; **modified GPL-2.0-or-later**. Governance: NV Access, a registered charity, with global community contributors. | https://www.nvaccess.org/download/ ; https://github.com/nvaccess/nvda | Free, open, user-owned, no telemetry business model \u2014 perfectly aligned with anti-"
+  },
+  "https://www.w3.org/WAI/ARIA/apg/": {
+   "url": "https://www.w3.org/WAI/ARIA/apg/",
+   "occurrences": [
+    "fs-17.md:34"
+   ],
+   "context": "| 14 | Widget design patterns (guardrail for \"unseen-before\" UI) | **ARIA Authoring Practices Guide (APG)** | W3C WAI living guide \u2014 **no numeric version**; continuously revised by the APG Task Force. Guidance + functional examples + AT support tables. Not a normative standard. | https://www.w3.org/WAI/ARIA/apg/ ; https://www.w3.org/WAI/ARIA/apg/about/ | The Vision wants to re-imagine interaction;"
+  },
+  "https://www.designtokens.org/faq/": {
+   "url": "https://www.designtokens.org/faq/",
+   "occurrences": [
+    "fs-18.md:11",
+    "fs-18.md:36"
+   ],
+   "context": "| 1 | Token interchange format | W3C DTCG Design Tokens Format Module (`$value` / `$type` / `$description`, aliases via `{group.token}`) | **2025.10**, published 2025-10-28, marked **Stable** \u2014 a Final Community Group Report, explicitly **not** on the W3C Standards Track. 7 primitive + 6 composite types. | https://www.designtokens.org/faq/ \u00b7 https://www.designtokens.org/tr/2025.10/format/ \u00b7 https:"
+  },
+  "https://styledictionary.com/info/dtcg/": {
+   "url": "https://styledictionary.com/info/dtcg/",
+   "occurrences": [
+    "fs-18.md:12",
+    "fs-18.md:33"
+   ],
+   "context": "| 2 | Token compiler / multi-platform codegen | Style Dictionary (`style-dictionary`) | **5.8.0**, stable npm latest; **Apache-2.0**; Node `>=22`; repo moved to `style-dictionary/style-dictionary`; npm provenance attestation present. | https://registry.npmjs.org/style-dictionary/latest \u00b7 https://github.com/style-dictionary/style-dictionary/releases \u00b7 https://styledictionary.com/info/dtcg/ | One so"
+  },
+  "https://github.com/tokens-studio/figma-plugin": {
+   "url": "https://github.com/tokens-studio/figma-plugin",
+   "occurrences": [
+    "fs-18.md:14",
+    "fs-18.md:36"
+   ],
+   "context": "| 4 | Design-tool authoring / Git sync | Tokens Studio for Figma (plugin) + `@tokens-studio/types` | Plugin **2.13.5** (2026-11-26 changelog), active stable release; plugin repo **MIT**; types package **0.5.2**, MIT. Plugin has DTCG migration, GitHub/GitLab/Bitbucket/ADO sync, token deprecation metadata with replacement + removal timeline (2.12.1). | https://feedback.tokens.studio/changelog/ \u00b7 htt"
+  },
+  "https://radix-ui.com/primitives": {
+   "url": "https://radix-ui.com/primitives",
+   "occurrences": [
+    "fs-18.md:16"
+   ],
+   "context": "| 6 | Accessible unstyled component primitives | Radix Primitives (`@radix-ui/*`, e.g. `@radix-ui/react-dialog` **1.3.1**) | **1.3.1** stable latest for dialog; whole suite MIT; npm provenance attestations; React 19 peer support; npm maintainers include `mark-workos` / `npm-workos` (WorkOS stewardship observed in metadata). | https://registry.npmjs.org/@radix-ui/react-dialog/latest \u00b7 https://githu"
+  },
+  "https://github.com/shadcn-ui/ui": {
+   "url": "https://github.com/shadcn-ui/ui",
+   "occurrences": [
+    "fs-18.md:18"
+   ],
+   "context": "| 8 | Component distribution / source-in-repo layer | shadcn/ui CLI | **CLI v4** (released March 2026), stable, official changelog; `--base radix / base-ui`, `--dry-run`, `--diff`, `--view`, `--preset`, `--monorepo`, `registry:base`/`registry:font`, `shadcn/skills`. | https://ui.shadcn.com/docs/changelog/2026-03-cli-v4 \u00b7 https://ui.shadcn.com/docs/cli \u00b7 https://github.com/shadcn-ui/ui | Code is co"
+  },
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme": {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme",
+   "occurrences": [
+    "fs-18.md:20",
+    "fs-18.md:38"
+   ],
+   "context": "| 10 | Theme switching \u2014 no-JS path | CSS `color-scheme` + `light-dark()` | W3C CSS Color Module Level 5 / CSS UI; `light-dark()` **Baseline Widely available since 2024-05-13**; `color-scheme` **Baseline Widely available since 2022-01**. | https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark \u00b7 https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties"
+  },
+  "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion": {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+   "occurrences": [
+    "fs-18.md:24"
+   ],
+   "context": "| 14 | Calm motion as a token default | CSS `@media (prefers-reduced-motion: reduce)` + `duration` / `cubicBezier` DTCG tokens | W3C Media Queries Level 5; **Baseline Widely available since 2020-01**. DTCG has native `duration` and `cubicBezier` types; Tokens Studio exported these to native Figma motion variables in 2.12.1. | https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-"
+  },
+  "https://web.dev/articles/inp": {
+   "url": "https://web.dev/articles/inp",
+   "occurrences": [
+    "fs-19.md:13"
+   ],
+   "context": "| 1 | Primary metric set: Core Web Vitals with INP | LCP (\u22642.5 s), INP (\u2264200 ms), CLS (\u22640.1); TTFB (\u2264800 ms) and FCP as diagnostics | Stable: INP replaced FID as a Core Web Vital on 12 Mar 2024; web.dev INP page and CWV guidance current (verified 2026-11). Experimental soft-navigation variants added to CrUX from Sep/Oct 2026 (Chrome 151) \u2014 not stable scores | https://web.dev/articles/inp \u00b7 https:/"
+  },
+  "https://raw.githubusercontent.com/GoogleChrome/web-vitals/main/README.md": {
+   "url": "https://raw.githubusercontent.com/GoogleChrome/web-vitals/main/README.md",
+   "occurrences": [
+    "fs-19.md:15"
+   ],
+   "context": "| 3 | First-party field measurement (RUM instrumentation) | `web-vitals` (GoogleChrome/web-vitals), standard build; attribution build only when debugging | v6.2.3 (published 5 Oct 2026), Apache-2.0; ~3 KB brotli (standard), +~1.5 KB attribution; soft-nav support in v6; verified 2026-11 | https://github.com/GoogleChrome/web-vitals \u00b7 https://registry.npmjs.org/web-vitals/latest \u00b7 https://raw.githubu"
+  },
+  "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/docs/getting-started.md": {
+   "url": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/docs/getting-started.md",
+   "occurrences": [
+    "fs-19.md:18",
+    "fs-19.md:46"
+   ],
+   "context": "| 6 | CI performance gate (lab) | Lighthouse CI (`@lhci/cli`) with `assert` + **self-hosted** LHCI server | v0.16.1, Apache-2.0, Node \u226522.19; depends on lighthouse 13.6.0; official docs use `@lhci/cli@0.16.x`; verified 2026-11 | https://github.com/GoogleChrome/lighthouse-ci \u00b7 https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/docs/getting-started.md | Turns budgets into build failur"
+  },
+  "https://pypi.org/pypi/fonttools/": {
+   "url": "https://pypi.org/pypi/fonttools/",
+   "occurrences": [
+    "fs-19.md:22"
+   ],
+   "context": "| 10 | Self-hosted font optimisation | fonttools (`pyftsubset`) + CSS `@font-face` with `font-display: swap` and metric overrides (`size-adjust`, `ascent-override`) | fonttools 4.69.1, MIT, Python \u22653.11; MDN `font-display` is Baseline \"Widely available\", page last modified 10 Sep 2026; verified 2026-11 | https://pypi.org/pypi/fonttools/ \u00b7 https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/"
+  },
+  "https://www.thegreenwebfoundation.org/news/release-guide-co2-js-v0-19/": {
+   "url": "https://www.thegreenwebfoundation.org/news/release-guide-co2-js-v0-19/",
+   "occurrences": [
+    "fs-19.md:25"
+   ],
+   "context": "| 13 | Carbon estimation library (CI/reporting) | CO2.js (`@tgwf/co2`) | v0.19.0, Apache-2.0, Node \u226514; published 29 Jun 2026; v0.19 adds carbon.txt lookup via GWF API (free API key); verified 2026-11 | https://registry.npmjs.org/@tgwf/co2/latest \u00b7 https://www.thegreenwebfoundation.org/news/release-guide-co2-js-v0-19/ \u00b7 https://github.com/thegreenwebfoundation/co2.js | Open-source, runs locally, b"
+  },
+  "https://www.thegreenwebfoundation.org/news/carbon-txt-v0-6-certification-schemes-measurement-data-and-more/": {
+   "url": "https://www.thegreenwebfoundation.org/news/carbon-txt-v0-6-certification-schemes-measurement-data-and-more/",
+   "occurrences": [
+    "fs-19.md:27"
+   ],
+   "context": "| 15 | Machine-readable sustainability disclosure | carbon.txt | v0.6 (12 Oct 2026, with certification schemes, measurement data, disclosure descriptions); open-source syntax, validator and plugin architecture; verified 2026-11 | https://carbontxt.org/ \u00b7 https://www.thegreenwebfoundation.org/news/carbon-txt-v0-6-certification-schemes-measurement-data-and-more/ | \"Connect not collect\": publish our "
+  },
+  "https://registry.npmjs.org/bundlesize": {
+   "url": "https://registry.npmjs.org/bundlesize",
+   "occurrences": [
+    "fs-19.md:45"
+   ],
+   "context": "- **`bundlesize`** \u2014 npm latest `0.18.2`, last published **15 Mar 2024** (\u22482 years 9 months stale at verification date); repo not formally archived but its README still advertises Travis CI, CircleCI, Wercker and Drone plus a GitHub-token-based status API. Use `size-limit` 14.3.0 instead. Source: https://registry.npmjs.org/bundlesize \u00b7 https://github.com/siddharthkp/bundlesize"
+  },
+  "https://github.com/microsoft/playwright/releases/tag/v1.65.1": {
+   "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.1",
+   "occurrences": [
+    "fs-20.md:36",
+    "fs-20.md:62"
+   ],
+   "context": "| 3 | End-to-end tests of the rendered docs site + pixel snapshots | **Playwright Test** (`@playwright/test`) | **1.65.1**, stable, published 2026-11-13 (Apache-2.0; Microsoft + community). No longer supports Node 20 \u2014 use Node 22/24/26. | https://github.com/microsoft/playwright/releases/tag/v1.65.1 ; https://playwright.dev/docs/intro ; https://playwright.dev/docs/test-snapshots | Proves the *huma"
+  },
+  "https://zod.dev/basics": {
+   "url": "https://zod.dev/basics",
+   "occurrences": [
+    "fs-20.md:39"
+   ],
+   "context": "| 6 | Runtime validation of parsed front-matter and structured rows | **Zod** | **4.6.7**, stable. MIT. | https://zod.dev/ ; https://zod.dev/basics | Makes \"every practice has one verified GitHub URL\", \"every finding has a source\" and \"status \u2208 {live, quarantined}\" executable at parse time; malformed evidence fails the gate instead of quietly skewing a count. | Strong TypeScript inference means th"
+  },
+  "https://hypothesis.works/": {
+   "url": "https://hypothesis.works/",
+   "occurrences": [
+    "fs-20.md:43"
+   ],
+   "context": "| 10 | Property-based testing for any Python-side audit scripts | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 **Hypothesis** | **6.170.23**, stable from PyPI. | https://hypothesis.works/ | If audit/re-audit helpers are written in Python (as the two certification reports suggest), Hypothesis brings the same invariant-testing discipline to that code with example shrinking and database-backed regression"
+  },
+  "https://github.com/remarkjs/remark-lint": {
+   "url": "https://github.com/remarkjs/remark-lint",
+   "occurrences": [
+    "fs-20.md:47",
+    "fs-20.md:48"
+   ],
+   "context": "| 14 | Markdown-as-data parsing (the foundation of all corpus tests) | **unified 11.0.5 + remark 15.0.1 + remark-parse 11.0.0 + remark-gfm 4.0.1 + mdast-util-from-markdown 2.1.0**; front-matter via **gray-matter 4.0.3 + yaml 2.9.1** | All stable; MIT (yaml is ISC). Verified from npm registry `latest`. | https://remark.js.org/ ; https://unifiedjs.com/ ; https://github.com/remarkjs/remark-lint | Tur"
+  },
+  "https://registry.npmjs.org/jsverify/latest": {
+   "url": "https://registry.npmjs.org/jsverify/latest",
+   "occurrences": [
+    "fs-20.md:60"
+   ],
+   "context": "| **`jsverify`** as the property-testing library | npm `latest` is **0.8.4** \u2014 effectively unmaintained for years. Use fast-check #9 (4.11.0, actively released). Source: https://registry.npmjs.org/jsverify/latest and https://fast-check.dev/ |"
+  },
+  "https://github.com/microsoft/playwright/releases": {
+   "url": "https://github.com/microsoft/playwright/releases",
+   "occurrences": [
+    "fs-20.md:243"
+   ],
+   "context": "| 3\u20134 | Playwright remains cross-browser and open | Drop of a browser engine, browser-only paid features, or ARIA snapshot semantics churn | Playwright release notes \"Notable Changes\" (https://github.com/microsoft/playwright/releases) |"
+  },
+  "https://www.npmjs.com/package/corepack": {
+   "url": "https://www.npmjs.com/package/corepack",
+   "occurrences": [
+    "fs-21.md:20",
+    "fs-21.md:45"
+   ],
+   "context": "| 2 | Package-manager version pinning | Corepack + `packageManager` field (with integrity hash) in `package.json` | Official docs still label Corepack **experimental but preferred**; exact npm package version **not verified**. Bundled with Node 14.19.0 up to (not including) 25.0.0; from Node 25 onward install with `npm install -g corepack`. | https://www.npmjs.com/package/corepack | Makes \"which p"
+  },
+  "https://mise.jdx.dev/dev-tools/comparison-to-asdf.html": {
+   "url": "https://mise.jdx.dev/dev-tools/comparison-to-asdf.html",
+   "occurrences": [
+    "fs-21.md:23",
+    "fs-21.md:47"
+   ],
+   "context": "| 5 | Legacy version-manager compatibility | asdf (compatibility only \u2014 **not** the new default) | v0.20.2 (22 Sep 2026), maintained but overtaken by mise in popularity; many asdf plugin repos were archived in Oct 2026. Reads/writes `.tool-versions`, which mise also supports (`mise use --path .tool-versions --pin`). | https://github.com/asdf-vm/asdf/releases ; https://mise.jdx.dev/dev-tools/compar"
+  },
+  "https://reproducible-builds.org/docs/source-date-epoch/": {
+   "url": "https://reproducible-builds.org/docs/source-date-epoch/",
+   "occurrences": [
+    "fs-21.md:29",
+    "fs-21.md:38"
+   ],
+   "context": "| 11 | Deterministic artefact construction | `SOURCE_DATE_EPOCH` in container/zip/artefact builds, with Docker Buildx \u2265 0.10 | Published reproducibility standard; build tool support list includes docker buildx \u2265 0.10, CMake \u2265 3.8, GCC \u2265 7 and many others. Propagated automatically from client env since Buildx 0.10; `rewrite-timestamp=true` rewrites file timestamps inside images. | https://reproduci"
+  },
+  "https://github.com/bazelbuild/bazel/releases": {
+   "url": "https://github.com/bazelbuild/bazel/releases",
+   "occurrences": [
+    "fs-21.md:36",
+    "fs-21.md:52"
+   ],
+   "context": "| 18 | Hermetic builds (heavyweight, watch only) | Bazel with `MODULE.bazel` + `MODULE.bazel.lock` \u2014 **not a day-one requirement** | v9.3.3 LTS (19 Nov 2026) is current stable; v10.0.0rc4 is a pre-release (19 Nov 2026). | https://github.com/bazelbuild/bazel/releases | True hermeticity and reproducible caching are technically excellent, but the learning curve and Starlark toolchain work conflict wi"
+  },
+  "https://github.com/thomvaill/log4brains": {
+   "url": "https://github.com/thomvaill/log4brains",
+   "occurrences": [
+    "fs-22.md:58"
+   ],
+   "context": "| 7 | ADR authoring + publication (optional, watch) | **Log4brains** \u2014 docs-as-code ADR manager with local preview and static-site build (MADR is its default template) | **1.1.0** stable, Apache-2.0, Node \u226518 (npm registry `latest`); GitHub repo 1.6k stars | https://github.com/thomvaill/log4brains | V3 (Apache-2.0, self-hostable static output, no hosted account), V1, S3 \u2014 the canonical record stay"
+  },
+  "https://github.com/semantic-release/semantic-release": {
+   "url": "https://github.com/semantic-release/semantic-release",
+   "occurrences": [
+    "fs-22.md:67"
+   ],
+   "context": "| 16 | Automated release / version derivation | **`semantic-release`** \u2014 derives version + release notes from commits in CI | **26.0.1** stable, MIT (npm registry `latest`); core engine refactored to `@semantic-release/core`; several plugins still beta; Node \u226526.13 | https://github.com/semantic-release/semantic-release | V3/S6: removes \"the immediate connection between human emotions and version n"
+  },
+  "https://spdx.org/licenses/": {
+   "url": "https://spdx.org/licenses/",
+   "occurrences": [
+    "fs-23.md:19",
+    "fs-23.md:25",
+    "fs-23.md:26"
+   ],
+   "context": "| 1 | Machine-readable licence identification | SPDX License List + `SPDX licence identifier:` headers in every file | **v3.29.0, released 2026-09-16**; quarterly cadence; short identifiers are stable and canonical | https://spdx.org/licenses/ ; https://github.com/spdx/license-list-XML/releases/tag/v3.29.0 | Makes \"open source at every layer\" verifiable file by file; no proprietary silo and no gue"
+  },
+  "https://tac.aswf.io/process/contribution_guidelines.html": {
+   "url": "https://tac.aswf.io/process/contribution_guidelines.html",
+   "occurrences": [
+    "fs-23.md:24",
+    "fs-23.md:25"
+   ],
+   "context": "| 6 | Asset-type licence architecture (three lanes) | Code `Apache-2.0` / documentation and knowledge base `CC-BY-SA-4.0` (or `CC BY-4.0` where downstream adaptation must be frictionless) / data `CC0-1.0` or `CDLA-Permissive-2.0`; SPDX headers in source files | Model is current: ASWF guidelines and the OpenSSF charter both use Apache-2.0/MIT code + data licence + CC BY 4.0 docs + DCO | https://tac"
+  },
+  "https://cdla.dev/permissive-2-0/": {
+   "url": "https://cdla.dev/permissive-2-0/",
+   "occurrences": [
+    "fs-23.md:29"
+   ],
+   "context": "| 11 | Dataset / ML-training data licence | `CDLA-Permissive-2.0` (Community Data License Agreement) | **v2.0, released June 2021**, current; stewarded by the Linux Foundation CDLA workgroup | https://cdla.dev/ ; https://cdla.dev/permissive-2-0/ | Written for data rather than software; explicitly makes results of computational/AI use free of obligation, so design research data can feed tools witho"
+  },
+  "https://www.contributor-covenant.org/version/3/0/": {
+   "url": "https://www.contributor-covenant.org/version/3/0/",
+   "occurrences": [
+    "fs-23.md:34"
+   ],
+   "context": "| 16 | Community health / code of conduct | Contributor Covenant | **v3.0** is the website's \"Latest Version\" and is CC BY-SA 4.0; **v2.1** remains the newest tagged GitHub release and has ~26 translations vs ~9 for 3.0 (Sept 2026 figure) | https://www.contributor-covenant.org/version/3/0/ ; https://github.com/EthicalSource/contributor_covenant/releases | Stewarded by the Organization for Ethical "
+  },
+  "https://citation-file-format.github.io/": {
+   "url": "https://citation-file-format.github.io/",
+   "occurrences": [
+    "fs-23.md:38"
+   ],
+   "context": "| 20 | Research-data attribution and provenance | `CITATION.cff` v1.2.0 + FAIR R1.1/R1.2 fields | **CFF 1.2.0** current; supported natively by GitHub, Zenodo and Zotero; FAIR principles current | https://citation-file-format.github.io/ ; https://open-research-europe.ec.europa.eu/for-authors/data-guidelines | Gives the two research corpora a canonical citation mechanism without a closed citation se"
+  },
+  "https://opensource.org/blog/the-sspl-is-not-an-open-source-license": {
+   "url": "https://opensource.org/blog/the-sspl-is-not-an-open-source-license",
+   "occurrences": [
+    "fs-23.md:46"
+   ],
+   "context": "- **SSPL, Elastic License, BUSL and other \"source-available\" licences.** OSI's board: the SSPL is not an open-source licence, was withdrawn from OSI review, and \"fauxpen\" licences remove OSD rights such as field-of-endeavour freedom; contributors' work under Apache can end up embedded in a proprietary product after relicensing. Source: https://opensource.org/blog/the-sspl-is-not-an-open-source-lic"
+  },
+  "https://github.com/umami-software/umami/releases/tag/v3.5.0": {
+   "url": "https://github.com/umami-software/umami/releases/tag/v3.5.0",
+   "occurrences": [
+    "fs-24.md:16"
+   ],
+   "context": "| 2 | Product / event analytics (second instance or substitute for 1) | **Umami** | **v3.5.0**, stable, published 2026-11-12. MIT license. Node.js 20.19+ / PostgreSQL 12.14+ | https://github.com/umami-software/umami/releases/tag/v3.5.0 and https://docs.umami.is/docs/install | Explicitly \"no cookies, no surveillance\"; self-hosted or cloud; gives funnels/retention without persistent identifiers. MIT"
+  },
+  "https://github.com/electerious/Ackee/releases/tag/v3.7.1": {
+   "url": "https://github.com/electerious/Ackee/releases/tag/v3.7.1",
+   "occurrences": [
+    "fs-24.md:19"
+   ],
+   "context": "| 5 | Lightweight self-hosted alternative with DB-level anonymisation | **Ackee** | **v3.7.1**, stable, published 2026-10-23 (security base-image update to `node:24-alpine`). MIT license | https://github.com/electerious/Ackee/releases/tag/v3.7.1 and https://github.com/electerious/Ackee/blob/master/README.md | Self-hosted, cookie-free, hashes UA+domain with a daily salt that is never stored, and re"
+  },
+  "https://registry.npmjs.org/klaro/latest": {
+   "url": "https://registry.npmjs.org/klaro/latest",
+   "occurrences": [
+    "fs-24.md:22"
+   ],
+   "context": "| 8 | Consent management (alternative, per-service blocking) | **Klaro** (`klaro` npm package, KIProtect) | **v0.7.21**, latest on npm; BSD-3-Clause. No GitHub releases on `kiprotect/klaro`; treat version as mature-but-slow-moving | https://registry.npmjs.org/klaro/latest and https://klaro.kiprotect.com/ | Declarative service/purpose configuration, blocks matching scripts until consent, translatio"
+  },
+  "https://www.limesurvey.org/": {
+   "url": "https://www.limesurvey.org/",
+   "occurrences": [
+    "fs-24.md:25"
+   ],
+   "context": "| 11 | Research-grade anonymous surveys for outcome studies | **LimeSurvey** (self-hosted) | **7.12.0+261124**, stable, tagged 2026-11-24 (weekly releases). GPL-2.0-or-later (verified from LICENSE); German company; 60K+ institutions in 160+ countries | https://github.com/LimeSurvey/LimeSurvey/releases/tag/7.12.0%2B261124 and https://www.limesurvey.org/ | Supports anonymous surveys, privacy control"
+  },
+  "https://offen.dev/blog/reach-maturity": {
+   "url": "https://offen.dev/blog/reach-maturity",
+   "occurrences": [
+    "fs-24.md:35"
+   ],
+   "context": "| **Offen Fair Web Analytics** | Conceptually aligned (user-owned, consent-first, end-to-end encrypted) but **\"no longer in active development\" as of summer 2024**, maintained only \"until further notice\"; latest tagged release v1.4.2 is roughly 2.4 years old. A beautiful idea that cannot be defended operationally \u2014 do not build on it | https://offen.dev/blog/reach-maturity and https://github.com/o"
+  },
+  "https://digital-strategy.ec.europa.eu/en/policies/digital-services-act": {
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/digital-services-act",
+   "occurrences": [
+    "fs-24.md:39",
+    "fs-24.md:40"
+   ],
+   "context": "| **Session replay, heatmaps per individual, keypress/scroll recording of identifiable users** (e.g. Hotjar-style / Clarity-style tools) | Records the person, not the task. Even if aggregated, replay data is high risk under GDPR Art. 35 and typically requires consent; incompatible with \"dignity\" as a design goal. Version/status not verified because the exclusion is principle-based, not version-bas"
+  },
+  "https://datacite.org/": {
+   "url": "https://datacite.org/",
+   "occurrences": [
+    "fs-25.md:26"
+   ],
+   "context": "| 6 | Persistent DOI for the HUMANUXUI corpus snapshot | DataCite (or a DataCite-registering service such as Zenodo for a no-membership route) | DataCite is an active non-profit membership association; DOIs registered and resolution statistics reported on the official site (news through 2026-11-24) | https://datacite.org/ | Makes the *evidence base itself* citable and versioned: a designer can cit"
+  },
+  "https://prometheus.io/docs/alerting/latest/alertmanager/": {
+   "url": "https://prometheus.io/docs/alerting/latest/alertmanager/",
+   "occurrences": [
+    "fs-25.md:32",
+    "fs-25.md:91"
+   ],
+   "context": "| 12 | Alert deduplication / routing (scale-up option) | Prometheus **Alertmanager** | **v0.35.1 stable**, released 2026-11-24; Apache-2.0, Linux Foundation/CNCF | https://prometheus.io/docs/alerting/latest/alertmanager/ | Only adopt when a quarterly sweep produces noisy repeats: grouping, inhibition and silences stop \"1,500 links\" becoming 1,500 pages \u2014 attention is a finite human resource (psych"
+  },
+  "https://registry.npmjs.org/danger/latest": {
+   "url": "https://registry.npmjs.org/danger/latest",
+   "occurrences": [
+    "fs-26.md:24"
+   ],
+   "context": "| 6 | Evidence-claim review bot | `danger` (Danger JS) with a Dangerfile that turns failed evidence checks into blocking `fail()` comments | **v14.1.0** on npm (MIT, Node \u226518.17), verified live at registry 2026-11; docs at danger.systems | https://danger.systems/js/ \u00b7 https://registry.npmjs.org/danger/latest | Converts the audit rubric into code: the bot posts a per-row verdict table and blocks me"
+  },
+  "https://api.openalex.org/works/https://doi.org/{DOI}": {
+   "url": "https://api.openalex.org/works/https://doi.org/{DOI}",
+   "occurrences": [
+    "fs-26.md:28"
+   ],
+   "context": "| 10 | Independent second registry | OpenAlex API `GET https://api.openalex.org/works/https://doi.org/{DOI}` (fetch by canonical external ID) | Public REST API, stable; docs verified 2026-11 | https://docs.openalex.org/api-entities/works/get-works | The re-certification auditor used OpenAlex as primary after Crossref 429. Docs confirm DOI is the canonical external ID for works and ORCID for author"
+  },
+  "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review": {
+   "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+   "occurrences": [
+    "fs-26.md:31"
+   ],
+   "context": "| 13 | AI-assisted first pass, human authority preserved | **SUPERSEDED \u2014 OFF-VISION, see RECONCILIATION-ADR.md \u00a7D3.** Substitute: **self-hosted local model** (Ollama and/or llama.cpp with GGUF weights, per ADR D1 Stage 2) as an optional first-pass reviewer, **never counted as an approving review**. The GitHub Copilot row as originally written is struck: proprietary and **paid**, it sends PR conte"
+  }
+ }
+}
