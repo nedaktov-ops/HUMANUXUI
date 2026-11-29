@@ -4,7 +4,7 @@
 """validate_tokens.py — token gatekeeper (stdlib only, advisory).
 
 A design token with no source, or no reduced-motion rest state, is a
-decoration rather than a human-first decision. This tool checks six structural
+decoration rather than a human-first decision. This tool checks seven advisory
 properties of the token layer:
 
   C1  every token carries a non-empty ``source`` citing a finding ID
@@ -16,15 +16,20 @@ properties of the token layer:
   C4  ``sound-budget`` declares max-concurrent, events-per-window, default
       silent, mute-control and quiet-everything;
   C5  ``density`` and ``status.calm`` / ``status.attention`` groups exist;
-  C6  the CSS on disk is byte-identical to a fresh render of the JSON.
+  C6  the CSS on disk is byte-identical to a fresh render of the JSON;
+  C7  declared semantic colour pairs have a real WCAG ratio at or above the
+      configurable design floor (``contrast.py``, stdlib math only).
 
-No WCAG ratio, luminance score, measurement, conformance verdict, or
-human-outcome claim is produced. Contrast is witnessed only by the *declared*
-tokens (roles present, values distinct). Every output line carries the fixed
-stamp; ``--json`` writes the same checks in machine-readable form.
+C7 prints numbers only: a ratio compared with a caller-supplied threshold is
+not an accessibility, conformance, validity, measurement or human-outcome
+claim. Contrast arithmetic source: https://github.com/icjia/contrastcap-mcp
+(the "resolve ambiguity with actual math" mechanism; pixel sampling and hex
+fix suggestions are deliberately out of scope). Every output line carries the
+fixed stamp; ``--json`` writes the same checks in machine-readable form.
 
-Exit codes: 0 all six advisory checks satisfied; 1 one or more failed;
-2 input error (missing/unreadable file, invalid JSON, invalid --json target).
+Exit codes: 0 all seven advisory checks satisfied; 1 one or more failed;
+2 input error (missing/unreadable file, invalid JSON, invalid --json target,
+invalid --contrast-threshold).
 """
 
 import argparse
@@ -34,6 +39,13 @@ import json
 import os
 import re
 import sys
+
+# contrast.py sits beside this script; make it importable both when this file is
+# run directly (script dir already on sys.path) and when it is imported.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import contrast  # noqa: E402  (stdlib-only sibling module)
 
 STAMP = "NOT PROVEN — advisory, not a conformance claim"
 TOOL = "validate_tokens.py"
@@ -71,6 +83,10 @@ CHECKS = (
     ("C4", "sound-budget keys and default silent present"),
     ("C5", "density and status.calm/attention groups present"),
     ("C6", "CSS byte-identical to a fresh render of tokens.json"),
+    (
+        "C7",
+        "declared semantic colour pairs have a computed ratio at/above the design floor",
+    ),
 )
 
 
@@ -390,6 +406,39 @@ def check_css_identity(doc, css_bytes):
     )
 
 
+def check_contrast(doc, threshold=contrast.DEFAULT_THRESHOLD):
+    """C7 — advisory WCAG math over declared pairs; never a conformance claim."""
+    report = contrast.check_pairs(doc, threshold=threshold)
+    fragments = []
+    for pair in report["pairs"]:
+        ratio = pair["ratio"]
+        shown = "%.4f" % ratio if isinstance(ratio, float) else "n/a"
+        fragment = "%s ratio=%s threshold=%s verdict=%s" % (
+            pair["pair"],
+            shown,
+            pair["threshold"],
+            pair["verdict"],
+        )
+        if pair.get("error"):
+            fragment += " error=%r" % pair["error"]
+        fragments.append(fragment)
+    summary = report["summary"]
+    detail = "computed=%d/%d; below-floor=%d; parse-errors=%d; %s — %s" % (
+        summary["computed"],
+        summary["total"],
+        summary["below_threshold"],
+        summary["parse_errors"],
+        STAMP,
+        "; ".join(fragments) if fragments else "no declared pairs",
+    )
+    ok = (
+        summary["total"] > 0
+        and not summary["below_threshold"]
+        and not summary["parse_errors"]
+    )
+    return ok, detail, report
+
+
 # --- report -----------------------------------------------------------------
 
 
@@ -403,6 +452,10 @@ def build_report(doc, css_bytes, css_text, args):
         check_groups(doc),
         check_css_identity(doc, css_bytes),
     ]
+    contrast_ok, contrast_detail, contrast_report = check_contrast(
+        doc, args.contrast_threshold
+    )
+    results.append((contrast_ok, contrast_detail))
     checks = []
     for (cid, title), (ok, detail) in zip(CHECKS, results):
         checks.append(
@@ -426,6 +479,8 @@ def build_report(doc, css_bytes, css_text, args):
         "tool": TOOL,
         "tokens": args.tokens,
         "css": args.css,
+        "contrast_threshold": args.contrast_threshold,
+        "contrast": contrast_report,
         "checks": checks,
         "summary": {
             "total": len(checks),
@@ -486,12 +541,28 @@ def main(argv=None):
     )
     parser.add_argument("--css", required=True, help="path to generated tokens.css")
     parser.add_argument(
+        "--contrast-threshold",
+        type=float,
+        default=contrast.DEFAULT_THRESHOLD,
+        metavar="N",
+        help="C7 design floor for declared colour pairs (default: %(default)s)",
+    )
+    parser.add_argument(
         "--json",
         dest="json_out",
         metavar="OUT",
         help="also write the check report as JSON to OUT",
     )
     args = parser.parse_args(argv)
+    if (
+        not contrast._MIN_THRESHOLD
+        <= args.contrast_threshold
+        <= contrast._MAX_THRESHOLD
+    ):
+        parser.error(
+            "--contrast-threshold must be between %s and %s"
+            % (contrast._MIN_THRESHOLD, contrast._MAX_THRESHOLD)
+        )
 
     try:
         doc, css_bytes, css_text = read_inputs(args.tokens, args.css)

@@ -3,6 +3,11 @@
 //
 // E-05 consumer proof. Imports the real E-01 barrel and exercises each
 // primitive. Offline, deterministic; no DOM, no clock dependency, no network.
+//
+// Updated 2026-11-29 (X-7): the earlier test hard-coded the old five-export
+// barrel. The real public surface is thirteen primitives; the five exercised
+// below are the original consumer example, the other eight are asserted by
+// name from the barrel. This is a dated expectation fix, not a gate change.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,6 +15,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
+import * as barrel from '../../engine/js/index.js';
 import {
   verifiedCompletion,
   honestProgress,
@@ -28,17 +34,23 @@ import { symmetricConsentControl } from '../../engine/js/primitives/symmetric-co
 import { blamelessErrorControl } from '../../engine/js/primitives/blameless-error.js';
 import { adaptiveDepthControl } from '../../engine/js/primitives/adaptive-depth.js';
 
-test('barrel exports the five primitives and the control-arm names', () => {
+// The real 13-primitive surface (2026-11-29). `app.js` still exercises only
+// the original five; the remaining eight are present in the barrel and carry
+// their own isolated control-arm names.
+const ALL_PRIMITIVES = [
+  'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError',
+  'adaptiveDepth', 'protectedAttention', 'soundBudget', 'waitQuality',
+  'recoveryGuarantee', 'informationScent', 'localeReadiness',
+  'mergeableState', 'consentEffect'
+];
+
+test('barrel exports the thirteen primitives and the control-arm names', () => {
   for (const fn of [verifiedCompletion, honestProgress, symmetricConsent, blamelessError, adaptiveDepth]) {
     assert.equal(typeof fn, 'function');
   }
-  assert.deepEqual(Object.keys(CONTROL_ARMS).sort(), [
-    'adaptiveDepth',
-    'blamelessError',
-    'honestProgress',
-    'symmetricConsent',
-    'verifiedCompletion'
-  ]);
+  assert.equal(ALL_PRIMITIVES.length, 13);
+  for (const name of ALL_PRIMITIVES) assert.equal(typeof barrel[name], 'function', name);
+  assert.deepEqual(Object.keys(CONTROL_ARMS).sort(), [...ALL_PRIMITIVES].sort());
 });
 
 test('verifiedCompletion reaches done only after exact read-back', () => {

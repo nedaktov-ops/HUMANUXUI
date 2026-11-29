@@ -152,15 +152,19 @@ corrupt_sandbox_fixture() {
 
 # ---- ZB-A02: fail-closed live entry point ---------------------------------
 
-@test "ZB-A02 (i): twelve invocable verify targets; aggregate stays offline" {
+@test "ZB-A02 (i): seventeen invocable verify targets; aggregate stays offline" {
   [ -f "$JUSTFILE" ] || return 1
 
-  # The eleven offline invocable targets: the aggregate, its four checks, the
-  # two checker targets added by P-3 and the four advisory checkers wired by
-  # the Fleet 2/3 entry-point integration on 2026-11-29.
+  # The sixteen offline invocable targets: the aggregate, its four checks, the
+  # two checker targets added by P-3, the four advisory checkers wired by the
+  # Fleet 2/3 entry-point integration on 2026-11-29, and the five component
+  # targets added by CODE AGENT X-7 on 2026-11-29 (verify-components, -sbom,
+  # -ledger, -pwa, -energy). The dated count amendment is recorded in
+  # VAULT/40-OPERATIONS/ENGINE-DECISIONS.md.
   for recipe in verify verify-structure verify-compare verify-controls verify-meta \
                 verify-prototypes verify-site \
-                verify-privacy verify-outcome verify-tokens verify-canon; do
+                verify-privacy verify-outcome verify-tokens verify-canon \
+                verify-components verify-sbom verify-ledger verify-pwa verify-energy; do
     grep -Eq "^${recipe}:" "$JUSTFILE" || { echo "FAIL: missing offline target $recipe"; return 1; }
   done
 
@@ -170,21 +174,25 @@ corrupt_sandbox_fixture() {
   grep -Eq '^_guard-live:' "$JUSTFILE" \
     || { echo "FAIL: _guard-live prerequisite not defined"; return 1; }
 
-  # Exactly twelve verify* recipes: eleven offline + verify-live. The count
-  # was eight until the four advisory targets were added; the amendment is
-  # recorded with a dated note in ENGINE-DECISIONS.md. No live path may be
+  # Exactly seventeen verify* recipes: sixteen offline + verify-live. The count
+  # was eight until the four advisory targets were added (12), then five
+  # component targets were added by X-7 on 2026-11-29 (17); both amendments are
+  # recorded with dated notes in ENGINE-DECISIONS.md. No live path may be
   # smuggled into the offline aggregate (live results never replace GATE-1),
-  # and the six extra checker targets stay separate from it too.
+  # and the eleven extra checker targets stay separate from it too.
   local n
   n="$(grep -Ec '^verify(-[a-z]+)*:' "$JUSTFILE")"
-  [ "$n" -eq 12 ] || { echo "FAIL: expected 12 verify targets, found $n"; return 1; }
+  [ "$n" -eq 17 ] || { echo "FAIL: expected 17 verify targets, found $n"; return 1; }
   local agg
   agg="$(grep '^verify:' "$JUSTFILE" | head -n 1)"
   [[ "$agg" != *"verify-live"* ]] \
     || { echo "FAIL: live path leaked into offline aggregate"; return 1; }
   [[ "$agg" != *"verify-prototypes"* && "$agg" != *"verify-site"* \
       && "$agg" != *"verify-privacy"* && "$agg" != *"verify-outcome"* \
-      && "$agg" != *"verify-tokens"* && "$agg" != *"verify-canon"* ]] \
+      && "$agg" != *"verify-tokens"* && "$agg" != *"verify-canon"* \
+      && "$agg" != *"verify-components"* && "$agg" != *"verify-sbom"* \
+      && "$agg" != *"verify-ledger"* && "$agg" != *"verify-pwa"* \
+      && "$agg" != *"verify-energy"* ]] \
     || { echo "FAIL: extra checker target leaked into the aggregate"; return 1; }
 
   grep -Eq '^hux-status:' "$JUSTFILE" \

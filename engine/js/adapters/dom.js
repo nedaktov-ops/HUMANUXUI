@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 // SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
-// DOM adapters: bind the eleven pure primitives to real elements.
+// DOM adapters: bind the thirteen pure primitives to real elements.
 //
 // Rules enforced here:
 //  - No DOM access at import. No module-scope `document`/`window`; every DOM
 //    touch happens inside a function, via the supplied root's ownerDocument.
-//  - Primitive logic is NEVER reimplemented. The eleven default arms are
-//    imported from ../index.js; the eleven Control arms are imported from their
+//  - Primitive logic is NEVER reimplemented. The thirteen default arms are
+//    imported from ../index.js; the thirteen Control arms are imported from their
 //    primitive files (the barrel deliberately exposes names only). A Control
 //    arm is invoked only when the caller passes `control: true`.
 //  - I/O is limited to caller-supplied adapters (write/readBack/report/
@@ -27,7 +27,9 @@ import {
   waitQuality,
   recoveryGuarantee,
   informationScent,
-  localeReadiness
+  localeReadiness,
+  mergeableState,
+  consentEffect
 } from '../index.js';
 
 import { verifiedCompletionControl } from '../primitives/verified-completion.js';
@@ -41,6 +43,8 @@ import { waitQualityControl } from '../primitives/wait-quality.js';
 import { recoveryGuaranteeControl } from '../primitives/recovery-guarantee.js';
 import { informationScentControl } from '../primitives/information-scent.js';
 import { localeReadinessControl } from '../primitives/locale-readiness.js';
+import { mergeableStateControl } from '../primitives/mergeable-state.js';
+import { consentEffectControl } from '../primitives/consent-effect.js';
 
 const STAMP = 'NOT PROVEN — advisory, not a validated outcome';
 
@@ -609,4 +613,166 @@ export function mountLocaleReadiness({ root, css, markup, strings, locale, contr
 
   attach(root, wrap);
   return { result, element: wrap };
+}
+
+// --- X-7 integration mounts (2026-11-29) ------------------------------------
+// These two mounts are thin declarative views over primitives built by X-2 and
+// X-3. They import the primitive bodies; they never reimplement merge or
+// withdrawal logic. The isolated Control arms are reachable only with
+// control:true and are never used by the advisory "Replay"/button handlers.
+
+export function mountMergeableState({ root, base, updates, clock, control = false } = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const result = useControl
+    ? mergeableStateControl({ base, updates })
+    : mergeableState({ base, updates, clock });
+
+  const wrap = shell(doc, 'mergeable-state', useControl);
+  wrap.setAttribute('data-applied', String(result.applied));
+  wrap.setAttribute('data-conflicts', String(result.conflicts.length));
+  wrap.setAttribute('data-order-dependent', String(result.order_dependent === true));
+
+  const show = (value) => {
+    try {
+      return JSON.stringify(value) === undefined ? 'undefined' : JSON.stringify(value);
+    } catch {
+      return '[unserialisable]';
+    }
+  };
+
+  const list = make(doc, 'ul', { class: 'hux-merged', role: 'list' });
+  for (const key of Object.keys(result.state).sort()) {
+    list.appendChild(make(doc, 'li', {
+      class: 'hux-key',
+      'data-key': String(key),
+      'data-value': show(result.state[key])
+    }, `${key}: ${show(result.state[key])} — ${stampOf(result)}`));
+  }
+  wrap.appendChild(list);
+
+  const conflicts = make(doc, 'ul', { class: 'hux-conflicts', role: 'list' });
+  for (const conflict of result.conflicts) {
+    conflicts.appendChild(make(doc, 'li', {
+      class: 'hux-conflict',
+      'data-key': String(conflict.key),
+      'data-reason': String(conflict.reason)
+    }, `${conflict.key}: ${conflict.reason} — ${stampOf(result)}`));
+  }
+  wrap.appendChild(conflicts);
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `${result.applied} applied write(s), ${result.conflicts.length} reported conflict(s) — ${stampOf(result)}`);
+  const replay = make(doc, 'button', { type: 'button', class: 'hux-replay' }, 'Replay merge');
+  replay.addEventListener('click', () => {
+    // Advisory replay always uses the DEFAULT deterministic arm: a user
+    // action must never switch silently into the order-dependent Control.
+    const fresh = mergeableState({ base, updates });
+    status.textContent = `${fresh.applied} applied write(s), ${fresh.conflicts.length} reported conflict(s) — ${stampOf(fresh)}`;
+  });
+  wrap.appendChild(replay);
+  wrap.appendChild(status);
+  wrap.appendChild(stampLine(doc, result));
+  motionFor(doc, wrap, list);
+
+  attach(root, wrap);
+  return { result, element: wrap };
+}
+
+export function mountConsentEffect({
+  root, namespace, purposes = [], decisions, adapters, onWithdraw, control = false
+} = {}) {
+  const doc = requireDoc(root);
+  const useControl = control === true;
+  const list = Array.isArray(purposes) ? purposes : [];
+  const keys = list
+    .map((p) => (typeof p === 'string' ? p : p && p.id))
+    .filter((k) => k !== undefined && k !== null)
+    .sort();
+  const values = decisions !== null && typeof decisions === 'object' && !Array.isArray(decisions)
+    ? { ...decisions }
+    : {};
+  const compute = () => (useControl
+    ? consentEffectControl({ namespace, purposes: list, decisions: values })
+    : consentEffect({ namespace, purposes: list, decisions: values, adapters }));
+
+  let result = compute();
+  const wrap = shell(doc, 'consent-effect', useControl);
+  const firstEffect = keys.length ? result.effects[keys[0]] : null;
+  wrap.setAttribute('data-value-first', String(firstEffect ? firstEffect.valueDeliveredBeforeAsk === true : true));
+  wrap.setAttribute('data-withdrawal-effective', String(result.export.withdrawal.effective === true));
+
+  const fieldset = make(doc, 'fieldset', { class: 'hux-fieldset' });
+  fieldset.appendChild(make(doc, 'legend', {}, 'Optional purposes (withdrawal removes state)'));
+
+  const purposeBox = make(doc, 'div', { class: 'hux-purposes' });
+  const boxes = Object.create(null);
+  for (const key of keys) {
+    const effect = result.effects[key];
+    const input = make(doc, 'input', {
+      type: 'checkbox',
+      value: String(key),
+      'data-purpose': String(key),
+      'data-weight': String(effect && effect.classWeight),
+      checked: effect ? effect.defaultChecked === true : false
+    });
+    boxes[key] = input;
+    const label = make(doc, 'label', {}, String(key));
+    label.appendChild(input);
+    purposeBox.appendChild(label);
+  }
+  fieldset.appendChild(purposeBox);
+
+  const actions = make(doc, 'div', { class: 'hux-decisions' });
+  const weight = firstEffect ? String(firstEffect.classWeight) : 'equal';
+  const samePlace = firstEffect ? String(firstEffect.withdrawal.samePlace === true) : 'true';
+  const accept = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-decision': 'accept', 'data-weight': weight
+  }, 'Accept');
+  const reject = make(doc, 'button', {
+    type: 'button', class: 'hux-decision', 'data-decision': 'reject', 'data-weight': weight
+  }, 'Reject');
+  const withdraw = make(doc, 'button', {
+    type: 'button',
+    class: 'hux-decision',
+    'data-decision': 'withdraw',
+    'data-same-place': samePlace
+  }, 'Withdraw');
+  actions.appendChild(accept);
+  actions.appendChild(reject);
+  actions.appendChild(withdraw);
+  fieldset.appendChild(actions);
+
+  const status = make(doc, 'p', { role: 'status', 'aria-live': 'polite', class: 'hux-state' },
+    `Granted: ${result.granted.join(', ') || 'none'} — withdrawn: ${result.revoked.join(', ') || 'none'} — effective: ${result.export.withdrawal.effective === true} — ${stampOf(result.export)}`);
+  fieldset.appendChild(status);
+  fieldset.appendChild(stampLine(doc, result.export));
+  wrap.appendChild(fieldset);
+
+  function refresh(decision) {
+    result = compute();
+    wrap.setAttribute('data-withdrawal-effective', String(result.export.withdrawal.effective === true));
+    status.textContent = `Granted: ${result.granted.join(', ') || 'none'} — withdrawn: ${result.revoked.join(', ') || 'none'} — effective: ${result.export.withdrawal.effective === true} — ${stampOf(result.export)}`;
+    for (const key of keys) {
+      boxes[key].checked = result.effects[key].accepted === true;
+      boxes[key].setAttribute('data-weight', String(result.effects[key].classWeight));
+    }
+    if (typeof onWithdraw === 'function') onWithdraw({ decision, decisions: values, result });
+  }
+
+  for (const key of keys) {
+    boxes[key].addEventListener('change', () => {
+      values[key] = boxes[key].checked === true;
+      refresh('toggle');
+    });
+  }
+  accept.addEventListener('click', () => { for (const k of keys) values[k] = true; refresh('accept'); });
+  reject.addEventListener('click', () => { for (const k of keys) values[k] = false; refresh('reject'); });
+  withdraw.addEventListener('click', () => { for (const k of keys) values[k] = false; refresh('withdraw'); });
+
+  motionFor(doc, wrap, fieldset);
+  attach(root, wrap);
+  // A getter keeps runtime.state() live after a withdrawal: the same primitive
+  // result object shape is exposed, never a separately maintained copy.
+  return { get result() { return result; }, element: wrap };
 }

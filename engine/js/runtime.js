@@ -26,7 +26,9 @@ import {
   mountWaitQuality,
   mountRecoveryGuarantee,
   mountInformationScent,
-  mountLocaleReadiness
+  mountLocaleReadiness,
+  mountMergeableState,
+  mountConsentEffect
 } from './adapters/dom.js';
 
 export const STAMP = 'NOT PROVEN — advisory, not a validated outcome';
@@ -42,7 +44,12 @@ const BEHAVIOURS = Object.freeze({
   wait: 'wait',
   recovery: 'recovery',
   scent: 'scent',
-  locale: 'locale'
+  locale: 'locale',
+  // Added 2026-11-29 (X-7): two declarative behaviours for the component
+  // primitives. The attribute value is the public spelling; data-hux-stamp and
+  // the STAMP contract are applied unchanged by mount().
+  merge: 'merge',
+  'consent-effect': 'consent-effect'
 });
 
 const DEFAULT_MOUNTS = Object.freeze({
@@ -56,7 +63,9 @@ const DEFAULT_MOUNTS = Object.freeze({
   wait: mountWaitQuality,
   recovery: mountRecoveryGuarantee,
   scent: mountInformationScent,
-  locale: mountLocaleReadiness
+  locale: mountLocaleReadiness,
+  merge: mountMergeableState,
+  'consent-effect': mountConsentEffect
 });
 
 // --- pure helpers (no DOM access) -------------------------------------------
@@ -253,6 +262,22 @@ function argsFor(behaviour, element, attrs, options) {
         markup: pick(options.markup, attrs.markup),
         strings: pick(options.strings, asObject(attrs.strings)),
         locale: pick(options.locale, attrs.locale)
+      };
+    case 'merge':
+      return {
+        ...common,
+        base: pick(options.base, asObject(attrs.base)),
+        updates: pick(options.updates, asList(attrs.updates)),
+        clock: pick(options.clock, asNumberish(attrs.clock))
+      };
+    case 'consent-effect':
+      return {
+        ...common,
+        namespace: pick(options.namespace, attrs.namespace),
+        purposes: asList(attrs.purposes !== undefined ? attrs.purposes : options.purposes),
+        decisions: pick(options.decisions, asObject(attrs.decisions)),
+        adapters: pick(options.adapters, options.withdrawalAdapters),
+        onWithdraw: pick(options.onWithdraw)
       };
     default:
       return null;

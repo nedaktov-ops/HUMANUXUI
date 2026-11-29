@@ -16,8 +16,9 @@ reported as NOT PROVEN on stdout/stderr and is *not* silently called a pass;
 all other checks remain enforced and a later build with rules.json present
 enforces the rule-ID check as a hard gate.
 
-Binding-file drift cross-check: the three files in engine/evidence-bindings/
-are validated on their own terms, then every one of their entries (nested
+Binding-file drift cross-check: the five files in engine/evidence-bindings/
+(three Fleet 2 files plus consent-effect.json and mergeable-state.json, added by
+X-7 on 2026-11-29) are validated on their own terms, then every one of their entries (nested
 subgroup lists are flattened) MUST appear verbatim under the same key in the
 merged map. Missing, altered or relabelled entries, a missing `sources` field,
 or a changed source label is a hard non-zero exit. No label is upgraded.
@@ -150,8 +151,18 @@ BINDING_PRIMITIVES = (
     "recoveryGuarantee",
     "informationScent",
     "localeReadiness",
+    # X-7 (2026-11-29): the two component primitives are primitives, not DP-
+    # rule IDs, so the rules.json vocabulary check does not apply to them.
+    "mergeableState",
+    "consentEffect",
 )
-BINDING_FILES = ("attention-sound.json", "wait-recovery.json", "wayfinding-locale.json")
+BINDING_FILES = (
+    "attention-sound.json",
+    "wait-recovery.json",
+    "wayfinding-locale.json",
+    "consent-effect.json",
+    "mergeable-state.json",
+)
 DEFAULT_BINDINGS_DIR = Path(__file__).resolve().parent / "evidence-bindings"
 EXPECTED_SOURCES = [f"engine/evidence-bindings/{name}" for name in BINDING_FILES]
 
@@ -331,7 +342,7 @@ def check_source_label(doc, label: str, field: str, res: Result) -> None:
 def validate_binding_sources(
     bindings_dir: Path, map_doc, findings: dict, res: Result
 ) -> dict:
-    """Validate the three binding files; reject any drift from the merged map."""
+    """Validate the five binding files; reject any drift from the merged map."""
     merged = map_doc.get("bindings") if isinstance(map_doc, dict) else None
     if not isinstance(merged, dict):
         merged = {}
@@ -386,7 +397,7 @@ def validate_binding_sources(
     if isinstance(map_doc, dict):
         if map_doc.get("sources") != EXPECTED_SOURCES:
             res.error(
-                f"map: 'sources' must name the three binding files {EXPECTED_SOURCES!r}, "
+                f"map: 'sources' must name the five binding files {EXPECTED_SOURCES!r}, "
                 f"got {map_doc.get('sources')!r}"
             )
         source_labels = map_doc.get("source_labels")
@@ -429,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
         "--bindings-dir",
         type=Path,
         default=DEFAULT_BINDINGS_DIR,
-        help="directory containing the three evidence binding files (drift cross-check)",
+        help="directory containing the five evidence binding files (drift cross-check)",
     )
     args = parser.parse_args(argv)
 

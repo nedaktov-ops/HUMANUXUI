@@ -317,3 +317,38 @@ Gates unchanged: **GATE-1 NOT GREEN / GATE-2 blocked (0/6)**. Report label: NOT 
 evidence, not a gate.
 
 *End of 2026-11-29 addendum.*
+
+---
+
+## Addendum — 2026-11-29 (X-7, single-surface integrator): verify* recipe count 12 → 17
+
+**Recorded change.** `justfile` exposes five more invocable advisory targets —
+`verify-components` (aggregate), `verify-sbom`, `verify-ledger`, `verify-pwa` and
+`verify-energy` — each child behind a fail-closed guard (`_guard-sbom`,
+`_guard-ledger`, `_guard-pwa`, `_guard-energy`). `scripts/hux.py verify` adds
+matching child steps: `hux_sbom.py`, `hux_ledger.py ledger --report` (the
+standalone module requires the `ledger` subcommand token before a bare
+`--report`), `hux_pwa.py --site-dir /tmp/opencode/hux-pwa-fixture --out
+/tmp/opencode/hux-pwa-out` against a tiny local fixture created and removed by
+the caller, and `hux_energy.py --bytes 1024`. The existing `node --test` step is
+not duplicated. Every added step carries `NOT PROVEN`; `doctor`, `build`,
+`status` and the offline `verify` aggregate are untouched. The same date saw the
+two component primitives (`mergeableState`, `consentEffect`) integrated into
+the public barrel and the declarative runtime (`data-hux="merge"` and
+`data-hux="consent-effect"`), and their binding files merged into the
+consolidated evidence map (23 → 25 binding keys, 78 source entries).
+
+**Honest count amendment.** `tests/verify_meta.bats` §ZB-A02 (i) asserted exactly
+twelve `verify*` recipes after the earlier I-3 addendum. Adding five real
+recipes makes the count seventeen (sixteen offline + `verify-live`). The Bats
+assertion and its comments were updated on this date and now name all five new
+targets. No workflow file was authored, and the aggregate's five-line dependency
+contract stays byte-for-byte unchanged; no component checker can silently
+replace one of its four targets.
+
+**Scope and truth.** This is integration evidence, not a gate decision. **Cost: 0.**
+No corpus or canon edit, no credential, no git write, no dependency, no
+measurement or conformance claim. Gates unchanged: **GATE-1 NOT GREEN / GATE-2
+blocked (0/6)**. Report label: NOT PROVEN — advisory evidence, not a gate.
+
+*End of 2026-11-29 X-7 addendum.*

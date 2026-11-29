@@ -6,13 +6,19 @@
   "sources": [
     "engine/evidence-bindings/attention-sound.json",
     "engine/evidence-bindings/wait-recovery.json",
-    "engine/evidence-bindings/wayfinding-locale.json"
+    "engine/evidence-bindings/wayfinding-locale.json",
+    "engine/evidence-bindings/consent-effect.json",
+    "engine/evidence-bindings/mergeable-state.json"
   ],
   "source_labels": {
     "attention-sound.json": "NOT PROVEN — advisory evidence, not a gate",
     "wait-recovery.json": "NOT PROVEN — advisory evidence, not a gate",
     "wait-recovery.json:stamp": "NOT PROVEN — advisory, not a validated outcome",
-    "wayfinding-locale.json": "NOT PROVEN — advisory, not a validated outcome"
+    "wayfinding-locale.json": "NOT PROVEN — advisory, not a validated outcome",
+    "consent-effect.json": "NOT PROVEN — advisory evidence, not a gate",
+    "consent-effect.json:stamp": "NOT PROVEN — advisory evidence, not a gate",
+    "mergeable-state.json": "NOT PROVEN — advisory, not a validated outcome",
+    "mergeable-state.json:stamp": "NOT PROVEN — advisory, not a validated outcome"
   },
   "advisory": {
     "sampled": true,
@@ -2764,6 +2770,221 @@
         "check": "colour-not-sole-carrier",
         "bound_to": "localeReadiness",
         "note": "Colour-in-context critique: validate emotional claims in the actual context; do not import a colour-emotion chart. Advisory sampled finding; no gate authority."
+      }
+    ],
+    "consentEffect": [
+      {
+        "finding_id": "P17-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 13
+        },
+        "role": "consent-mechanism",
+        "note": "Advisory finding bound to consentEffect by consent-mechanism; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 14
+        },
+        "role": "consent-comprehension",
+        "note": "Advisory finding bound to consentEffect by consent-comprehension; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F15",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 29,
+          "table_row": 15
+        },
+        "role": "consent-choice-architecture",
+        "note": "Advisory finding bound to consentEffect by consent-choice-architecture; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F22",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 39,
+          "table_row": 22
+        },
+        "role": "withdrawal-parity",
+        "note": "Advisory finding bound to consentEffect by withdrawal-parity; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F17",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 34,
+          "table_row": 17
+        },
+        "role": "disclosure-ethics",
+        "note": "Advisory finding bound to consentEffect by disclosure-ethics; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F18",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 18
+        },
+        "role": "prior-consent",
+        "note": "Advisory finding bound to consentEffect by prior-consent; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P11-F21",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P11-personality-individual-differences.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 33,
+          "table_row": 21
+        },
+        "role": "revocable-consent",
+        "note": "Advisory finding bound to consentEffect by revocable-consent; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P04-F25",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P04-motivation.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 25
+        },
+        "role": "autonomy",
+        "note": "Advisory finding bound to consentEffect by autonomy; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P12-F23",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P12-neurodiversity.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 45,
+          "table_row": 23
+        },
+        "role": "reversible-exit",
+        "note": "Advisory finding bound to consentEffect by reversible-exit; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "mergeableState": [
+      {
+        "finding_id": "P24-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "CONTESTED",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P24-narrative-and-meaning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 31,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "check": "conflict-naming",
+        "bound_to": "mergeableState",
+        "note": "Names the merged state and each conflict winner precisely and calmly instead of an accusatory or vague label. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P01-F05",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P01-cognitive-architecture.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 17,
+          "table_row": 5
+        },
+        "role": "grounding",
+        "check": "visible-state-change",
+        "bound_to": "mergeableState",
+        "note": "Grounds surfacing merged state and conflicts in the user focus rather than hiding reconciliation in the background. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P20-F02",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P20-attention-and-interruption.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 21,
+          "table_row": 2
+        },
+        "role": "grounding",
+        "check": "explicit-done-state",
+        "bound_to": "mergeableState",
+        "note": "Grounds a clean, explicit settled state after replay: closure rituals, explicit done states and hand-off between contexts. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P09-F22",
+        "confidence": "HIGH",
+        "replication_status": "FAILED_REPLICATION",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 41,
+          "table_row": 22
+        },
+        "role": "caution",
+        "check": "reversible-actions",
+        "bound_to": "mergeableState",
+        "note": "Folklore flag: do not budget around willpower; reduce cross-field dependencies and prefer reversible actions. Grounds deterministic merge over manual re-reconciliation. Advisory sampled finding; no gate authority."
+      },
+      {
+        "finding_id": "P17-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "last_verified": "2026-11-28",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 33,
+          "table_row": 19
+        },
+        "role": "grounding",
+        "check": "inspectable-prediction",
+        "bound_to": "mergeableState",
+        "note": "Grounds inspectable, deterministic output and conflict reporting: show the change and its uncertainty before an error, not after. Advisory sampled finding; no gate authority."
       }
     ]
   }

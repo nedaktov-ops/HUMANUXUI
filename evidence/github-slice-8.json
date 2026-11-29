@@ -1,0 +1,1721 @@
+{
+ "slice": 8,
+ "count": 138,
+ "links": {
+  "https://github.com/getodk/central": {
+   "url": "https://github.com/getodk/central",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "A self-hosted server for building XForm surveys and receiving form submissions.",
+   "mechanism": "",
+   "path": "01",
+   "practice": "1.1",
+   "licence": null
+  },
+  "https://github.com/digital-wellbeing/gametime": {
+   "url": "https://github.com/digital-wellbeing/gametime",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "psychology-research/P05-habit-and-behaviour-change.md",
+    "psychology-research/P21-wellbeing-stress-digital-overload.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Data and analysis code from a study linking video-game time to well-being.",
+   "mechanism": "",
+   "path": "01",
+   "practice": "1.2",
+   "licence": null
+  },
+  "https://github.com/w3ctag/design-principles": {
+   "url": "https://github.com/w3ctag/design-principles",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "The W3C Technical Architecture Group's published set of web-platform design principles.",
+   "mechanism": "",
+   "path": "01",
+   "practice": "1.3",
+   "licence": null
+  },
+  "https://github.com/laurent22/joplin": {
+   "url": "https://github.com/laurent22/joplin",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-01-05.md",
+    "research/paths-26-30.md",
+    "psychology-research/P25-anthropology-practice.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "A privacy-focused note-taking app with sync on desktop and mobile, storing notes in plain formats.",
+   "mechanism": "",
+   "path": "29",
+   "practice": "29.2",
+   "licence": null
+  },
+  "https://github.com/localsend/localsend": {
+   "url": "https://github.com/localsend/localsend",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "An open-source cross-platform alternative to AirDrop.",
+   "mechanism": "",
+   "path": "02",
+   "practice": "2.1",
+   "licence": null
+  },
+  "https://github.com/hubs-foundation/hubs": {
+   "url": "https://github.com/Hubs-Foundation/hubs",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "A social 3D platform for shared rooms accessible from headsets, phones and desktop browsers (formerly Mozilla Hubs).",
+   "mechanism": "",
+   "path": "26",
+   "practice": "26.3",
+   "licence": null
+  },
+  "https://github.com/esphome/esphome": {
+   "url": "https://github.com/esphome/esphome",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "A system that turns low-cost microcontrollers into local sensors and devices.",
+   "mechanism": "",
+   "path": "02",
+   "practice": "2.2",
+   "licence": null
+  },
+  "https://github.com/pmndrs/use-gesture": {
+   "url": "https://github.com/pmndrs/use-gesture",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "Gesture handling for mouse, touch and trackpad in React and vanilla JS.",
+   "mechanism": "",
+   "path": "02",
+   "practice": "2.3",
+   "licence": null
+  },
+  "https://github.com/googlechrome/lighthouse": {
+   "url": "https://github.com/GoogleChrome/lighthouse",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "research/paths-11-15.md",
+    "psychology-research/P19-waiting-time-perception.md",
+    "psychology-research/P13-developmental-lifespan-psychology.md",
+    "psychology-research/P15-visual-perception.md",
+    "docs/generated/332-tool-index.md",
+    "future-stack/research/fs-19.md"
+   ],
+   "summary": "Automated audits of web pages including accessibility and contrast checks.",
+   "mechanism": "| 5 | Lab auditing engine | Lighthouse (CLI / Node module) | v13.6.0, Apache-2.0, Node \u226522.19; published via npm with SLSA provenance; verified 2026-11 | https://registry.npmjs.org/lighthouse/latest \u00b7 https://github.com/GoogleChrome/lighthouse | Open-source, runs locally with no account or data upload; gives reproducible audit evidence before shipping | Google-maintained, version-matched to Lighthouse CI, long release history; metrics align with CWV | Lab throttling is a model, not real network/",
+   "path": "12",
+   "practice": "12.2",
+   "licence": null
+  },
+  "https://github.com/paypal/aatt": {
+   "url": "https://github.com/paypal/AATT",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "PayPal's automated accessibility testing tool.",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.1",
+   "licence": null
+  },
+  "https://github.com/espeak-ng/espeak-ng": {
+   "url": "https://github.com/espeak-ng/espeak-ng",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "An open-source speech synthesizer supporting many languages.",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.2",
+   "licence": null
+  },
+  "https://github.com/web-platform-tests/wpt": {
+   "url": "https://github.com/web-platform-tests/wpt",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "Cross-browser conformance tests for web platform specifications.",
+   "mechanism": "",
+   "path": "03",
+   "practice": "3.3",
+   "licence": null
+  },
+  "https://github.com/garris/backstopjs": {
+   "url": "https://github.com/garris/backstopjs",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "Web visual regression testing.",
+   "mechanism": "",
+   "path": "44",
+   "practice": "44.3",
+   "licence": null
+  },
+  "https://github.com/storybookjs/storybook": {
+   "url": "https://github.com/storybookjs/storybook",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "Component states as code.",
+   "mechanism": "",
+   "path": "44",
+   "practice": "44.2",
+   "licence": null
+  },
+  "https://github.com/videojs/video.js": {
+   "url": "https://github.com/videojs/video.js",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "An open-source HTML5 media player framework.",
+   "mechanism": "",
+   "path": "04",
+   "practice": "4.2",
+   "licence": null
+  },
+  "https://github.com/bvaughn/react-error-boundary": {
+   "url": "https://github.com/bvaughn/react-error-boundary",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-01-05.md",
+    "research/paths-21-25.md",
+    "psychology-research/P18-error-feedback-learning.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Catches React crashes and renders a fallback.",
+   "mechanism": "",
+   "path": "22",
+   "practice": "22.1",
+   "licence": null
+  },
+  "https://github.com/reactjs/react-transition-group": {
+   "url": "https://github.com/reactjs/react-transition-group",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "research/paths-31-35.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "Animates components entering and leaving the DOM.",
+   "mechanism": "",
+   "path": "34",
+   "practice": "34.2",
+   "licence": null
+  },
+  "https://github.com/magica11y/prefers-reduced-motion": {
+   "url": "https://github.com/magica11y/prefers-reduced-motion",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "A utility that detects the reduced-motion media query.",
+   "mechanism": "",
+   "path": "05",
+   "practice": "5.2",
+   "licence": null
+  },
+  "https://github.com/googlechrome/lighthouse-ci": {
+   "url": "https://github.com/GoogleChrome/lighthouse-ci",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md",
+    "future-stack/research/fs-19.md",
+    "future-stack/research/fs-17.md"
+   ],
+   "summary": "Runs Lighthouse automatically on every commit and can fail the build when scores or metrics drop below a set budget.",
+   "mechanism": "| 6 | CI performance gate (lab) | Lighthouse CI (`@lhci/cli`) with `assert` + **self-hosted** LHCI server | v0.16.1, Apache-2.0, Node \u226522.19; depends on lighthouse 13.6.0; official docs use `@lhci/cli@0.16.x`; verified 2026-11 | https://github.com/GoogleChrome/lighthouse-ci \u00b7 https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/docs/getting-started.md | Turns budgets into build failures \u2014 \"enforceable, not aspirational\". Self-hosted server keeps reports on our infrastructure | Offic",
+   "path": "06",
+   "practice": "6.1",
+   "licence": null
+  },
+  "https://github.com/alexreardon/raf-stub": {
+   "url": "https://github.com/alexreardon/raf-stub",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-01-05.md"
+   ],
+   "summary": "A stub for deterministic control of requestAnimationFrame in tests.",
+   "mechanism": "",
+   "path": "05",
+   "practice": "5.3",
+   "licence": null
+  },
+  "https://github.com/bigskysoftware/htmx": {
+   "url": "https://github.com/bigskysoftware/htmx",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "future-stack/research/fs-03.md"
+   ],
+   "summary": "Adds dynamic behaviour through HTML attributes.",
+   "mechanism": "| 6 | Hypermedia interactivity (alternative to islands for simple UI) | **htmx** | **4.0.2** (2026-11-18) on the `next`/4.x line; **2.0.11** remains the npm `latest` stable line (4.x becomes `latest` in 2027); 0BSD (2.x)/BSD-2-Clause (4.x) | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released \u00b7 https://github.com/bigskysoftware/htmx/releases \u00b7 https://htmx.org/ | Server-rendered HTML fragments over AJAX: an elegant, low-JavaScript way to add search filters and partial updates, ",
+   "path": "38",
+   "practice": "38.3",
+   "licence": null
+  },
+  "https://github.com/you-dont-need/you-dont-need-javascript": {
+   "url": "https://github.com/you-dont-need/You-Dont-Need-JavaScript",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A community collection showing which things browsers now do natively without custom JavaScript.",
+   "mechanism": "",
+   "path": "06",
+   "practice": "6.2",
+   "licence": null
+  },
+  "https://github.com/buildo/react-placeholder": {
+   "url": "https://github.com/buildo/react-placeholder",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Ready-made placeholder components for skeleton-style loading states in React.",
+   "mechanism": "",
+   "path": "06",
+   "practice": "6.3",
+   "licence": null
+  },
+  "https://github.com/snowplow/snowplow": {
+   "url": "https://github.com/snowplow/snowplow",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Self-hostable event pipeline.",
+   "mechanism": "",
+   "path": "46",
+   "practice": "46.2",
+   "licence": null
+  },
+  "https://github.com/openai/whisper": {
+   "url": "https://github.com/openai/whisper",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "The original open research model for multilingual speech recognition and translation.",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.3",
+   "licence": null
+  },
+  "https://github.com/segmentio/consent-manager": {
+   "url": "https://github.com/segmentio/consent-manager",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "psychology-research/P07-persuasion-and-ethics.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "A consent UI that presents destinations and purposes and blocks them until allowed.",
+   "mechanism": "",
+   "path": "07",
+   "practice": "7.3",
+   "licence": null
+  },
+  "https://github.com/realm/realm-js": {
+   "url": "https://github.com/realm/realm-js",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A mobile-first database with local writes and optional synchronisation.",
+   "mechanism": "",
+   "path": "08",
+   "practice": "8.1",
+   "licence": null
+  },
+  "https://github.com/loro-dev/loro": {
+   "url": "https://github.com/loro-dev/loro",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Collaborative, version-controlled JSON data with CRDTs.",
+   "mechanism": "",
+   "path": "31",
+   "practice": "31.3",
+   "licence": null
+  },
+  "https://github.com/vite-pwa/vite-plugin-pwa": {
+   "url": "https://github.com/vite-pwa/vite-plugin-pwa",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Zero-config PWA/offline support for Vite builds.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.1",
+   "licence": null
+  },
+  "https://github.com/github/opensource.guide": {
+   "url": "https://github.com/github/opensource.guide",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A community-written guide on how to run an open project, including licensing and welcoming contributors.",
+   "mechanism": "",
+   "path": "09",
+   "practice": "9.2",
+   "licence": null
+  },
+  "https://github.com/ariakit/ariakit": {
+   "url": "https://github.com/ariakit/ariakit",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-41-45.md",
+    "psychology-research/P09-cognitive-load.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "React components and state hooks built on WAI-ARIA patterns.",
+   "mechanism": "",
+   "path": "41",
+   "practice": "41.1",
+   "licence": null
+  },
+  "https://github.com/tokens-studio/sd-transforms": {
+   "url": "https://github.com/tokens-studio/sd-transforms",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Transforms adapting Tokens Studio exports for Style Dictionary.",
+   "mechanism": "",
+   "path": "43",
+   "practice": "43.1",
+   "licence": null
+  },
+  "https://github.com/styled-components/styled-components": {
+   "url": "https://github.com/styled-components/styled-components",
+   "sources": [
+    "research/paths-06-10.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "CSS-in-JS with a ThemeProvider that supplies theme values while the app runs.",
+   "mechanism": "",
+   "path": "10",
+   "practice": "10.2",
+   "licence": null
+  },
+  "https://github.com/googlefonts/roboto": {
+   "url": "https://github.com/googlefonts/roboto",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "The open-source Android system typeface, engineered for legibility across screen sizes.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.1",
+   "licence": null
+  },
+  "https://github.com/fonttools/fonttools": {
+   "url": "https://github.com/fonttools/fonttools",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "The essential Python library for inspecting, editing and converting font files, including variable-font tables.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.2",
+   "licence": null
+  },
+  "https://github.com/scribbletone/i-can-variable-font": {
+   "url": "https://github.com/scribbletone/i-can-variable-font",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "Notes and sample files for generating a first variable font step by step.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.2",
+   "licence": null
+  },
+  "https://github.com/typekit/webfontloader": {
+   "url": "https://github.com/typekit/webfontloader",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "A JavaScript library that loads web fonts with status and failure callbacks.",
+   "mechanism": "",
+   "path": "11",
+   "practice": "11.3",
+   "licence": null
+  },
+  "https://github.com/rogueoak/canopy": {
+   "url": "https://github.com/rogueoak/canopy",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "A two-tier token system (primitive ramps plus semantic roles) compiled to CSS, TypeScript and Tailwind, with build-time contrast tests.",
+   "mechanism": "",
+   "path": "12",
+   "practice": "12.1",
+   "licence": null
+  },
+  "https://github.com/bbc/color-contrast-checker": {
+   "url": "https://github.com/bbc/color-contrast-checker",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md",
+    "psychology-research/P15-visual-perception.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "An npm library from the BBC that validates WCAG 2.0/2.1 contrast ratios.",
+   "mechanism": "",
+   "path": "12",
+   "practice": "12.2",
+   "licence": null
+  },
+  "https://github.com/mimshins/utilityjs": {
+   "url": "https://github.com/mimshins/utilityjs",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "A typed React `useDarkMode` hook with system detection, persistence and SSR compatibility.",
+   "mechanism": "",
+   "path": "12",
+   "practice": "12.3",
+   "licence": null
+  },
+  "https://github.com/curious-cat-consulting/react-native-swipeable-list": {
+   "url": "https://github.com/curious-cat-consulting/react-native-swipeable-list",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "Implements iOS Mail-style \"only one row open at a time\" swipe behaviour.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.2",
+   "licence": null
+  },
+  "https://github.com/software-mansion/react-native-gesture-handler": {
+   "url": "https://github.com/software-mansion/react-native-gesture-handler",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "A declarative API exposing the platform's native touch and gesture systems, resolved on the UI thread.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.2",
+   "licence": null
+  },
+  "https://github.com/mgifford/accessibility.md": {
+   "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "An open format for guiding coding agents to build accessible software, with touch and pointer guidance.",
+   "mechanism": "",
+   "path": "13",
+   "practice": "13.3",
+   "licence": null
+  },
+  "https://github.com/openai/realtime-voice-component": {
+   "url": "https://github.com/openai/realtime-voice-component",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "Offers optional ghost-cursor/visible confirmation helpers and keeps tools app-owned.",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.2",
+   "licence": null
+  },
+  "https://github.com/prashibadkur11-creator/voice-ai-ux-patterns": {
+   "url": "https://github.com/prashibadkur11-creator/voice-ai-ux-patterns",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "Includes patterns named \"Error Recovery Without Blame\", \"Confirmation for Irreversible Actions\" and \"Re-Prompting Without Frustration\".",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.2",
+   "licence": null
+  },
+  "https://github.com/vocahq/vocalinux": {
+   "url": "https://github.com/VocaHQ/vocalinux",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "100% offline voice dictation for Linux using local engines, with no account required.",
+   "mechanism": "",
+   "path": "14",
+   "practice": "14.3",
+   "licence": null
+  },
+  "https://github.com/hzblj/expo-rich-haptics": {
+   "url": "https://github.com/hzblj/expo-rich-haptics",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-11-15.md"
+   ],
+   "summary": "The same named haptic is played with platform-specific primitives on iOS and Android.",
+   "mechanism": "",
+   "path": "15",
+   "practice": "15.3",
+   "licence": null
+  },
+  "https://github.com/react-hook-form/react-hook-form": {
+   "url": "https://github.com/react-hook-form/react-hook-form",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-21-25.md",
+    "psychology-research/P18-error-feedback-learning.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "React form library using uncontrolled fields.",
+   "mechanism": "",
+   "path": "22",
+   "practice": "22.2",
+   "licence": null
+  },
+  "https://github.com/mac-s-g/react-json-view": {
+   "url": "https://github.com/mac-s-g/react-json-view",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "summary": "A React viewer that renders JSON as a collapsible tree.",
+   "mechanism": "",
+   "path": "16",
+   "practice": "16.2",
+   "licence": null
+  },
+  "https://github.com/immerjs/immer": {
+   "url": "https://github.com/immerjs/immer",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "psychology-research/P18-error-feedback-learning.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Immutable state updates with patches.",
+   "mechanism": "",
+   "path": "18",
+   "practice": "18.2",
+   "licence": null
+  },
+  "https://github.com/animate-css/animate.css": {
+   "url": "https://github.com/animate-css/animate.css",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "summary": "A catalogue of CSS animation classes.",
+   "mechanism": "",
+   "path": "17",
+   "practice": "17.1",
+   "licence": null
+  },
+  "https://github.com/oegedijk/explainerdashboard": {
+   "url": "https://github.com/oegedijk/explainerdashboard",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "summary": "Builds interactive dashboards exposing black-box model behaviour.",
+   "mechanism": "",
+   "path": "18",
+   "practice": "18.1",
+   "licence": null
+  },
+  "https://github.com/getsentry/sentry": {
+   "url": "https://github.com/getsentry/sentry",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md",
+    "research/paths-41-45.md",
+    "psychology-research/P18-error-feedback-learning.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Error and issue tracking.",
+   "mechanism": "",
+   "path": "42",
+   "practice": "42.3",
+   "licence": null
+  },
+  "https://github.com/mautic/mautic": {
+   "url": "https://github.com/mautic/mautic",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "summary": "Open-source marketing automation.",
+   "mechanism": "",
+   "path": "19",
+   "practice": "19.2",
+   "licence": null
+  },
+  "https://github.com/dibollinger/cookieblock": {
+   "url": "https://github.com/dibollinger/CookieBlock",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "summary": "Browser extension enforcing a user's cookie privacy policy.",
+   "mechanism": "",
+   "path": "19",
+   "practice": "19.3",
+   "licence": null
+  },
+  "https://github.com/maif/shapash": {
+   "url": "https://github.com/MAIF/shapash",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-16-20.md"
+   ],
+   "summary": "User-friendly explainability and interpretability toolkit.",
+   "mechanism": "",
+   "path": "20",
+   "practice": "20.3",
+   "licence": null
+  },
+  "https://github.com/codesandbox/codesandbox-client": {
+   "url": "https://github.com/codesandbox/codesandbox-client",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "The open-source browser IDE.",
+   "mechanism": "",
+   "path": "21",
+   "practice": "21.1",
+   "licence": null
+  },
+  "https://github.com/reacttooltip/react-tooltip": {
+   "url": "https://github.com/ReactTooltip/react-tooltip",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "An accessible tooltip component.",
+   "mechanism": "",
+   "path": "21",
+   "practice": "21.3",
+   "licence": null
+  },
+  "https://github.com/typestack/class-validator": {
+   "url": "https://github.com/typestack/class-validator",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "Decorator-based validation.",
+   "mechanism": "",
+   "path": "22",
+   "practice": "22.1",
+   "licence": null
+  },
+  "https://github.com/retextjs/retext-equality": {
+   "url": "https://github.com/retextjs/retext-equality",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "A retext plugin that detects potentially biased language.",
+   "mechanism": "",
+   "path": "37",
+   "practice": "37.2",
+   "licence": null
+  },
+  "https://github.com/juliangarnier/anime": {
+   "url": "https://github.com/juliangarnier/anime",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "Lightweight animation engine.",
+   "mechanism": "",
+   "path": "24",
+   "practice": "24.1",
+   "licence": null
+  },
+  "https://github.com/renaudrohlinger/stats-gl": {
+   "url": "https://github.com/RenaudRohlinger/stats-gl",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "GPU statistics panel.",
+   "mechanism": "",
+   "path": "24",
+   "practice": "24.2",
+   "licence": null
+  },
+  "https://github.com/juliencrn/usehooks-ts": {
+   "url": "https://github.com/juliencrn/usehooks-ts",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "TypeScript React hooks.",
+   "mechanism": "",
+   "path": "24",
+   "practice": "24.3",
+   "licence": null
+  },
+  "https://github.com/vasturiano/3d-force-graph": {
+   "url": "https://github.com/vasturiano/3d-force-graph",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "3D network graph. summary truncated in source",
+   "mechanism": "",
+   "path": "25",
+   "practice": "25.1",
+   "licence": null
+  },
+  "https://github.com/binomialllc/basis_universal": {
+   "url": "https://github.com/BinomialLLC/basis_universal",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-21-25.md"
+   ],
+   "summary": "GPU texture compression.",
+   "mechanism": "",
+   "path": "25",
+   "practice": "25.3",
+   "licence": null
+  },
+  "https://github.com/de-panther/simple-webxr-teleporter": {
+   "url": "https://github.com/De-Panther/Simple-WebXR-Teleporter",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "A small drop-in script that adds arc-style teleport movement to a WebXR scene.",
+   "mechanism": "",
+   "path": "26",
+   "practice": "26.1",
+   "licence": null
+  },
+  "https://github.com/copilotkit/copilotkit": {
+   "url": "https://github.com/copilotkit/copilotkit",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "An open-source frontend stack for agents providing controlled generative UI, shared state and human-in-the-loop confirmation.",
+   "mechanism": "",
+   "path": "28",
+   "practice": "28.3",
+   "licence": null
+  },
+  "https://github.com/pydantic/pydantic": {
+   "url": "https://github.com/pydantic/pydantic",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md",
+    "future-stack/research/fs-12.md"
+   ],
+   "summary": "A Python data-validation library using type hints, commonly used to check model output.",
+   "mechanism": "| 4 | Python validation and typed models in the ETL | SUPERSEDED \u2014 see RECONCILIATION-ADR.md \u2014 Pydantic v2 is retained as the ETL modeller, but the **MIT licence claim is withdrawn: licence not verified** (O-01/F-01) | v2.14.4, stable release (2026-11-19); **licence not verified this session** \u2014 confirm from the repo before redistribution | https://github.com/pydantic/pydantic/releases | One model definition both validates parsed rows and emits JSON Schema #3, so the pipeline and the contract ca",
+   "path": "27",
+   "practice": "27.2",
+   "licence": null
+  },
+  "https://github.com/microsoft/responsible-ai-widgets": {
+   "url": "https://github.com/microsoft/responsible-ai-widgets",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "Visualisation widgets such as the Fairness and Error Analysis dashboards for inspecting models.",
+   "mechanism": "",
+   "path": "27",
+   "practice": "27.3",
+   "licence": null
+  },
+  "https://github.com/cline/cline": {
+   "url": "https://github.com/cline/cline",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "An AI coding agent for editors that asks before applying file changes.",
+   "mechanism": "",
+   "path": "28",
+   "practice": "28.3",
+   "licence": null
+  },
+  "https://github.com/run-llama/llama_index": {
+   "url": "https://github.com/run-llama/llama_index",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "A framework for connecting AI to your own documents, with retrieval and cited answers.",
+   "mechanism": "",
+   "path": "28",
+   "practice": "28.2",
+   "licence": null
+  },
+  "https://github.com/owncloud/core": {
+   "url": "https://github.com/owncloud/core",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "An open-source self-hosted file server core with WebDAV and sharing.",
+   "mechanism": "",
+   "path": "29",
+   "practice": "29.1",
+   "licence": null
+  },
+  "https://github.com/bitwarden/server": {
+   "url": "https://github.com/bitwarden/server",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "The open-source Bitwarden password-manager backend, which you can self-host.",
+   "mechanism": "",
+   "path": "29",
+   "practice": "29.2",
+   "licence": null
+  },
+  "https://github.com/deltachat/deltachat-desktop": {
+   "url": "https://github.com/deltachat/deltachat-desktop",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "A decentralised private messenger built on open email protocols.",
+   "mechanism": "",
+   "path": "29",
+   "practice": "29.3",
+   "licence": null
+  },
+  "https://github.com/zitadel/zitadel": {
+   "url": "https://github.com/zitadel/zitadel",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "An identity platform with single sign-on and federated login.",
+   "mechanism": "",
+   "path": "30",
+   "practice": "30.1",
+   "licence": null
+  },
+  "https://github.com/chocobozzz/peertube": {
+   "url": "https://github.com/Chocobozzz/PeerTube",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "An ActivityPub-federated video platform using peer-to-peer streaming directly in the browser.",
+   "mechanism": "",
+   "path": "30",
+   "practice": "30.3",
+   "licence": null
+  },
+  "https://github.com/yjs/y-webrtc": {
+   "url": "https://github.com/yjs/y-webrtc",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Connector that syncs Yjs documents peer-to-peer over WebRTC.",
+   "mechanism": "",
+   "path": "31",
+   "practice": "31.1",
+   "licence": null
+  },
+  "https://github.com/signalapp/signal-android": {
+   "url": "https://github.com/signalapp/Signal-Android",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "The open-source Android messenger app.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.1",
+   "licence": null
+  },
+  "https://github.com/openpgpjs/openpgpjs": {
+   "url": "https://github.com/openpgpjs/openpgpjs",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "An OpenPGP implementation in JavaScript.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.1",
+   "licence": null
+  },
+  "https://github.com/hasura/graphql-engine": {
+   "url": "https://github.com/hasura/graphql-engine",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Turns a database into a GraphQL API.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.2",
+   "licence": null
+  },
+  "https://github.com/bridgecrewio/checkov": {
+   "url": "https://github.com/bridgecrewio/checkov",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Scans infrastructure-as-code for misconfigurations and secrets.",
+   "mechanism": "",
+   "path": "32",
+   "practice": "32.3",
+   "licence": null
+  },
+  "https://github.com/necolas/react-native-web": {
+   "url": "https://github.com/necolas/react-native-web",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Cross-platform React UI packages.",
+   "mechanism": "",
+   "path": "33",
+   "practice": "33.1",
+   "licence": null
+  },
+  "https://github.com/picocss/pico": {
+   "url": "https://github.com/picocss/pico",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "A minimal CSS framework for semantic HTML.",
+   "mechanism": "",
+   "path": "33",
+   "practice": "33.3",
+   "licence": null
+  },
+  "https://github.com/elegantapp/pwa-asset-generator": {
+   "url": "https://github.com/elegantapp/pwa-asset-generator",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "Automatically generates PWA icons and splash screens.",
+   "mechanism": "",
+   "path": "34",
+   "practice": "34.1",
+   "licence": null
+  },
+  "https://github.com/react/react": {
+   "url": "https://github.com/react/react",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md",
+    "future-stack/research/fs-03.md"
+   ],
+   "summary": "A library for web and native user interfaces.",
+   "mechanism": "| 7 | UI library (island runtime option, not site foundation) | **React** | **19.3.1** (2026-10-14); 19.3 stable 2026-09-09. MIT; owned by the **React Foundation, hosted by the Linux Foundation** since 2026-02-24 (no longer Meta-owned) | https://react.dev/versions \u00b7 https://github.com/react/react/releases \u00b7 https://react.dev/blog/2026/02/24/the-react-foundation | Largest contributor pool by far, so easiest to recruit designers/developers to contribute islands; foundation governance and MIT licen",
+   "path": "34",
+   "practice": "34.3",
+   "licence": null
+  },
+  "https://github.com/kingsora/overlayscrollbars": {
+   "url": "https://github.com/KingSora/OverlayScrollbars",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "A customisable overlay scrollbar plugin.",
+   "mechanism": "",
+   "path": "35",
+   "practice": "35.1",
+   "licence": null
+  },
+  "https://github.com/tanstack/router": {
+   "url": "https://github.com/TanStack/router",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-31-35.md"
+   ],
+   "summary": "A type-safe router for web apps.",
+   "mechanism": "",
+   "path": "35",
+   "practice": "35.3",
+   "licence": null
+  },
+  "https://github.com/formatjs/formatjs": {
+   "url": "https://github.com/formatjs/formatjs",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "psychology-research/P14-cross-cultural-psychology.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Libraries implementing ICU message syntax, plurals and locale-aware numbers/dates in JavaScript.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.1",
+   "licence": null
+  },
+  "https://github.com/symfony/translation": {
+   "url": "https://github.com/symfony/translation",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "PHP translation catalogues and message-formatting tooling.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.1",
+   "licence": null
+  },
+  "https://github.com/kentcdodds/rtl-css-js": {
+   "url": "https://github.com/kentcdodds/rtl-css-js",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Converts CSS-in-JS style objects to their RTL equivalents.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.2",
+   "licence": null
+  },
+  "https://github.com/php-gettext/gettext": {
+   "url": "https://github.com/php-gettext/Gettext",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A PHP library for reading and manipulating gettext catalogues.",
+   "mechanism": "",
+   "path": "36",
+   "practice": "36.3",
+   "licence": null
+  },
+  "https://github.com/automattic/harper": {
+   "url": "https://github.com/Automattic/harper",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "An offline, privacy-first grammar and style checker written in Rust.",
+   "mechanism": "",
+   "path": "37",
+   "practice": "37.1",
+   "licence": null
+  },
+  "https://github.com/ipeirotis-org/readabilitymetrics": {
+   "url": "https://github.com/ipeirotis-org/ReadabilityMetrics",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A web service that computes readability metrics for submitted text.",
+   "mechanism": "",
+   "path": "37",
+   "practice": "37.3",
+   "licence": null
+  },
+  "https://github.com/apoorvsaxena/lozad.js": {
+   "url": "https://github.com/ApoorvSaxena/lozad.js",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A ~1 KB lazy loader.",
+   "mechanism": "",
+   "path": "39",
+   "practice": "39.1",
+   "licence": null
+  },
+  "https://github.com/google/brotli": {
+   "url": "https://github.com/google/brotli",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "The open Brotli compression format and encoder.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.2",
+   "licence": null
+  },
+  "https://github.com/qwikdev/qwik": {
+   "url": "https://github.com/QwikDev/qwik",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Instant-loading apps via resumability.",
+   "mechanism": "",
+   "path": "38",
+   "practice": "38.3",
+   "licence": null
+  },
+  "https://github.com/green-software-foundation/if": {
+   "url": "https://github.com/Green-Software-Foundation/if",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A framework for modelling software environmental impact.",
+   "mechanism": "",
+   "path": "39",
+   "practice": "39.3",
+   "licence": null
+  },
+  "https://github.com/green-software-foundation/sci-otel": {
+   "url": "https://github.com/Green-Software-Foundation/sci-otel",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Shared vocabulary for carbon in OpenTelemetry.",
+   "mechanism": "",
+   "path": "39",
+   "practice": "39.3",
+   "licence": null
+  },
+  "https://github.com/w3c/wai-wcag-quickref": {
+   "url": "https://github.com/w3c/wai-wcag-quickref",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "A searchable guide to WCAG success criteria.",
+   "mechanism": "",
+   "path": "40",
+   "practice": "40.1",
+   "licence": null
+  },
+  "https://github.com/reactjs/react.dev": {
+   "url": "https://github.com/reactjs/react.dev",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "The React documentation site with copyable examples.",
+   "mechanism": "",
+   "path": "40",
+   "practice": "40.2",
+   "licence": null
+  },
+  "https://github.com/vaadin/web-components": {
+   "url": "https://github.com/vaadin/web-components",
+   "sources": [
+    "research/paths-36-40.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "Standards-based web components with accessibility mixins.",
+   "mechanism": "",
+   "path": "41",
+   "practice": "41.1",
+   "licence": null
+  },
+  "https://github.com/grail-ui/grail-ui": {
+   "url": "https://github.com/grail-ui/grail-ui",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "Unstyled accessible Svelte components.",
+   "mechanism": "",
+   "path": "41",
+   "practice": "41.2",
+   "licence": null
+  },
+  "https://github.com/klausschaefers/quant-ux": {
+   "url": "https://github.com/KlausSchaefers/quant-ux",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "Self-hosted prototyping and usability testing.",
+   "mechanism": "",
+   "path": "42",
+   "practice": "42.2",
+   "licence": null
+  },
+  "https://github.com/w3c/wai-tutorials": {
+   "url": "https://github.com/w3c/wai-tutorials",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "W3C's open accessibility tutorials.",
+   "mechanism": "",
+   "path": "42",
+   "practice": "42.2",
+   "licence": null
+  },
+  "https://github.com/bydiorama/ui": {
+   "url": "https://github.com/bydiorama/ui",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "Design tokens, components and sync tooling distributed as source.",
+   "mechanism": "",
+   "path": "43",
+   "practice": "43.1",
+   "licence": null
+  },
+  "https://github.com/mapbox/pixelmatch": {
+   "url": "https://github.com/mapbox/pixelmatch",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "Pixel-level image comparison library.",
+   "mechanism": "",
+   "path": "44",
+   "practice": "44.3",
+   "licence": null
+  },
+  "https://github.com/budibase/budibase": {
+   "url": "https://github.com/budibase/budibase",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-41-45.md"
+   ],
+   "summary": "Open low-code platform.",
+   "mechanism": "",
+   "path": "45",
+   "practice": "45.2",
+   "licence": null
+  },
+  "https://github.com/posthog/posthog": {
+   "url": "https://github.com/posthog/posthog",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "psychology-research/P05-habit-and-behaviour-change.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Product analytics that can be self-hosted.",
+   "mechanism": "",
+   "path": "46",
+   "practice": "46.2",
+   "licence": null
+  },
+  "https://github.com/typo3/typo3.cms": {
+   "url": "https://github.com/TYPO3/TYPO3.CMS",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Enterprise CMS with editorial workflows.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.1",
+   "licence": null
+  },
+  "https://github.com/contentlayerdev/contentlayer": {
+   "url": "https://github.com/contentlayerdev/contentlayer",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Turns content files into typed data.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.2",
+   "licence": null
+  },
+  "https://github.com/mozilla/readability": {
+   "url": "https://github.com/mozilla/readability",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "psychology-research/P09-cognitive-load.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Extracts the readable article from a web page.",
+   "mechanism": "",
+   "path": "47",
+   "practice": "47.3",
+   "licence": null
+  },
+  "https://github.com/yacy/yacy_search_server": {
+   "url": "https://github.com/yacy/yacy_search_server",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Decentralised peer-to-peer search engine.",
+   "mechanism": "",
+   "path": "48",
+   "practice": "48.1",
+   "licence": null
+  },
+  "https://github.com/freshrss/freshrss": {
+   "url": "https://github.com/FreshRSS/FreshRSS",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "psychology-research/P20-attention-and-interruption.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Self-hosted multi-user feed aggregator.",
+   "mechanism": "",
+   "path": "48",
+   "practice": "48.2",
+   "licence": null
+  },
+  "https://github.com/webrecorder/pywb": {
+   "url": "https://github.com/webrecorder/pywb",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Web-archive replay tools.",
+   "mechanism": "",
+   "path": "48",
+   "practice": "48.2",
+   "licence": null
+  },
+  "https://github.com/spdx/license-list-data": {
+   "url": "https://github.com/spdx/license-list-data",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Machine-readable licence identifiers.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.1",
+   "licence": null
+  },
+  "https://github.com/kubernetes/community": {
+   "url": "https://github.com/kubernetes/community",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Governance and SIG documentation.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.2",
+   "licence": null
+  },
+  "https://github.com/pcottle/learngitbranching": {
+   "url": "https://github.com/pcottle/learnGitBranching",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md"
+   ],
+   "summary": "Interactive Git learning game.",
+   "mechanism": "",
+   "path": "49",
+   "practice": "49.3",
+   "licence": null
+  },
+  "https://github.com/activitywatch/activitywatch": {
+   "url": "https://github.com/ActivityWatch/activitywatch",
+   "sources": [
+    "research/paths-46-50.md",
+    "research/MASTER-RESEARCH-TABLE.md",
+    "psychology-research/P20-attention-and-interruption.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "Local continuous time-use tracker.",
+   "mechanism": "",
+   "path": "50",
+   "practice": "50.3",
+   "licence": null
+  },
+  "https://github.com/mozillareality/firefoxreality": {
+   "url": "https://github.com/MozillaReality/FirefoxReality",
+   "sources": [
+    "research/MASTER-RESEARCH-TABLE.md",
+    "research/paths-26-30.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/cosanlab/py-feat": {
+   "url": "https://github.com/cosanlab/py-feat",
+   "sources": [
+    "psychology-research/P03-emotional-psychology.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/isoron/uhabits": {
+   "url": "https://github.com/iSoron/uhabits",
+   "sources": [
+    "psychology-research/P05-habit-and-behaviour-change.md",
+    "psychology-research/P04-motivation.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/shikijs/shiki": {
+   "url": "https://github.com/shikijs/shiki",
+   "sources": [
+    "psychology-research/P09-cognitive-load.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/flwrlabs/flower": {
+   "url": "https://github.com/flwrlabs/flower",
+   "sources": [
+    "psychology-research/P11-personality-individual-differences.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/sharpbracket/redshift": {
+   "url": "https://github.com/sharpbracket/redshift",
+   "sources": [
+    "psychology-research/P21-wellbeing-stress-digital-overload.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/h5p/h5p-php-library": {
+   "url": "https://github.com/h5p/h5p-php-library",
+   "sources": [
+    "psychology-research/P23-play-gamification.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/matrix-org/matrix-js-sdk": {
+   "url": "https://github.com/matrix-org/matrix-js-sdk",
+   "sources": [
+    "psychology-research/P22-group-collaboration-psychology.md",
+    "docs/generated/332-tool-index.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/fsfe/reuse-action": {
+   "url": "https://github.com/fsfe/reuse-action",
+   "sources": [
+    "HUMANUXUI Vault/40-OPERATIONS/RESEARCH-D2.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/useblocks/sphinx-needs": {
+   "url": "https://github.com/useblocks/sphinx-needs",
+   "sources": [
+    "HUMANUXUI Vault/40-OPERATIONS/RESEARCH-D1.md"
+   ],
+   "summary": "",
+   "mechanism": "",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/ethyca/fides": {
+   "url": "https://github.com/ethyca/fides",
+   "sources": [
+    "future-stack/research/fs-24.md"
+   ],
+   "summary": "",
+   "mechanism": "| **Ethyca Fides (open-source platform)** | GitHub repo **archived by owner on 28 Aug 2026, read-only**; last OSS release v2.86.2. Successor Astralis (2.93.x, Oct 2026) is commercial with Enterprise-gated assessment/consent features. Lock-in and abandonment risk; keep only the CC BY 4.0 `fideslang` taxonomy | https://github.com/ethyca/fides/releases |",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/anchore/grype": {
+   "url": "https://github.com/anchore/grype",
+   "sources": [
+    "future-stack/research/fs-08.md"
+   ],
+   "summary": "",
+   "mechanism": "| 5 | SBOM vulnerability scanning (when artifacts exist) | **Anchore Grype** | **v0.122.1**, released 2026-11-18, latest stable. Apache-2.0. | https://github.com/anchore/grype/releases ; https://github.com/anchore/grype | Reads the Syft SBOM instead of re-analysing the source, so inventory and findings cannot disagree. Supports EPSS/KEV prioritisation and OpenVEX \u2014 evidence-based triage rather than alert theatre. | \"Scan once, reuse many times\" decouples inventory from advisory freshness; SARIF ",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/pypa/pip-audit": {
+   "url": "https://github.com/pypa/pip-audit",
+   "sources": [
+    "future-stack/research/fs-09.md"
+   ],
+   "summary": "",
+   "mechanism": "| 8 | Dependency audit \u2014 Python | pip-audit | v2.10.1, stable; published 2026-06-10; PyPA project (verified from official release) | https://github.com/pypa/pip-audit/releases/tag/v2.10.1 | Covers the Python side of the research toolchain (Bandit, ScanCode, REUSE) using OSV/PyPI advisory data \u2014 community-governed, no paid service. | Official Python Packaging Authority tool; safe to run locally and in CI; complements OSV-Scanner's broader sweep. | Python-only; slower release cadence than the JS/G",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/adr/adr-log": {
+   "url": "https://github.com/adr/adr-log",
+   "sources": [
+    "future-stack/research/fs-22.md"
+   ],
+   "summary": "",
+   "mechanism": "| 8 | Decision-log index | **`adr-log`** \u2014 generates/updates `index.md` from ADRs | **2.1.2** (per the official ADR-org tooling list) \u2014 but the *same page* also lists it under \"interesting, but unmaintained tooling\" | https://github.com/adr/adr-log | V6/V1: a single navigable index is what turns a pile of ADRs into a usable decision log for new designers; no proprietary UI. | Plain generated Markdown; trivially replaceable by a CI script. | Contradictory maintenance signals on the official list ",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/executablebooks/markdown-it-py": {
+   "url": "https://github.com/executablebooks/markdown-it-py",
+   "sources": [
+    "future-stack/research/fs-12.md"
+   ],
+   "summary": "",
+   "mechanism": "| 14 | Deterministic Markdown-table ETL and CLI transforms | markdown-it-py + jq + yq | markdown-it-py v4.3.0 (2026-11-10), jq 1.8.2 (2026-06-20), yq v4.54.3 (2026-11-09); all MIT, all stable | https://github.com/executablebooks/markdown-it-py/releases | Parses the actual source artefacts \u2014 the 7-column finding tables and 5-column repo tables \u2014 into typed records, and lets contributors inspect/normalise JSON/YAML from the shell with no GUI or cloud service. | All three are mature, scriptable, st",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/reviewdog/reviewdog": {
+   "url": "https://github.com/reviewdog/reviewdog",
+   "sources": [
+    "future-stack/research/fs-10.md"
+   ],
+   "summary": "",
+   "mechanism": "| 14 | Automated review bot (contributor-facing feedback) | reviewdog \u2014 posts linter/SAST/SARIF findings as inline PR comments, diff-filtered | **v0.21.3** (2026-11-07), current | https://github.com/reviewdog/reviewdog/releases/tag/v0.21.3 | Turns scan output into a comment on the exact line, in the contributor's language and context \u2014 teaching, not policing. Diff filtering means a volunteer sees only issues in *their* change. | Open source, supports GitHub/GitLab/Bitbucket, consumes SARIF so an",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/casey/just": {
+   "url": "https://github.com/casey/just",
+   "sources": [
+    "future-stack/research/fs-21.md",
+    "future-stack/research/fs-05.md"
+   ],
+   "summary": "",
+   "mechanism": "| 7 | One documented entrypoint | `just` command runner (`justfile` with `check`, `dev`, `build`) | v1.59.0 (15 Oct 2026), active; supports modules, `[cache]`, cross-platform recipe handling and workflow lockfile generation in its own CI. | https://github.com/casey/just/releases | A single `just check` removes the \"which command do I run?\" burden from README instructions \u2014 the reproducibility promise becomes one verb. | Recipes are version-controlled, diffable and callable identically from a she",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/bats-core/bats-core": {
+   "url": "https://github.com/bats-core/bats-core",
+   "sources": [
+    "future-stack/research/fs-20.md",
+    "future-stack/research/fs-05.md"
+   ],
+   "summary": "",
+   "mechanism": "| 5 | Shell-level gate (the one command everything runs) | **Bats (bats-core)** | **v1.14.0**, stable, published 2026-07-21. MIT (confirmed from `LICENSE.md` in the repository). | https://github.com/bats-core/bats-core | Already used in the sibling project; POSIX-shell tests can prove `scripts/verify-project.sh` exists, is executable, runs every stage, propagates failure, and fails on a corrupted fixture. No runtime, no cloud. | Bash is ubiquitous; Bats is TAP-compatible so any CI can read it; a",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/duckdb/duckdb-wasm": {
+   "url": "https://github.com/duckdb/duckdb-wasm",
+   "sources": [
+    "future-stack/research/fs-13.md"
+   ],
+   "summary": "",
+   "mechanism": "| 12 | In-browser analytics / Parquet viewer | **DuckDB WASM** (`@duckdb/duckdb-wasm`) | Engine **DuckDB v2.0.1**; npm `latest` tag is **1.33.1-dev57.0** (2026-06-22), `next` is 1.33.1-dev124.0; MIT | https://duckdb.org/docs/2.0/clients/wasm/overview \u00b7 https://github.com/duckdb/duckdb-wasm \u00b7 https://www.npmjs.com/package/@duckdb/duckdb-wasm | Runs a full analytical SQL engine entirely client-side; queries Parquet/CSV by reading only needed byte ranges, so data need never be uploaded. Perfect for",
+   "path": "",
+   "practice": "",
+   "licence": null
+  },
+  "https://github.com/actions/cache": {
+   "url": "https://github.com/actions/cache",
+   "sources": [
+    "future-stack/research/fs-05.md"
+   ],
+   "summary": "",
+   "mechanism": "| 3 | Resolver cache across jobs and runs | `actions/cache` | **v6.1.0 / v5.1.0** (2026-06-26); v4.3.0 still maintained; 10 GB/repo pool, 7-day last-access TTL | https://github.com/actions/cache/releases ; https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows | Caching resolved DOI metadata means contributors get fast local-style feedback and registries get fewer redundant hits \u2014 politeness to public infrastructure is part of human-fi",
+   "path": "",
+   "practice": "",
+   "licence": null
+  }
+ }
+}

@@ -2,10 +2,15 @@
 // SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
 //
 // Fleet 3 / I-1 integration gate: the public surface is the whole surface.
-// Proves all eleven primitives leave the barrel, all eleven behaviours boot
+// Proves all thirteen primitives leave the barrel, all thirteen behaviours boot
 // declaratively, every Control arm is isolated behind control:true, and the
 // original five behaviours are unchanged. Offline, deterministic; no real DOM,
 // clock, network, storage or analytics. No claim is made beyond these checks.
+//
+// Updated 2026-11-29 (X-7): the eleven-name surface was stale once mergeableState
+// (X-2) and consentEffect (X-3) were integrated. Their declarative names are
+// `merge` and `consent-effect`; consentEffect carries its stamp in `export`, so
+// the generic stamp assertion accepts that documented location.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,7 +29,9 @@ import {
   mountWaitQuality,
   mountRecoveryGuarantee,
   mountInformationScent,
-  mountLocaleReadiness
+  mountLocaleReadiness,
+  mountMergeableState,
+  mountConsentEffect
 } from '../../js/adapters/dom.js';
 
 import { verifiedCompletion } from '../../js/primitives/verified-completion.js';
@@ -38,6 +45,8 @@ import { waitQuality } from '../../js/primitives/wait-quality.js';
 import { recoveryGuarantee } from '../../js/primitives/recovery-guarantee.js';
 import { informationScent } from '../../js/primitives/information-scent.js';
 import { localeReadiness } from '../../js/primitives/locale-readiness.js';
+import { mergeableState } from '../../js/primitives/mergeable-state.js';
+import { consentEffect } from '../../js/primitives/consent-effect.js';
 
 const ORIGINAL_FIVE = [
   'verifiedCompletion', 'honestProgress', 'symmetricConsent', 'blamelessError', 'adaptiveDepth'
@@ -46,16 +55,21 @@ const NEW_SIX = [
   'protectedAttention', 'soundBudget', 'waitQuality',
   'recoveryGuarantee', 'informationScent', 'localeReadiness'
 ];
-const PRIMITIVES = [...ORIGINAL_FIVE, ...NEW_SIX];
+// Added 2026-11-29 (X-7): two component primitives become part of the one
+// public barrel and of the declarative runtime surface.
+const INTEGRATED_TWO = ['mergeableState', 'consentEffect'];
+const PRIMITIVES = [...ORIGINAL_FIVE, ...NEW_SIX, ...INTEGRATED_TWO];
 const BEHAVIOURS = [
   'completion', 'progress', 'consent', 'error', 'depth',
-  'attention', 'sound', 'wait', 'recovery', 'scent', 'locale'
+  'attention', 'sound', 'wait', 'recovery', 'scent', 'locale',
+  'merge', 'consent-effect'
 ];
 const MOUNTS = [
   mountVerifiedCompletion, mountHonestProgress, mountSymmetricConsent,
   mountBlamelessError, mountAdaptiveDepth, mountProtectedAttention,
   mountSoundBudget, mountWaitQuality, mountRecoveryGuarantee,
-  mountInformationScent, mountLocaleReadiness
+  mountInformationScent, mountLocaleReadiness,
+  mountMergeableState, mountConsentEffect
 ];
 
 // --- minimal DOM stub (same contract as the runtime gate) --------------------
@@ -194,8 +208,9 @@ const COMMON_OPTIONS = {
 
 // --- tests ------------------------------------------------------------------
 
-test('barrel exports exactly all eleven primitives and a frozen CONTROL_ARMS map', () => {
+test('barrel exports exactly all thirteen primitives and a frozen CONTROL_ARMS map', () => {
   assert.equal(globalThis.document, undefined, 'import is DOM-free');
+  assert.equal(PRIMITIVES.length, 13);
   for (const name of PRIMITIVES) assert.equal(typeof barrel[name], 'function', `${name} is exported`);
   assert.deepEqual(Object.keys(barrel).sort(), [...PRIMITIVES, 'CONTROL_ARMS'].sort());
 
@@ -227,7 +242,7 @@ test('hux.js one-import surface carries primitives, mounts, runtime and stamp', 
   assert.equal(hux.CONTROL_ARMS, barrel.CONTROL_ARMS);
 });
 
-test('all eleven declarative boots mount, stamp, are idempotent and destroy cleanly', () => {
+test('all thirteen declarative boots mount, stamp, are idempotent and destroy cleanly', () => {
   const doc = createDocument();
   const hosts = {
     completion: host(doc, { 'data-hux': 'completion' }),
@@ -240,18 +255,29 @@ test('all eleven declarative boots mount, stamp, are idempotent and destroy clea
     wait: host(doc, { 'data-hux': 'wait' }),
     recovery: host(doc, { 'data-hux': 'recovery' }),
     scent: host(doc, { 'data-hux': 'scent' }),
-    locale: host(doc, { 'data-hux': 'locale' })
+    locale: host(doc, { 'data-hux': 'locale' }),
+    merge: host(doc, {
+      'data-hux': 'merge',
+      'data-hux-base': '{"theme":"light"}',
+      'data-hux-updates': '[{"key":"theme","value":"dark","tag":{"counter":2,"actor":"A"}}]'
+    }),
+    consentEffect: host(doc, { 'data-hux': 'consent-effect', 'data-hux-purposes': 'notes' })
   };
   for (const el of Object.values(hosts)) doc.appendChild(el);
 
   const handles = bootHux(doc, COMMON_OPTIONS);
-  assert.equal(handles.handles.length, 11, 'one handle per data-hux element');
+  assert.equal(handles.handles.length, 13, 'one handle per data-hux element');
   assert.equal(handles.stamp, STAMP);
   const state = handles.state();
   for (const behaviour of BEHAVIOURS) {
     assert.equal(Array.isArray(state[behaviour]), true, `${behaviour} contributed state`);
     assert.equal(state[behaviour].length, 1);
-    assert.equal(state[behaviour][0] && state[behaviour][0].stamp, STAMP);
+    const result = state[behaviour][0];
+    // consentEffect's primitive carries its stamp in `export`; every other
+    // primitive carries it at the top level. Both are the primitive's own
+    // STAMP literal, never a value invented by the adapter.
+    const stamp = result && (result.stamp || (result.export && result.export.stamp));
+    assert.equal(stamp, STAMP, `${behaviour} stamp`);
   }
 
   for (const [behaviour, el] of Object.entries(hosts)) {
@@ -266,7 +292,7 @@ test('all eleven declarative boots mount, stamp, are idempotent and destroy clea
 
   const counts = new Map(Object.values(hosts).map((el) => [el, el.childNodes.length]));
   handles.mount();
-  assert.equal(handles.handles.length, 11, 'repeated mount() is idempotent');
+  assert.equal(handles.handles.length, 13, 'repeated mount() is idempotent');
   for (const el of Object.values(hosts)) assert.equal(el.childNodes.length, counts.get(el));
 
   handles.destroy();
@@ -337,7 +363,7 @@ test('six new behaviours parse data-hux-* options into their primitives', () => 
   handles.destroy();
 });
 
-test('every Control arm is isolated behind control:true (all eleven)', () => {
+test('every Control arm is isolated behind control:true (all thirteen)', () => {
   const negative = [
     ['completion', { 'data-hux-control': 'true' }, 'data-optimistic', 'true', COMMON_OPTIONS],
     ['progress', { 'data-hux-control': 'true', 'data-hux-units': '4' }, 'data-timer-driven', 'true', COMMON_OPTIONS],
@@ -349,7 +375,14 @@ test('every Control arm is isolated behind control:true (all eleven)', () => {
     ['wait', { 'data-hux-control': 'true', 'data-hux-end': '100', 'data-hux-rating-collected': 'true' }, 'data-fake-progress', 'true', undefined],
     ['recovery', { 'data-hux-control': 'true', 'data-hux-input': 'draft' }, 'data-input-lost', 'true', undefined],
     ['scent', { 'data-hux-control': 'true', 'data-hux-labels': '["Learn more"]' }, 'data-pass', 'true', undefined],
-    ['locale', { 'data-hux-control': 'true', 'data-hux-css': 'margin-left: 4px;' }, 'data-pass', 'true', undefined]
+    ['locale', { 'data-hux-control': 'true', 'data-hux-css': 'margin-left: 4px;' }, 'data-pass', 'true', undefined],
+    ['merge', {
+      'data-hux-control': 'true',
+      'data-hux-updates': '[{"key":"k","value":"v"}]'
+    }, 'data-order-dependent', 'true', undefined],
+    ['consent-effect', {
+      'data-hux-control': 'true', 'data-hux-purposes': 'notes'
+    }, 'data-value-first', 'false', undefined]
   ];
   for (const [behaviour, attrs, name, expected, options, tag = 'SECTION'] of negative) {
     const doc = createDocument();
@@ -371,7 +404,10 @@ test('every Control arm is isolated behind control:true (all eleven)', () => {
     ['wait', { 'data-hux-end': '100', 'data-hux-rating-collected': 'true' }, (s) => s.fakeProgress === false],
     ['recovery', { 'data-hux-input': 'draft' }, (s) => s.inputLost === false],
     ['attention', {}, (s) => s.manipulation === false && s.noSilentNudges === true],
-    ['sound', {}, (s) => s.manipulation === false]
+    ['sound', {}, (s) => s.manipulation === false],
+    ['merge', {}, (s) => s.order_dependent === undefined && s.conflicts.length === 0],
+    ['consent-effect', { 'data-hux-purposes': 'notes' },
+      (s) => s.effects.notes.withdrawal.effective === false]
   ];
   for (const [behaviour, attrs, check] of honest) {
     const doc = createDocument();

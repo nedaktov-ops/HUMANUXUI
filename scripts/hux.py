@@ -8,8 +8,9 @@ to the caller-supplied site directory):
 
   doctor   report tool availability and versions; install nothing
   verify   run the offline gate, the prototype check, the Engine suites, four
-           later-fleet advisory checkers and (optionally) the site check;
-           every step propagates its exit status
+           later-fleet advisory checkers, four component checkers (SBOM,
+           decision ledger, offline PWA fixture, energy model) and (optionally)
+           the site check; every step propagates its exit status
   build    mkdocs strict build into a supplied directory, then the site check
   status   print git HEAD and remotes, and quote gate verdicts verbatim from
            the Vault record; no number is turned into a claim
@@ -141,6 +142,35 @@ def _clean_privacy_fixture() -> Path:
         encoding="utf-8",
     )
     return fixture
+
+
+def _pwa_fixture() -> tuple[Path, Path]:
+    """Create a tiny, local-only site for the PWA generator; return (site, out).
+
+    The fixture and its output live under the approved /tmp/opencode directory.
+    Nothing under ROOT is written and both directories are removed by the
+    caller after the check. An unavailable parent is a hard input failure, not
+    a silently omitted step.
+    """
+    parent = Path("/tmp/opencode")
+    try:
+        parent.mkdir(parents=True, exist_ok=True)
+        site = parent / "hux-pwa-fixture"
+        out = parent / "hux-pwa-out"
+        if out.exists():
+            shutil.rmtree(out, ignore_errors=True)
+        site.mkdir(parents=True, exist_ok=True)
+        (site / "index.html").write_text(
+            "<!-- local advisory fixture; NOT PROVEN -->\n"
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            "<title>X-7 PWA fixture</title></head>"
+            "<body><p>Tiny local page for the offline check.</p></body></html>\n",
+            encoding="utf-8",
+        )
+    except OSError as exc:
+        print(f"[hux] FAIL-INPUT: cannot prepare PWA fixture: {exc}", file=sys.stderr)
+        raise
+    return site, out
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
@@ -281,6 +311,56 @@ def cmd_verify(args: argparse.Namespace) -> int:
     for name, code in added_steps:
         print(f"[hux] check step {name}: EXIT={code}; {LABEL}", flush=True)
     steps.extend(added_steps)
+
+    # X-7 component checkers (2026-11-29). Each tool already exists; hux only
+    # invokes it. There is deliberately NO second `node --test` step here: the
+    # Engine JS suite above runs it once. doctor/build/status and the core
+    # `verify` aggregate are untouched, and every label stays NOT PROVEN.
+    component_steps: list[tuple[str, int]] = []
+    pwa_site, pwa_out = _pwa_fixture()
+    try:
+        component_steps.extend(
+            [
+                (
+                    "hux_sbom.py [NOT PROVEN]",
+                    checker([PYTHON, str(SCRIPTS / "hux_sbom.py")]),
+                ),
+                (
+                    "hux_ledger.py --report [NOT PROVEN]",
+                    # The standalone module implements the `ledger` subcommand
+                    # of `hux`; the token is required before bare --report.
+                    checker(
+                        [PYTHON, str(SCRIPTS / "hux_ledger.py"), "ledger", "--report"]
+                    ),
+                ),
+                (
+                    "hux_pwa.py --site-dir /tmp/opencode/hux-pwa-fixture "
+                    "--out /tmp/opencode/hux-pwa-out [NOT PROVEN]",
+                    checker(
+                        [
+                            PYTHON,
+                            str(SCRIPTS / "hux_pwa.py"),
+                            "--site-dir",
+                            str(pwa_site),
+                            "--out",
+                            str(pwa_out),
+                        ]
+                    ),
+                ),
+                (
+                    "hux_energy.py --bytes 1024 [NOT PROVEN]",
+                    checker(
+                        [PYTHON, str(SCRIPTS / "hux_energy.py"), "--bytes", "1024"]
+                    ),
+                ),
+            ]
+        )
+    finally:
+        shutil.rmtree(pwa_site, ignore_errors=True)
+        shutil.rmtree(pwa_out, ignore_errors=True)
+    for name, code in component_steps:
+        print(f"[hux] component step {name}: EXIT={code}; {LABEL}", flush=True)
+    steps.extend(component_steps)
 
     failures = [name for name, code in steps if code != 0]
     for name, code in steps:

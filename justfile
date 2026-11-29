@@ -287,3 +287,82 @@ _guard-canon:
       echo "HUX-GATE-CANON: missing required canon input {{root}}/canon/data/findings.jsonl" >&2
       exit 1
     fi
+
+# ---- X-7: component-checker targets (2026-11-29) -----------------------------
+# Five invocable targets expose the four tools built by X-4/X-5/X-6 and their
+# aggregate. Each child has a fail-closed input guard; none is a dependency of
+# the offline `verify` aggregate, whose five-line contract stays byte-for-byte
+# unchanged. Report label stays NOT PROVEN (offline fixtures). No workflow file
+# and no relaxation is introduced. The `node --test` suite is not duplicated:
+# the Engine JS target above is the single invocation.
+
+# HUX_PWA_SITE_DIR and HUX_PWA_OUT are required by verify-components / verify-pwa;
+# unset values fail closed by design (no gate is advanced).
+verify-components: verify-sbom verify-ledger verify-pwa verify-energy
+    @echo "HUX verify-components: four component checkers passed (report label: NOT PROVEN - offline fixtures)"
+
+verify-sbom: _guard-sbom
+    {{python_bin}} "{{scripts_dir}}/hux_sbom.py"
+
+verify-ledger: _guard-ledger
+    {{python_bin}} "{{scripts_dir}}/hux_ledger.py" ledger --report
+
+verify-pwa: _guard-pwa
+    {{python_bin}} "{{scripts_dir}}/hux_pwa.py" --site-dir "${HUX_PWA_SITE_DIR}" --out "${HUX_PWA_OUT}"
+
+verify-energy: _guard-energy
+    {{python_bin}} "{{scripts_dir}}/hux_energy.py" --bytes 1024
+
+_guard-sbom:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_sbom.py" ]]; then
+      echo "HUX-GATE-SBOM: missing required checker {{scripts_dir}}/hux_sbom.py" >&2
+      exit 1
+    fi
+    for d in LICENSES evidence .reuse; do
+      if [[ ! -d "{{root}}/$d" ]]; then
+        echo "HUX-GATE-SBOM: missing required input directory {{root}}/$d" >&2
+        exit 1
+      fi
+    done
+
+_guard-ledger:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_ledger.py" ]]; then
+      echo "HUX-GATE-LEDGER: missing required checker {{scripts_dir}}/hux_ledger.py" >&2
+      exit 1
+    fi
+    if [[ ! -d "{{root}}/evidence" ]]; then
+      echo "HUX-GATE-LEDGER: missing required input directory {{root}}/evidence" >&2
+      exit 1
+    fi
+
+_guard-pwa:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_pwa.py" ]]; then
+      echo "HUX-GATE-PWA: missing required checker {{scripts_dir}}/hux_pwa.py" >&2
+      exit 1
+    fi
+    if [[ -z "${HUX_PWA_SITE_DIR:-}" ]]; then
+      echo "HUX-GATE-PWA: HUX_PWA_SITE_DIR is empty; PWA check is fail-closed" >&2
+      exit 1
+    fi
+    if [[ ! -d "${HUX_PWA_SITE_DIR}" ]]; then
+      echo "HUX-GATE-PWA: site directory is missing: ${HUX_PWA_SITE_DIR}" >&2
+      exit 1
+    fi
+    if [[ -z "${HUX_PWA_OUT:-}" ]]; then
+      echo "HUX-GATE-PWA: HUX_PWA_OUT is empty; PWA check is fail-closed" >&2
+      exit 1
+    fi
+
+_guard-energy:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f "{{scripts_dir}}/hux_energy.py" ]]; then
+      echo "HUX-GATE-ENERGY: missing required checker {{scripts_dir}}/hux_energy.py" >&2
+      exit 1
+    fi

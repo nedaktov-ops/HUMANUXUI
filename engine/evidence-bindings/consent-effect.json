@@ -1,0 +1,154 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0 OR MIT",
+  "SPDX-FileCopyrightText": "2026 HUMANUXUI Project Contributors",
+  "version": "0.1.0",
+  "label": "NOT PROVEN — advisory evidence, not a gate",
+  "advisory": {
+    "sampled": true,
+    "no_gate_authority": true,
+    "verified_against": "canon/data/findings.jsonl",
+    "explanation": "Every finding_id below was verified to exist in canon; all canon fields are copied verbatim and are not upgraded. confidence, replication_status, audit_verdict and source_provenance are advisory, not validated outcomes. No human test has been run."
+  },
+  "primitives": {
+    "consentEffect": {
+      "file": "engine/js/primitives/consent-effect.js",
+      "export": "consentEffect",
+      "control_export": "consentEffectControl"
+    }
+  },
+  "incorporation": {
+    "source_url": "https://github.com/fabiodalez-dev/FAZ-Cookie-Manager",
+    "mechanism": "Enforces consent state, not just banner display: withdrawal must delete the namespace and stop behaviours before an export claims consent. Only the mechanism is incorporated; no source code is vendored."
+  },
+  "bindings": {
+    "consentEffect": [
+      {
+        "finding_id": "P17-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 13
+        },
+        "role": "consent-mechanism",
+        "note": "Advisory finding bound to consentEffect by consent-mechanism; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 14
+        },
+        "role": "consent-comprehension",
+        "note": "Advisory finding bound to consentEffect by consent-comprehension; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F15",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 29,
+          "table_row": 15
+        },
+        "role": "consent-choice-architecture",
+        "note": "Advisory finding bound to consentEffect by consent-choice-architecture; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F22",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 39,
+          "table_row": 22
+        },
+        "role": "withdrawal-parity",
+        "note": "Advisory finding bound to consentEffect by withdrawal-parity; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F17",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 34,
+          "table_row": 17
+        },
+        "role": "disclosure-ethics",
+        "note": "Advisory finding bound to consentEffect by disclosure-ethics; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F18",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 18
+        },
+        "role": "prior-consent",
+        "note": "Advisory finding bound to consentEffect by prior-consent; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P11-F21",
+        "confidence": "MEDIUM",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P11-personality-individual-differences.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 33,
+          "table_row": 21
+        },
+        "role": "revocable-consent",
+        "note": "Advisory finding bound to consentEffect by revocable-consent; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P04-F25",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P04-motivation.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 25
+        },
+        "role": "autonomy",
+        "note": "Advisory finding bound to consentEffect by autonomy; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P12-F23",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P12-neurodiversity.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 45,
+          "table_row": 23
+        },
+        "role": "reversible-exit",
+        "note": "Advisory finding bound to consentEffect by reversible-exit; confidence/replication_status/audit_verdict/source_provenance copied verbatim from canon; carries no gate authority."
+      }
+    ]
+  },
+  "stamp": "NOT PROVEN — advisory evidence, not a gate"
+}
