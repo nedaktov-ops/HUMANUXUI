@@ -1,0 +1,86 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honest wait — unvalidated prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="banner" role="note">UNVALIDATED PROTOTYPE — NOT A CLAIM</p>
+
+  <header class="page-head">
+    <h1>Honest wait</h1>
+    <p>A local, three-step work queue. Every number and label on this page is read
+       from the queue's state. There is no network call, no invented step and no
+       timer-driven progress in the default arm.</p>
+    <p id="armLabel" class="arm-label"></p>
+  </header>
+
+  <main>
+    <!-- DEFAULT ARM: truthful state-derived account of real local work. -->
+    <section id="honestSection" aria-labelledby="honestHeading">
+      <h2 id="honestHeading">Local work queue</h2>
+
+      <p id="status" class="status" role="status" aria-live="polite">Ready. Nothing has run.</p>
+
+      <ol id="queue" class="queue">
+        <li id="step-0" class="step">
+          <span class="step-label" id="label-0"></span>
+          <span class="step-status" id="status-0"></span>
+          <span class="step-units" id="units-0"></span>
+        </li>
+        <li id="step-1" class="step">
+          <span class="step-label" id="label-1"></span>
+          <span class="step-status" id="status-1"></span>
+          <span class="step-units" id="units-1"></span>
+        </li>
+        <li id="step-2" class="step">
+          <span class="step-label" id="label-2"></span>
+          <span class="step-status" id="status-2"></span>
+          <span class="step-units" id="units-2"></span>
+        </li>
+      </ol>
+
+      <div class="progress-block">
+        <label for="progress">Completed work items</label>
+        <progress id="progress" max="0" value="0">0 / 0</progress>
+        <p id="progressText" class="reading">0 / 0 work items completed</p>
+        <p id="elapsed" class="reading">0.0 s elapsed (wall clock)</p>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" type="button">Start work</button>
+        <button id="cancelBtn" type="button" disabled>Cancel (Esc)</button>
+      </div>
+
+      <p class="note">The bar fills only as work items actually finish. A step is
+         marked complete only after its last item finishes. The wait lasts exactly
+         as long as the local computation takes; it is not padded or shortened to
+         look better, and no duration is measured or claimed here.</p>
+    </section>
+
+    <!-- NEGATIVE CONTROL ARM, opt-in only via ?arm=control. Never the default. -->
+    <section id="controlSection" aria-labelledby="controlHeading" hidden>
+      <h2 id="controlHeading">Negative control arm</h2>
+      <p class="control-warning">NEGATIVE CONTROL ARM — timer-driven fake bar with
+         no real work behind it. This is NOT the default arm. It exists only to show
+         the banned pattern described by P19 f17.</p>
+      <div class="fake-bar-track" aria-hidden="true">
+        <div id="controlBar" class="fake-bar-fill"></div>
+      </div>
+      <p id="controlPercent" class="reading">0% (arbitrary; no work behind it)</p>
+      <p id="controlElapsed" class="reading">0.0 s elapsed</p>
+      <div class="controls">
+        <button id="controlStartBtn" type="button">Start fake bar</button>
+      </div>
+      <p class="note">This bar advances on a timer, not on work. It is a deliberate
+         bad example, not an offered feature.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

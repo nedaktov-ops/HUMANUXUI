@@ -114,6 +114,8 @@ nav:
       - Hugo escape hatch: docs/hugo-escape-hatch.md
       - ADR-0000: docs/decisions/ADR-0000.md
       - User-test protocol: docs/user-test/protocol.md
+  - Unvalidated prototypes (construction exception):
+      - Prototypes and tools index: prototypes/index.md
 
 extra:
   pinned_versions:

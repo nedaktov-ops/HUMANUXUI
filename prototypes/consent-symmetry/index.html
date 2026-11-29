@@ -1,0 +1,79 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consent symmetry — unvalidated prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Visible label is the first content in the rendered DOM (non-negotiable (a)). -->
+  <p class="proto-banner" role="note">UNVALIDATED PROTOTYPE — NOT A CLAIM</p>
+
+  <main class="wrap">
+    <h1>Consent symmetry</h1>
+    <p class="gate-note">
+      Design floor only. GATE-1 is <strong>NOT GREEN</strong> and GATE-2 is blocked (0/6).
+      n &ge; 24 pairs, 5 think-alouds and all comprehension/opt-in metrics are
+      <strong>NOT RUN</strong>. This page demonstrates an ordering, not a result.
+    </p>
+
+    <!-- Arm label is filled by app.js. The symmetric arm is ALWAYS the default. -->
+    <p id="arm-label" class="arm-label"></p>
+
+    <!-- NEUTRAL/DEFAULT ARM: value is delivered BEFORE any choice is requested. -->
+    <section id="value-section" aria-labelledby="value-h">
+      <h2 id="value-h">1. Get the value first</h2>
+      <p>
+        Paste a note. The tidier works fully with <em>every optional box unticked</em> —
+        no choice is needed to use it. The optional choices appear only after you have
+        seen a result.
+      </p>
+      <label for="note">Your note</label>
+      <textarea id="note" rows="5" placeholder="Type or paste a short note…"></textarea>
+      <button id="tidy" type="button" class="primary-action">Tidy my note</button>
+      <div id="core-output" class="output" aria-live="polite" hidden></div>
+      <div id="advanced-output" class="output advanced" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- The ask is revealed only after value has been shown (app.js sets hidden=false). -->
+    <section id="consent-section" aria-labelledby="consent-h" hidden>
+      <h2 id="consent-h">2. Optional choices — your call</h2>
+      <p>Nothing here is required. You can accept none, some, or all.</p>
+      <fieldset class="purposes">
+        <legend>Two separate optional purposes</legend>
+        <div class="purpose">
+          <input type="checkbox" id="purpose-remember" name="purpose" value="remember">
+          <label for="purpose-remember">Remember this note on this device (local storage only).</label>
+        </div>
+        <div class="purpose">
+          <input type="checkbox" id="purpose-stats" name="purpose" value="stats">
+          <label for="purpose-stats">Show extra readability figures.</label>
+        </div>
+      </fieldset>
+      <!-- Equal prominence, equal clicks: identical class, identical single-click handler. -->
+      <div id="decision-row" class="decision-row">
+        <button type="button" class="decision-btn" data-decision="accept">Accept selected</button>
+        <button type="button" class="decision-btn" data-decision="reject">Reject optional purposes</button>
+      </div>
+    </section>
+
+    <!-- Status + withdrawal live in the SAME place as the ask. -->
+    <section id="status-section" aria-labelledby="status-h" aria-live="polite" hidden>
+      <h2 id="status-h">Your current choices</h2>
+      <p id="status-line"></p>
+      <div id="purpose-controls" class="purpose-controls"></div>
+      <button id="manage" type="button" class="secondary-action">Review or change my choices</button>
+    </section>
+
+    <p class="footnote">
+      No network calls, no analytics, no tracking, no third-party assets. All effects are
+      local to this browser tab. No dark patterns are used in this arm.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

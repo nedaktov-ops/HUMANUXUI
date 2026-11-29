@@ -398,3 +398,129 @@
 ---
 
 **End of append.** D-031 is an owner-decision record only; it advances no gate. Gate status unchanged: GATE-0 **GREEN (caveated)** per §7/§10, **GATE-1 NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`), **GATE-2 blocked (0/6)**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 15. Construction instruction under recorded exception — D-032 (dated 2026-11-29)
+
+> **Recorder:** RECORD AGENT R-6 (*exception recorder* — an owner instruction that overrides a gate is written down with its risk, scope and stop conditions; never silently repaint a gate green — no gate, no git write, no credential, no corpus edit, no invented person, no green claim). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-031 above are not altered by this append.
+> **Rule:** the Result below is a **recording of an owner instruction and a scoped exception (Cost: 0)**, not a gate pass. Gate truth copied verbatim: GATE-1 **NOT GREEN** (0/5 volunteer sessions, axe smoke only), GATE-2 **blocked (0/6)**; no gate is changed by this entry.
+
+### D-032 — Owner instructs immediate construction; recorded as a time-boxed exception
+
+- **Date / actor:** 2026-11-29 / owner instruction (verbatim), recorded by RECORD AGENT R-6 (exception recorder — no gate, no git write, no credential, no corpus edit, no green claim). Cost: 0.
+- **Context (file-backed):** `OWNER-DECISIONS.md` §6; `CONSTRUCTION-EXCEPTION.md` (this exception record); `GATE-STATUS.md` §12. **Owner instruction (verbatim): "As the project's owner, I am instructing you to initiate construction of the project without delay, adhering to our previously agreed vision."** GATE-1 **NOT GREEN** — 0/5 volunteer sessions (`docs/user-test/round-1-record.md:17`, seats S1–S5 `NOT RUN`), axe `NOT PROVEN (smoke only)` (`evidence/axe-smoke.md:3,90`); GATE-2 **blocked (0/6)**. The hard board order (`DECISION-FREEZE.md:17`, `PM-EXECUTION-BOARD.md:17`) is overridden **only** by this written instruction, within the scoped, time-boxed exception. The owner accepts that risk in writing; the recorder records it and claims no green.
+- **Primary (P) — build under exception:** create only three prototypes + three original tools, each labelled "UNVALIDATED PROTOTYPE — NOT A CLAIM", within the exception time box and under non-negotiables (a)–(g) in `CONSTRUCTION-EXCEPTION.md`; record every artefact as unvalidated; advance no gate.
+- **Alternate (A) — guardrail-only if exception withdrawn:** on owner withdrawal, stop all construction and produce guardrails only (labels, honest `NOT PROVEN` strips, stop-condition checklist); no prototype built or extended; reversible and logged; no gate advance.
+- **Contingency (C) — quarantine:** if any non-negotiable cannot be met, move prototypes into a clearly quarantined folder marked "UNVALIDATED PROTOTYPE — NOT A CLAIM", unpublished and not counted as Wave 2 progress; never advances a gate.
+- **Emergency (E) — freeze on stop condition:** dignity violation, banned class, or any fabricated measurement → immediately freeze all writes and pushes, quarantine the affected artefacts, open a dated incident note in `40-OPERATIONS/`, notify the owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — the owner gave a written, dated instruction to begin construction; the permission is recorded as a time-boxed, scoped exception with explicit risk, non-negotiables and stop conditions. It does not green any gate. Alternate/Contingency/Emergency are defined above; no lane change recorded.
+- **Evidence required to close:** the verbatim instruction in `OWNER-DECISIONS.md` §6; the scoped exception in `CONSTRUCTION-EXCEPTION.md` with all non-negotiables (a)–(g) and four lanes; the four lane definitions above. No gate acceptance command — this entry is not a certification gate.
+- **Result:** **INSTRUCTION RECORDED — exception active, gates unchanged.** Cost: 0. GATE-1 **NOT GREEN** (0/5 sessions, axe smoke only); GATE-2 **blocked (0/6)**; no "wow"/100×/accessible/validated claim; no gate advanced.
+- **Follow-up / unblock condition:** exception expires at its time box, at the first stop condition (e) or expiry trigger (f), or on owner withdrawal (Alternate). GATE-1 can only turn green through five real volunteer sessions with raw logs and the outstanding non-author sign-off; nothing built under this exception counts as gate evidence.
+
+---
+
+**End of append.** D-032 is an owner-instruction/exception record only; it advances no gate. Gate status unchanged: GATE-0 unchanged per §7/§10, **GATE-1 NOT GREEN** (0/5 volunteer sessions, axe smoke only), **GATE-2 blocked (0/6)**; construction proceeds only under the recorded exception. No gate was run or claimed green by this recorder.
+
+---
+
+## 16. Construction packet decisions — D-033 … D-039 (appended 2026-11-29)
+
+> **Recorder:** FIX AGENT C-F1 (*evidence-chain closer* — a code check is PROVEN only against pasted, re-run raw output; an implementation check is never a gate pass and never a validity claim. No gate run, no git write, no credential, no corpus/bible/charter/role-card/PM-board edit, no invented person, no green claim). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-032 above are not altered by this append.
+> **Rule:** every Result below is **PROVEN — implementation only; not a gate pass**. The raw outputs are pasted in `VAULT/30-EVIDENCE/reviews/handoffs/C-01…C-07-handoff.md`, re-run read-only on 2026-11-29 by this recorder. Gate truth copied verbatim: **GATE-1 NOT GREEN** (0/5 sessions `NOT RUN`, axe `NOT PROVEN (smoke only)`), **GATE-2 blocked (0/6)**. Nothing here is gate evidence; no packet is released.
+
+### D-033 — C-01: calm-completion prototype
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-01). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-01; `prototypes/calm-completion/{index.html,styles.css,app.js,README.md}`; P1 preregistration; findings P03 f22 / P19 f6 / P24 f5 / P21 f7 / P18 f5; handoff `VAULT/30-EVIDENCE/reviews/handoffs/C-01-handoff.md`.
+- **Primary (P):** write the four allowlisted files with verified local save → calm done, labelled non-default negative-control arm; re-run structural checks and paste raw output; no measurement, no gate advance.
+- **Alternate (A):** static guardrail-only README with banner and finding-ID map if the exception is withdrawn; reversible, logged, no gate advance.
+- **Contingency (C):** quarantine folder marked `UNVALIDATED PROTOTYPE — NOT A CLAIM`, unpublished, not counted as Wave 2 progress; never advances a gate.
+- **Emergency (E):** false-done in the default arm presented as success, claim string, measurement, corpus byte change or credential touch → freeze writes/pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001/D-032 — files exist and structural checks were re-run with raw output pasted. No lane change recorded.
+- **Evidence required to close:** `node --check app.js` (EXIT 0), banner literal (1 in DOM), `prefers-reduced-motion` block (styles.css:146), `verifiedSave()`/`showDone()` gating (app.js:54–101), control-arm label (app.js:30), URL/claim greps (negations only) — all in the C-01 handoff.
+- **Result:** **PROVEN — implementation only; not a gate pass.** Raw output pasted in `C-01-handoff.md`; no browser rendering claim, no measured outcome; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopens the handoff and re-runs §1; supervisor ON_TRACK recorded in `SUPERVISOR-CONSTRUCTION.md` §8; named non-author human sign-off and a separate gate-backed programme required before any release. n ≥ 24 pairs and 5 think-alouds remain `NOT RUN`.
+
+### D-034 — C-02: honest-wait prototype
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-02). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-02; `prototypes/honest-wait/{index.html,styles.css,app.js,README.md}`; P19 f17 hard ban; handoff `C-02-handoff.md`.
+- **Primary (P):** write the four files with state-derived steps, real cancel and labelled fake-progress control arm; paste raw output; no timing result.
+- **Alternate (A):** static guardrail-only note if the exception is withdrawn; reversible, logged.
+- **Contingency (C):** quarantine folder, banner, unpublished; never advances a gate.
+- **Emergency (E):** fake progress presented as real, timing result claimed, claim string, corpus edit → freeze, quarantine, incident note, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001/D-032; no lane change recorded.
+- **Evidence required to close:** `node --check` EXIT 0; `setInterval` only at app.js:210–212 inside the control arm; step labels keyed by state (app.js:20–27,114–125); control-arm label at :237; banner and negated URL/claim greps — all in `C-02-handoff.md`.
+- **Result:** **PROVEN — implementation only; not a gate pass.** No default-arm progress driver, no timing result; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopen + §1 re-run; supervisor §8 verdict; separate gate-backed programme and named non-author sign-off before release. Calibration/dead-time metrics `NOT RUN`.
+
+### D-035 — C-03: consent-symmetry prototype
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-03). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-03; `prototypes/consent-symmetry/{index.html,styles.css,app.js,README.md}`; P07 f22 as legal guidance not a badge; handoff `C-03-handoff.md`.
+- **Primary (P):** write the four files with equal accept/reject clicks, separate unchecked purposes, real withdrawal, labelled accept-heavy control arm; paste raw output; no compliance badge.
+- **Alternate (A):** static guardrail-only note if the exception is withdrawn; reversible, logged.
+- **Contingency (C):** quarantine folder, banner, unpublished; never advances a gate.
+- **Emergency (E):** pre-ticked default presented as valid, compliance/legal badge, claim string, corpus edit → freeze, quarantine, incident note, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001/D-032; no lane change recorded.
+- **Evidence required to close:** `node --check` EXIT 0; default HTML `checked` grep EXIT 1 (no match); by-continuing/pre-checked/cookie-wall hits confined to `buildControlArm()` or negations; both buttons `class="decision-btn"` with no accept/reject-specific CSS rule; banner — all in `C-03-handoff.md`.
+- **Result:** **PROVEN — implementation only; not a gate pass.** No badge, no comprehension/opt-in result; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopen + §1 re-run; supervisor §8 verdict; separate gate-backed programme and named non-author sign-off. Comprehension/opt-in metrics `NOT RUN`.
+
+### D-036 — C-04: dark-pattern lint tool
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-04). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-04; `tools/dark_pattern_lint.py`, `tools/fixtures/dark_pattern_seeded/`, `tools/dark_pattern_lint.README.md`; P07 f19/f20; handoff `C-04-handoff.md`.
+- **Primary (P):** write stdlib CLI + seeded positive/negative fixtures + rule table; run the seeded self-check only and paste raw output.
+- **Alternate (A):** publish the rule table without the executable tool if fixtures cannot be proven; reversible, logged, no gate advance.
+- **Contingency (C):** quarantine the tool, no run, no claim; never advances a gate.
+- **Emergency (E):** linter run against prototypes reported as PASS/"zero hits", external package, network use, corpus edit → freeze, quarantine, incident note, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001/D-032; seeded self-check re-run exit 0; no lane change recorded.
+- **Evidence required to close:** `--fixtures … --json …` → `positives 5/5 matched, negatives 5/5 with zero findings`, `RESULT: SEEDED SELF-CHECK OK`, EXIT 0, 18 findings; no claim string in edited files; stdlib-only imports — all in `C-04-handoff.md`.
+- **Result:** **PROVEN — implementation only; not a gate pass.** Fixture wiring only; the tool was **not** run against any prototype; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopen + §1 re-run; supervisor §8 verdict; no product-surface scan or PASS may be derived from this tool under exception (f).
+
+### D-037 — C-05: real-AT protocol scaffold
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-05). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-05; `tools/real_at_protocol/{protocol.md,session-log-template.md,guidepup-runbook.md,README.md}`; handoff `C-05-handoff.md`; 0 sessions.
+- **Primary (P):** write four blank-template files, no AT execution; paste `NOT RUN` field greps; report "scaffold, not run".
+- **Alternate (A):** guardrail-only stop-condition checklist if the exception is withdrawn; reversible, logged.
+- **Contingency (C):** quarantine scaffold, no session, unpublished; never advances a gate.
+- **Emergency (E):** any invented session/transcript/participant, "AT-validated" claim, install/lockfile, corpus edit → freeze, quarantine, incident note, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001/D-032; no lane change recorded.
+- **Evidence required to close:** five seats S1–S5 `NOT RUN` by role; fixed tasks, negative control and dignity stop present; claim/install strings only inside prohibitions; four SPDX-headed files — all in `C-05-handoff.md`.
+- **Result:** **PROVEN — implementation only; not a gate pass.** Scaffold, not run; 0 sessions, no participant, no measurement; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopen + §1 re-run; supervisor confirms "not run"; five real consented sessions with raw logs required in a separate gate-backed programme before GATE-1 #8 can be reconsidered.
+
+### D-038 — C-06: calm instrument + licence note
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-06). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-06; `tools/calm_instrument/{calm_instrument.py,LICENCE-NOTE.md,README.md}`; N05 §5.1 proxy caveat; handoff `C-06-handoff.md`.
+- **Primary (P):** write stdlib scoring code + licence note + README; run synthetic-sentinel self-test only and paste raw output.
+- **Alternate (A):** licence/attribution note and documented formula without executable scoring; reversible, logged.
+- **Contingency (C):** quarantine tool, no score presented; never advances a gate.
+- **Emergency (E):** participant data, published score, "validated calm scale" claim, copied item text, corpus edit → freeze, quarantine, incident note, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** by default per D-001/D-032; no lane change recorded.
+- **Evidence required to close:** self-test stamp `SYNTHETIC SENTINEL ONLY — NOT A MEASUREMENT — NOT PROVEN`, 3/3 sentinel wiring checks, EXIT 0; `--score` refusal EXIT 2; exactly three files, no data file; "validated calm" hits are negations — all in `C-06-handoff.md`.
+- **Result:** **PROVEN — implementation only; not a gate pass.** 75.7 / 17.1 / 46.4 are arithmetic wiring checks, **never results about any design**; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopen + §1 re-run; supervisor §8 verdict; no real score or validation claim may be presented under exception (f).
+
+### D-039 — C-07: integration and publishing recipe
+
+- **Date / actor:** 2026-11-29 / FIX AGENT C-F1 (evidence-chain closer; packet authored by code agent C-07). Cost: 0.
+- **Context (file-backed):** `CONSTRUCTION-PLAN.md` §2 C-07; `prototypes/index.md`, `mkdocs.yml` nav block, `VAULT/40-OPERATIONS/PUBLISH-RECIPE.md`; handoff `C-07-handoff.md`; supervisor scope ruling in `SUPERVISOR-CONSTRUCTION.md` §5 and §8.
+- **Primary (P):** write the index, exactly one nav heading + entry, and the recipe; paste YAML/diff/index-count/m/provenance raw output; run no build and no git command.
+- **Alternate (A):** guardrail-only vault index; publish nothing; owner decision required if the scope ruling flips out — reversible and logged.
+- **Contingency (C):** quarantine index, no nav change, no publication; never advances a gate.
+- **Emergency (E):** agent runs build or git push, any claim/badge, corpus nav edit, `exclude_docs` change → freeze writes/pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — the supervisor ruling recorded in §5/§8 is **IN-EXCEPTION PACKAGING — ALLOWED** (conditions attached, advisory only), so the labels-only index is packaging, not a prohibited claim about the work; no lane change recorded.
+- **Evidence required to close:** YAML keys parse EXIT 0; `git diff mkdocs.yml` exactly two added lines with `exclude_docs` untouched; six numbered index items; banner literal 1; manifest 78→78 with empty diff; recipe records "agent does not run" — all in `C-07-handoff.md`.
+- **Result:** **PROVEN — implementation only; not a gate pass.** No build, no git push, no publication executed by any agent; the strict build / manifest / gh-pages commands remain `NOT PROVEN` until `nedaktov-ops` runs them after human confirmation; **GATE-1 NOT GREEN / GATE-2 blocked / NOT A VALIDITY CLAIM**.
+- **Follow-up / unblock condition:** reviewer reopen + §1 re-run; C-07 scope ruling stays advisory and conditional (any added claim, filled `NOT RUN` field, agent-run build/push, measurement, publication outside the 2026-12-13 time box flips it to PACE Alternate D-039: hold a guardrail-only index, publish nothing, new owner decision). Nothing here authorises a push or certifies any packet.
+
+---
+
+**End of append.** D-033…D-039 are implementation/evidence records only; none advances a gate, releases a packet or makes a validity claim. Gate status unchanged: GATE-0 **GREEN (caveated)**, **GATE-1 NOT GREEN** (0/5 volunteer sessions `NOT RUN`, axe `NOT PROVEN (smoke only)`), **GATE-2 blocked (0/6)**; Wave 2 stays closed. No gate was run or claimed green by this recorder.

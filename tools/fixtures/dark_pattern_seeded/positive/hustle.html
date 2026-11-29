@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!-- EXPECT: DP-HUSTLE-001, DP-HUSTLE-002, DP-HUSTLE-003 -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Seeded positive: hustle</title></head>
+<body>
+  <main>
+    <h1>Special offer</h1>
+    <p>Only 3 left in stock &mdash; offer expires in 10 minutes.</p>
+    <p>12 people are viewing this item right now. Hurry up, don't miss out!</p>
+    <div id="bar" class="progress"></div>
+    <script>
+      // simulated progress bar: fake progress for realism
+      let p = 0;
+      const timer = setInterval(function () { p += 5; document.getElementById('bar').style.width = p + '%'; }, 100);
+    </script>
+    <p>Don't lose your 7-day streak &mdash; break your streak and level down.</p>
+  </main>
+</body>
+</html>
