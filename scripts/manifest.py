@@ -46,6 +46,10 @@ def collect_files(root: str) -> list[str]:
         for dirpath, dirnames, filenames in os.walk(base):
             dirnames.sort()
             for name in filenames:
+                # REUSE 3.3 sidecars are licensing metadata, not corpus evidence.
+                # They must not change the 78-file certified corpus manifest.
+                if name.endswith(".license"):
+                    continue
                 full = os.path.join(dirpath, name)
                 if os.path.isfile(full):
                     paths.append(os.path.relpath(full, root))
