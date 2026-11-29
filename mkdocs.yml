@@ -76,6 +76,7 @@ exclude_docs: |
   /fixtures/
   /justfile
   **/*.license
+  /prototypes/*/README.md
 
 # Corpus pages are intentionally reachable by deep link and local search
 # without every one being a navigation item. This silences "not in nav" notices
