@@ -24,3 +24,5 @@ This is the dedicated Obsidian vault for the **Human UX/UI (HUMANUXUI)** project
 ## Status (2026-11-29)
 
 Strategy complete; execution not started. No git repository, code, build, user test or deployment exists yet. See [[HUMANUXUI-STRATEGY-BIBLE#14. Honesty statement|Honesty statement]].
+
+- [[RESEARCH-COMPILATION|Compiled and categorised research index]] — all 942 saved files in 13 groups, plus the machine-readable [[RESEARCH-GROUPS.json|group index]].

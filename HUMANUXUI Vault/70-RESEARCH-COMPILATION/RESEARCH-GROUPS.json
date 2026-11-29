@@ -1,0 +1,21 @@
+{
+  "schema": "hux-research-groups/1.0",
+  "date": "2026-11-29",
+  "total_files_scanned": 942,
+  "assurance": "amended-rules only; NO-HUMAN-EVIDENCE; no validity/accessibility/outcome/wow claim",
+  "groups": [
+    {"id": 0, "name": "Founding constant and identity", "paths": ["HUMANUXUI Vision.md", "README.md", "AGENTS.md", "CITATION.cff", "GOVERNANCE.md"], "key_fact": "human-first, open source, 100x, challenge dogma"},
+    {"id": 1, "name": "UX/UI practice and tool research", "paths": ["research/"], "files": 30, "key_fact": "50 paths, 1566 verified repo entries, 96.4% sampled accuracy"},
+    {"id": 2, "name": "Human psychology research", "paths": ["psychology-research/"], "files": 60, "key_fact": "25 domains, 627 findings, 332 tools, 154/154 re-verified sample"},
+    {"id": 3, "name": "Future technology and stack", "paths": ["future-stack/"], "files": 62, "key_fact": "457 recommendations, 764 URLs, 22 conflicts closed, bicycle stack accepted"},
+    {"id": 4, "name": "Link scans and component mining", "paths": ["evidence/component-analysis/", "evidence/reverse-engineering/", "evidence/future-stack-analysis/"], "files": 43, "key_fact": "120 + 137 innovations, 457-row disposition, 6 adopted each"},
+    {"id": 5, "name": "Quality gates, audits and evidence", "paths": ["future-stack/reviews/", "HUMANUXUI Vault/40-OPERATIONS/"], "key_files": ["GATE-STATUS.md", "REVIEWER-AMENDED-GATES.md"], "key_fact": "original human gates retired; amended AI-only checks certified"},
+    {"id": 6, "name": "Strategy, PACE, roles and agent teams", "paths": ["HUMANUXUI Vault/40-OPERATIONS/", "HUMANUXUI Vault/20-ROLES/", "HUMANUXUI Vault/50-AGENT-TEAMS/", "HUMANUXUI Vault/60-COMMAND/", "governance/"], "key_fact": "PACE D-001..D-044; three standing teams; 12 configurable slots"},
+    {"id": 7, "name": "Machine-readable canon", "paths": ["canon/"], "files": 15, "key_fact": "627 findings, 1566 repos, 1566-row licence census (1250 resolved / 316 UNKNOWN)"},
+    {"id": 8, "name": "Research embodied as code", "paths": ["engine/", "scripts/", "tools/", "labs/", "examples/", "prototypes/"], "key_fact": "18 primitives, one CLI entry point, read-only MCP server, runnable lab"},
+    {"id": 9, "name": "Documentation and publishing", "paths": ["docs/"], "files": 26, "key_fact": "ADRs 0000-0005 ratified by Ned Aktov; honest status strips"},
+    {"id": 10, "name": "Licensing, privacy and governance records", "paths": ["LICENSES/", "privacy/", "PRIVACY.md", "ACCESSIBILITY.md", "DATA.md"], "key_fact": "REUSE 3.3 compliant; no user data; copyright Ned Aktov"},
+    {"id": 11, "name": "Invention and measurement planning", "paths": ["invention/"], "files": 13, "key_fact": "3 preregistrations, 5 implemented patterns, 4 briefs; measurement fields empty"},
+    {"id": 12, "name": "Agent handoffs and trace records", "paths": ["HUMANUXUI Vault/30-EVIDENCE/reviews/handoffs/"], "files": 49, "key_fact": "no delegated task counted done without a file-backed handoff"}
+  ]
+}
