@@ -11,6 +11,7 @@ This is the dedicated Obsidian vault for the **Human UX/UI (HUMANUXUI)** project
 - [[04-NEDAKTOV-OPS-CHARTER|nedaktov-ops charter]] — authenticated GitHub owner identity and integrity mandate.
 - [[PACE-DECISION-FRAMEWORK|PACE decision framework and log]] — Primary / Alternate / Contingency / Emergency, with D-001.
 - [[SOURCE-INDEX|Evidence source index]] — where every number in the bible comes from.
+- [[TEAM-REGISTRY|Agent teams operating manual]] — BUILD / ASSURE / GOVERN cards, paste-ready prompts and escalation chain (`50-AGENT-TEAMS/`).
 
 ## Rules of the vault
 
