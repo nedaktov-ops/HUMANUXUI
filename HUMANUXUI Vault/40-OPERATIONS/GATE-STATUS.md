@@ -247,3 +247,11 @@ EXIT=0
 ```
 
 **End of append.** No gate was run; no gate is green by this update. Gate truth unchanged: GATE-1 **NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`); GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed.
+
+## 9. Mirror freshness regression — 2026-11-29 (recorded honestly)
+
+After commit 99c4cd2, `git push --mirror codeberg` still fails with
+`could not read Username for 'https://codeberg.org'`. GitHub main = 99c4cd2;
+Codeberg main remains 79a5f96 (one commit behind). GATE-0 item #4 is
+therefore REGRESSED to NOT PROVEN until the owner re-runs the mirror push in
+an authenticated local session. No credential was requested or stored here.
