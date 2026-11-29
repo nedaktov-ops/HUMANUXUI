@@ -3,7 +3,7 @@
 
 # Live registry comparison report
 
-- **checked_at:** 2026-11-29T01:46:11Z
+- **checked_at:** 2026-11-29T02:36:53Z
 - **label:** LIVE REGISTRY COMPARISON (not a certification gate)
 - **registry chain:** Crossref -> OpenAlex -> Europe PMC
 - **resolver:** live (Crossref -> OpenAlex -> Europe PMC)

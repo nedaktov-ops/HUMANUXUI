@@ -188,3 +188,80 @@
 ---
 
 **End of append.** D-015…D-020 contribute evidence only; none advances a gate. Gate status is unchanged and copied verbatim: GATE-0 **NOT GREEN**, GATE-1 **NOT GREEN**, GATE-2 **NOT GREEN — 0/6**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 9. Owner decisions 2026-11-29 — D-021 … D-025
+
+> **Recorder:** RECORD AGENT R-1 (*provenance recorder* — an owner decision without a dated, file-backed record did not happen; never inflate a gate, never hide a failed push — no gate, no git write, no credential, no invented person, no green claim).
+> **Authority:** `40-OPERATIONS/OWNER-DECISIONS.md` §1/§2 and `40-OPERATIONS/GATE-STATUS.md` §5 (owner decisions dated 2026-11-29); gate truth copied verbatim from `GATE-STATUS.md` §0/§5 (GATE-0 / GATE-1 NOT GREEN, GATE-2 0/6 blocked). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-020 above are not altered by this append.
+> **Rule:** every Result below is a **recording of an owner decision (Cost: 0)**, not a gate pass. No gate is advanced. No person is invented: "Ned Aktov" is the owner-supplied principal name; the operating agent's git author identity is `nedaktov-ops`.
+
+### D-021 — Independent Auditor appointed (Ned Aktov), independence caveat pending
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (decision); recorded by RECORD AGENT R-1 (provenance recorder — no gate, no git write, no credential, no green claim, no person invented).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §1 row 1; `GATE-STATUS.md` §5 and §3 constraint 1; GATE-0 #7 and GATE-1 #5. Owner wording: "Independent Auditor = Ned Aktov, the owner." Recorded as: **"IA appointed: Ned Aktov (owner); independence caveat: owner is the project principal, not the author of the agent-written artefacts; must be explicitly accepted at GATE sign-off."** Read-only `git config` → `user.name=nedaktov-ops`, `user.email=nedaktov@gmail.com`.
+- **Primary:** Name the IA as Ned Aktov (owner) and record the caveat; seek explicit acceptance at GATE sign-off plus pasted 10 signed annotations (0 misses) and a named non-author sign-off; `Cost: 0`.
+- **Alternate:** Keep the role holder named but defer the independence acceptance, logging it explicitly as pending; no gate advance.
+- **Contingency:** Record the appointment only; retain `[NAMED HUMAN — to be confirmed]` for the acceptance/sign-off slots; no gate claim and no assertion that independence is satisfied.
+- **Emergency:** Any claim that independence is fully satisfied without acceptance, or any author named as IA of their own artefact → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — owner decision dated and recorded; the caveat keeps acceptance pending by construction. Alternate/Contingency/Emergency defined above. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** explicit independence acceptance at GATE sign-off + 10 signed correction annotations with 0 misses + named non-author sign-off; pointer to `OWNER-DECISIONS.md` §1 row 1 and `GATE-STATUS.md` §5.
+- **Result:** **RECORDED — Cost: 0** — IA named; independence caveat **not** accepted; GATE-0 #7 / GATE-1 #5 remain **NOT PROVEN**; no gate advanced.
+- **Follow-up / unblock condition:** owner explicitly accepts the caveat at GATE sign-off; paste the signed artefacts and non-author sign-off; then `nedaktov-ops` runs the formal gate check.
+
+### D-022 — Public registry contact approved; live gate PASS (evidence only)
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (decision); recorded by RECORD AGENT R-1 (provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §1 row 2; `GATE-STATUS.md` §5; `evidence/live-report.md` (`checked_at 2026-11-29T02:36:53Z`, label "LIVE REGISTRY COMPARISON (not a certification gate)", `gate: PASS`). Owner approved contact `nedaktov@gmail.com` (typed `nedaktov"gmail.com`, interpreted as the git-config email). Live gate: 4 MATCH, 8 requests, RESOLVER_ERROR=0, exit 0.
+- **Primary:** Pin the contact value and record the live-registry PASS as evidence only; `Cost: 0`.
+- **Alternate:** Keep the contact exactly as typed and log the interpretation as an open note; no gate advance.
+- **Contingency:** Record the contact only; flag the live result "not a certification gate"; make no GATE-1 #4 recomputation claim.
+- **Emergency:** Any 429/5xx cached as success, `--skip` introduced, credential printed, or live PASS claimed as a certification gate → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — owner approved the contact and the live gate was run; result is recorded strictly as evidence. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** `evidence/live-report.md` raw output (MATCH 4, requests 8, RESOLVER_ERROR 0, exit 0); explicitly marked **not a certification gate**.
+- **Result:** **RECORDED — Cost: 0** — contact approved, live gate PASS as evidence only; **not a certification gate**; GATE-1 #4 remains **NOT PROVEN**; no gate advanced.
+- **Follow-up / unblock condition:** still requires a fresh GATE-1 #4 `(PASS + 0.5×WEAK)/total` recomputation and human ratification; the live PASS does not substitute.
+
+### D-023 — Codeberg mirror repo created; push FAILED (GATE-0 #4 open)
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (repo/push decision); recorded by RECORD AGENT R-1 (provenance recorder — records the failed push; no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §1 row 3 and §2; `GATE-STATUS.md` §5 and GATE-0 #4; `evidence/codeberg-mirror-template.md` (still `Result: NOT PROVEN`). Repo created at `https://codeberg.org/NedAktov/HUMANUXUI`; `git ls-remote` succeeded (public read); `git push --mirror codeberg` **FAILED** ("could not read Username for 'https://codeberg.org'"); SSH test failed (`Permission denied (publickey)`).
+- **Primary:** Record the repo creation and the failed push verbatim; owner configures a Codeberg HTTPS credential/token via git credential helper in their own session, then runs `git push --mirror https://codeberg.org/NedAktov/HUMANUXUI.git`; `Cost: 0`.
+- **Alternate:** Owner adds an authorised SSH key to the Codeberg account and pushes over SSH instead; still owner-run, still paste raw output; no agent push.
+- **Contingency:** Owner records a dated deferral; GATE-0 #4 stays open; no mirror claimed.
+- **Emergency:** Any agent-run push, any credential read/printed, any mirror claimed without raw push-success output, or any hiding of the failure → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** (HTTPS credential helper then push) is the owner handoff; Alternate is the owner's SSH option; Contingency/Emergency defined above. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** paste raw `git ls-remote` and `git push --mirror https://codeberg.org/NedAktov/HUMANUXUI.git` output with exit codes, date, actor and mirrored commit SHA matching the source into `evidence/codeberg-mirror-template.md`. **Do NOT paste tokens into chat.**
+- **Result:** **RECORDED — Cost: 0** — repo exists, `git ls-remote` OK, `git push --mirror` **FAILED**, SSH denied; **no mirror pushed**; GATE-0 #4 remains **NOT PROVEN**; no gate advanced.
+- **Follow-up / unblock condition:** owner configures the credential and pushes in their own session; paste both raw outputs; named non-author sign-off; then `nedaktov-ops` runs the formal check.
+
+### D-024 — Volunteer recruitment deferred ("recruit later, keep building")
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (decision); recorded by RECORD AGENT R-1 (provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §1 row 4; `GATE-STATUS.md` §5 and GATE-1 #8; `docs/user-test/round-1-record.md` (`RESULT: NOT PROVEN`, sessions 0/5); `evidence/axe-smoke.md` (`NOT PROVEN (smoke only)`). Owner wording (verbatim): "recruit later, keep building".
+- **Primary:** Record the deferral verbatim; user test stays **NOT RUN** (0/5 sessions), **Cost: 0**; building continues; Wave 2 stays closed.
+- **Alternate:** Run a paper dry-run of the protocol with no sessions booked, labelled `NOT PROVEN`.
+- **Contingency:** Keep blank session tables; no booking, no GATE-1 #8 claim; no accessibility/conformance claim.
+- **Emergency:** Any payment, gift, voucher, paid recruitment, invented participant name, or dropped AT control → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — owner explicitly deferred recruitment; no sessions booked, zero cost. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** five real AT sessions (NVDA/Orca/VoiceOver) with raw logs pasted into `docs/user-test/round-1-record.md`; pointer to `docs/user-test/protocol.md`.
+- **Result:** **RECORDED — Cost: 0** — recruitment deferred, user test **NOT RUN** (0/5); GATE-1 #8 remains **NOT PROVEN**; no gate advanced. Axe-core smoke is not conformance.
+- **Follow-up / unblock condition:** owner re-commissions recruitment; five AT sessions run; `nedaktov-ops` pastes raw logs; then GATE-1 #8 may be re-evaluated.
+
+### D-025 — GitHub Pages published (hosting fact, not a gate)
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (publication confirmation); recorded by RECORD AGENT R-1 (provenance recorder — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §1 row 5; `GATE-STATUS.md` §5. Owner confirmation: site live at `https://nedaktov-ops.github.io/HUMANUXUI/`, HTTP 200 verified, 92 pages, `gh-pages` branch contains only site files (142 files, no code/tests/sidecars); Pages source `gh-pages:/`, `build_type: legacy`, `status: built`. No separate pasted raw HTTP/tree artefact in `evidence/`.
+- **Primary:** Record the owner-confirmed publication as a hosting fact (HTTP 200, 92 pages, clean `gh-pages` tree, source/legacy/built); `Cost: 0`.
+- **Alternate:** Record the publication without the page-count/tree details if the confirmation is partial; flag unknown fields; no gate advance.
+- **Contingency:** Record the owner statement only, with no separate raw artefact; make no certification claim.
+- **Emergency:** Any "validated"/"accessible"/"wow"/certification claim, or code/tests/sidecars found on `gh-pages` → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — owner confirmation included full details; recorded as hosting fact only. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** no gate acceptance command — publication is a hosting fact; optional owner-supplied raw HTTP 200/tree output into `evidence/` if desired. `evidence/build-strict.md` is the earlier strict-build result, not a Pages check.
+- **Result:** **RECORDED — Cost: 0** — Pages live (HTTP 200), 92 pages, `gh-pages` clean (142 files); **no gate advanced**; no certification claim.
+- **Follow-up / unblock condition:** none for gates; optional file-backed HTTP artefact if the owner wants one.
+
+---
+
+**End of append.** D-015…D-025 contribute evidence/owner-decision records only; none advances a gate. Gate status is unchanged and copied verbatim: GATE-0 **NOT GREEN** (Codeberg push + IA acceptance outstanding), GATE-1 **NOT GREEN** (no volunteer sessions; axe smoke only), GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed. No gate was run or claimed green by this recorder.

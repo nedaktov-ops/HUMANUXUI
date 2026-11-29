@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T01:46:11Z",
+  "checked_at": "2026-11-29T02:36:53Z",
   "label": "LIVE REGISTRY COMPARISON (not a certification gate)",
   "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
   "registry": "Crossref -> OpenAlex -> Europe PMC",
@@ -17,11 +17,11 @@
   },
   "transport": {
     "library": "python3-stdlib-urllib",
-    "user_agent_contact": "evidence@humanuxui.org",
+    "user_agent_contact": "nedaktov@gmail.com",
     "rate_limit_rps": 4.0,
     "max_retries": 3,
     "timeout_s": 12.0,
-    "request_budget": 12,
+    "request_budget": null,
     "request_count": 8
   },
   "requests": [

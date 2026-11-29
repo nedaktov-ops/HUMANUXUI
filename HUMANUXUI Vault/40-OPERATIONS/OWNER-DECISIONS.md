@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+
+# OWNER-DECISIONS — dated record of owner decisions (2026-11-29)
+
+> **Recorder:** RECORD AGENT R-1 (*provenance recorder* — an owner decision without a dated, file-backed record did not happen; never inflate a gate, never hide a failed push). Ran no gate, performed no git write, read/handled no credential, edited no corpus/bible/charter/role-card/PM-board/supervisor/reviewer file, and invented no person. No gate is claimed green here.
+> **Owner:** Ned Aktov (project principal). Git author identity used by the operating agent is `nedaktov-ops` / `nedaktov@gmail.com` (read-only `git config` confirmation; see caveat on D-021).
+> **Rule:** a check that cannot run is NOT PROVEN, never PASS. A failed push is recorded as failed. A live-registry PASS is evidence only, never a certification gate. This file records decisions; it advances no gate.
+
+---
+
+## 1. Decision table
+
+| # | Decision | Owner wording (verbatim) | Date | Effect | Caveat | Raw evidence path |
+|---:|---|---|---|---|---|---|
+| 1 | Independent Auditor appointed | "Independent Auditor = Ned Aktov, the owner." | 2026-11-29 | IA role is now **named** (replaces the `[NAMED HUMAN — to be confirmed]` placeholder for the role holder). Recorded as: **"IA appointed: Ned Aktov (owner); independence caveat: owner is the project principal, not the author of the agent-written artefacts; must be explicitly accepted at GATE sign-off."** | Independence rule requires the auditor to be **distinct from every AUTHOR** of the audited artefacts. The owner is the project principal, but the git author identity `nedaktov-ops` is used by the operating agent. **Do not claim the independence requirement is fully satisfied without explicit acceptance at GATE sign-off.** GATE-0 #7 and GATE-1 #5 stay **NOT PROVEN** until that acceptance and the non-author sign-off are pasted. | `40-OPERATIONS/OWNER-DECISIONS.md` (this record; owner statement 2026-11-29). Read-only `git config user.name/user.email` → `nedaktov-ops` / `nedaktov@gmail.com`. No signed independence-acceptance artefact exists yet. |
+| 2 | Public registry contact approved + live gate run | "Public registry contact = nedaktov@gmail.com" (owner typed `nedaktov"gmail.com`; interpreted as the git-config email `nedaktov@gmail.com`). Live gate was run and passed: 4 MATCH, 8 requests, RESOLVER_ERROR=0, exit 0. | 2026-11-29 | Contact value pinned in the record; live registry comparison (Crossref → OpenAlex → Europe PMC) recorded as **PASS** with 4/4 MATCH, 0 MISMATCH, 0 RESOLVER_ERROR, 8 requests, exit 0. | The report labels itself **"LIVE REGISTRY COMPARISON (not a certification gate)."** PASS here does **not** advance GATE-0/GATE-1 and does not substitute for human ratification or a signed re-certification. | `evidence/live-report.md` (checked_at `2026-11-29T02:36:53Z`; `gate: PASS`; `MATCH 4`, `RESOLVER_ERROR 0`, `requests 8`). |
+| 3 | Codeberg mirror repo created; **push FAILED** | "Codeberg mirror repo created at https://codeberg.org/NedAktov/HUMANUXUI. `git ls-remote` succeeded (public read). `git push --mirror codeberg` FAILED: 'could not read Username for https://codeberg.org'. SSH test failed (Permission denied publickey)." | 2026-11-29 | Repo exists and is publicly readable (`git ls-remote` succeeded), but **no mirror was pushed**. **GATE-0 item #4 remains NOT PROVEN.** The failure is recorded here, not hidden, and no agent claims a push. | Repo creation + public `ls-remote` is **not** a mirror: no mirror commit SHA, no authenticated push, no push-success output. HTTPS push needs a credential the agent does not have; SSH key is not authorised. See §2 for the two exact owner-run commands. **Do NOT paste tokens into chat.** | `evidence/codeberg-mirror-template.md` (still `Result: NOT PROVEN`, GATE-0 #4 open) + §2 handoff of this record. No push-success artefact exists. |
+| 4 | Volunteer recruitment deferred | "recruit later, keep building" | 2026-11-29 | Recruitment deferred by owner. **User test stays NOT RUN** (0/5 sessions); **cost 0**. Building continues; Wave 2 stays closed. | GATE-1 #8 stays **NOT PROVEN**; no accessibility/conformance claim may be published. The only automated accessibility artefact is the axe-core smoke (`NOT PROVEN (smoke only)`), never a conformance result. | `40-OPERATIONS/OWNER-DECISIONS.md` (this record; owner statement 2026-11-29) + `docs/user-test/round-1-record.md` (`RESULT: NOT PROVEN`, sessions 0/5) + `evidence/axe-smoke.md`. |
+| 5 | GitHub Pages published | "GitHub Pages published with owner confirmation at https://nedaktov-ops.github.io/HUMANUXUI/, HTTP 200 verified, 92 pages, gh-pages branch contains only site files (142 files, no code/tests/sidecars). Pages source gh-pages:/, build_type legacy, status built." | 2026-11-29 | Site is publicly reachable (HTTP 200); 92 built pages; `gh-pages` branch holds **only** site files (142 files — no code, tests or sidecars). Pages source `gh-pages:/`, `build_type: legacy`, `status: built`. Recorded as a hosting fact. | Publication is **not a gate**: it does not change GATE-0/GATE-1/GATE-2 verdicts and grants no "validated"/"accessible"/"wow" claim. No separate pasted raw HTTP/tree artefact exists in `evidence/` — this record is the file-backed provenance of the owner confirmation. | `40-OPERATIONS/OWNER-DECISIONS.md` (this record; owner confirmation 2026-11-29). `evidence/build-strict.md` holds the earlier strict-build result, not a Pages check. |
+
+---
+
+## 2. Codeberg handoff — exact commands the owner must run (GATE-0 #4)
+
+The repo exists at `https://codeberg.org/NedAktov/HUMANUXUI` and `git ls-remote` succeeded (public read), but the authenticated push failed with `could not read Username for 'https://codeberg.org'`, and the SSH test failed with `Permission denied (publickey)`. Only the owner, in their own authenticated session, can close this. Two local steps, in order:
+
+**Step 1 — configure a Codeberg HTTPS credential/token through git credential helper in the owner's own session.**
+
+```sh
+# In the OWNER's authenticated session (never in chat, never by an agent):
+# Configure a Codeberg HTTPS credential/token via your git credential helper
+# (e.g. `git config --global credential.helper ...` and store a Codeberg
+# access token with the helper's own entry command). Use your own token;
+# keep it out of shell history, chat and committed files.
+```
+
+**Step 2 — push the mirror once the credential works.**
+
+```sh
+git push --mirror https://codeberg.org/NedAktov/HUMANUXUI.git
+```
+
+> **Do NOT paste tokens into chat.** After the push, paste the raw `git ls-remote` and `git push --mirror` output (exit codes, date, actor, mirrored commit SHA matching the source) into `evidence/codeberg-mirror-template.md`. Only then, with the named non-author sign-off, may GATE-0 #4 be called green. Until then it is **NOT PROVEN** and this recorder claims no push.
+
+---
+
+## 3. Gate truth after these decisions (unchanged)
+
+- **GATE-0 — NOT GREEN.** Outstanding: Codeberg push (item #4, NOT PROVEN) and explicit IA independence acceptance at GATE sign-off (items #7/#5).
+- **GATE-1 — NOT GREEN.** No volunteer sessions were run (user test NOT RUN); only the axe-core smoke exists.
+- **GATE-2 — blocked** (no Wave 2 tree; 0/6). Wave 2 stays closed.
+
+No gate was run or claimed green by this recorder. This file is provenance only.

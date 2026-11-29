@@ -82,3 +82,25 @@
 - **Baseline re-anchored at `4cedb0b`:** `evidence/baseline-current.sha256` was re-anchored at **4cedb0b** (`fix(gate): exclude REUSE sidecars from 78-file corpus manifest; re-anchor baseline`) and holds **78 lines**, with `fs-23.md` at the after-hash above. The §0 hash contradiction is accounted for by this checksum-gated commit pair (`526ff39` → `4cedb0b`) with recorded before/after hashes — not by a fresh unqualified "zero corpus rewrite" assertion.
 - **Consequence:** zero-rewrite claims are valid **only against that re-anchored baseline** (`4cedb0b`). Any zero-rewrite claim measured against the pre-re-anchor baseline is stale and **NOT PROVEN**; no packet may state a fresh zero-rewrite proof on that basis.
 - **Gate status unchanged:** GATE-0 **NOT GREEN** · GATE-1 **NOT GREEN** · GATE-2 **NOT GREEN — 0/6**. This disposition is provenance only; it advances no gate, and Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 5. OWNER DECISIONS UPDATE — dated 2026-11-29
+
+> **Recorder:** RECORD AGENT R-1 (*provenance recorder* — an owner decision without a dated, file-backed record did not happen; never inflate a gate, never hide a failed push). Ran no gate, no git write, no credential, and claims no gate green. Source of truth: `40-OPERATIONS/OWNER-DECISIONS.md` §1/§2; `evidence/live-report.md`; `evidence/codeberg-mirror-template.md`; `docs/user-test/round-1-record.md`; `evidence/axe-smoke.md`. This section updates only the owner-decided rows below; all other rows and the §0/§3 standing constraints are unchanged.
+
+| Affected check / item | Before (this file) | Owner decision update (2026-11-29) | Status after update |
+|---|---|---|---|
+| IA — §3 constraint 1, GATE-0 #7, GATE-1 #5 | IA = `[NAMED HUMAN — to be confirmed]`; no signed annotations; no named non-author sign-off. | **IA appointed: Ned Aktov (owner); independence caveat: owner is the project principal, not the author of the agent-written artefacts; must be explicitly accepted at GATE sign-off.** The git author identity used by the operating agent is `nedaktov-ops` (`nedaktov@gmail.com`). | **NOT PROVEN** — role now named, but independence is **not** satisfied until explicit acceptance at GATE sign-off plus the non-author sign-off/10 signed annotations are pasted. No gate advanced. |
+| Live registry comparison — evidence for GATE-1 #4, §3 constraint 5 | No fresh live gate artefact; `evidence/live-report.json/.md` were untracked (UNTRACKED-1). | Owner approved public registry contact `nedaktov@gmail.com` (typed `nedaktov"gmail.com`, interpreted as the git-config email). **Live gate run and passed:** 4 MATCH, 8 requests, RESOLVER_ERROR=0, exit 0; report at `evidence/live-report.md`. | **PASS as evidence only — still "not a certification gate."** Does **not** advance GATE-0/GATE-1, does not recompute GATE-1 #4, and does not substitute for human ratification. Gate verdicts unchanged. |
+| GATE-0 #4 — both forges live, test commit visible | `NOT PROVEN` — GitHub live; no Codeberg remote/repo. | Codeberg mirror repo created at `https://codeberg.org/NedAktov/HUMANUXUI`; `git ls-remote` succeeded (public read); `git push --mirror codeberg` **FAILED** (`could not read Username for 'https://codeberg.org'`); SSH test failed (`Permission denied (publickey)`). | **NOT PROVEN (unchanged).** No mirror was pushed; no mirror commit SHA. Owner must configure a Codeberg HTTPS credential/token in their own session, then run `git push --mirror https://codeberg.org/NedAktov/HUMANUXUI.git`. **Do NOT paste tokens into chat.** Exact handoff in `OWNER-DECISIONS.md` §2. |
+| GATE-1 #8 — human-validity round 1 / user test | `NOT PROVEN` — user test NOT RUN, sessions 0/5. | Owner deferred recruitment verbatim: "recruit later, keep building". | **NOT RUN / NOT PROVEN (unchanged)** — 0/5 sessions, cost 0. Only the axe-core smoke exists (`NOT PROVEN (smoke only)`); no accessibility/conformance claim. |
+| GitHub Pages (hosting — not a gate row) | No published-live record. | Owner-confirmed publication at `https://nedaktov-ops.github.io/HUMANUXUI/`: HTTP 200 verified, 92 pages; `gh-pages` branch contains only site files (142 files, no code/tests/sidecars); source `gh-pages:/`, `build_type: legacy`, `status: built`. | **Recorded hosting fact** — HTTP 200 live. **No gate row affected**; no "validated"/"accessible" claim. |
+
+**Gate verdicts after this update (unchanged):**
+
+- **GATE-0 — NOT GREEN.** Open items: Codeberg push (#4, NOT PROVEN) and explicit IA independence acceptance at GATE sign-off (#7/#5).
+- **GATE-1 — NOT GREEN.** No volunteer sessions; axe smoke only.
+- **GATE-2 — blocked** (0/6). Wave 2 stays closed.
+
+No gate was run or claimed green by this recorder. This update is provenance only.
