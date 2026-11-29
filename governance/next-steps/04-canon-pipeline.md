@@ -284,7 +284,7 @@ If a genuine need for a new field appears, follow ADR §Amendment procedure: bum
 
 | ID | Scheme | Example | Rule |
 | --- | --- | --- | --- |
-| Finding human ID | `<domain>-F<nn>`; pattern `^[A-Za-z0-9-]+-F[0-9]{2,}$` | `P09-F11` | Primary key in pages and cross-links. Domain prefix normalised to `P01…P25` by T0.5 (`psy-01`→`P01`, `12-neurodiversity`→`P12`, `p16-…`→`P16`). Never re-number an existing finding. |
+| Finding human ID | `<domain>-F<nn>`; pattern `^[A-Za-z0-9-]+-F[0-9]{2,}$` | `P09-F11` | Primary key in pages and cross-links. Domain prefix normalised to `P01…P25` by T0.5 (`P01-cognitive-architecture`→`P01`, `P12-neurodiversity`→`P12`, `p16-…`→`P16`). Never re-number an existing finding. |
 | Repo human ID | `REPO-<path>-<practice>-<seq4>`; pattern `^REPO-[A-Za-z0-9-]+-[0-9]{2}\\.[0-9]+[a-z]?-[0-9]{4}$` | `REPO-R06-06.01-0001` | `seq4` is the 1-based row order within the practice, zero-padded; stable under T0.5 cross-ref rewrite. |
 | Evidence key | **UUIDv5** (RFC 9562) over `lowercased DOI` or `canonical URL` in a repo-defined namespace UUID | `5c1f0e58-8b4f-5f2a-9d6c-2f0a1b3c4d5e` | Deterministic: same evidence ⇒ same key on every rebuild. Generate the namespace UUID **once** (`uuidgen`), check it in, freeze it. Never use UUIDv4 (non-reproducible) or UUIDv1 (leaks MAC). SHA-1 in v5 is fine for non-adversarial name namespaces. |
 | Audit event ID | UUIDv7 (RFC 9562) | — | Time-ordered audit/verification events only. **Not** a canon key — wall-clock order must never affect record identity. |
@@ -303,7 +303,7 @@ If a genuine need for a new field appears, follow ADR §Amendment procedure: bum
 
 1. Compute `evidence_key = UUIDv5(namespace, lowercased DOI or canonical URL)`.
 2. Group rows sharing an `evidence_key` **or** a normalised claim fingerprint. Fingerprint = NFC → casefold → collapse whitespace → strip leading/trailing punctuation, token order preserved (never token-sort: "A causes B" ≠ "B causes A"). The fingerprint is a **candidate generator only** — it writes a proposed pair to `data/review/duplicates.csv`; it never merges anything by itself.
-3. Assign one `canonical_owner` per domain using the named owners already decided by the psychology report: Fitts → `P08`, Hick–Hyman → `P08`, 7±2 → `psy-01`, dark patterns → `P07`. Where a new group has no named owner, tie-break deterministically by lowest `id`, then present it for human decision.
+3. Assign one `canonical_owner` per domain using the named owners already decided by the psychology report: Fitts → `P08`, Hick–Hyman → `P08`, 7±2 → `P01-cognitive-architecture`, dark patterns → `P07`. Where a new group has no named owner, tie-break deterministically by lowest `id`, then present it for human decision.
 4. Convert every other row to an alias with `duplicate_of`, `resolution` (`evidence-owner|cross-link|retired`), and a `finding_duplicate` edge. **Keep it in the archive** — retired means soft-deleted from canon, not erased from history.
 5. Require a **human approval commit** for every alias. Never auto-retire a finding. This is the same "no self-certification" rule the audits enforce (JOHARI §1).
 
@@ -357,7 +357,7 @@ The same edges become RDF triples (optional export) with IRIs from the stable ID
 hux:P09-F11  huxp:supports  hux:path-06-practice-6.3 ;
              huxp:auditVerdict "CONFIRMED" ;
              huxp:canonicalOwner true .
-hux:P09-F22  huxp:supersedes  hux:psy-01-F07 .
+hux:P09-F22  huxp:supersedes  hux:P01-cognitive-architecture-F07 .
 ```
 
 Additional preservation rules:

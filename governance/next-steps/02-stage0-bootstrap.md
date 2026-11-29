@@ -86,7 +86,7 @@ HUMANUXUI/                                ← git repo root, branch main
 │   └── supervisor-reaudit.md
 ├── psychology-research/                  30 files, UNCHANGED  (18–47 of 78)
 │   ├── 00-spec.md
-│   ├── P02…P25 + p16 + psy-01 + 12-neurodiversity.md   (23 files, names NOT normalised)
+│   ├── P02…P25 + p16 + P01-cognitive-architecture + PP12-neurodiversity.md   (23 files, names NOT normalised)
 │   ├── auditor-recertification.md
 │   ├── auditor-verification.md
 │   ├── supervisor-monitoring.md
@@ -322,7 +322,7 @@ git show --stat --oneline HEAD
 | **Lockfiles, dependency bots (Dependabot/Renovate), Semgrep/CodeQL/REUSE CLI install** | Tool-pinning belongs to first lockfile / Stage 1; running both bots banned (C-09). | Stage 1 evidence gate; REUSE CLI 6.3.0 at first tag pass. |
 | **`.gitattributes`, formatters, linters that rewrite files** | Any of these could touch the 78 files and break the "unchanged" proof. | Stage 1, after a checksum gate. |
 | **SPDX tags on the 78 corpus files** | Would modify them; REUSE compliance becomes a separate, re-verified commit. | Stage 1 dedicated commit (§10-T1). |
-| **Filename normalisation (`psy-01`→`P01`, etc.), master-table regeneration** | Johari P0.3 is *next cycle*, not the bootstrap commit; would change corpus bytes. | P1 next cycle, separately verified. |
+| **Filename normalisation (`P01-cognitive-architecture`→`P01`, etc.), master-table regeneration** | Johari P0.3 is *next cycle*, not the bootstrap commit; would change corpus bytes. | P1 next cycle, separately verified. |
 | **Hosted AI inference, Copilot-style review, Open WebUI, adtech, proprietary docs/SaaS, `llms.txt` as standard, WCAG 3 target** | ADR §D3 substitutions and §D4 permanent bans. | Never (unless ADR §Amendment procedure ratifies a change). |
 | **CLA, copyright assignment** | ADR §D1 "DCO 1.1, no CLA"; D4 ban. | Never. |
 

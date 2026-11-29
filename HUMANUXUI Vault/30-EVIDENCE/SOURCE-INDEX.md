@@ -21,7 +21,7 @@ Every quantitative or factual claim in [[HUMANUXUI-STRATEGY-BIBLE|the bible]] tr
 | `research/MASTER-RESEARCH-TABLE.md` | Static concatenation; regenerate from sources (never hand-edit) |
 | `psychology-research/PSYCHOLOGY-FINAL-REPORT.md` | 25 domains, 627 findings, 332 tools, 154/154 certified; six-verb matrix, folklore register, four HIGH gaps, roadmap |
 | `psychology-research/00-spec.md` | Psychology output contract |
-| `psychology-research/psy-01.md`, `P02…P25` | 25 domain files (filenames pending normalisation in Wave 0 action 0.3) |
+| `psychology-research/P01-cognitive-architecture.md`, `P02…P25` | 25 domain files (filenames pending normalisation in Wave 0 action 0.3) |
 | `psychology-research/supervisor-monitoring.md` | 24 HIGH VALUE / 1 MEDIUM, 15 audit clusters |
 | `psychology-research/auditor-verification.md` | First audit: 93.2% NEEDS WORK, 2 false citations, 6 stretches |
 | `psychology-research/auditor-recertification.md` | 12/12 fixes, 35/36 spot-check, final CERTIFIED 154/154 |

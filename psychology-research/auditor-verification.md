@@ -58,7 +58,7 @@ Selection drivers, in priority order:
 
 | File | Sampled | Conf | Part | Over | False | Rel.stretch | Accuracy% | Verdict |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| psy-01.md | 7 | 7 | 0 | 0 | 0 | 0 | 100% | PASS |
+| P01-cognitive-architecture.md | 7 | 7 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P02-decision-science.md | 10 | 10 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P03-emotional-psychology.md | 7 | 5 | 1 | 0 | 1 | 0 | 86% | NEEDS FIX |
 | P04-motivation.md | 5 | 4 | 1 | 0 | 0 | 0 | 100% | PASS |
@@ -69,11 +69,11 @@ Selection drivers, in priority order:
 | P09-cognitive-load.md | 4 | 4 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P10-neuroscience-of-interaction.md | 5 | 1 | 4 | 0 | 0 | 0 | 100% | OK (complete citations) |
 | P11-personality-individual-differences.md | 2 | 2 | 0 | 0 | 0 | 0 | 100% | PASS |
-| 12-neurodiversity.md | 5 | 5 | 0 | 0 | 0 | 0 | 100% | PASS |
+| PP12-neurodiversity.md | 5 | 5 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P13-developmental-lifespan-psychology.md | 5 | 5 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P14-cross-cultural-psychology.md | 4 | 4 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P15-visual-perception.md | 2 | 2 | 0 | 0 | 0 | 0 | 100% | PASS |
-| p16-auditory-haptic-perception.md | 3 | 0 | 0 | 0 | 0 | 3 | 0% | DEMOTE STRETCHES |
+| P16-auditory-haptic-perception.md | 3 | 0 | 0 | 0 | 0 | 3 | 0% | DEMOTE STRETCHES |
 | P17-trust-and-risk-psychology.md | 6 | 6 | 0 | 0 | 0 | 0 | 100% | PASS |
 | P18-error-feedback-learning.md | 5 | 4 | 0 | 0 | 1 | 0 | 80% | NEEDS FIX |
 | P19-waiting-time-perception.md | 3 | 2 | 1 | 0 | 0 | 0 | 100% | PASS |
@@ -90,13 +90,13 @@ Every sampled finding, with the specific independent source used to verify it.
 
 | File | Finding # | Short claim | Verdict | Verification source (name + URL/DOI) | Reason |
 |---|---:|---|---|---|---|
-| psy-01.md | 1 | Miller 7±2 is a rough estimate, not a 7-item design law | **CONFIRMED** | Miller 1956, Psychological Review 63(2):81-97, DOI 10.1037/h0043158 — Crossref/OpenAlex metadata match | Metadata matches; Miller indeed distinguished absolute-judgment vs memory span and attacked the conflation. |
-| psy-01.md | 2 | Cowan ~4 chunks in focus of attention | **CONFIRMED** | Cowan 2001, BBS 24(1):87-114, DOI 10.1017/S0140525X01003922 — metadata match | Target article exists; '4' framing accurately represented with blocking caveat. |
-| psy-01.md | 11 | Inattentional blindness (invisible gorilla) | **CONFIRMED** | Simons & Chabris 1999, Perception 28(9):1059-1074, DOI 10.1068/p281059 — metadata match | Paradigm real; file's own caveat that 'blind to everything' is folklore is correct. |
-| psy-01.md | 16 | Hick-Hyman law logarithmic choice RT | **CONFIRMED** | Hick 1952 DOI 10.1080/17470215208416600; Hyman 1953 DOI 10.1037/h0056940 — both resolve | Both sources real; boundary caveats appropriate. |
-| psy-01.md | 17 | Fitts's law speed-accuracy tradeoff | **CONFIRMED** | Fitts 1954, J Exp Psychol 47(6):381-391, DOI 10.1037/h0055392 — metadata match | Foundational law correctly stated. |
-| psy-01.md | 26 | Working-memory training shows no far transfer | **CONFIRMED** | Melby-Lervag, Redick & Hulme 2016, Perspectives on Psych Sci 11(4):512-534, DOI 10.1177/1745691616635612 — metadata match | Meta-analysis exists; contested-literature caveat honest. |
-| psy-01.md | 27 | Google effect failed replication | **CONFIRMED** | Sparrow et al. 2011 Science DOI 10.1126/science.1207745; Camerer et al. 2016 Nature Human Behaviour DOI 10.1038/s41562-018-0399-z — both resolve | Original and replication both real; LOW label appropriate. |
+| P01-cognitive-architecture.md | 1 | Miller 7±2 is a rough estimate, not a 7-item design law | **CONFIRMED** | Miller 1956, Psychological Review 63(2):81-97, DOI 10.1037/h0043158 — Crossref/OpenAlex metadata match | Metadata matches; Miller indeed distinguished absolute-judgment vs memory span and attacked the conflation. |
+| P01-cognitive-architecture.md | 2 | Cowan ~4 chunks in focus of attention | **CONFIRMED** | Cowan 2001, BBS 24(1):87-114, DOI 10.1017/S0140525X01003922 — metadata match | Target article exists; '4' framing accurately represented with blocking caveat. |
+| P01-cognitive-architecture.md | 11 | Inattentional blindness (invisible gorilla) | **CONFIRMED** | Simons & Chabris 1999, Perception 28(9):1059-1074, DOI 10.1068/p281059 — metadata match | Paradigm real; file's own caveat that 'blind to everything' is folklore is correct. |
+| P01-cognitive-architecture.md | 16 | Hick-Hyman law logarithmic choice RT | **CONFIRMED** | Hick 1952 DOI 10.1080/17470215208416600; Hyman 1953 DOI 10.1037/h0056940 — both resolve | Both sources real; boundary caveats appropriate. |
+| P01-cognitive-architecture.md | 17 | Fitts's law speed-accuracy tradeoff | **CONFIRMED** | Fitts 1954, J Exp Psychol 47(6):381-391, DOI 10.1037/h0055392 — metadata match | Foundational law correctly stated. |
+| P01-cognitive-architecture.md | 26 | Working-memory training shows no far transfer | **CONFIRMED** | Melby-Lervag, Redick & Hulme 2016, Perspectives on Psych Sci 11(4):512-534, DOI 10.1177/1745691616635612 — metadata match | Meta-analysis exists; contested-literature caveat honest. |
+| P01-cognitive-architecture.md | 27 | Google effect failed replication | **CONFIRMED** | Sparrow et al. 2011 Science DOI 10.1126/science.1207745; Camerer et al. 2016 Nature Human Behaviour DOI 10.1038/s41562-018-0399-z — both resolve | Original and replication both real; LOW label appropriate. |
 | P02-decision-science.md | 1 | Prospect theory | **CONFIRMED** | Kahneman & Tversky 1979, Econometrica 47(2):263-291, DOI 10.2307/1914185 — metadata match | Foundational; claim faithful. |
 | P02-decision-science.md | 6 | Anchoring robustness contested (SSRN meta-study) | **CONFIRMED** | Schley & Weingarten 2025 SSRN DOI 10.2139/ssrn.5114456 — OpenAlex metadata match, preprint | Preprint exists; LOW label and 'contested not settled' caveat correct (A8). |
 | P02-decision-science.md | 8 | Default effect: opt-in vs opt-out organ donation | **CONFIRMED** | Johnson & Goldstein 2003 Science DOI 10.1126/science.1091721 — metadata match | Real; MEDIUM label with counter-evidence (f10) appropriate. |
@@ -147,11 +147,11 @@ Every sampled finding, with the specific independent source used to verify it.
 | P10-neuroscience-of-interaction.md | 20 | Hippocampal place-cell replay in sleep | **PARTIALLY CONFIRMED** | Wilson & McNaughton 1994 Science 265:676-679, DOI 10.1126/science.8036517 — metadata match | Real; rat model and indirect UI transfer explicitly caveated (A12). |
 | P11-personality-individual-differences.md | 21 | Private traits predictable from Facebook Likes | **CONFIRMED** | Kosinski, Stillwell & Graepel 2013 PNAS 110(15):5802-5805, DOI 10.1073/pnas.1218772110 — metadata match | Real; population-vs-individual caveat correct. |
 | P11-personality-individual-differences.md | 23 | LLM inference of Big Five from social media | **CONFIRMED** | Marengo, Montag & Settanni, J Personality 94(4):525-534, DOI 10.1111/jopy.70019 — Crossref+OpenAlex metadata match | Record real with exact volume/issue/pages; small r=.18-.31 reported faithfully. Year online 2025 / issue 2026 (A2). |
-| 12-neurodiversity.md | 2 | Double empathy problem | **CONFIRMED** | Milton 2012 Disability & Society 27(6):883-887, DOI 10.1080/09687599.2012.710008 — metadata match | Real conceptual paper; 'conceptual not experimental' caveat explicit (top-5 vision-critical). |
-| 12-neurodiversity.md | 3 | Autistic peer-to-peer transfer equally effective | **CONFIRMED** | Crompton et al. 2020 Autism 24(7):1704-1712, DOI 10.1177/1362361320919286 — metadata match | Real; n=72 caveat noted. |
-| 12-neurodiversity.md | 4 | Observers detect double empathy problem | **CONFIRMED** | Jones et al. 2024 Autism, DOI 10.1177/13623613231219743 — metadata match | Real; male-sample caveat noted. |
-| 12-neurodiversity.md | 5 | Majority-side acceptance training works | **CONFIRMED** | Jones et al. 2021 Frontiers in Psychology 12:739147, DOI 10.3389/fpsyg.2021.739147 — metadata match | Real; small-effect/durability caveat noted. |
-| 12-neurodiversity.md | 13 | Minority stress applied to autism | **CONFIRMED** | Botha & Frost 2020 Society and Mental Health 10(1):20-34, DOI 10.1177/2156869318804297 — metadata match | Real; n=111 non-probability caveat noted. |
+| PP12-neurodiversity.md | 2 | Double empathy problem | **CONFIRMED** | Milton 2012 Disability & Society 27(6):883-887, DOI 10.1080/09687599.2012.710008 — metadata match | Real conceptual paper; 'conceptual not experimental' caveat explicit (top-5 vision-critical). |
+| PP12-neurodiversity.md | 3 | Autistic peer-to-peer transfer equally effective | **CONFIRMED** | Crompton et al. 2020 Autism 24(7):1704-1712, DOI 10.1177/1362361320919286 — metadata match | Real; n=72 caveat noted. |
+| PP12-neurodiversity.md | 4 | Observers detect double empathy problem | **CONFIRMED** | Jones et al. 2024 Autism, DOI 10.1177/13623613231219743 — metadata match | Real; male-sample caveat noted. |
+| PP12-neurodiversity.md | 5 | Majority-side acceptance training works | **CONFIRMED** | Jones et al. 2021 Frontiers in Psychology 12:739147, DOI 10.3389/fpsyg.2021.739147 — metadata match | Real; small-effect/durability caveat noted. |
+| PP12-neurodiversity.md | 13 | Minority stress applied to autism | **CONFIRMED** | Botha & Frost 2020 Society and Mental Health 10(1):20-34, DOI 10.1177/2156869318804297 — metadata match | Real; n=111 non-probability caveat noted. |
 | P13-developmental-lifespan-psychology.md | 6 | Digital natives claim empirically unsupported | **CONFIRMED** | Bennett, Maton & Kervin 2008 BJET 39(5):775-786, DOI 10.1111/j.1467-8535.2007.00793.x — metadata match | Real critical review; claim faithful. |
 | P13-developmental-lifespan-psychology.md | 7 | No qualitative generation gap in technology use | **CONFIRMED** | Margaryan, Littlejohn & Vojt 2011 Computers & Education 56(2):429-440, DOI 10.1016/j.compedu.2010.09.004 — metadata match | Real; one-sample caveat noted. |
 | P13-developmental-lifespan-psychology.md | 8 | Digital-native + multitasking myths | **CONFIRMED** | Kirschner & De Bruyckere 2017 Teaching and Teacher Education 67:135-142, DOI 10.1016/j.tate.2017.06.001 — metadata match | Real; claim faithful. |
@@ -163,9 +163,9 @@ Every sampled finding, with the specific independent source used to verify it.
 | P14-cross-cultural-psychology.md | 13 | 'Talk to the hand' gesture cultural differences | **CONFIRMED** | Naidu et al. 2026 J Exp Psych: General, DOI 10.1037/xge0001862 — OpenAlex metadata match | Record real: 'Talk to the hand: Black and White cultural differences in gesture use' (A3). |
 | P15-visual-perception.md | 19 | Colour-emotion honest version (many-to-many) | **CONFIRMED** | Jonauskaite & Mohr 2025 DOI 10.3758/s13423-024-02615-z — metadata match | Real; anti-colour-folklore framing correct. |
 | P15-visual-perception.md | 24 | Icon semantic distance & culture (vehicle HMI) | **CONFIRMED** | Liu, Liu, Tang & Meng 2026 Scientific Reports, DOI 10.1038/s41598-026-37943-8 — OpenAlex metadata match | DOI resolves to exactly the claimed paper despite unusual format; LOW-MEDIUM/single-context label correct (A4). |
-| p16-auditory-haptic-perception.md | 16 | French/German music → wine choice | **RELEVANCE STRETCH** | North, Hargreaves & McKendrick 1999 J Applied Psychology 84(2):271-276, DOI 10.1037/0021-9010.84.2.271 — metadata match | Paper real and claim accurate, but it is a consumer-manipulation field study whose path to human-first UI doctrine is weak; reframing as 'don't manipulate with music' adds little. Supervisor flagged. |
-| p16-auditory-haptic-perception.md | 17 | Background tempo → shopper pace/spending | **RELEVANCE STRETCH** | Milliman 1982 J Marketing DOI 10.1177/002224298204600313; Milliman 1986 JCR DOI 10.1086/209068 — both resolve | Real studies, accurate claim; design relevance is an ethical-warning stretch, not a design rule. Supervisor flagged. |
-| p16-auditory-haptic-perception.md | 18 | Music in advertising → brand choice | **RELEVANCE STRETCH** | Gorn 1982 J Marketing 46(1):94-101, DOI 10.1177/002224298204600109 — metadata match | Real; small lab effect and contested; relevance to HUMANUXUI is mostly 'don't manipulate', a stretch. Supervisor flagged. |
+| P16-auditory-haptic-perception.md | 16 | French/German music → wine choice | **RELEVANCE STRETCH** | North, Hargreaves & McKendrick 1999 J Applied Psychology 84(2):271-276, DOI 10.1037/0021-9010.84.2.271 — metadata match | Paper real and claim accurate, but it is a consumer-manipulation field study whose path to human-first UI doctrine is weak; reframing as 'don't manipulate with music' adds little. Supervisor flagged. |
+| P16-auditory-haptic-perception.md | 17 | Background tempo → shopper pace/spending | **RELEVANCE STRETCH** | Milliman 1982 J Marketing DOI 10.1177/002224298204600313; Milliman 1986 JCR DOI 10.1086/209068 — both resolve | Real studies, accurate claim; design relevance is an ethical-warning stretch, not a design rule. Supervisor flagged. |
+| P16-auditory-haptic-perception.md | 18 | Music in advertising → brand choice | **RELEVANCE STRETCH** | Gorn 1982 J Marketing 46(1):94-101, DOI 10.1177/002224298204600109 — metadata match | Real; small lab effect and contested; relevance to HUMANUXUI is mostly 'don't manipulate', a stretch. Supervisor flagged. |
 | P17-trust-and-risk-psychology.md | 1 | Privacy paradox contested; 32.5% replication; sign flip | **CONFIRMED** | Masur & Ranzini 2025 J Communication 76(2):174-189, DOI 10.1093/joc/jqaf007 — Crossref abstract fetched | Abstract states verbatim 'only 32.5% ... replicated exactly' and concern→disclosure link 'became positive instead'. Fully accurate (A7). |
 | P17-trust-and-risk-psychology.md | 7 | Affect heuristic (Finucane/Slovic) | **CONFIRMED** | Finucane et al. 2000 J Behav Dec Making 13(1):1-17; Slovic et al. 2004 Risk Analysis 24(2):311-322, DOI 10.1111/j.0272-4332.2004.00433.x — metadata match | Real; claim faithful (top-3 vision-critical; the SICI DOI is a truncated capture artifact, not an error in the file). |
 | P17-trust-and-risk-psychology.md | 12 | Dark patterns in privacy UX | **CONFIRMED** | Mathur et al. 2019 DOI 10.1145/3359183 — metadata match | Real; numbers accurate. |

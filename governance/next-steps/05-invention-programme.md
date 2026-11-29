@@ -113,9 +113,9 @@ Priority order is fixed by §11.3 of the psychology final report. Briefs G1–G4
 
 ### G4 — Assistive technology / blindness / low vision / motor disability in depth
 
-**Hypothesis:** A flow co-designed screen-reader-first reaches task-success parity with the sighted mouse path and raises dignity; the current corpus cannot claim "human first" until real AT users confirm this (`PSYCHOLOGY-FINAL-REPORT.md` §10.1.4; `12-neurodiversity.md` explicit honesty note: no AT session was ever run).
+**Hypothesis:** A flow co-designed screen-reader-first reaches task-success parity with the sighted mouse path and raises dignity; the current corpus cannot claim "human first" until real AT users confirm this (`PSYCHOLOGY-FINAL-REPORT.md` §10.1.4; `PP12-neurodiversity.md` explicit honesty note: no AT session was ever run).
 
-**Finding drawn on:** `12-neurodiversity` f2–f5 (difficulty lives in the mismatch), f5 (change the majority), f16/f7/f14 (persistent per-user sensory settings from OS defaults), f10 (no forced video-on/eye-contact), f8/f25 (detail and overview views), f11–f12 (variable capacity); NVDA as free open-source AT (`12-neurodiversity` tools); research Path 03 Accessibility as the Default and Path 41.3 real AT testing (`research/FINAL-REPORT.md` §9.1). WCAG/NVDA references in the corpus are **not** evidence of tested conformance.
+**Finding drawn on:** `P12-neurodiversity` f2–f5 (difficulty lives in the mismatch), f5 (change the majority), f16/f7/f14 (persistent per-user sensory settings from OS defaults), f10 (no forced video-on/eye-contact), f8/f25 (detail and overview views), f11–f12 (variable capacity); NVDA as free open-source AT (`P12-neurodiversity` tools); research Path 03 Accessibility as the Default and Path 41.3 real AT testing (`research/FINAL-REPORT.md` §9.1). WCAG/NVDA references in the corpus are **not** evidence of tested conformance.
 
 **Prototype scope:** the same one flow as G1–G3, rebuilt with NVDA + keyboard-only + switch-access simulation as the primary path, then checked with mouse. Five **paid co-designers** who use AT daily (recruited with consent, not tested on without compensation). Publish findings with their permission and attribution choices. No conformance claim, no "WCAG AA achieved" badge.
 

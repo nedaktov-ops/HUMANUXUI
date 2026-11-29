@@ -48,7 +48,7 @@
 | Four HIGH psychology gaps + generative/"wow" gap | Psych §10.1; Supervisor §6 | Fleet is defensive, not inventive — the vision's most demanded outcome is unmet | Commission aesthetics, joy, addiction, AT-depth research and an invention sprint |
 | No user testing of the knowledge base itself | All reports | Designers and AT users have never been consulted | Test the repo/docs with 5–10 real designers and AT users before publishing as a resource |
 | No "calm" metric; no dark-pattern scanner; no recommendation override; AT testing thin | Research §8 | Named gaps now converted into build tasks | Implement as first original contributions, not relabelled tools |
-| Inconsistent filenames (`psy-01`, `12-neurodiversity`, `P02…P25`, `p16…`) | Observed | Scripts and DOI resolvers will miss files | Normalise to `P01…P25` / `fs-01…fs-26`; update cross-references |
+| Inconsistent filenames (`P01-cognitive-architecture`, `P12-neurodiversity`, `P02…P25`, `p16…`) | Observed | Scripts and DOI resolvers will miss files | Normalise to `P01…P25` / `fs-01…fs-26`; update cross-references |
 | `MASTER-RESEARCH-TABLE.md` is a static concatenation | 2,821 lines vs 2,783 source lines | Editing sources silently desynchronises it | Generate from sources; never hand-edit |
 | DOCX/MD wording divergence | Compared | "Verbatim" is true in substance only | Record transformation in provenance/CHANGELOG |
 | Stale notes in prior corpus; 1,566 links checked one day | Research §8 items 6–13 | Trust erodes; link rot begins immediately | One maintenance pass plus scheduled resolver checks |

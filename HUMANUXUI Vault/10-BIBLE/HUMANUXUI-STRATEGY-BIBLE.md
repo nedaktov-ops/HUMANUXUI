@@ -217,7 +217,7 @@ Role codes used in task tables: **PM** delivery manager · **LM** lead maintaine
 ### Action 0.3 — Filename normalisation + master-table generator
 - **Owner:** LM + EE · **Effort:** 1.5 d · **Separate commit after 0.2, never inside it.**
 - Steps:
-  1. Rename `psy-01.md`, `12-neurodiversity.md`, `p16-*.md`, `P02…P25` to canonical `P01…P25`; `fs-01…fs-26` already canonical.
+  1. Rename `P01-cognitive-architecture.md`, `PP12-neurodiversity.md`, `p16-*.md`, `P02…P25` to canonical `P01…P25`; `fs-01…fs-26` already canonical.
   2. Commit an old→new `filename_map` and update all internal cross-references (ADR override index, reports, role notes).
   3. Write a generator that concatenates the 10 `research/paths-*.md` into `MASTER-RESEARCH-TABLE.md`; run twice and compare hashes.
   4. Log the transformation in CHANGELOG/provenance; record DOCX→MD wording transformation there too.

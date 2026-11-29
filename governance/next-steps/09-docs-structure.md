@@ -17,7 +17,7 @@
 | Stage 2 imposes Diátaxis **through `nav:` before moving files**; every file in exactly one nav section; redirects on later moves | fs-11 adoption path Stage 2 | The tree in §3 is the *target*; the adoption order in §8 is nav-first, move-second. |
 | The reconciliation ADR is the **single authoritative build plan**; all 26 `fs-*.md` are evidence, not instructions | ADR "AUTHORITATIVE RESOLUTION"; JOHARI known knowns | Docs must visually separate "build plan" from "evidence", with `SUPERSEDED — see RECONCILIATION-ADR.md` notes visible on superseded rows. |
 | Certification must never outrun evidence: publish score + date + sample size + "unsampled not re-audited" | JOHARI §3; psych §11.2 item 9; research §9.4 item 6 | Every evidence page carries a generated status strip, not a bare "CERTIFIED" badge. |
-| Filenames are inconsistent (`psy-01`, `12-neurodiversity`, `P02…P25`, `p16…`) | JOHARI known unknown | Normalise **at the display/slug layer** (nav titles + Stage-3 `title` frontmatter + redirects), not by renaming certified bytes. |
+| Filenames are inconsistent (`P01-cognitive-architecture`, `P12-neurodiversity`, `P02…P25`, `p16…`) | JOHARI known unknown | Normalise **at the display/slug layer** (nav titles + Stage-3 `title` frontmatter + redirects), not by renaming certified bytes. |
 | `MASTER-RESEARCH-TABLE.md` is a static concatenation that silently desynchronises | JOHARI known unknown | Generate it from sources; never hand-edit; add it to the build's parity check. |
 
 Reality check carried forward from ADR §D1 Stage 0: there is no git, no README, no CI today. §8 starts at Stage 0; nothing here assumes an existing site.

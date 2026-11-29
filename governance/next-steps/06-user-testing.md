@@ -13,7 +13,7 @@ human*. Those are different claims and only this plan can close the second one.
 base itself … Test the repo/docs with 5–10 real designers and AT users before publishing
 as a resource"), §3 ("Research asset unusable without a product shell … user-test
 findability of a specific finding"), §2 ("No 'calm' metric");
-`psychology-research/12-neurodiversity.md` §5–6; `psychology-research/P21-…md` §2/§5–6;
+`psychology-research/PP12-neurodiversity.md` §5–6; `psychology-research/P21-…md` §2/§5–6;
 `future-stack/reviews/RECONCILIATION-ADR.md` §D1 Stage 2 "Site basics" and "Measurement"
 rows.
 
@@ -73,14 +73,14 @@ recommendation before any "publishable as a resource" claim.
 
 **Rules for the mix:**
 - Pay all five at the same rate; P3 and P5 are engaged as **co-researchers** who help
-  shape the protocol, not just as subjects (12-neurodiversity §5.9).
+  shape the protocol, not just as subjects (P12-neurodiversity §5.9).
 - No participant may be an author of any of the three corpora or of this plan — mirrors
   the evidence gate's "independent re-auditor who is not the author" rule.
 - Recruit for variation in AT, device and connection, not convenience; note in the
   report that the evidence base skews to speaking, diagnosed, higher-support-needs-excluded
-  people (12-neurodiversity §6) and that this round does **not** fix that — it only stops
+  people (P12-neurodiversity §6) and that this round does **not** fix that — it only stops
   pretending the site was tested on everyone.
-- Capacity is fluctuating (12-neurodiversity §5.10): build in breaks, no time pressure,
+- Capacity is fluctuating (P12-neurodiversity §5.10): build in breaks, no time pressure,
   and a low-demand path through the study. Anyone may stop at any point without giving a
   reason; partial data is kept and labelled, never discarded silently.
 
@@ -124,7 +124,7 @@ submission form or issue draft.
 the error was seen. Never make the participant feel their correction is unwelcome — an
 error report is a gift, and the interface should say so.
 
-**Anti-pattern checks (from 12-neurodiversity §4):** no task may rely on colour or shape
+**Anti-pattern checks (from P12-neurodiversity §4):** no task may rely on colour or shape
 alone, hidden etiquette, unlabelled icons, reading speed, or an invisible clock. If a
 task accidentally does, that is a finding about the site, not a participant failure.
 
@@ -139,7 +139,7 @@ the domains (P21 PERMA principle).
 | --- | --- | --- |
 | **Task success** | Per task: `unaided / aided / failed / abandoned`, plus field-level correctness. Primary = unaided success rate per task and by seat. | Observer sheet + screen/audio capture (consented). Report per-person, never as a single blended %. |
 | **Time on task** | Seconds from stimulus delivered to answer, capped at 6 min/item. Report median and range with n=5 stated; **never** treat time as a proxy for well-being (P21 #14). | Stopwatch or timestamped log. |
-| **Confidence** | Post-task single item: "How sure are you that your answer is correct?" 1–5 with **labelled anchors** (1 = guessing … 5 = certain, could show the evidence). | Labelled scale — not an unanchored emoji, per interoception finding (12-neurodiversity #15). |
+| **Confidence** | Post-task single item: "How sure are you that your answer is correct?" 1–5 with **labelled anchors** (1 = guessing … 5 = certain, could show the evidence). | Labelled scale — not an unanchored emoji, per interoception finding (P12-neurodiversity #15). |
 | **Calm** | Pre/post **labelled** 3-item scale: *calm / oriented / in control*, each 1–5 with worded anchors. Delta recorded. Optional validated adjunct: **PANAS** short form, tracking PA and NA **separately** (calmer = lower NA without flattened PA). | Custom anchored scale is the minimal instrument and closes the Johari "no calm metric" gap. PANAS is free for research use but verify terms before use; PERMA-Profiler commercial use requires permission (JOHARI §2 licensing gap) — do not ship either without a licence/attribution field. |
 
 **Observation qualifiers (qualitative, error-logged):** every confusion, misclick,
@@ -193,7 +193,7 @@ informed consent from the first contact.
   recording — no recording without it.
 - **Minimisation:** collect no names in the findings register; assign `P1…P5` codes.
   No health/diagnosis fields. Screeners store only coarse seat categories. Do not ask
-  "why are you like this?" — fine-grained control over disclosure (12-neurodiversity
+  "why are you like this?" — fine-grained control over disclosure (P12-neurodiversity
   #13).
 - **Storage:** recordings and raw logs encrypted at rest, access-limited to the two
   researchers, retained only until findings are published or 90 days, whichever first;
@@ -235,7 +235,7 @@ advisory only.** This section is that mandatory test. Run it on the same build a
    they reflow or scroll accessibly rather than clipping content.
 5. **Reduced motion:** enable the OS `prefers-reduced-motion` setting and re-run. Check
    WCAG 2.3.3 / 2.2.2 Pause–Stop–Hide: motion is reduced or stopped **and meaning is
-   preserved** (12-neurodiversity §5.3 — "reduced motion replaces meaning, never
+   preserved** (P12-neurodiversity §5.3 — "reduced motion replaces meaning, never
    deletes it"). No autoplay, parallax or forced smooth scroll may gate a task.
 6. **Low bandwidth / progressive enhancement (P4):** throttle to a slow connection and
    a low-powered Android. Confirm static-first rendering and offline search still let a
