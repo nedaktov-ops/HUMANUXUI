@@ -52,3 +52,28 @@ git push --mirror https://codeberg.org/NedAktov/HUMANUXUI.git
 - **GATE-2 — blocked** (no Wave 2 tree; 0/6). Wave 2 stays closed.
 
 No gate was run or claimed green by this recorder. This file is provenance only.
+
+---
+
+## 3. Owner acceptance — dated 2026-11-29 (addendum)
+
+> **Recorder:** RECORD AGENT R-2 (*evidence-gated record keeper* — a gate closes only on pasted raw output, never on assertion; an ambiguous item is reported as ambiguous, never forced green. Ran no gate, performed no git write, read/handled no credential, edited no corpus/bible/charter/role-card/PM-board/supervisor/reviewer file, and invented no person). This section is **appended**; §1, §2 and the earlier §3 "Gate truth after these decisions (unchanged)" are left intact and unrenumbered. No gate is claimed green here.
+
+- **Owner verbatim acceptance (2026-11-29):** "Codeberg pushed. Also, I accept Ned Aktov as IA with the recorded independence caveat."
+- **IA caveat — accepted, not waived:** Ned Aktov is the owner and project principal, **not the author of the agent-written artefacts**; the operating agent's git author identity is `nedaktov-ops` / `nedaktov@gmail.com` (read-only `git config`, already recorded in §1 row 1 / PACE D-021). This acceptance is **with** that already-recorded caveat; it does not remove the caveat. It does **not** by itself supply the 10 signed correction annotations or the named non-author sign-off (GATE-0 #7 supporting artefacts / GATE-1 #5), which remain separate requirements.
+- **Mirror verification — raw output pasted by RECORD AGENT R-2 (read-only commands, 2026-11-29):**
+
+```text
+$ git rev-parse main
+79a5f96c811c5ce853578cd440f4c8dc87079679
+
+$ git ls-remote origin main
+79a5f96c811c5ce853578cd440f4c8dc87079679	refs/heads/main
+
+$ git ls-remote codeberg main
+79a5f96c811c5ce853578cd440f4c8dc87079679	refs/heads/main
+79a5f96c811c5ce853578cd440f4c8dc87079679	refs/remotes/origin/main
+```
+
+- **Reading of the raw output:** local `main`, GitHub `origin/main` and Codeberg `main` all resolve to the identical commit `79a5f96c811c5ce853578cd440f4c8dc87079679`. This replaces the earlier §1 row 3 / §2 failed-push state with a verified mirror state; it is recorded in `GATE-STATUS.md` §6 as **GATE-0 #4 PASS** and in `GATE-0-SIGNOFF.md`. No credential was read, used or printed by this recorder, and no push was performed by this recorder.
+- **Gate truth from this section:** GATE-0 #4 = PASS (three hashes above); IA acceptance = PASS WITH CAVEAT (quote above). **GATE-0 overall remains NOT GREEN** — item #8 is open pending a reviewer ruling (see `GATE-STATUS.md` §6). GATE-1 and GATE-2 are unchanged: **NOT GREEN**. No gate was run or claimed green by this recorder.

@@ -265,3 +265,88 @@
 ---
 
 **End of append.** D-015…D-025 contribute evidence/owner-decision records only; none advances a gate. Gate status is unchanged and copied verbatim: GATE-0 **NOT GREEN** (Codeberg push + IA acceptance outstanding), GATE-1 **NOT GREEN** (no volunteer sessions; axe smoke only), GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 10. Mirror verification and IA acceptance — D-026 … D-027 (dated 2026-11-29)
+
+> **Recorder:** RECORD AGENT R-2 (*evidence-gated record keeper* — a gate closes only on pasted raw output, never on assertion; an ambiguous item is reported as ambiguous, never forced green — no gate, no git write, no credential, no invented person, no green claim). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-025 above are not altered by this append.
+> **Rule:** each Result below is a recording of a verified observation or an owner decision (**Cost: 0**), not a gate pass. Gate truth copied from `GATE-STATUS.md` §6: GATE-0 **NOT GREEN — single open item #8**, GATE-1 **NOT GREEN**, GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed.
+
+### D-026 — Codeberg mirror verified (three equal hashes); GATE-0 #4 PASS
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov ("Codeberg pushed"); verified read-only by RECORD AGENT R-2 (no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §3 addendum; `GATE-STATUS.md` §6.1 #4 and §6.2; `GATE-0-SIGNOFF.md`. Supersedes the earlier failed-push record at `OWNER-DECISIONS.md` §1 row 3 / §2 and PACE D-023 (which recorded the failure, correctly, at that time).
+- **Primary:** Verify the mirror with read-only `git rev-parse` / `git ls-remote` against local, GitHub origin and Codeberg, paste all three raw outputs, then record GATE-0 #4 PASS; `Cost: 0`.
+- **Alternate:** Owner pastes their own raw `git push --mirror` success output into `evidence/codeberg-mirror-template.md`; same PASS outcome, no integrity trade-off, reversible.
+- **Contingency:** If any hash differs or a remote is unreachable, record the mismatch verbatim and hold #4 at NOT PROVEN; never infer a mirror from a repo's mere existence.
+- **Emergency:** Any agent-run push, credential read/print, or mirror claim without matching raw hashes → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — the verification was performed read-only and all raw outputs are pasted; no integrity trade-off and no credential handling. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** `git rev-parse main` → `79a5f96c811c5ce853578cd440f4c8dc87079679`; `git ls-remote origin main` → `79a5f96c811c5ce853578cd440f4c8dc87079679 refs/heads/main`; `git ls-remote codeberg main` → `79a5f96c811c5ce853578cd440f4c8dc87079679 refs/heads/main` and `… refs/remotes/origin/main`. Raw block in `GATE-STATUS.md` §6.2 and `OWNER-DECISIONS.md` §3 addendum.
+- **Result:** **RECORDED — Cost: 0** — three hashes identical; GATE-0 #4 = **PASS**; no credential handled, no push performed by this recorder; GATE-0 overall still **NOT GREEN** (#8 open).
+- **Follow-up / unblock condition:** none for #4; the reviewer's ruling on #8 is the only remaining GATE-0 question.
+
+### D-027 — IA acceptance with recorded independence caveat
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (acceptance); recorded by RECORD AGENT R-2 (no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §3 addendum; `GATE-STATUS.md` §6.1 #7; `GATE-0-SIGNOFF.md`; earlier caveat at `OWNER-DECISIONS.md` §1 row 1 and PACE D-021. Owner wording (verbatim): "Codeberg pushed. Also, I accept Ned Aktov as IA with the recorded independence caveat." Accepted **with** the caveat already recorded — owner is the project principal, not the author of the agent-written artefacts; operating git identity `nedaktov-ops` / `nedaktov@gmail.com`. The quote does **not** supply 10 signed annotations or a named non-author sign-off.
+- **Primary:** Record the verbatim acceptance, mark the IA item **PASS WITH CAVEAT**, and explicitly scope out the annotation/sign-off artefacts; `Cost: 0`.
+- **Alternate:** Record the acceptance as pending until the signed annotations are pasted; same outcome, no integrity trade-off.
+- **Contingency:** Keep the caveat text recorded verbatim and make no claim that independence was waived or that GATE-0 is green; no gate advance.
+- **Emergency:** Any claim that the caveat is removed, any author named as IA of their own artefact, or any GREEN claim built on the quote alone → freeze all writes and pushes, quarantine, dated incident note in `40-OPERATIONS/`, notify owner; never self-resolve.
+- **Chosen lane + rationale:** **PRIMARY** — owner acceptance is dated and pasted verbatim; recorded with the caveat intact and the supporting-artefact limit stated. No lane change recorded.
+- **Evidence required to close (acceptance command pointer):** owner verbatim quote in `OWNER-DECISIONS.md` §3 addendum and `GATE-0-SIGNOFF.md` signature block `IA: Ned Aktov (owner) — accepted with recorded caveat, 2026-11-29`; read-only `git config user.name/user.email` → `nedaktov-ops` / `nedaktov@gmail.com`.
+- **Result:** **RECORDED — Cost: 0** — IA item = **PASS WITH CAVEAT**; caveat accepted, not waived; 10 signed annotations and named non-author sign-off **not** supplied by this quote; GATE-0 overall still **NOT GREEN** (#8 open).
+- **Follow-up / unblock condition:** if the full original #7 wording is to be closed, paste the 10 signed annotations (0 misses) and a named non-author sign-off; GATE-1 #5 remains governed by its own unblock condition.
+
+---
+
+**End of append.** D-026…D-027 are evidence/owner-decision records only; neither advances a gate to GREEN. Gate status from `GATE-STATUS.md` §6: GATE-0 **NOT GREEN — single open item #8 (reviewer ruling requested)**, GATE-1 **NOT GREEN**, GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 11. Decision to keep building without volunteers — D-028 (dated 2026-11-29)
+
+> **Recorder:** RECORD AGENT L-3 (*gate bookkeeper* — every gate check points to a pasted raw artefact or is marked NOT PROVEN; no inference, no green by proximity — no gate, no git write, no credential, no invented person, no green claim). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-027 above are not altered by this append.
+> **Rule:** this Result is a **recording of an owner decision (Cost: 0)**, not a gate pass. Gate truth copied verbatim from `GATE-STATUS.md` §2/§6 and the ten-check index `40-OPERATIONS/GATE-1-EVIDENCE-BUNDLE.md`: GATE-1 **NOT GREEN** (3 PASS / 3 PARTIAL / 4 NOT PROVEN); five volunteer sessions **NOT RUN**; axe **SMOKE ONLY**; Wave 2 stays closed.
+
+### D-028 — Keep building without volunteer sessions ("recruit later")
+
+- **Date / actor:** 2026-11-29 / owner Ned Aktov (decision); recorded by RECORD AGENT L-3 (gate bookkeeper — no gate, no git write, no credential, no green claim).
+- **Context (file-backed):** `OWNER-DECISIONS.md` §1 row 4 and `GATE-STATUS.md` §5 — owner wording (verbatim): **"recruit later, keep building"**. `docs/user-test/round-1-record.md:17` `Sessions run: 0 of 5. Raw logs pasted: 0 of 5. Issues confirmed by two reviewers: 0.`; seats S1–S5 at lines 31–35 are all `NOT RUN` and `RESULT: NOT PROVEN`. `evidence/axe-smoke.md:3` `Result: NOT PROVEN (smoke only)`, line 90 `result=SMOKE ONLY (not a certification result)` at `violations=0`. Earlier recording of the same deferral at PACE D-024; this entry re-records it against the ten-check evidence bundle and states all four lanes. GATE-1 #8 stays **NOT PROVEN**; no "accessible" / conformance claim may be published.
+- **Primary (P):** ADR-governed, evidence-first path — keep the protocol, consent, reciprocity and blank session register as the authoritative record; continue non-gate building; leave GATE-1 #8 **NOT RUN / NOT PROVEN** and Wave 2 closed; `Cost: 0`.
+- **Alternate (A):** Same outcome, different mechanism, no integrity trade-off — run a **paper dry-run** of the protocol with no sessions booked, labelled `NOT PROVEN`, and keep the five seats `NOT RUN`; reversible and logged; no gate advance.
+- **Contingency (C):** Degraded but safe — keep the blank session tables and the axe result as smoke-only data only; publish no accessibility, conformance or "validated" claim; never upgrade a shallow fallback scan or a deferred recruitment to a gate pass; never advances a gate.
+- **Emergency (E):** Freeze all writes and pushes, quarantine the affected artefacts, open a dated incident note in `40-OPERATIONS/`, notify the human owner; never self-resolve. Triggers: any payment, gift card, voucher, paid recruitment, invented participant name, dropped AT control, or any "accessible"/conformance/"wow" claim built on zero volunteer sessions.
+- **Chosen lane + rationale:** **PRIMARY** — the owner explicitly deferred recruitment ("recruit later, keep building"), so building continues at zero cost while the session register stays `NOT RUN` and GATE-1 #8 stays NOT PROVEN. Alternate/Contingency/Emergency are defined above. No lane change recorded.
+- **Evidence required to close:** five real volunteer AT sessions (NVDA/Orca/VoiceOver) with raw logs pasted into `docs/user-test/round-1-record.md`, issues filed and triaged with regression checks and two-reviewer confirmation; pointer to `docs/user-test/protocol.md`. `evidence/axe-smoke.md` remains smoke-only and does not substitute.
+- **Result:** **NOT PROVEN — Cost: 0** — recruitment deferred, user test **NOT RUN** (0/5 sessions), axe **SMOKE ONLY**; no gate advanced.
+- **Follow-up / unblock condition:** owner re-commissions recruitment; five sessions run; `nedaktov-ops` pastes raw logs; only then may GATE-1 #8 be re-evaluated. **Wave 2 may NOT start until GATE-1 is green with pasted raw output and a named, non-author human sign-off.**
+
+---
+
+**End of append.** D-028 is an owner-decision record only; it advances no gate. Gate status is unchanged and copied verbatim from `GATE-STATUS.md` §2/§6 and `40-OPERATIONS/GATE-1-EVIDENCE-BUNDLE.md`: GATE-0 **NOT GREEN**, GATE-1 **NOT GREEN** (3 PASS / 3 PARTIAL / 4 NOT PROVEN), GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed. No gate was run or claimed green by this recorder.
+
+---
+
+## 12. Comparator fix and sampled re-audit — D-029 (dated 2026-11-29)
+
+> **Recorder:** RECORD AGENT R-3 (*gate bookkeeper* — a stale NOT PROVEN does not stand once raw evidence lands; a green claim never outruns its scope — no GATE-0/1/2 gate, no git write, no credential, no corpus edit, no invented person, no gate-level green claim; only read-only offline control/Bats checks were re-run). Lane definitions and invariants in §1–§2 are unchanged; D-001…D-028 above are not altered by this append.
+> **Rule:** the Result below is **PROVEN only for the 40/40 sampled re-audit and the comparator repair**. It is **NOT a certification gate** and advances no gate.
+
+### D-029 — Comparator fix: eliminate the 10 false failures; re-audit 40/40
+
+- **Date / actor:** 2026-11-29 / recorded by RECORD AGENT R-3 (gate bookkeeper — no gate run, no git write, no credential, no corpus edit). Repair performed by the fix agent I-3 (`evidence/comparator-fix.md`); root causes established by investigation agents I-1 (`40-OPERATIONS/INVESTIGATION-MISMATCH.md`) and I-2 (`40-OPERATIONS/INVESTIGATION-RESOLVER-ERRORS.md`). Cost: 0.
+- **Context (file-backed):** the pre-fix sampled re-audit logged `findings=40 MATCH=30 MISMATCH=2 RESOLVER_ERROR=8` / `AUDIT-INCOMPLETE` (`evidence/comparator-fix.md`, "Before" block). I-1 found the 2 `MISMATCH` rows were `et al.` author-set equality and quoted-title-harvest false positives, `There is no CORPUS_ERROR`. I-2 found the 8 `RESOLVER_ERROR` rows were `COMPARE_BUG` **8** / `CORPUS_ERROR` **0**, `zero corpus errors, zero network/rate-limit errors` — strict `a.year == b.year` corroboration and incomplete diacritic/particle surname normalisation. No corpus file was edited by any of these agents. `evidence/live-audit-36.md` / `.json` and `evidence/comparator-fix.md` now exist with the post-fix result.
+- **Primary (P):** ADR-governed, evidence-first path — keep the comparator repair narrow and each relaxation paired with a negative regression; persist the sampled re-audit as raw evidence; leave the four-verdict vocabulary, the Jaccard 0.80 threshold and the fail-closed `RESOLVER_ERROR` class intact; no bypass flag; record the result as scoped PROVEN and advance no gate.
+- **Alternate (A):** Same outcome, different mechanism, no integrity trade-off — replay the fix against offline fixtures only (`python3 scripts/controls.py`, `bats tests/verify_meta.bats`) and label it `NOT PROVEN (offline fixtures)`; reversible and logged; never a substitute for the live sampled re-audit or a gate pass.
+- **Contingency (C):** Degraded but safe — preserve the pre-fix `AUDIT-INCOMPLETE` investigations and the raw before/after blocks unchanged, defer the outcome, and keep GATE-1 check 6 at its recorded status; never upgrade a verifier repair into corpus certification, human sign-off or a Wave 2 pass; never advances a gate.
+- **Emergency (E):** Freeze all writes and pushes, quarantine the affected artefacts, open a dated incident note in `40-OPERATIONS/`, and notify the human owner; never self-resolve. Triggers: a corpus edit made to satisfy the comparator, a `--skip` / fail-open path, a fabricated negative control going green, or a certification/accessibility claim built on the sampled 40/40 audit.
+- **Chosen lane + rationale:** **PRIMARY** — the two investigations proved zero corpus errors and the fix agent repaired the verifier with bounded changes plus paired negatives; the post-fix sampled re-audit landed as a persisted raw artefact with `MATCH=40 MISMATCH=0 RESOLVER_ERROR=0` and `EXIT=0`. Alternate/Contingency/Emergency are defined above; no lane change recorded.
+- **Evidence required to close:** persisted `evidence/live-audit-36.md` / `.json` with zero `MISMATCH` and zero `RESOLVER_ERROR`; `evidence/comparator-fix.md` with raw before/after output and negative-control proof; the two investigation notes establishing zero corpus errors; read-only re-run of `python3 scripts/controls.py` and `bats tests/verify_meta.bats`.
+- **Result:** **PROVEN — scoped to the 40/40 sampled re-audit and the comparator repair only.** `evidence/live-audit-36.md`/`.json`: `sample_size 40`, `findings=40 MATCH=40 MISMATCH=0 NOT_FOUND=0 NO_MACHINE_ID=0 RESOLVER_ERROR=0`, all 40 rows `gate=PASS`, `AUDIT-COMPLETE`, `EXIT=0`; controls re-run 2026-11-29 → `E1=NOT_FOUND E2=MISMATCH E3=CAUGHT`, `controls=4 corrected_match=4/4`, EXIT 0; `bats tests/verify_meta.bats` → `1..11`, `ok 1` … `ok 11`, EXIT 0; negative-control DOI still `NOT_FOUND` / EXIT 1. **This PROVEN result is NOT a certification gate**: the artefact's own caveat is `sampled re-audit; unsampled rows not verified; not a certification gate` and its label is `LIVE REGISTRY COMPARISON (not a certification gate)`. It certifies neither the corpus nor GATE-1, does not satisfy checks 4/5/8, and advances no gate.
+- **Follow-up / unblock condition:** GATE-1 remains **NOT GREEN** because the five volunteer sessions are **NOT RUN** (`docs/user-test/round-1-record.md:17`, seats S1–S5 `NOT RUN`) and axe is **SMOKE ONLY** (`evidence/axe-smoke.md:3`, line 90). Checks 1/4/5/9/10 stay as recorded; PM owns any authoritative row update in `GATE-STATUS.md` §2. **Wave 2 may NOT start until GATE-1 is green with pasted raw output and a named, non-author human sign-off.**
+
+---
+
+**End of append.** D-029 is a scoped evidence/recording decision only; it advances no gate. The 40/40 re-audit is **PROVEN** for what it measures and **NOT a certification gate**. Gate status: GATE-1 **NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`), GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed. No gate was run or claimed green by this recorder.

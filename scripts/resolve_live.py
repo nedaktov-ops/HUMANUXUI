@@ -59,12 +59,15 @@ from compare_metadata import (  # noqa: E402
     JACCARD_THRESHOLD,
     ROOT,
     VERDICTS,
+    YEAR_TOLERANCE,
     RegistryRecord,
     Resolver,
     Result,
+    authors_agree,
     gate_decision,
-    surnames,
+    surname_list,
     title_jaccard,
+    years_within,
 )
 
 LABEL = "LIVE REGISTRY COMPARISON (not a certification gate)"
@@ -96,6 +99,9 @@ class LiveClaim:
     title: str
     authors: tuple[str, ...]
     year: int | None
+    # Set when the corpus citation explicitly says "et al." / "et al": the
+    # named surnames may then be an ordered prefix of the registry list.
+    authors_abbreviated: bool = False
 
     @classmethod
     def from_dict(cls, raw: dict) -> "LiveClaim":
@@ -108,6 +114,7 @@ class LiveClaim:
             title=str(raw.get("title", "")),
             authors=tuple(raw.get("authors", ()) or ()),
             year=(int(raw["year"]) if raw.get("year") is not None else None),
+            authors_abbreviated=bool(raw.get("authors_abbreviated", False)),
         )
 
     def machine_id(self) -> tuple[str, str | None]:
@@ -270,12 +277,20 @@ def _epmc_record(
     )
 
 
-def _records_agree(a: RegistryRecord, b: RegistryRecord) -> bool:
-    """Same strict corroboration rule as OfflineFixtureResolver."""
+def _records_agree(
+    a: RegistryRecord, b: RegistryRecord, year_tolerance: int = YEAR_TOLERANCE
+) -> bool:
+    """Corroboration: identical title tokens, same people, year +/- 1.
+
+    Both registries carry complete author lists, so the author clause stays
+    exact (set equality of normalised surnames). The year clause uses the
+    ratified tolerance from config instead of exact equality: a print/online
+    one-year delta is legitimate, a larger delta still fails closed.
+    """
     return (
         title_jaccard(a.title, b.title) >= 1.0
-        and surnames(a.authors) == surnames(b.authors)
-        and a.year == b.year
+        and authors_agree(a.authors, b.authors)
+        and years_within(a.year, b.year, year_tolerance)
     )
 
 
@@ -293,11 +308,15 @@ class LiveResolver(Resolver):
         max_retries: int = DEFAULT_RETRIES,
         timeout: float = DEFAULT_TIMEOUT,
         budget: int | None = None,
+        year_tolerance: int = YEAR_TOLERANCE,
     ) -> None:
         if rate <= 0:
             raise ValueError("--rate must be > 0")
         if max_retries < 0:
             raise ValueError("--retries must be >= 0")
+        if year_tolerance < 0:
+            raise ValueError("year_tolerance must be >= 0")
+        self.year_tolerance = year_tolerance
         self.contact = contact
         self._min_interval = 1.0 / rate
         self._max_retries = max_retries
@@ -474,7 +493,7 @@ class LiveResolver(Resolver):
         cr = self._crossref(key)
         oa = self._openalex(key)
         if cr is not None and oa is not None:
-            if not _records_agree(cr, oa):
+            if not _records_agree(cr, oa, self.year_tolerance):
                 raise ResolverFailure(
                     f"registry disagreement for {key}: Crossref vs OpenAlex (fail closed)"
                 )
@@ -533,15 +552,12 @@ def compare_live(
         )
 
     jaccard = title_jaccard(claim.title, record.title)
-    claimed = surnames(claim.authors)
-    registered = surnames(record.authors)
-    author_ok = claimed == registered
-    if claim.year is None and record.year is None:
-        year_ok = True
-    elif claim.year is None or record.year is None:
-        year_ok = False
-    else:
-        year_ok = abs(claim.year - record.year) <= year_tolerance
+    claimed = surname_list(claim.authors)
+    registered = surname_list(record.authors)
+    author_ok = authors_agree(
+        claim.authors, record.authors, abbreviated=claim.authors_abbreviated
+    )
+    year_ok = years_within(claim.year, record.year, year_tolerance)
 
     failed: list[str] = []
     if jaccard < JACCARD_THRESHOLD:
@@ -636,9 +652,9 @@ def write_reports(report: dict, evidence: Path) -> tuple[Path, Path]:
 
     summary = report["summary"]
     lines = [
-# REUSE-IgnoreStart
+        # REUSE-IgnoreStart
         "<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->",
-# REUSE-IgnoreEnd
+        # REUSE-IgnoreEnd
         "<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->",
         "",
         "# Live registry comparison report",
@@ -767,6 +783,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             empty_summary,
             False,
         )
+
+    # Corroboration must use the same ratified tolerance as the claim check.
+    resolver.year_tolerance = cfg["year_tolerance"]
 
     print(f"REPORT: {LABEL}")
     print(

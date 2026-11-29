@@ -6,10 +6,19 @@ is theatre." This module NEVER calls a network resolver. It compares claims
 against committed registry snapshots (pure fixture data) and returns one of
 four ratification verdicts:
 
-    MATCH         DOI found; title Jaccard >= 0.80; author surnames equal; year equal.
+    MATCH         DOI found; title Jaccard >= 0.80; author surnames agree; year +/- 1.
     MISMATCH      DOI found (even with HTTP 200) but one or more checks fail. MISMATCH => FAIL.
     NOT_FOUND     DOI absent from the resolver snapshot (a fabricated DOI here).
     NO_MACHINE_ID claim carries no DOI, so it cannot be machine-verified at all.
+
+Author rule: a complete in-file author list must carry every registry surname;
+an explicitly abbreviated list (``et al.`` / ``et al`` in the citation, flagged
+``authors_abbreviated`` on the claim) must match the registry surnames as an
+*ordered prefix*. Anything else — a reordering, a substitution, a missing
+surname without an abbreviation marker — is a MISMATCH. Surnames are folded
+with Unicode NFKD, with particles (van/de/der/le/...), generational suffixes
+(Jr/Sr/III/...) and initials removed, and compared casefolded. The year rule
+is +/- 1 everywhere (the ratified config), never exact and never widened.
 
 One resolver interface (``Resolver.resolve(doi) -> RegistryRecord | None``) is
 shared by the offline fixture stub and a future live implementation. Swapping
@@ -29,6 +38,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,6 +47,7 @@ from typing import Iterable, Mapping, Sequence
 LABEL = "NOT PROVEN (offline fixtures)"
 VERDICTS = ("MATCH", "MISMATCH", "NOT_FOUND", "NO_MACHINE_ID")
 JACCARD_THRESHOLD = 0.80
+YEAR_TOLERANCE = 1  # ratified in evidence/config.json: "year +/- 1"
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_FIXTURES = ROOT / "fixtures" / "registry-snapshots"
@@ -45,7 +56,15 @@ DEFAULT_MANIFEST = DEFAULT_EVIDENCE / "manifest.json"
 DEFAULT_CLAIMS = DEFAULT_EVIDENCE / "corrected-rows.json"
 
 _TOKEN = re.compile(r"[a-z0-9]+")
-_WORD = re.compile(r"[A-Za-z][A-Za-z'-]+")
+# Unicode-letter words: NFKD-folding happens before this regex runs, so
+# "Franzén" -> "franzen" and "Merriënboer" -> "merrienboer" are one token.
+_WORD_UNICODE = re.compile(r"[^\W\d_]+", re.UNICODE)
+# Leading particles are not part of the surname key. "van der Heydt" and
+# "Heydt" must denote the same person in two registries.
+_PARTICLES = frozenset({"van", "von", "de", "der", "den", "des", "le", "la", "du"})
+# Generational suffixes are discarded wherever they occur, including the
+# OpenAlex display-name quirk "Jr. Costa Paul T.".
+_SUFFIXES = frozenset({"jr", "sr", "ii", "iii", "iv"})
 
 
 # --------------------------------------------------------------------------- #
@@ -58,6 +77,10 @@ class Claim:
     title: str
     authors: Sequence[str] = ()
     year: int | None = None
+    # True only when the in-file citation explicitly abbreviates the author
+    # list ("et al." / "et al"). It permits an ordered-prefix match, never a
+    # reordered or substituted author.
+    authors_abbreviated: bool = False
 
     @classmethod
     def from_dict(cls, raw: Mapping[str, object]) -> "Claim":
@@ -67,6 +90,7 @@ class Claim:
             title=str(raw.get("title", "")),
             authors=tuple(raw.get("authors", ()) or ()),
             year=(int(raw["year"]) if raw.get("year") is not None else None),
+            authors_abbreviated=bool(raw.get("authors_abbreviated", False)),
         )
 
 
@@ -110,7 +134,12 @@ class OfflineFixtureResolver(Resolver):
 
     name = "offline-fixture"
 
-    def __init__(self, snapshot_dir: Path) -> None:
+    def __init__(
+        self, snapshot_dir: Path, year_tolerance: int = YEAR_TOLERANCE
+    ) -> None:
+        if year_tolerance < 0:
+            raise ValueError("year_tolerance must be >= 0")
+        self.year_tolerance = year_tolerance
         self._records: dict[str, RegistryRecord] = {}
         self._corroborations: dict[str, int] = {}
         self.snapshot_files: list[str] = []
@@ -146,7 +175,7 @@ class OfflineFixtureResolver(Resolver):
                 if (
                     title_jaccard(first.title, record.title) < 1.0
                     or set(surnames(first.authors)) != set(surnames(record.authors))
-                    or first.year != record.year
+                    or not years_within(first.year, record.year, self.year_tolerance)
                 ):
                     raise ValueError(
                         f"snapshot disagreement for {key}: {first.source!r} vs {record.source!r}"
@@ -213,19 +242,83 @@ def title_jaccard(left: str, right: str) -> float:
     return len(a & b) / len(a | b)
 
 
-def surname_of(display: str) -> str:
-    """Accept 'Surname, F. M.' or 'First Surname' and return a lower surname."""
-    value = str(display).strip()
+def years_within(left: int | None, right: int | None, tolerance: int) -> bool:
+    """Ratified year rule: |left-right| <= tolerance (never ignore the year)."""
+    if left is None or right is None:
+        return left is None and right is None
+    return abs(left - right) <= tolerance
+
+
+def surname_key(display: str) -> str:
+    """Fold one display name to a single, Unicode-safe surname key.
+
+    NFKD-decompose and drop combining marks (Franzén -> franzen, Mäder ->
+    mader, Merriënboer -> merrienboer), casefold, then:
+
+      * use only the part before the first comma for 'Surname, Given';
+      * discard initials and generational suffixes everywhere;
+      * discard leading particles (van/de/der/le/...) so 'van Jaarsveld' and
+        'Jaarsveld' normalise identically;
+      * take the last surviving word (the surname in 'First Last');
+      * except when the name *starts* with a suffix, as in OpenAlex's
+        'Jr. Costa Paul T.', where the surname is the first surviving word.
+    """
+    value = unicodedata.normalize("NFKD", str(display).strip())
+    value = "".join(ch for ch in value if not unicodedata.combining(ch)).casefold()
     if not value:
         return ""
-    if "," in value:
-        return value.split(",", 1)[0].strip().lower()
-    words = _WORD.findall(value)
-    return words[-1].lower() if words else value.lower()
+    head = value.split(",", 1)[0] if "," in value else value
+    raw_words = _WORD_UNICODE.findall(head)
+    if not raw_words:
+        return ""
+    leading_suffix = raw_words[0] in _SUFFIXES
+    words = [
+        w
+        for w in raw_words
+        if len(w) > 1 and w not in _SUFFIXES and w not in _PARTICLES
+    ]
+    if not words:
+        return ""
+    return words[0] if leading_suffix else words[-1]
+
+
+def surname_of(display: str) -> str:
+    """Back-compatible single-surname accessor (now Unicode/alias aware)."""
+    return surname_key(display)
+
+
+def surname_list(authors: Iterable[str]) -> tuple[str, ...]:
+    """Ordered surname keys, used for the abbreviated-list prefix rule."""
+    return tuple(s for s in (surname_key(a) for a in authors) if s)
 
 
 def surnames(authors: Iterable[str]) -> frozenset[str]:
-    return frozenset(s for s in (surname_of(a) for a in authors) if s)
+    return frozenset(surname_list(authors))
+
+
+def authors_agree(
+    claimed_authors: Iterable[str],
+    registered_authors: Iterable[str],
+    abbreviated: bool = False,
+) -> bool:
+    """Compare two author lists without becoming permissive.
+
+    Complete list: every registry surname must be present (set equality).
+    Explicitly abbreviated list (``et al.``): the in-file surnames must be an
+    ordered *prefix* of the registry surnames. A reordered, substituted or
+    extra surname never matches either way.
+    """
+    claimed = surname_list(claimed_authors)
+    registered = surname_list(registered_authors)
+    if abbreviated:
+        # The empty tuple is a prefix of every tuple, but an empty in-file
+        # surname list is not evidence of anything. Require at least one
+        # claimed surname before applying the ordered-prefix rule; otherwise
+        # fail closed to MISMATCH / NO_MACHINE_ID, never PASS.
+        if not claimed:
+            return False
+        return len(claimed) <= len(registered) and claimed == registered[: len(claimed)]
+    return frozenset(claimed) == frozenset(registered)
 
 
 def compare(claim: Claim, resolver: Resolver) -> Result:
@@ -250,17 +343,21 @@ def compare(claim: Claim, resolver: Resolver) -> Result:
         )
 
     jaccard = title_jaccard(claim.title, record.title)
-    claimed = surnames(claim.authors)
-    registered = surnames(record.authors)
-    author_ok = claimed == registered
-    year_ok = claim.year == record.year
+    claimed = surname_list(claim.authors)
+    registered = surname_list(record.authors)
+    author_ok = authors_agree(
+        claim.authors, record.authors, abbreviated=claim.authors_abbreviated
+    )
+    year_ok = years_within(claim.year, record.year, YEAR_TOLERANCE)
     failed: list[str] = []
     if jaccard < JACCARD_THRESHOLD:
         failed.append(f"title Jaccard {jaccard:.3f} < {JACCARD_THRESHOLD:.2f}")
     if not author_ok:
         failed.append(f"author surnames {sorted(claimed)} != {sorted(registered)}")
     if not year_ok:
-        failed.append(f"year {claim.year} != {record.year}")
+        failed.append(
+            f"year {claim.year} != {record.year} (tolerance +/-{YEAR_TOLERANCE})"
+        )
 
     verdict = "MISMATCH" if failed else "MATCH"
     return Result(

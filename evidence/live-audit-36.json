@@ -1,0 +1,1887 @@
+{
+  "checked_at": "2026-11-29T03:40:03Z",
+  "label": "LIVE REGISTRY COMPARISON (not a certification gate) \u2014 sampled re-audit",
+  "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+  "registry": "Crossref -> OpenAlex -> Europe PMC",
+  "registry_chain": [
+    "Crossref",
+    "OpenAlex",
+    "Europe PMC"
+  ],
+  "config": {
+    "similarity_threshold": 0.8,
+    "year_tolerance": 1,
+    "method": "title + all author surnames + year +/- 1",
+    "http_200_is_not_truth": true,
+    "never_cache_429_as_success": true
+  },
+  "transport": {
+    "library": "python3-stdlib-urllib",
+    "rate_limit_rps": 4.0,
+    "max_retries": 3,
+    "timeout_s": 12.0,
+    "request_budget": null,
+    "request_count": 80
+  },
+  "requests": [
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/h0043158",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/h0043158",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.2307/1914185",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.2307/1914185",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1093/scan/nsw154",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1093/scan/nsw154",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1207/s15327965pli1104_01",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1207/s15327965pli1104_01",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1002/ejsp.674",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1002/ejsp.674",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/h0093718",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/h0093718",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/h0023552",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/h0023552",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1080/17470218.2017.1322622",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1080/17470218.2017.1322622",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1023/a:1022193728205",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1023/a:1022193728205",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/0022-3514.59.6.1216",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/0022-3514.59.6.1216",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1177/1745691620959833",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1177/1745691620959833",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1016/j.dr.2015.07.004",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1016/j.dr.2015.07.004",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1017/s0140525x0999152x",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1017/s0140525x0999152x",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/a0029333",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/a0029333",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1136/bmj.320.7237.768",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1136/bmj.320.7237.768",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.3758/bf03209465",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.3758/bf03209465",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1146/annurev.psych.52.1.397",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1146/annurev.psych.52.1.397",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1207/s15327965pli1104_01",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1207/s15327965pli1104_01",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1177/0265407512453827",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1177/0265407512453827",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1017/s0140525x01003922",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1017/s0140525x01003922",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1086/261737",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1086/261737",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1080/02699939208411068",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1080/02699939208411068",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/0003-066x.55.1.68",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/0003-066x.55.1.68",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1080/23311908.2022.2041277",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1080/23311908.2022.2041277",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1371/journal.pone.0294325",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1371/journal.pone.0294325",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/h0076284",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/h0076284",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1145/3313831.3376878",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1145/3313831.3376878",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1007/s10648-019-09465-5",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1007/s10648-019-09465-5",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/0003-066x.52.5.509",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/0003-066x.52.5.509",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1080/09687599.2012.710008",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1080/09687599.2012.710008",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1111/1467-8624.00304",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1111/1467-8624.00304",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1177/0018726702551004",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1177/0018726702551004",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/a0029334",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/a0029334",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/0033-295x.88.1.1",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/0033-295x.88.1.1",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1016/0304-3959(96)02994-6",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1016/0304-3959(96)02994-6",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1108/02683940710733115",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1108/02683940710733115",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/a0019440",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/a0019440",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1037/ppm0000065",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1037/ppm0000065",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1038/36846",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1038/36846",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "Crossref",
+      "identifier": "10.1126/science.7455683",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    },
+    {
+      "registry": "OpenAlex",
+      "identifier": "10.1126/science.7455683",
+      "http_status": 200,
+      "attempt": 1,
+      "outcome": "ok"
+    }
+  ],
+  "results": [
+    {
+      "finding_id": "P01-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/h0043158",
+        "pmid": null,
+        "finding_id": "P01-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "miller"
+        ],
+        "registry_surnames": [
+          "miller"
+        ],
+        "claimed_year": 1956,
+        "registry_year": 1956,
+        "registry_title": "The magical number seven, plus or minus two: Some limits on our capacity for processing information.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/h0043158",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P02-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.2307/1914185",
+        "pmid": null,
+        "finding_id": "P02-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "kahneman",
+          "tversky"
+        ],
+        "registry_surnames": [
+          "kahneman",
+          "tversky"
+        ],
+        "claimed_year": 1979,
+        "registry_year": 1979,
+        "registry_title": "Prospect Theory: An Analysis of Decision under Risk",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.2307/1914185",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P03-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1093/scan/nsw154",
+        "pmid": null,
+        "finding_id": "P03-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "barrett"
+        ],
+        "registry_surnames": [
+          "barrett"
+        ],
+        "claimed_year": 2017,
+        "registry_year": 2016,
+        "registry_title": "The theory of constructed emotion: an active inference account of interoception and categorization",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1093/scan/nsw154",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P04-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1207/S15327965PLI1104_01",
+        "pmid": null,
+        "finding_id": "P04-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "deci",
+          "ryan"
+        ],
+        "registry_surnames": [
+          "deci",
+          "ryan"
+        ],
+        "claimed_year": 2000,
+        "registry_year": 2000,
+        "registry_title": "The \"What\" and \"Why\" of Goal Pursuits: Human Needs and the Self-Determination of Behavior",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1207/S15327965PLI1104_01",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P05-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1002/ejsp.674",
+        "pmid": null,
+        "finding_id": "P05-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "jaarsveld",
+          "lally",
+          "potts",
+          "wardle"
+        ],
+        "registry_surnames": [
+          "jaarsveld",
+          "lally",
+          "potts",
+          "wardle"
+        ],
+        "claimed_year": 2010,
+        "registry_year": 2010,
+        "registry_title": "How are habits formed: Modelling habit formation in the real world",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1002/ejsp.674",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P06-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/h0093718",
+        "pmid": null,
+        "finding_id": "P06-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "asch"
+        ],
+        "registry_surnames": [
+          "asch"
+        ],
+        "claimed_year": 1956,
+        "registry_year": 1956,
+        "registry_title": "Studies of independence and conformity: I. A minority of one against a unanimous majority.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/h0093718",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P07-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/h0023552",
+        "pmid": null,
+        "finding_id": "P07-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "fraser",
+          "freedman"
+        ],
+        "registry_surnames": [
+          "fraser",
+          "freedman"
+        ],
+        "claimed_year": 1966,
+        "registry_year": 1966,
+        "registry_title": "Compliance without pressure: The foot-in-the-door technique.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/h0023552",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P08-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1080/17470218.2017.1322622",
+        "pmid": null,
+        "finding_id": "P08-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "proctor",
+          "schneider"
+        ],
+        "registry_surnames": [
+          "proctor",
+          "schneider"
+        ],
+        "claimed_year": 2018,
+        "registry_year": 2018,
+        "registry_title": "Hick\u2019s law for choice reaction time: A review",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1080/17470218.2017.1322622",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P09-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1023/A:1022193728205",
+        "pmid": null,
+        "finding_id": "P09-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "merrienboer",
+          "paas",
+          "sweller"
+        ],
+        "registry_surnames": [
+          "merrienboer",
+          "paas",
+          "sweller"
+        ],
+        "claimed_year": 1998,
+        "registry_year": 1998,
+        "registry_title": "Cognitive Architecture and Instructional Design",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1023/A:1022193728205",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P11-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/0022-3514.59.6.1216",
+        "pmid": null,
+        "finding_id": "P11-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "goldberg"
+        ],
+        "registry_surnames": [
+          "goldberg"
+        ],
+        "claimed_year": 1990,
+        "registry_year": 1990,
+        "registry_title": "An alternative \"description of personality\": The Big-Five factor structure.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/0022-3514.59.6.1216",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P12-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1177/1745691620959833",
+        "pmid": null,
+        "finding_id": "P12-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "chapman"
+        ],
+        "registry_surnames": [
+          "chapman"
+        ],
+        "claimed_year": 2021,
+        "registry_year": 2021,
+        "registry_title": "Neurodiversity and the Social Ecology of Mental Functions",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1177/1745691620959833",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P13-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1016/j.dr.2015.07.004",
+        "pmid": null,
+        "finding_id": "P13-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "barrouillet"
+        ],
+        "registry_surnames": [
+          "barrouillet"
+        ],
+        "claimed_year": 2015,
+        "registry_year": 2015,
+        "registry_title": "Theories of cognitive development: From Piaget to today",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1016/j.dr.2015.07.004",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P14-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1017/S0140525X0999152X",
+        "pmid": null,
+        "finding_id": "P14-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "heine",
+          "henrich",
+          "norenzayan"
+        ],
+        "registry_surnames": [
+          "heine",
+          "henrich",
+          "norenzayan"
+        ],
+        "claimed_year": 2010,
+        "registry_year": 2010,
+        "registry_title": "The weirdest people in the world?",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1017/S0140525X0999152X",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P15-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/a0029333",
+        "pmid": null,
+        "finding_id": "P15-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "elder",
+          "heydt",
+          "kubovy",
+          "palmer",
+          "peterson",
+          "singh",
+          "wagemans"
+        ],
+        "registry_surnames": [
+          "elder",
+          "heydt",
+          "kubovy",
+          "palmer",
+          "peterson",
+          "singh",
+          "wagemans"
+        ],
+        "claimed_year": 2012,
+        "registry_year": 2012,
+        "registry_title": "A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure\u2013ground organization.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/a0029333",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P18-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1136/bmj.320.7237.768",
+        "pmid": null,
+        "finding_id": "P18-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "reason"
+        ],
+        "registry_surnames": [
+          "reason"
+        ],
+        "claimed_year": 2000,
+        "registry_year": 2000,
+        "registry_title": "Human error: models and management",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1136/bmj.320.7237.768",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P19-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.3758/bf03209465",
+        "pmid": null,
+        "finding_id": "P19-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "zakay"
+        ],
+        "registry_surnames": [
+          "zakay"
+        ],
+        "claimed_year": 1998,
+        "registry_year": 1998,
+        "registry_title": "Attention allocation policy influences prospective timing",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.3758/bf03209465",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P21-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1146/annurev.psych.52.1.397",
+        "pmid": "11148311",
+        "finding_id": "P21-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "leiter",
+          "maslach",
+          "schaufeli"
+        ],
+        "registry_surnames": [
+          "leiter",
+          "maslach",
+          "schaufeli"
+        ],
+        "claimed_year": 2001,
+        "registry_year": 2001,
+        "registry_title": "Job Burnout",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1146/annurev.psych.52.1.397",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P23-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1207/S15327965PLI1104_01",
+        "pmid": null,
+        "finding_id": "P23-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "deci",
+          "ryan"
+        ],
+        "registry_surnames": [
+          "deci",
+          "ryan"
+        ],
+        "claimed_year": 2000,
+        "registry_year": 2000,
+        "registry_title": "The \"What\" and \"Why\" of Goal Pursuits: Human Needs and the Self-Determination of Behavior",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1207/S15327965PLI1104_01",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P25-f01",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1177/0265407512453827",
+        "pmid": null,
+        "finding_id": "P25-f01",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "przybylski",
+          "weinstein"
+        ],
+        "registry_surnames": [
+          "przybylski",
+          "weinstein"
+        ],
+        "claimed_year": 2013,
+        "registry_year": 2013,
+        "registry_title": "Can you connect with me now? How the presence of mobile communication technology influences face-to-face conversation quality",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1177/0265407512453827",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P01-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1017/S0140525X01003922",
+        "pmid": null,
+        "finding_id": "P01-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "cowan"
+        ],
+        "registry_surnames": [
+          "cowan"
+        ],
+        "claimed_year": 2001,
+        "registry_year": 2001,
+        "registry_title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1017/S0140525X01003922",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P02-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1086/261737",
+        "pmid": null,
+        "finding_id": "P02-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "kahneman",
+          "knetsch",
+          "thaler"
+        ],
+        "registry_surnames": [
+          "kahneman",
+          "knetsch",
+          "thaler"
+        ],
+        "claimed_year": 1990,
+        "registry_year": 1990,
+        "registry_title": "Experimental Tests of the Endowment Effect and the Coase Theorem",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1086/261737",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P03-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1080/02699939208411068",
+        "pmid": null,
+        "finding_id": "P03-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "ekman"
+        ],
+        "registry_surnames": [
+          "ekman"
+        ],
+        "claimed_year": 1992,
+        "registry_year": 1992,
+        "registry_title": "An argument for basic emotions",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1080/02699939208411068",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P04-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/0003-066X.55.1.68",
+        "pmid": null,
+        "finding_id": "P04-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "deci",
+          "ryan"
+        ],
+        "registry_surnames": [
+          "deci",
+          "ryan"
+        ],
+        "claimed_year": 2000,
+        "registry_year": 2000,
+        "registry_title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/0003-066X.55.1.68",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P05-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1080/23311908.2022.2041277",
+        "pmid": null,
+        "finding_id": "P05-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "gardner",
+          "lally",
+          "rebar"
+        ],
+        "registry_surnames": [
+          "gardner",
+          "lally",
+          "rebar"
+        ],
+        "claimed_year": 2022,
+        "registry_year": 2022,
+        "registry_title": "How does habit form? Guidelines for tracking real-world habit formation",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1080/23311908.2022.2041277",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P06-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1371/journal.pone.0294325",
+        "pmid": null,
+        "finding_id": "P06-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "franzen",
+          "mader"
+        ],
+        "registry_surnames": [
+          "franzen",
+          "mader"
+        ],
+        "claimed_year": 2023,
+        "registry_year": 2023,
+        "registry_title": "The power of social influence: A replication and extension of the Asch experiment",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1371/journal.pone.0294325",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P07-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/h0076284",
+        "pmid": null,
+        "finding_id": "P07-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "catalan",
+          "cialdini",
+          "darby",
+          "lewis",
+          "vincent",
+          "wheeler"
+        ],
+        "registry_surnames": [
+          "catalan",
+          "cialdini",
+          "darby",
+          "lewis",
+          "vincent",
+          "wheeler"
+        ],
+        "claimed_year": 1975,
+        "registry_year": 1975,
+        "registry_title": "Reciprocal concessions procedure for inducing compliance: The door-in-the-face technique.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/h0076284",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P08-f04",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1145/3313831.3376878",
+        "pmid": null,
+        "finding_id": "P08-f04",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "gori",
+          "liu"
+        ],
+        "registry_surnames": [
+          "gori",
+          "guiard",
+          "lafon",
+          "liu",
+          "rioul"
+        ],
+        "claimed_year": 2020,
+        "registry_year": 2020,
+        "registry_title": "How Relevant is Hick's Law for HCI?",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1145/3313831.3376878",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P09-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1007/s10648-019-09465-5",
+        "pmid": null,
+        "finding_id": "P09-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "merrienboer",
+          "paas",
+          "sweller"
+        ],
+        "registry_surnames": [
+          "merrienboer",
+          "paas",
+          "sweller"
+        ],
+        "claimed_year": 2019,
+        "registry_year": 2019,
+        "registry_title": "Cognitive Architecture and Instructional Design: 20\u00a0Years Later",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1007/s10648-019-09465-5",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P11-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/0003-066X.52.5.509",
+        "pmid": null,
+        "finding_id": "P11-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "costa",
+          "mccrae"
+        ],
+        "registry_surnames": [
+          "costa",
+          "mccrae"
+        ],
+        "claimed_year": 1997,
+        "registry_year": 1997,
+        "registry_title": "Personality trait structure as a human universal.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/0003-066X.52.5.509",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P12-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1080/09687599.2012.710008",
+        "pmid": null,
+        "finding_id": "P12-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "milton"
+        ],
+        "registry_surnames": [
+          "milton"
+        ],
+        "claimed_year": 2012,
+        "registry_year": 2012,
+        "registry_title": "On the ontological status of autism: the \u2018double empathy problem\u2019",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1080/09687599.2012.710008",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P13-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1111/1467-8624.00304",
+        "pmid": null,
+        "finding_id": "P13-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "cross",
+          "watson",
+          "wellman"
+        ],
+        "registry_surnames": [
+          "cross",
+          "watson",
+          "wellman"
+        ],
+        "claimed_year": 2001,
+        "registry_year": 2001,
+        "registry_title": "Meta-Analysis of Theory-of-Mind Development: The Truth about False Belief",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1111/1467-8624.00304",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P14-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1177/0018726702551004",
+        "pmid": null,
+        "finding_id": "P14-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "mcsweeney"
+        ],
+        "registry_surnames": [
+          "mcsweeney"
+        ],
+        "claimed_year": 2002,
+        "registry_year": 2002,
+        "registry_title": "Hofstede\u2019s Model of National Cultural Differences and their Consequences: A Triumph of Faith - a Failure of Analysis",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1177/0018726702551004",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P15-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/a0029334",
+        "pmid": null,
+        "finding_id": "P15-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "feldman",
+          "gepshtein",
+          "helm",
+          "kimchi",
+          "leeuwen",
+          "pomerantz",
+          "wagemans"
+        ],
+        "registry_surnames": [
+          "feldman",
+          "gepshtein",
+          "helm",
+          "kimchi",
+          "leeuwen",
+          "pomerantz",
+          "wagemans"
+        ],
+        "claimed_year": 2012,
+        "registry_year": 2012,
+        "registry_title": "A century of Gestalt psychology in visual perception: II. Conceptual and theoretical foundations.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/a0029334",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P18-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/0033-295X.88.1.1",
+        "pmid": null,
+        "finding_id": "P18-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "norman"
+        ],
+        "registry_surnames": [
+          "norman"
+        ],
+        "claimed_year": 1981,
+        "registry_year": 1981,
+        "registry_title": "Categorization of action slips.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/0033-295X.88.1.1",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P19-f05",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1016/0304-3959(96)02994-6",
+        "pmid": null,
+        "finding_id": "P19-f05",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "kahneman",
+          "redelmeier"
+        ],
+        "registry_surnames": [
+          "kahneman",
+          "redelmeier"
+        ],
+        "claimed_year": 1996,
+        "registry_year": 1996,
+        "registry_title": "Patients' memories of painful medical treatments: real-time and retrospective evaluations of two minimally invasive procedures",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1016/0304-3959(96)02994-6",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P21-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1108/02683940710733115",
+        "pmid": null,
+        "finding_id": "P21-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "bakker",
+          "demerouti"
+        ],
+        "registry_surnames": [
+          "bakker",
+          "demerouti"
+        ],
+        "claimed_year": 2007,
+        "registry_year": 2007,
+        "registry_title": "The Job Demands\u2010Resources model: state of the art",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1108/02683940710733115",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P23-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/a0019440",
+        "pmid": null,
+        "finding_id": "P23-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "przybylski",
+          "rigby",
+          "ryan"
+        ],
+        "registry_surnames": [
+          "przybylski",
+          "rigby",
+          "ryan"
+        ],
+        "claimed_year": 2010,
+        "registry_year": 2010,
+        "registry_title": "A Motivational Model of Video Game Engagement",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/a0019440",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P25-f02",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1037/ppm0000065",
+        "pmid": null,
+        "finding_id": "P25-f02",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "coyne",
+          "mcdaniel"
+        ],
+        "registry_surnames": [
+          "coyne",
+          "mcdaniel"
+        ],
+        "claimed_year": 2016,
+        "registry_year": 2016,
+        "registry_title": "\u201cTechnoference\u201d: The interference of technology in couple relationships and implications for women\u2019s personal and relational well-being.",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1037/ppm0000065",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P01-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1038/36846",
+        "pmid": null,
+        "finding_id": "P01-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "luck",
+          "vogel"
+        ],
+        "registry_surnames": [
+          "luck",
+          "vogel"
+        ],
+        "claimed_year": 1997,
+        "registry_year": 1997,
+        "registry_title": "The capacity of visual working memory for features and conjunctions",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1038/36846",
+        "machine_id_kind": "doi"
+      }
+    },
+    {
+      "finding_id": "P02-f03",
+      "verdict": "MATCH",
+      "reason": "title/author/year all agree",
+      "gate": "PASS",
+      "error": null,
+      "details": {
+        "doi": "10.1126/science.7455683",
+        "pmid": null,
+        "finding_id": "P02-f03",
+        "jaccard": 1.0,
+        "claimed_surnames": [
+          "kahneman",
+          "tversky"
+        ],
+        "registry_surnames": [
+          "kahneman",
+          "tversky"
+        ],
+        "claimed_year": 1981,
+        "registry_year": 1981,
+        "registry_title": "The Framing of Decisions and the Psychology of Choice",
+        "http_status": 200,
+        "source": "Crossref+OpenAlex (corroborated)",
+        "registry": "Crossref+OpenAlex (corroborated)",
+        "year_tolerance": 1,
+        "resolver": "live (Crossref -> OpenAlex -> Europe PMC)",
+        "machine_id": "10.1126/science.7455683",
+        "machine_id_kind": "doi"
+      }
+    }
+  ],
+  "summary": {
+    "TOTAL": 40,
+    "MATCH": 40,
+    "MISMATCH": 0,
+    "NOT_FOUND": 0,
+    "NO_MACHINE_ID": 0,
+    "RESOLVER_ERROR": 0,
+    "sampled_gate_pass": 40,
+    "sampled_gate_fail": 0,
+    "gate": "PASS"
+  },
+  "proven": true,
+  "notes": [],
+  "sample_size": 40,
+  "verdict_counts": {
+    "MATCH": 40,
+    "MISMATCH": 0,
+    "NOT_FOUND": 0,
+    "NO_MACHINE_ID": 0,
+    "RESOLVER_ERROR": 0,
+    "TOTAL": 40
+  },
+  "caveat": "sampled re-audit; unsampled rows not verified; not a certification gate",
+  "harvest": {
+    "corpus_files_scanned": 36,
+    "corpus_files_with_claims": 19,
+    "parseable_claims": 402,
+    "harvest_strategy": "round-robin across corpus files; dedup by (doi,title,year)"
+  },
+  "outcome": "AUDIT-COMPLETE",
+  "contact_source": "HUX_CONTACT (value withheld)",
+  "negative_control": null
+}

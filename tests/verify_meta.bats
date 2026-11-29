@@ -239,3 +239,195 @@ PY
   [[ "$output" == *"missing required resolver"* ]] \
     || { echo "FAIL: missing-resolver guard not reported"; echo "$output"; return 1; }
 }
+
+# ---- I-3: false-positive eliminator (relax precisely, never fail open) -----
+
+@test "I-3 P08-f04: 'et al.' means ordered prefix, not a permissive author match" {
+  run python3 - "$SCRIPTS" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from compare_metadata import Claim, RegistryRecord, Resolver, compare
+
+class Stub(Resolver):
+    name = "stub"
+    def __init__(self, authors): self.authors = authors
+    def resolve(self, doi):
+        return RegistryRecord(doi=doi, title="How Relevant is Hick's Law for HCI?",
+                              authors=self.authors, year=2020, http_status=200)
+
+full = ("Liu, Wanyu", "Gori, Julien", "Rioul, Olivier",
+        "Beaudouin-Lafon, Michel", "Guiard, Yves")
+cases = [
+    ("prefix-abbr", ("Liu, W.", "Gori, J."), True, "MATCH"),
+    ("wrong-order-abbr", ("Gori, J.", "Liu, W."), True, "MISMATCH"),
+    ("wrong-surname-abbr", ("Liu, W.", "Smith, J."), True, "MISMATCH"),
+    ("bad-extra-abbr", ("Liu, W.", "Gori, J.", "Rioul, O.", "Extra, X."), True, "MISMATCH"),
+    ("complete-list", full, False, "MATCH"),
+    ("incomplete-no-marker", ("Liu, W.", "Gori, J."), False, "MISMATCH"),
+]
+bad = []
+for name, authors, abbr, want in cases:
+    claim = Claim(finding_id=name, doi="10.1145/3313831.3376878",
+                  title="How Relevant is Hick's Law for HCI?", authors=authors,
+                  year=2020, authors_abbreviated=abbr)
+    got = compare(claim, Stub(full)).verdict
+    print(f"{name} {got} (want {want})")
+    if got != want:
+        bad.append(name)
+if bad:
+    raise SystemExit("FAIL: prefix rule wrong for " + ",".join(bad))
+PY
+  [ "$status" -eq 0 ] || { echo "FAIL: et al. regression failed"; echo "$output"; return 1; }
+  [[ "$output" == *"prefix-abbr MATCH"* ]]
+  [[ "$output" == *"wrong-order-abbr MISMATCH"* ]]
+  [[ "$output" == *"incomplete-no-marker MISMATCH"* ]]
+}
+
+@test "I-3 P25-f02: a quoted nickname is not harvested as the whole title" {
+  run python3 - "$SCRIPTS" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from live_audit_36 import parse_citation, _extract_title
+from compare_metadata import title_jaccard
+
+cell = ('McDaniel, B. T., & Coyne, S. M. (2016). "Technoference": The interference of '
+        "technology in couple relationships and implications for women's personal and "
+        "relational well-being. *Psychology of Popular Media Culture*, 5(1), 85–98. "
+        "DOI: 10.1037/ppm0000065")
+claim = parse_citation(cell, "10.1037/ppm0000065", "P25-f02")
+assert claim is not None, "citation did not parse"
+registry = ('"Technoference": The interference of technology in couple relationships '
+            "and implications for women's personal and relational well-being.")
+score = title_jaccard(claim.title, registry)
+print("title=" + claim.title)
+print("jaccard=%.4f" % score)
+assert "interference" in claim.title, "title collapsed to the quoted nickname"
+assert claim.title != "Technoference", "title collapsed to the quoted nickname"
+assert score >= 0.80, "full title does not agree with the registry"
+structured = _extract_title("Title: A structured title. *Journal of Things*, 1, 2-3. DOI: 10.1/x")
+print("structured=" + structured)
+assert structured == "A structured title", "structured Title: field not preferred"
+standalone = _extract_title('"A Short Title" *Journal*, 1, 2-3.')
+print("standalone=" + standalone)
+assert standalone == "A Short Title", "standalone quoted title was not preserved"
+PY
+  [ "$status" -eq 0 ] || { echo "FAIL: quoted-nickname regression failed"; echo "$output"; return 1; }
+  [[ "$output" == *"jaccard=1.0000"* ]]
+}
+
+@test "I-3 surname folding: NFKD, particles and suffixes normalise, errors do not" {
+  run python3 - "$SCRIPTS" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from compare_metadata import surname_key, authors_agree, years_within
+
+pairs = [
+    ("van Jaarsveld, Cornelia H. M.", "Cornelia H.M. van Jaarsveld", "jaarsveld"),
+    ("von der Heydt, Rüdiger", "Rudiger von der Heydt", "heydt"),
+    ("van Merrienboer, Jeroen J. G.", "Jeroen J. G. van Merriënboer", "merrienboer"),
+    ("Mader, Sebastian", "Sebastian Mäder", "mader"),
+    ("Costa, Paul T.", "Jr. Costa Paul T.", "costa"),
+]
+for left, right, want in pairs:
+    kl, kr = surname_key(left), surname_key(right)
+    print(f"{left!r} / {right!r} -> {kl!r} / {kr!r}")
+    assert kl == kr == want, "surname folding failed for " + left
+assert surname_key("Liu, W.") != surname_key("Gori, J."), "distinct surnames collapsed"
+assert not authors_agree(("Fan", "Chen"), ("Fan", "Guthrie", "Levinson")), "E3 went permissive"
+assert not authors_agree(("Gori, J.", "Liu, W."), ("Liu, W.", "Gori, J."),
+                         abbreviated=True), "reordering went permissive"
+assert not authors_agree(("Liu, W.", "Smith, J.", "Rioul, O."),
+                         ("Liu, W.", "Gori, J.", "Rioul, O.")), "wrong surname went permissive"
+assert years_within(2010, 2009, 1), "configured +/-1 not applied"
+assert not years_within(2010, 2008, 1), "tolerance widened beyond +/-1"
+PY
+  [ "$status" -eq 0 ] || { echo "FAIL: surname-folding regression failed"; echo "$output"; return 1; }
+  [[ "$output" == *"Costa, Paul T."* ]]
+}
+
+@test "I-3 historic controls still fail closed: E1/E2/E3 tokens and four verdicts" {
+  run python3 "$SCRIPTS/controls.py" --root "$ROOT"
+  [ "$status" -eq 0 ] || { echo "FAIL: controls.py did not pass"; echo "$output"; return 1; }
+  [[ "$output" == *"E1=NOT_FOUND E2=MISMATCH E3=CAUGHT"* ]] \
+    || { echo "FAIL: historic controls changed verdict"; echo "$output"; return 1; }
+  [[ "$output" == *"E4=NO_MACHINE_ID"* ]] \
+    || { echo "FAIL: fourth verdict not exercised"; echo "$output"; return 1; }
+}
+
+# ---- I-4: close the reviewer's fail-open edges without widening relaxations -
+
+@test "I-3 empty in-file author list never passes the 'et al.' prefix rule" {
+  run python3 - "$SCRIPTS" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from compare_metadata import Claim, RegistryRecord, Resolver, authors_agree, compare
+
+registered = ("Liu, W.", "Gori, J.", "Rioul, O.")
+
+# The empty tuple is a prefix of every tuple, so leaving the abbreviated
+# branch unguarded let 'et al.' pass with zero in-file author evidence.
+assert authors_agree([], registered, abbreviated=True) is False, \
+    "empty claimed list went permissive in the et al. branch"
+# The ratified relaxation itself must still work.
+assert authors_agree(("Liu, W.",), registered, abbreviated=True) is True, \
+    "ordered-prefix relaxation regressed"
+
+class Stub(Resolver):
+    name = "stub"
+    def resolve(self, doi):
+        return RegistryRecord(doi=doi, title="How Relevant is Hick's Law for HCI?",
+                              authors=registered, year=2020, http_status=200)
+
+def verdict(authors, abbreviated):
+    claim = Claim(finding_id="empty-et-al", doi="10.1145/3313831.3376878",
+                  title="How Relevant is Hick's Law for HCI?", authors=authors,
+                  year=2020, authors_abbreviated=abbreviated)
+    return compare(claim, Stub()).verdict
+
+empty_verdict = verdict((), True)
+print("empty-et-al verdict=" + empty_verdict)
+assert empty_verdict in ("MISMATCH", "NO_MACHINE_ID"), \
+    "empty claimed list must never be MATCH"
+assert empty_verdict != "MATCH", "empty et al list reached MATCH"
+assert verdict(("Liu, W.",), True) == "MATCH", "ordered-prefix relaxation regressed"
+PY
+  [ "$status" -eq 0 ] || { echo "FAIL: empty et al regression failed"; echo "$output"; return 1; }
+  [[ "$output" == *"empty-et-al verdict=MISMATCH"* ]]
+}
+
+@test "I-4 fail_input: missing evidence/config.json fails closed without crashing" {
+  local ev="$SANDBOX/no-config-evidence"
+  mkdir -p "$ev"
+  # No config.json on purpose: read_config() raises FileNotFoundError, which
+  # main() routes to fail_input(). The promised fail-closed artefact must still
+  # be written (write_reports used to raise KeyError: 'resolver' instead).
+
+  run env HUX_CONTACT="owner@example.org" python3 "$SCRIPTS/live_audit_36.py" \
+    --root "$ROOT" --evidence "$ev"
+  [ "$status" -ne 0 ] \
+    || { echo "FAIL: missing config.json went green"; echo "$output"; return 1; }
+  [[ "$output" == *"INPUT-FAIL"* ]] \
+    || { echo "FAIL: no clear fail-closed input message"; echo "$output"; return 1; }
+  [[ "$output" != *"Traceback"* ]] \
+    || { echo "FAIL: fail_input crashed instead of failing closed"; echo "$output"; return 1; }
+
+  [ -f "$ev/live-audit-36.json" ] \
+    || { echo "FAIL: no fail-closed JSON artefact written"; return 1; }
+  [ -f "$ev/live-audit-36.md" ] \
+    || { echo "FAIL: no fail-closed MD artefact written"; return 1; }
+
+  run python3 - "$ev/live-audit-36.json" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as fh:
+    doc = json.load(fh)
+required = ("checked_at", "registry", "resolver", "config", "transport",
+            "summary", "results", "notes", "outcome")
+missing = [k for k in required if k not in doc]
+print("missing=" + ",".join(missing))
+assert not missing, "fail-closed report is missing keys: " + ",".join(missing)
+assert doc["outcome"] == "AUDIT-INCOMPLETE", "outcome is not fail-closed"
+assert doc["summary"].get("gate") == "FAIL", "gate is not FAIL"
+PY
+  [ "$status" -eq 0 ] \
+    || { echo "FAIL: fail-closed artefact schema incomplete"; echo "$output"; return 1; }
+}

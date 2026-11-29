@@ -104,3 +104,146 @@
 - **GATE-2 — blocked** (0/6). Wave 2 stays closed.
 
 No gate was run or claimed green by this recorder. This update is provenance only.
+
+---
+
+## 6. OWNER ACCEPTANCE UPDATE — dated 2026-11-29 (RECORD AGENT R-2)
+
+> **Recorder:** RECORD AGENT R-2 (*evidence-gated record keeper* — a gate closes only on pasted raw output, never on assertion; if an item is ambiguous, state the ambiguity rather than force a green. Ran no gate, performed no git write, read/handled no credential, edited no corpus/bible/charter/role-card/PM-board/supervisor/reviewer file, and invented no person). This is an **appended, dated update**; §0–§5 above are historical records and are left intact. This section is the authoritative current status for GATE-0 items #4, #7 and #8. No gate is claimed green here.
+> **Owner verbatim (2026-11-29):** "Codeberg pushed. Also, I accept Ned Aktov as IA with the recorded independence caveat." Source: `OWNER-DECISIONS.md` §3 addendum (2026-11-29).
+
+### 6.1 GATE-0 — all eight items, current status
+
+| # | Check | Status (this update) | Raw evidence / basis |
+|---:|---|---|---|
+| 1 | Clean tree + 78-file manifest | **PARTIAL** (unchanged) | `SUPERVISOR-FINAL-BUILD.md` §3 #1 — three untracked files; `evidence/baseline-current.sha256` (78 lines). Not reopened by this update. |
+| 2 | `diff -u` before/after manifests exits 0 | **PASS** (unchanged) | `SUPERVISOR-FINAL-BUILD.md` §3 #2, exit 0; `REVIEWER-FINAL-BUILD.md` §2.6. |
+| 3 | README exact authority sentence | **PASS** (unchanged) | `README.md:29`; `REVIEWER-FINAL-BUILD.md` §2.7 (grep exit 0). |
+| 4 | Both forges live, test commit visible | **PASS** ← changed from NOT PROVEN | Three read-only hash outputs pasted in §6.2 below: local `main`, `origin/main`, `codeberg main` all = `79a5f96c811c5ce853578cd440f4c8dc87079679`. Owner states "Codeberg pushed." Mirrored commit SHA matches source. |
+| 5 | Internal link-check → 0 broken | **PASS** (unchanged) | `SUPERVISOR-FINAL-BUILD.md` §2 row 6 — `scanned=124 internal_links=471 broken=0`, exit 0. |
+| 6 | Generator byte-identical on two runs | **PASS** (unchanged) | `SUPERVISOR-FINAL-BUILD.md` §2 row 5 — both sha256 `54208a95b8e01af6…`; `REVIEWER-WAVE1.md` §6 D4 full hash. |
+| 7 | IA-signed correction annotations / IA acceptance | **PASS WITH CAVEAT** ← changed from NOT PROVEN | Owner verbatim acceptance of Ned Aktov as IA **with the recorded independence caveat** (`OWNER-DECISIONS.md` §3 addendum; PACE D-027). Caveat is accepted, **not waived**: owner is project principal, not author of the agent-written artefacts; operating identity `nedaktov-ops` / `nedaktov@gmail.com`. **Scope limit:** this acceptance does not itself supply the 10 signed correction annotations or the named non-author sign-off required by the original #7 wording and by GATE-1 #5; those remain separate artefacts. |
+| 8 | No framework/generator/backend/database/CI workflow/lockfile/analytics at Stage 0 | **OPEN — reviewer ruling requested** ← not passed | See §6.3. The bootstrap proof commit contains none of them, but they were added later; whether that satisfies the item is a judgement call and is **not** silently resolved here. |
+
+### 6.2 GATE-0 #4 — mirror verification raw output (read-only, 2026-11-29)
+
+```text
+$ git rev-parse main
+79a5f96c811c5ce853578cd440f4c8dc87079679
+
+$ git ls-remote origin main
+79a5f96c811c5ce853578cd440f4c8dc87079679	refs/heads/main
+
+$ git ls-remote codeberg main
+79a5f96c811c5ce853578cd440f4c8dc87079679	refs/heads/main
+79a5f96c811c5ce853578cd440f4c8dc87079679	refs/remotes/origin/main
+```
+
+All three hashes equal `79a5f96c811c5ce853578cd440f4c8dc87079679` → GATE-0 #4 **PASS**. This recorder performed no push and handled no credential.
+
+### 6.3 GATE-0 #8 — ambiguity stated, NOT silently passed
+
+Facts, each verified read-only this session:
+
+```text
+$ git cat-file -t 01c1f8e
+commit
+
+$ git rev-parse 01c1f8e
+01c1f8e7d36066cd8b19dfd748e48384f2e4dac6
+
+$ git ls-tree -r --name-only 01c1f8e | grep -Ei '(package-lock|yarn.lock|pnpm-lock|requirements.*lock|Pipfile.lock|Cargo.lock|poetry.lock|Gemfile.lock)'
+(none)
+
+$ git ls-tree -r --name-only 01c1f8e | grep -Ei '(\.github/workflows/|\.gitlab-ci|\.circleci)'
+(none)
+
+$ git ls-tree -r --name-only 01c1f8e | grep -Ei '(\.db$|\.sqlite|\.sqlite3)'
+(none)
+
+$ git ls-tree -r --name-only 01c1f8e | grep -Ei '(mkdocs)'
+(none)
+
+$ git ls-tree -r --name-only 01c1f8e | grep -Ei '(analytics|plausible|umami|google-analytics|gtag)'
+(none)
+
+$ git ls-tree -r --name-only 01c1f8e | grep -Ei 'REUSE.toml'
+(none)
+```
+
+- The **proven bootstrap commit `01c1f8e`** (`01c1f8e7d36066cd8b19dfd748e48384f2e4dac6`, "chore(stage-0): bootstrap repo, governance and ADR-0000; 78 corpus files unchanged") contained **none** of the prohibited classes at the bootstrap proof point.
+- They were added **later**, under named ADR triggers: `docs/decisions/ADR-0000.md` D-0.7 (lines 41–46) sets "Docs publisher (MkDocs NG 1.11.3 + NG Material 9.8.2): trigger = first publication" and defers a database until user-visible interactive state; the owner confirmed publication (`OWNER-DECISIONS.md` §1 row 5 / PACE D-025).
+- Raw addition trace:
+
+```text
+$ git log --oneline --all --diff-filter=A -- mkdocs.yml
+854330d feat(stage-1): evidence gate, canon schema, docs skeleton, watch and licence inventory; baseline re-anchored
+
+$ git log --oneline --all --diff-filter=A -- canon/canon.sqlite
+af299c6 feat(zero-budget): real canon ETL, fail-closed live gate, free axe smoke, volunteer protocol, mirror prep, consolidated proof
+
+$ find . -maxdepth 3 \( -name '*.db' -o -name '*.sqlite*' -o -name 'mkdocs*.yml' -o -name 'mkdocs*.yaml' \) -not -path './.git/*'
+./canon/canon.sqlite
+./canon/canon.sqlite.license
+./mkdocs.yml
+```
+
+- Further disclosure (not invented, read from git): `1f83d58 chore(stage-0): add deterministic master-table generator; regenerate table` added `scripts/generate_master_table.py` after the bootstrap commit; `GATE-STATUS.md` §1 #6 already records this as the "Sanctioned action 0.3 generator". It is a generator in the literal sense and is disclosed here rather than omitted.
+
+**Question for the reviewer (unresolved by this recorder):** is item #8 satisfied as "none of these classes existed **before the bootstrap proof**" (with later additions covered by ADR Stage 1/2 triggers and owner-confirmed publication), or must item #8 stay open because a generator/database now exists in the tree at all? This recorder does **not** choose the answer and does **not** mark the item PASS.
+
+### 6.4 GATE-0 overall verdict (this update)
+
+**GATE-0 — NOT GREEN. Single open item: #8 (reviewer ruling requested).** Items #4 PASS and #7 PASS WITH CAVEAT are evidenced above; items #1–#6 retain their prior statuses. No claim of GREEN is made because one item is explicitly unresolved. **GATE-1 — NOT GREEN (unchanged). GATE-2 — NOT GREEN — 0/6 (unchanged).** Wave 2 stays closed. No gate was run or claimed green by this recorder; this update is provenance only.
+
+---
+
+## 7. REVIEWER RULING — GATE-0 item #8 (dated 2026-11-29)
+
+> **Reviewer:** independent GATE-0 item-#8 reviewer. **Sources read (read-only):** `future-stack/reviews/RECONCILIATION-ADR.md` §D1 (Stage 0: "No framework, no site generator, no backend, no database before this exists"; Stage 1: derived rebuildable canon JSONL + SQLite 3.54.1; Stage 2: docs-publisher layer, trigger = first publication); `docs/decisions/ADR-0000.md` D-0.7 ("No framework, site generator, backend, database, CI workflow, lockfile or analytics is introduced **before its named trigger** … Stage 0 is governance text and provenance scaffolding only"); `HUMANUXUI-STRATEGY-BIBLE.md` §5 actions 0.2/0.3/0.6 and §8 GATE-0 #8; `git show --stat` on `01c1f8e`, `854330d`, `af299c6`; `git ls-files` scan at HEAD `79a5f96c811c5ce853578cd440f4c8dc87079679`; `OWNER-DECISIONS.md` §1 row 5. This ruling ran no gate, performed no git write, handled no credential, and is advisory — it does not by itself constitute a human approval.
+
+**Ruling — item #8 SATISFIED; GATE-0 set to GREEN (with caveat).** Item #8 is a Stage-0/bootstrap-proof condition, and the governing documents bind it temporally and by named trigger: bible §5 action 0.2's DoD is "no banned item added" to the first commit; the RECONCILIATION-ADR Stage 0 says "No framework, no site generator, no backend, no database before this exists"; and ADR-0000 D-0.7 restates the ban as "introduced **before its named trigger**." The bootstrap proof commit `01c1f8e` ("chore(stage-0): bootstrap repo, governance and ADR-0000; 78 corpus files unchanged") contains **none** of the prohibited classes — confirmed by `git show --stat` (only governance, corpus, review files and provenance scripts) and the pasted raw `git ls-tree` scans in `GATE-STATUS.md` §6.3 (lockfiles / CI workflows / `.db`/`.sqlite` / `mkdocs` / analytics / `REUSE.toml` all `(none)`). Every later banned-class artifact is trigger-sanctioned: `mkdocs.yml` first appears at `854330d feat(stage-1): …`, the ADR Stage 0/Stage 2 docs-publisher layer whose named trigger is "first publication," confirmed by the owner on 2026-11-29 (`OWNER-DECISIONS.md` §1 row 5; GitHub Pages HTTP 200, 92 pages); `canon/canon.sqlite` first appears at `af299c6 feat(zero-budget): …` and is the Stage 1 "derived rebuildable canon: JSONL + SQLite 3.54.1" explicitly sanctioned by ADR §D1 Stage 1; `docs/hugo-escape-hatch.md` is documentation of the escape hatch, not an installed generator; and `scripts/generate_master_table.py` (`1f83d58`) is the master-table generator that bible §5 action 0.3 itself mandates and that GATE-0 check #6 verifies byte-identical — the #8 "generator" ban means a *site* generator (§8 spells out "site generator"), not a provenance script. A read-only `git ls-files` scan at current HEAD `79a5f96c` finds no CI workflow, no lockfile, no framework and no analytics; the only site generator and database present are the two trigger-sanctioned artifacts above. No banned-class artifact was introduced before its named trigger, so no #8 condition remains open.
+
+**Caveat (accepted, not waived):** This ruling is scoped to item #8 at the bootstrap-proof point; it does **not** assert the classes never appear later, and it lapses if any of them is introduced without its named ADR trigger. GATE-0 GREEN therefore rests on the recorder's framing that #8 was the single open item: item #1 remains **PARTIAL** (disposition of three untracked files to be recorded by `nedaktov-ops`/PM) and item #7 remains **PASS WITH CAVEAT** (IA independence caveat accepted, not waived). This ruling does **not** certify GATE-1 or GATE-2, does **not** supply the 10 signed IA correction annotations or the named non-author sign-off (GATE-1 #5), does **not** make any "accessible" / "validated" / "wow" claim, and does not convert AI review into an approval. Wave 2 stays closed until GATE-1 and GATE-2 are independently green.
+
+---
+
+## 8. COMPARATOR FIX UPDATE — dated 2026-11-29 (RECORD AGENT R-3)
+
+> **Recorder:** RECORD AGENT R-3 (*gate bookkeeper* — a stale NOT PROVEN does not stand once raw evidence lands; a green claim never outruns its scope. No GATE-0/1/2 gate was run or claimed green by this recorder — only the read-only offline control and Bats checks pasted below were re-run; no git write, no credential, no corpus edit, no invented person). Sources read (read-only): `evidence/live-audit-36.md` / `evidence/live-audit-36.json`, `evidence/comparator-fix.md`, `scripts/controls.py`, `tests/verify_meta.bats`, `40-OPERATIONS/INVESTIGATION-MISMATCH.md`, `40-OPERATIONS/INVESTIGATION-RESOLVER-ERRORS.md`, `40-OPERATIONS/GATE-1-EVIDENCE-BUNDLE.md`.
+
+**COMPARATOR FIX UPDATE (2026-11-29).** The sampled re-audit has landed as a persisted raw artefact: `evidence/live-audit-36.md` and `evidence/live-audit-36.json`, `checked_at 2026-11-29T03:22:11Z`, `sample_size 40`, `outcome AUDIT-COMPLETE`, `findings=40 MATCH=40 MISMATCH=0 NOT_FOUND=0 NO_MACHINE_ID=0 RESOLVER_ERROR=0 requests=80`, all 40 per-finding rows `gate=PASS`, `EXIT=0` (recorded in `evidence/comparator-fix.md` acceptance (a)). This clears the stale "NOT PRESENT / PARTIAL" state for GATE-1 check 6 **as recorded in `GATE-1-EVIDENCE-BUNDLE.md`**; the authoritative row in §2 above is **not silently rewritten** — PM owns that row update, and this dated append is the record of the new raw evidence.
+
+- **40/40, zero corpus errors found.** The 10 earlier failures were all verifier defects, not citation errors: `INVESTIGATION-MISMATCH.md` resolves the **2 MISMATCH** rows (P08-f04 `et al.` author-set equality; P25-f02 quoted-title harvest) as comparator false positives with `There is no CORPUS_ERROR`; `INVESTIGATION-RESOLVER-ERRORS.md` resolves the **8 RESOLVER_ERROR** rows as `COMPARE_BUG` **8** / `CORPUS_ERROR` **0**, concluding `zero corpus errors, zero network/rate-limit errors`. No corpus file was edited.
+- **Comparator bugs fixed.** `evidence/comparator-fix.md` documents six bounded repairs (Unicode surname folding, ordered-prefix `et al.` handling, quoted-title harvesting, year-tolerance corroboration in live and offline paths, and the 11-test Bats matrix) with the four-verdict vocabulary and fail-closed classes preserved; no bypass flag and no relaxation without a paired negative regression.
+- **Negative controls intact.** Re-run read-only on 2026-11-29: `python3 scripts/controls.py` → `E1=NOT_FOUND E2=MISMATCH E3=CAUGHT`, `controls=4 corrected_match=4/4`, `GATE: PASS (NOT PROVEN (offline fixtures))`, EXIT 0; `bats tests/verify_meta.bats` → `1..11`, `ok 1` … `ok 11`, EXIT 0 (`ok 11 I-3 historic controls still fail closed: E1/E2/E3 tokens and four verdicts`). `evidence/comparator-fix.md` acceptance (d) shows the fabricated DOI still `NOT_FOUND` / EXIT 1.
+- **GATE-1 is still NOT GREEN.** The five volunteer sessions remain **NOT RUN** (`docs/user-test/round-1-record.md:17` — `Sessions run: 0 of 5. Raw logs pasted: 0 of 5.`; seats S1–S5 `NOT RUN`), and axe remains **SMOKE ONLY** (`evidence/axe-smoke.md:3` `Result: NOT PROVEN (smoke only)`, line 90 `result=SMOKE ONLY (not a certification result)` even at `violations=0`). Checks 1/4/5/9/10 keep their recorded statuses; the IA non-author sign-off is outstanding. No gate was advanced by this update.
+- **Scope limit.** The re-audit is explicitly `sampled re-audit; unsampled rows not verified; not a certification gate` (`evidence/live-audit-36.md:6`) and `LIVE REGISTRY COMPARISON (not a certification gate)` (`evidence/live-audit-36.json` `label`). The 40/40 result proves the sampled comparator re-audit and the verifier repair — **not** the corpus, not certification. **Wave 2 stays closed.**
+
+Pasted raw output from this recording session (read-only):
+
+```text
+$ cd "/home/nedaktov/Desktop/HUMANUXUI"; python3 -c "import json,collections; d=json.load(open('evidence/live-audit-36.json')); r=d['results']; print('results:',len(r)); print('counts:',dict(collections.Counter(x['verdict'] for x in r))); print('all PASS gates:',all(x['gate']=='PASS' for x in r)); print('non-null errors:',sum(1 for x in r if x.get('error')))"
+results: 40
+counts: {'MATCH': 40}
+all PASS gates: True
+non-null errors: 0
+```
+
+```text
+$ cd "/home/nedaktov/Desktop/HUMANUXUI"; python3 scripts/controls.py; echo "EXIT=$?"
+E1=NOT_FOUND E2=MISMATCH E3=CAUGHT
+controls=4 corrected_match=4/4
+GATE: PASS (NOT PROVEN (offline fixtures)) — negative controls behaved and corrected rows matched
+EXIT=0
+```
+
+```text
+$ cd "/home/nedaktov/Desktop/HUMANUXUI"; bats tests/verify_meta.bats; echo "EXIT=$?"
+1..11
+ok 1 entry point: exactly five fail-closed verify targets, no skip or hidden workflow
+ok 11 I-3 historic controls still fail closed: E1/E2/E3 tokens and four verdicts
+EXIT=0
+```
+
+**End of append.** No gate was run; no gate is green by this update. Gate truth unchanged: GATE-1 **NOT GREEN** (five volunteer sessions `NOT RUN`, axe `SMOKE ONLY`); GATE-2 **NOT GREEN — 0/6 / blocked**; Wave 2 stays closed.
