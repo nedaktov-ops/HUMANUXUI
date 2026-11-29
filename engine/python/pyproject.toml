@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors
+# Metadata only. No build tool configuration, no runtime dependencies.
+# The `hux-engine` console script is the E-03 offline audit CLI; it is a thin
+# entry point into hux_engine.cli:main and adds no dependency.
+
+[project]
+name = "hux-engine"
+version = "0.1.0"
+description = "Local-first, read-only HUMANUXUI canon query library (advisory evidence, not a gate)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0 OR MIT"
+authors = [{ name = "HUMANUXUI Project Contributors" }]
+keywords = ["humanuxui", "canon", "evidence", "offline", "stdlib"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+# Finalised in E-08: every metadata field is static, so `dynamic = []` stops a
+# backend from inventing one. No build-system stanza, dependency group, lockfile
+# or release automation is declared here.
+dynamic = []
+
+[project.scripts]
+hux-engine = "hux_engine.cli:main"

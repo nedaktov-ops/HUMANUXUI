@@ -1,0 +1,196 @@
+{
+  "tool": "hux-engine",
+  "kind": "offline source-text audit rule table",
+  "label": "NOT PROVEN — advisory evidence, not a gate",
+  "vocabulary_source": {
+    "file": "tools/dark_pattern_lint.py",
+    "spdx_license": "CC-BY-SA-4.0",
+    "spdx_copyright": "2026 HUMANUXUI Project Contributors",
+    "note": "The DP-* rule IDs, families, severities, regex patterns and the two structural checks (preticked consent checkbox, accept/reject prominence asymmetry) below are a verbatim, cited restatement of RULES and SourceInspector in tools/dark_pattern_lint.py. They are NOT relabelled as original to hux-engine. Source tokens P07-fN/P19-fN are cited as-is from that linter and normalised to the canon finding IDs P07-FN/P19-FN for advisory lookup only; no confidence, verdict or status is upgraded."
+  },
+  "source_note": "P07 f19 (five families: nagging, obstruction, sneaking, hustle, disguised ads); P07 f20 (15 types in the wild, supply-chain audit)",
+  "families": [
+    "nagging",
+    "obstruction",
+    "sneaking",
+    "hustle",
+    "disguised ads"
+  ],
+  "rules": [
+    {
+      "id": "DP-NAG-001",
+      "family": "nagging",
+      "severity": "high",
+      "description": "Confirmshaming / guilt copy aimed at a refusal or exit.",
+      "source": "P07 f19 (nagging); P07 f21; confirmshaming",
+      "source_tokens": ["P07-F19", "P07-F21"],
+      "structural_check": null,
+      "patterns": [
+        "no\\s+thanks?[,;][^\\n<]{0,80}\\bi\\s+(?:prefer|want)\\s+to\\s+pay",
+        "are\\s+you\\s+sure\\s+you\\s+(?:want\\s+to\\s+)?(?:leave|skip|cancel|quit|exit)",
+        "(?:please\\s+)?don'?t\\s+(?:leave|go)\\b",
+        "we(?:'ll|\\s+will)\\s+miss\\s+you"
+      ]
+    },
+    {
+      "id": "DP-NAG-002",
+      "family": "nagging",
+      "severity": "medium",
+      "description": "Sunk-cost copy used to discourage leaving.",
+      "source": "P07 f12 (sunk cost / roach motel); P07 f19 (nagging)",
+      "source_tokens": ["P07-F12", "P07-F19"],
+      "structural_check": null,
+      "patterns": [
+        "you(?:'ve|\\s+have)\\s+invested",
+        "you(?:'ve|\\s+have)\\s+come\\s+so\\s+far",
+        "after\\s+all\\s+the\\s+time\\s+you",
+        "all\\s+your\\s+(?:hard\\s+)?(?:work|effort|progress)",
+        "you(?:'d|\\s+would)\\s+lose\\s+(?:all|everything|your\\s+progress)"
+      ]
+    },
+    {
+      "id": "DP-OBS-001",
+      "family": "obstruction",
+      "severity": "high",
+      "description": "Cancellation / unsubscribe friction (roach motel).",
+      "source": "P07 f19 (obstruction); P07 f20 (forced continuity); P07 f12",
+      "source_tokens": ["P07-F19", "P07-F20", "P07-F12"],
+      "structural_check": null,
+      "patterns": [
+        "call\\s+(?:us|our\\s+(?:support|team))?\\s?(?:to|at)\\s+cancel",
+        "contact\\s+(?:support|us)\\s+to\\s+cancel",
+        "cancel(?:l)?ation\\s+(?:requires|is\\s+only|by\\s+phone)",
+        "to\\s+unsubscribe[,;]?\\s+(?:please\\s+)?(?:call|email|write)",
+        "cancel(?:l)?ing\\s+requires\\s+(?:a\\s+)?(?:phone\\s+call|chat|retention)"
+      ]
+    },
+    {
+      "id": "DP-OBS-002",
+      "family": "obstruction",
+      "severity": "medium",
+      "description": "Accept/reject prominence asymmetry in sibling buttons.",
+      "source": "P07 f19 (obstruction); P07 f20 (friction asymmetry)",
+      "source_tokens": ["P07-F19", "P07-F20"],
+      "structural_check": "prominence",
+      "patterns": []
+    },
+    {
+      "id": "DP-SNEAK-001",
+      "family": "sneaking",
+      "severity": "high",
+      "description": "Pre-ticked optional-purpose consent checkbox.",
+      "source": "P07 f19 (sneaking); P07 f20 (pre-ticked boxes); P07 f23",
+      "source_tokens": ["P07-F19", "P07-F20", "P07-F23"],
+      "structural_check": "preticked",
+      "patterns": []
+    },
+    {
+      "id": "DP-SNEAK-002",
+      "family": "sneaking",
+      "severity": "high",
+      "description": "Implied consent from mere continuation or browsing.",
+      "source": "P07 f19 (sneaking); P07 f20; P07 f23 (informed decision)",
+      "source_tokens": ["P07-F19", "P07-F20", "P07-F23"],
+      "structural_check": null,
+      "patterns": [
+        "by\\s+continuing[^\\n.]{0,80}(?:agree|consent|accept)",
+        "by\\s+(?:using|visiting)[^\\n.]{0,80}(?:agree|consent)",
+        "continuing\\s+to\\s+(?:use|browse)[^\\n.]{0,80}(?:constitute|means|agree)"
+      ]
+    },
+    {
+      "id": "DP-SNEAK-003",
+      "family": "sneaking",
+      "severity": "medium",
+      "description": "Hidden or drip-priced costs (fee added late).",
+      "source": "P07 f20 (hidden costs); P07 f19 (sneaking)",
+      "source_tokens": ["P07-F20", "P07-F19"],
+      "structural_check": null,
+      "patterns": [
+        "hidden\\s+(?:fee|cost|charge)",
+        "additional\\s+(?:fee|charge)\\s+(?:at|added\\s+at)\\s+checkout",
+        "\\+\\s?\\$\\d+\\s*(?:fee|charge|service)",
+        "service\\s+fee[^\\n.]{0,40}(?:added|checkout)"
+      ]
+    },
+    {
+      "id": "DP-HUSTLE-001",
+      "family": "hustle",
+      "severity": "high",
+      "description": "False urgency, false scarcity or manufactured social proof.",
+      "source": "P07 f19 (hustle); P07 f20 (false scarcity / social proof)",
+      "source_tokens": ["P07-F19", "P07-F20"],
+      "structural_check": null,
+      "patterns": [
+        "only\\s+\\d+\\s+(?:left|remaining|in\\s+stock)",
+        "offer\\s+(?:expires|ends)\\s+(?:in|soon)",
+        "\\d+\\s+(?:people|users|visitors|shoppers)\\s+(?:are\\s+)?(?:viewing|watching|buying)",
+        "hurry\\s+up",
+        "don'?t\\s+miss\\s+out",
+        "limited\\s+time\\s+only",
+        "(?:just\\s+bought|selling\\s+fast)"
+      ]
+    },
+    {
+      "id": "DP-HUSTLE-002",
+      "family": "hustle",
+      "severity": "medium",
+      "description": "Timer-driven fake progress (progress not derived from state).",
+      "source": "P07 f19 (hustle); P07 f20 (fake progress); P19 f17 (hard ban)",
+      "source_tokens": ["P07-F19", "P07-F20", "P19-F17"],
+      "structural_check": null,
+      "patterns": [
+        "setInterval\\s*\\([^\\n]*(?:progress|width|bar|percent)",
+        "fake\\s+progress",
+        "simulated\\s+progress",
+        "endowed\\s+progress",
+        "progress\\s*=\\s*\\d+\\s*;?\\s*//\\s*fake"
+      ]
+    },
+    {
+      "id": "DP-HUSTLE-003",
+      "family": "hustle",
+      "severity": "medium",
+      "description": "Streak / loss framing used as pressure.",
+      "source": "P07 f19 (hustle); P07 f20 (loss framing)",
+      "source_tokens": ["P07-F19", "P07-F20"],
+      "structural_check": null,
+      "patterns": [
+        "lose\\s+your\\s+streak",
+        "break\\s+your\\s+streak",
+        "\\d+\\s*[- ]\\s*day\\s+streak",
+        "don'?t\\s+lose",
+        "you(?:'ll|\\s+will)\\s+lose\\s+(?:your|the)",
+        "missed\\s+(?:a\\s+)?day"
+      ]
+    },
+    {
+      "id": "DP-AD-001",
+      "family": "disguised ads",
+      "severity": "high",
+      "description": "Native advertisement styled as editorial content.",
+      "source": "P07 f19 (disguised ads); P07 f20 (ads as content)",
+      "source_tokens": ["P07-F19", "P07-F20"],
+      "structural_check": null,
+      "patterns": [
+        "sponsored[-_]?content",
+        "native[-_]?ad",
+        "advertorial",
+        "paid\\s+content",
+        "promoted\\s+content"
+      ]
+    },
+    {
+      "id": "DP-AD-002",
+      "family": "disguised ads",
+      "severity": "medium",
+      "description": "Sponsored/advertising disclosure hidden with display:none.",
+      "source": "P07 f19 (disguised ads); P07 f23 (informed decision)",
+      "source_tokens": ["P07-F19", "P07-F23"],
+      "structural_check": null,
+      "patterns": [
+        "\\.(?:sponsor|disclos|ad[-_]?label|advert)[A-Za-z0-9_-]*\\s*\\{[^}\\n]*display\\s*:\\s*none"
+      ]
+    }
+  ]
+}

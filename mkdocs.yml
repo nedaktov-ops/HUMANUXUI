@@ -73,6 +73,8 @@ exclude_docs: |
   /LICENSE
   /.gitignore
   /tests/
+  /engine/
+  /examples/
   /fixtures/
   /justfile
   **/*.license

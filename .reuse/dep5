@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: HUMANUXUI
+Source: https://github.com/nedaktov-ops/HUMANUXUI
+
+Files: *.pyc
+Copyright: 2026 HUMANUXUI Project Contributors
+License: CC0-1.0

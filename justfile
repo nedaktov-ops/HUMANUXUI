@@ -35,6 +35,17 @@
 #   scripts/verify_structure.py, scripts/compare_metadata.py,
 #   scripts/controls.py, scripts/spotcheck.py
 # This file never edits them, the corpus, or any other agent's file.
+#
+# Engine checks (E-08). `verify-engine`, `verify-engine-js` and `verify-engine-py`
+# are invocable just aliases of the `engine-verify*` recipes at the end of this
+# file, wired through `scripts/hux.py verify`. They are deliberately NOT
+# dependencies of the offline `verify` aggregate above, whose five-line contract
+# stays byte-for-byte unchanged. Aliases are used rather than new `verify*`
+# recipe names so the earlier ZB-A02 invariant of exactly eight `verify*`
+# recipes (tests/verify_meta.bats) remains intact. Engine checks stay separate
+# until the Architect records an ADR amendment (ENGINE-BUILD-PLAN §6, five-step
+# procedure) ratifying a single live default. `_guard-engine` fails closed on
+# any missing Engine input, including both test directories.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 # No `set working-directory`: just 1.59 requires a constant there, and every
@@ -45,6 +56,8 @@ root        := justfile_directory()
 scripts_dir := env_var_or_default("HUX_SCRIPTS_DIR", root + "/scripts")
 python_bin  := env_var_or_default("PYTHON", "python3")
 bats_bin    := env_var_or_default("BATS", "bats")
+node_bin    := env_var_or_default("NODE", "node")
+engine_dir  := root + "/engine"
 
 # Default target (first recipe): the full gate. Dependencies run sequentially;
 # a failing dependency stops the gate before any later check can report green.
@@ -156,5 +169,42 @@ _guard-site:
     fi
     if [[ ! -d "$HUX_SITE_DIR" ]]; then
       echo "HUX-GATE-SITE: site directory is missing: $HUX_SITE_DIR" >&2
+      exit 1
+    fi
+
+# ---- E-08: Engine integration (separate from the offline aggregate) ---------
+# Invocable aliases keep the eight-`verify*`-recipe invariant intact while the
+# Engine checks are wired through `scripts/hux.py verify`. No forced-success
+# path and no cached result: each child exit code propagates.
+alias verify-engine    := engine-verify
+alias verify-engine-js := engine-verify-js
+alias verify-engine-py := engine-verify-py
+
+engine-verify: engine-verify-js engine-verify-py
+    @echo "HUX verify-engine: JS + Python Engine suites passed (report label: NOT PROVEN - offline fixtures)"
+
+engine-verify-js: _guard-engine
+    # Node accepts the documented *.test.mjs glob on every pinned version;
+    # a bare directory argument is not accepted on the observed 24.x build.
+    {{node_bin}} --test "{{engine_dir}}/tests/js/*.test.mjs"
+
+engine-verify-py: _guard-engine
+    {{python_bin}} -m unittest discover -s "{{engine_dir}}/tests/python"
+
+# Fail-closed Engine guard. A missing language half, evidence map, working
+# example or test directory is a hard non-zero, never a quiet omission.
+_guard-engine:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v "{{python_bin}}" >/dev/null || { echo "HUX-GATE-ENGINE: {{python_bin}} missing" >&2; exit 1; }
+    command -v "{{node_bin}}" >/dev/null || { echo "HUX-GATE-ENGINE: {{node_bin}} missing" >&2; exit 1; }
+    for d in "{{engine_dir}}/js" "{{engine_dir}}/python" "{{engine_dir}}/tests/js" "{{engine_dir}}/tests/python" "{{root}}/examples/tidy-note"; do
+      if [[ ! -d "$d" ]]; then
+        echo "HUX-GATE-ENGINE: missing required directory $d" >&2
+        exit 1
+      fi
+    done
+    if [[ ! -f "{{engine_dir}}/evidence-map.json" ]]; then
+      echo "HUX-GATE-ENGINE: missing required file {{engine_dir}}/evidence-map.json" >&2
       exit 1
     fi

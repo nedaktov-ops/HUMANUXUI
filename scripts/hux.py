@@ -7,8 +7,8 @@ Four subcommands, all offline and read-only except ``build`` (which writes only
 to the caller-supplied site directory):
 
   doctor   report tool availability and versions; install nothing
-  verify   run the offline gate, the prototype check and (optionally) the site
-           check; every step propagates its exit status
+  verify   run the offline gate, the prototype check, the Engine suites and
+           (optionally) the site check; every step propagates its exit status
   build    mkdocs strict build into a supplied directory, then the site check
   status   print git HEAD and remotes, and quote gate verdicts verbatim from
            the Vault record; no number is turned into a claim
@@ -32,6 +32,8 @@ from typing import Sequence
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
 JUSTFILE = ROOT / "justfile"
+ENGINE = ROOT / "engine"
+ENGINE_TESTS = ENGINE / "tests"
 GATE_STATUS = ROOT / "HUMANUXUI Vault" / "40-OPERATIONS" / "GATE-STATUS.md"
 LABEL = "NOT PROVEN (offline fixtures)"
 PYTHON = sys.executable or "python3"
@@ -164,6 +166,36 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 ),
             )
         )
+
+    # Engine steps (E-08). They are separate from the `just verify` aggregate:
+    # that aggregate's five-line contract is untouched. Each Engine step carries
+    # LABEL explicitly and joins `steps`, so a non-zero child fails this command.
+    engine_steps: list[tuple[str, int]] = [
+        (
+            "just verify-engine",
+            _run(["just", "--justfile", str(JUSTFILE), "verify-engine"]),
+        ),
+        (
+            "engine-js: node --test",
+            _run(["node", "--test", str(ENGINE_TESTS / "js" / "*.test.mjs")]),
+        ),
+        (
+            "engine-py: python3 -m unittest",
+            _run(
+                [
+                    PYTHON,
+                    "-m",
+                    "unittest",
+                    "discover",
+                    "-s",
+                    str(ENGINE_TESTS / "python"),
+                ]
+            ),
+        ),
+    ]
+    for name, code in engine_steps:
+        print(f"[hux] engine step {name}: EXIT={code}; {LABEL}", flush=True)
+    steps.extend(engine_steps)
 
     failures = [name for name, code in steps if code != 0]
     for name, code in steps:

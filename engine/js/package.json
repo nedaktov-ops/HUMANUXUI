@@ -1,0 +1,26 @@
+{
+  "name": "hux-engine-js",
+  "version": "0.1.0",
+  "description": "Importable interaction primitives for the HUMANUXUI Engine.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0 OR MIT",
+  "author": "HUMANUXUI Project Contributors",
+  "keywords": ["humanuxui", "primitives", "offline", "esm"],
+  "exports": {
+    ".": "./index.js",
+    "./primitives/*": "./primitives/*.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "primitives/",
+    "README.md"
+  ],
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false
+}

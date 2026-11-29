@@ -1,0 +1,971 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0 OR MIT",
+  "SPDX-FileCopyrightText": "2026 Ned Aktov",
+  "version": "0.1.0",
+  "label": "NOT PROVEN — advisory evidence, not a gate",
+  "advisory": {
+    "sampled": true,
+    "no_gate_authority": true,
+    "explanation": "Findings are sampled from the canon; PARTIAL/SINGLE_STUDY statuses are advisory, not established rules. No human test or impressiveness measurement has been run. confidence, replication_status, audit_verdict and source_provenance are copied verbatim from canon and are not upgraded here."
+  },
+  "bindings": {
+    "verifiedCompletion": [
+      {
+        "finding_id": "P21-F09",
+        "confidence": "HIGH",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P21-wellbeing-stress-digital-overload.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 9
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P21-F10",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P21-wellbeing-stress-digital-overload.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 24,
+          "table_row": 10
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P21-F11",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P21-wellbeing-stress-digital-overload.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 25,
+          "table_row": 11
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F05",
+        "confidence": "HIGH",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 18,
+          "table_row": 5
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F06",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 6
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F07",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 7
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F16",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 32,
+          "table_row": 16
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P24-F05",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P24-narrative-and-meaning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 22,
+          "table_row": 5
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive verifiedCompletion; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "honestProgress": [
+      {
+        "finding_id": "P19-F01",
+        "confidence": "LOW",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 14,
+          "table_row": 1
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F03",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 16,
+          "table_row": 3
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F05",
+        "confidence": "HIGH",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 18,
+          "table_row": 5
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F06",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 6
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 26,
+          "table_row": 13
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F15",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 15
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P19-F16",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P19-waiting-time-perception.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 29,
+          "table_row": 16
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P20-F01",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P20-attention-and-interruption.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 20,
+          "table_row": 1
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P20-F06",
+        "confidence": "HIGH",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P20-attention-and-interruption.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 25,
+          "table_row": 6
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive honestProgress; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "symmetricConsent": [
+      {
+        "finding_id": "P17-F13",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 27,
+          "table_row": 13
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 28,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P17-F15",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P17-trust-and-risk-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 29,
+          "table_row": 15
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F22",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 39,
+          "table_row": 22
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P02-F07",
+        "confidence": "HIGH",
+        "replication_status": "REPLICATED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P02-decision-science.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 19,
+          "table_row": 7
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P02-F08",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "DOWNGRADED",
+        "source_provenance": {
+          "file": "psychology-research/P02-decision-science.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 20,
+          "table_row": 8
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P04-F25",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P04-motivation.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 35,
+          "table_row": 25
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive symmetricConsent; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "blamelessError": [
+      {
+        "finding_id": "P18-F01",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 17,
+          "table_row": 1
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F06",
+        "confidence": "HIGH",
+        "replication_status": "META_ANALYSIS",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 22,
+          "table_row": 6
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F08",
+        "confidence": "HIGH",
+        "replication_status": "CONTESTED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 24,
+          "table_row": 8
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F14",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 30,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F16",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 32,
+          "table_row": 16
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F20",
+        "confidence": "HIGH",
+        "replication_status": "CONTESTED",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 20
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P18-F21",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P18-error-feedback-learning.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 21
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P03-F15",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P03-emotional-psychology.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 25,
+          "table_row": 15
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive blamelessError; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "adaptiveDepth": [
+      {
+        "finding_id": "P09-F04",
+        "confidence": "HIGH",
+        "replication_status": "ESTABLISHED_MYTH_CORRECTION",
+        "audit_verdict": "DOWNGRADED",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 23,
+          "table_row": 4
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P09-F05",
+        "confidence": "MEDIUM",
+        "replication_status": "CONTESTED",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 24,
+          "table_row": 5
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P09-F11",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 30,
+          "table_row": 11
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P09-F12",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 31,
+          "table_row": 12
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P09-F14",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P09-cognitive-load.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 33,
+          "table_row": 14
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P01-F02",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P01-cognitive-architecture.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 14,
+          "table_row": 2
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P12-F08",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P12-neurodiversity.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 30,
+          "table_row": 8
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P12-F11",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P12-neurodiversity.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 33,
+          "table_row": 11
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P12-F12",
+        "confidence": "MEDIUM",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "CONFIRMED",
+        "source_provenance": {
+          "file": "psychology-research/P12-neurodiversity.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 34,
+          "table_row": 12
+        },
+        "role": "grounding",
+        "note": "Advisory sampled finding bound to primitive adaptiveDepth; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-NAG-001": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-NAG-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-NAG-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-NAG-002": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-NAG-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-NAG-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-OBS-001": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-OBS-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-OBS-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-OBS-002": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-OBS-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-OBS-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-SNEAK-001": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-SNEAK-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-SNEAK-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-SNEAK-002": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-SNEAK-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-SNEAK-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-SNEAK-003": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-SNEAK-003; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-SNEAK-003; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-HUSTLE-001": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-HUSTLE-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-HUSTLE-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-HUSTLE-002": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-HUSTLE-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-HUSTLE-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-HUSTLE-003": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-HUSTLE-003; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-HUSTLE-003; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-AD-001": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-AD-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-AD-001; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ],
+    "DP-AD-002": [
+      {
+        "finding_id": "P07-F19",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 36,
+          "table_row": 19
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-AD-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      },
+      {
+        "finding_id": "P07-F20",
+        "confidence": "HIGH",
+        "replication_status": "SINGLE_STUDY",
+        "audit_verdict": "PARTIAL",
+        "source_provenance": {
+          "file": "psychology-research/P07-persuasion-and-ethics.md",
+          "ingested_at": "2026-11-29T00:00:00Z",
+          "line_no": 37,
+          "table_row": 20
+        },
+        "role": "rule-grounding",
+        "note": "Advisory sampled finding bound to audit rule DP-AD-002; confidence/replication/verdict/provenance copied verbatim from canon; carries no gate authority."
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUMANUXUI Engine — E-05 local consumer harness</title>
+  <link rel="stylesheet" href="../../engine/tokens/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-fg);
+      font: var(--type-weight-regular) var(--type-size-base) / var(--type-line-height) var(--type-font-stack);
+    }
+    main { max-width: var(--type-measure); margin: var(--space-8) auto; padding: 0 var(--space-4); }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: var(--type-size-lg); }
+    h2 { font-size: var(--type-size-base); }
+    p, li { max-width: var(--type-measure); }
+    .banner {
+      background: var(--status-attention-bg);
+      color: var(--status-attention-fg);
+      border: 1px solid var(--status-attention-border);
+      padding: var(--space-3);
+      border-radius: 4px;
+    }
+    .note { color: var(--color-fg-muted); font-size: var(--type-size-sm); }
+    section {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: var(--space-4);
+      margin-block: var(--space-6);
+    }
+    fieldset { border: 1px solid var(--color-border); margin: var(--space-3) 0; }
+    label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--space-target-min); }
+    textarea, input[type="range"] { font: inherit; }
+    textarea { width: 100%; min-height: 6rem; padding: var(--space-2); border: 1px solid var(--color-border); }
+    button {
+      font: inherit;
+      min-height: var(--density-row-min);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-accent);
+      color: var(--color-surface);
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .result {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      padding: var(--space-3);
+      font-size: var(--type-size-sm);
+    }
+    .result h2 { margin-top: 0; }
+    .control {
+      background: var(--status-attention-bg);
+      color: var(--status-attention-fg);
+      border: 1px solid var(--status-attention-border);
+      padding: var(--space-3);
+    }
+    .worked {
+      background: var(--status-calm-bg);
+      color: var(--status-calm-fg);
+      border: 1px solid var(--status-calm-border);
+      padding: var(--space-3);
+      transition: opacity var(--motion-duration-base) var(--motion-easing);
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>HUMANUXUI Engine — E-05 local consumer harness</h1>
+      <p class="banner">
+        NOT PROVEN — advisory, not a validated outcome. This page is a test harness
+        for a third-party consumer of the E-01 engine, not the product and not a
+        marketing page. No user testing or human validation has been run.
+      </p>
+      <p class="note">Arm mode: <span id="arm-mode">initialising</span></p>
+      <p class="note">
+        The five results below come from real imports of the engine barrel; no
+        primitive logic is duplicated in this harness.
+      </p>
+    </header>
+
+    <section aria-labelledby="tool-heading">
+      <h2 id="tool-heading">Note tidying tool</h2>
+      <p class="note">
+        Type a note, choose optional tidies, then run. Each optional purpose is an
+        unchecked box; the note's value is already in the field before you are
+        asked, and accept/reject carry equal weight.
+      </p>
+
+      <label for="note-input">Note text</label>
+      <textarea id="note-input">  hello  world
+</textarea>
+
+      <fieldset>
+        <legend>Optional tidies</legend>
+        <div id="purposes"></div>
+      </fieldset>
+
+      <p>
+        <label for="detail-dial">Detail level (user-controlled dial, 0–3)</label>
+        <input id="detail-dial" type="range" min="0" max="3" step="1" value="2">
+        <output id="detail-dial-value" for="detail-dial">2</output>
+      </p>
+
+      <p>
+        <label for="mismatch-toggle">
+          <input id="mismatch-toggle" type="checkbox">
+          Simulate a read-back mismatch (to exercise the error path)
+        </label>
+      </p>
+
+      <p><button id="run-tidy" type="button">Tidy note</button></p>
+
+      <h2>Tidied text</h2>
+      <pre class="result" id="tidied-output" aria-live="polite"></pre>
+
+      <h2>Worked example (shown before a demonstrated success)</h2>
+      <p class="worked" id="worked-example">
+        Example: “  hello  world” becomes “Hello world” once normalise, trim and
+        capitalise have been applied. This annotation fades after a verified save.
+      </p>
+      <pre class="result" id="detail-panel" aria-live="polite" hidden>
+        Detail annotations are visible because the detail dial is above zero and
+        no success has been demonstrated yet.
+      </pre>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Primitive results (default arm)</h2>
+
+      <h3>verifiedCompletion</h3>
+      <pre class="result" id="result-completion" aria-live="polite"></pre>
+
+      <h3>honestProgress</h3>
+      <pre class="result" id="result-progress" aria-live="polite"></pre>
+
+      <h3>symmetricConsent</h3>
+      <pre class="result" id="result-consent" aria-live="polite"></pre>
+
+      <h3>blamelessError</h3>
+      <pre class="result" id="result-error" aria-live="polite"></pre>
+
+      <h3>adaptiveDepth</h3>
+      <pre class="result" id="result-depth" aria-live="polite"></pre>
+    </section>
+
+    <section id="controls-notice" class="control" hidden aria-labelledby="controls-heading">
+      <h2 id="controls-heading">Negative controls — comparison only</h2>
+      <p>
+        These are deliberately bad implementations from the engine's own primitive
+        files, labelled by their control-arm name. They are loaded and shown only
+        when this harness is opened with <code>?arm=control</code>. They are not the
+        default behaviour and are not a product feature.
+      </p>
+      <pre class="result control" id="result-controls"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

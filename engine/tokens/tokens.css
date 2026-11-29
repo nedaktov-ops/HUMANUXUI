@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/* SPDX-FileCopyrightText: 2026 HUMANUXUI Project Contributors */
+/* generated — do not hand-edit — regenerate with: python3 render_tokens.py --tokens tokens.json --out tokens.css */
+/* NOT PROVEN — advisory evidence, not a gate */
+
+:root {
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-fg: #1a1a1a;
+  --color-fg-muted: #55554f;
+  --color-border: #d8d8d2;
+  --color-accent: #1f5f8b;
+  --color-focus: #1f5f8b;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-target-min: 1.5rem;
+  --type-font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --type-size-sm: 0.875rem;
+  --type-size-base: 1rem;
+  --type-size-lg: 1.25rem;
+  --type-line-height: 1.5;
+  --type-measure: 66ch;
+  --type-weight-regular: 400;
+  --type-weight-medium: 600;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 240ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0.2, 1);
+  --density-level: comfortable;
+  --density-gap: 1rem;
+  --density-gap-compact: 0.5rem;
+  --density-row-min: 2.75rem;
+  --density-detail-visible: 1;
+  --sound-budget-max-concurrent: 1;
+  --sound-budget-events-per-window: 3;
+  --sound-budget-default: silent;
+  --sound-budget-mute-control: 1;
+  --sound-budget-quiet-everything: 1;
+  --sound-budget-visual-sync: 1;
+  --status-calm-fg: #24402a;
+  --status-calm-bg: #eef3ee;
+  --status-calm-border: #c9d8c9;
+  --status-calm-tone: flat-or-falling;
+  --status-calm-emphasis: none;
+  --status-attention-fg: #5a3a00;
+  --status-attention-bg: #fff6e5;
+  --status-attention-border: #e0b060;
+  --status-attention-signal: colour-plus-text-plus-shape;
+  --status-attention-emphasis: single-event;
+  --status-attention-tone: rising-only-if-urgent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-easing: linear;
+    --motion-transition: none;
+    --motion-animation: none;
+  }
+}
